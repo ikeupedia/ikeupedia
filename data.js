@@ -356,6 +356,8 @@ const TOURS = [
     sections: [["Engene Zone & Lucky draw", ["the-sin-vanish-87", "the-sin-vanish-88", "the-sin-bliss-55", "the-sin-bliss-56", "the-sin-bliss-86", "parallel-world-37", "parallel-world-47"]],
                ["Merchandise", ["the-sin-vanish-89", "the-sin-vanish-90", "the-sin-vanish-91", "the-sin-bliss-89", "the-sin-bliss-91", "the-sin-bliss-90", "the-sin-bliss-92", "the-sin-bliss-105"]]] },
 ];
+// Spending benefits: Korean cards "Spending +70k₩", Japanese cards "Spending +7k¥"
+for (const c of CARDS) if (/spending/i.test(c.detail)) { if (c.region === "KR") c.detail = "Spending +70k₩"; else if (c.region === "JP") c.detail = "Spending +7k¥"; }
 // Which tour a card belongs to, from its name (set tour: "<tour id>" on a card to choose by hand)
 for (const c of CARDS) if (!c.tour) {
   const v = c.version;
