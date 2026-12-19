@@ -388,7 +388,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none;user-select
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=sp1"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=tz1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -515,6 +515,8 @@ function vTours(sub) {
   // First list: Engene Zone cards, then lucky draws, then the rest (each kept in template order)
   const rank = c => /engene zone/i.test(c.detail) ? 0 : ezld(c) ? 1 : 2;
   secs[0][1] = secs[0][1].map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([c]) => c);
+  // Separate separators for Engene Zone and Lucky draw
+  if (/engene zone/i.test(secs[0][0])) { const first = secs.shift()[1]; secs.unshift(["Engene Zone", first.filter(c => rank(c) === 0)], ["Lucky draw", first.filter(c => rank(c) > 0)]); }
   const body = secs.map(([title, cs]) => cs.length ? `<h3 class="sub">${esc(title)}</h3>${grid(cs)}` : "").join("");
   return `<a class="tg lnk eback" href="#others">← Go back to all categories</a>${head(t, CARDS.filter(c => c.tour === t.id).length)}${body || `<p class="empty">Photocards for this tour are coming soon.</p>`}`;
 }
