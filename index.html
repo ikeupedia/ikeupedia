@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>IKEUpedia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#121214);--pan:light-dark(#fff,#1b1b1f);--tint:light-dark(#eef0f3,#2a2c31);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#6b6b70,#a2a2a8);--line:light-dark(#e6e6e8,#2a2a2e);--soft:light-dark(#f4f4f5,#1c1c20);--acc:light-dark(#2e3138,#e4e6eb);--accink:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}html{scroll-padding-top:150px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+input,select,button{font:inherit;font-size:16px;color:inherit}
+input,select{height:44px;border:1px solid var(--line);border-radius:6px;background:var(--pan);padding:0 12px;width:100%}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{padding-top:20px}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:0 0 14px}
+.bar{position:sticky;top:10px;z-index:5;background:var(--pan);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px #0000000d;overflow:hidden}
+.cats{display:flex;gap:6px;padding:14px 14px 12px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scroll-padding-inline:14px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;height:44px;padding:0 18px;border-radius:8px;border:1.5px solid transparent;background:none;color:var(--mut);font-size:17px;font-weight:500;white-space:nowrap;scroll-snap-align:start}
+.cat[aria-pressed=true]{background:var(--tint);border-color:var(--acc);color:var(--acc);font-weight:600}
+.row{display:flex;gap:10px;padding:12px 14px;border-top:1px solid var(--line)}
+.srch{flex:1;position:relative}.srch svg{position:absolute;left:14px;top:13px;width:18px;height:18px;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round}
+.srch input{padding-left:40px;border-radius:8px}
+.fbtn{flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--pan);font-weight:600;font-size:15px}
+.fbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.fbtn b{background:var(--acc);color:#fff;border-radius:6px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 6px}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding:0 14px 14px}
+.reset{height:44px;border:0;background:none;color:var(--mut);padding:0 10px;text-decoration:underline;justify-self:start}
+main{padding-block:12px 60px}
+section{padding-top:28px}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+h2{font-size:26px;line-height:1.1;margin:0;font-weight:800}
+.sh span{color:var(--mut);font-size:15px}
+.sht{display:contents}.shi{flex-wrap:nowrap;align-items:center}.shi .sht{display:block;min-width:0}.shi .sht span{display:block;margin-top:2px}
+.shc{width:56px;height:56px;object-fit:cover;border-radius:6px;flex:none;box-shadow:0 2px 6px #0000001f}
+.shl{display:block;flex:none;border-radius:6px}.shl:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.shp{display:block;background:linear-gradient(150deg,#fff3,#0000 50%,#0003),var(--c)}
+.sh.shi{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:14px 16px;gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 16px}
+.pc{all:unset;cursor:pointer;display:block;align-self:start}
+.pc:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:7px}
+.art{position:relative;aspect-ratio:308/466;border-radius:6px;overflow:hidden;background:var(--c);box-shadow:0 1px 3px #0002}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.art .spr{display:block;width:100%;height:100%;background-size:500% 200%;background-repeat:no-repeat}
+.ph{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,#fff3 0,#0000 45%,#0003),var(--c)}
+.ph b{font-size:30px;font-weight:800;letter-spacing:.06em;opacity:.9}
+.ph i{position:absolute;bottom:10px;left:10px;right:10px;font-style:normal;font-size:12px;opacity:.85}
+.tags{position:absolute;top:8px;right:8px;display:flex;gap:4px}
+.tags span{background:#fff;color:#141414;font-size:12px;font-weight:600;border-radius:8px;padding:2px 8px}
+.tags .h{background:var(--acc);color:#fff}
+.cap{padding-top:8px;font-size:14px;line-height:1.35}
+.grid .pc{align-self:stretch;display:flex;flex-direction:column;background:var(--pan);border:3px solid light-dark(#eceef2,#26262b);border-radius:10px;overflow:hidden}
+.pbox{display:block;padding:0}.pbox .art{box-shadow:0 2px 4px -1px #00000033;z-index:1;border-radius:0 0 7px 7px}
+.grid .pc .cap{padding:10px 12px 12px;flex:1;text-align:center}
+.grid .pc .cap span{font-size:12px}
+.grid .pc .cap b{font-weight:650;color:light-dark(#0b0d12,var(--ink));font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid .pc:focus-visible{outline-offset:2px}
+.cap b{display:block;font-weight:600}
+.cap span{color:var(--mut)}
+.albs+.sub{margin-top:26px}.sub.asub{display:flex;justify-content:space-between;gap:10px;background:var(--pan)}.sub{font-size:14px;font-weight:600;color:var(--mut);margin:4px 0 12px;background:var(--pan);border:1px solid var(--line);border-radius:0;padding:8px 14px}.sub+.grid{margin-bottom:12px}
+.pill{background:light-dark(#f1f2f5,#26262b);border-radius:3px;padding:1px 6px;font-style:normal}.fl{font-style:normal;margin-right:5px}
+.empty{text-align:center;color:var(--mut);padding:80px 0}
+.note{color:var(--mut);font-size:13px;margin-top:40px}
+dialog{border:0;border-radius:9px;padding:0;width:min(760px,94vw);background:var(--pan);color:var(--ink)}
+dialog::backdrop{background:#000a}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;padding:24px}
+.dl .art{max-width:300px;width:100%;margin:auto}
+.dl .ph b{font-size:44px}
+.dl h3{font-size:28px;line-height:1.1;margin:4px 0 16px;font-weight:800}
+.dl dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 20px;font-size:15px}
+.dl dt{color:var(--mut)}.dl dd{margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.dtop{text-align:center;margin-bottom:20px}.dtop h3{margin:0 0 2px}.dera{display:block;color:var(--mut);font-size:16px;margin-bottom:14px}.dtop .acts{justify-content:center}
+.tg{height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--soft);font-weight:600}
+.tg[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.nav{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:12px 24px}
+.nav button{height:44px;border:0;background:none;padding:0 8px;font-weight:600}
+.x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:26px;color:var(--mut)}
+@media(max-width:600px){.bar{position:static}.fbtn span{display:none}.cat{font-size:16px;padding:0 14px}html{scroll-padding-top:0}.ctl .reset{grid-column:1/-1;justify-self:start}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 6px}.grid .pc{border-width:2px;border-radius:7px}.pbox .art{border-radius:0 0 5px 5px}.grid .pc .cap{padding:5px 6px 7px}.grid .pc .cap b{font-size:clamp(8px,2.4vw,11px);letter-spacing:-.02em}.grid .pc .cap{padding-left:4px;padding-right:3px}.grid .pc .cap span{font-size:clamp(7.5px,2.15vw,10px);margin-top:1px}.art{border-radius:4px}.cap{padding-top:5px;font-size:12px;line-height:1.3}.cap b{font-size:13px;overflow-wrap:anywhere}.cap span{display:block}.fl{margin-right:3px}.pill{padding:0 4px}.tags{top:4px;right:4px}.tags span{font-size:10px;padding:1px 5px}.ph b{font-size:16px}.ph i{font-size:9px;left:6px;bottom:6px}.dl{grid-template-columns:1fr}.dl .art{max-width:200px}.stats{gap:20px}}
+
+
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--pan);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tab{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 8px;color:var(--mut);font-size:13px;font-weight:500;min-height:44px}
+.tab svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tabs div{padding:4px 6px;gap:6px}.tab{border-radius:9px;padding:4px 0 3px;gap:1px;font-size:11.5px;min-height:0}.tab svg,.tab img{width:22px;height:22px}
+.tab[aria-current=page]{color:var(--acc);font-weight:600;background:light-dark(#f4f5f7,#25272b)}
+.tab:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:5px}
+[hidden]{display:none!important}
+.ver{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.ver:first-of-type{border-top:0}
+.ver h3{margin:0;font-size:17px;font-weight:700}.ver h3 span{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.ver .grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.prof{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;padding-top:28px;align-items:start}
+.prof .pic{aspect-ratio:1;border-radius:10px;background:var(--soft);display:grid;place-items:center;overflow:hidden;color:var(--mut);text-align:center;font-size:14px;padding:16px}
+.prof .pic img{width:100%;height:100%;object-fit:cover}
+.prof h2{font-size:40px}
+.prof p{max-width:65ch}
+.prof dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:20px 0;font-size:16px}.prof dt{color:var(--mut)}.prof dd{margin:0}
+.prof h3{font-size:20px;margin:28px 0 6px}
+.seg{display:flex;gap:8px;margin:20px 0 4px;flex-wrap:wrap}
+.big{display:flex;gap:32px;flex-wrap:wrap;padding-top:28px}
+.big b{display:block;font-size:44px;line-height:1;font-weight:800}.big span{color:var(--mut);font-size:15px}
+.prog{display:grid;gap:10px;margin-top:24px;max-width:720px}
+.prog div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 56px;gap:12px;align-items:center;font-size:14px}
+.prog i{display:block;height:10px;border-radius:6px;background:var(--soft);overflow:hidden}.prog i s{display:block;height:100%;background:var(--acc)}
+.prog em{font-style:normal;color:var(--mut);text-align:end}
+.box{margin-top:40px;padding:20px;border-radius:8px;background:var(--soft);max-width:720px}
+.box h3{margin:0 0 6px;font-size:18px}.box p{margin:0 0 14px;color:var(--mut);font-size:15px}
+.box textarea{width:100%;min-height:70px;font:14px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--bg);color:var(--ink)}
+.box .acts{margin-top:10px}.msg{font-size:14px;color:var(--mut);margin-left:6px;align-self:center}
+@media(max-width:600px){.ver{grid-template-columns:1fr;gap:8px}.ver .grid{grid-template-columns:repeat(4,minmax(0,1fr))}.prof{grid-template-columns:1fr}.prof .pic{max-width:240px}.prog div{grid-template-columns:minmax(0,120px) minmax(0,1fr) 48px}}
+.albs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:24px 18px;padding-top:24px}
+.alb{color:inherit;text-decoration:none;display:flex;flex-direction:column;background:var(--pan);border:3px solid light-dark(#eceef2,#26262b);border-radius:10px;overflow:hidden}
+.abox{display:block;padding:0}.abox .cov{box-shadow:0 3px 5px -3px #00000029;position:relative;z-index:1;border-radius:0}
+.aft{display:block;padding:10px 14px 14px}
+.alb b{display:block;font-weight:650;font-size:16px;line-height:1.25;color:light-dark(#0b0d12,var(--ink))}.alb>span{color:var(--mut);font-size:14px}
+.alb:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.cov{aspect-ratio:1;border-radius:7px;overflow:hidden;background:linear-gradient(150deg,#fff3,#0000 50%,#0003),var(--c);display:grid;place-items:center;box-shadow:0 2px 8px #0002;color:#fff;text-align:center;padding:12px}
+.cov img{width:100%;height:100%;object-fit:cover;display:block}.cov:has(img){padding:0}
+.cov span{font-weight:800;font-size:20px;line-height:1.1}
+.cov.lg span{font-size:34px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;margin-top:16px}
+.ahero{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px 18px;padding:20px;background:var(--pan);border:3px solid light-dark(#eceef2,#26262b);border-radius:10px;margin-bottom:12px}
+@media(max-width:640px){.ahero{border-width:2px;border-radius:8px;padding:14px;gap:12px 14px}.ahero h2{font-size:22px}.ahero p{font-size:12.5px}}
+.ahero h2{font-size:clamp(22px,4vw,32px);line-height:1.05;margin:0 0 4px}.ahero p{margin:2px 0;color:var(--mut);font-size:14px}.aall{display:flex;justify-content:center;margin:22px 0 8px}.aall .lnk{font-size:14px}.ahero .cov{width:min(150px,24vw)}
+@media(max-width:640px){.ahero h2{font-size:clamp(18px,5.6vw,22px)}.ahero p{font-size:clamp(10px,3.15vw,12.5px);white-space:nowrap}}
+.eback{margin:0 0 16px}
+.lnk{background:var(--pan);display:inline-flex;align-items:center;text-decoration:none;color:inherit;margin-top:12px}
+@media(max-width:600px){.cov span{font-size:16px}.cov.lg span{font-size:28px}}
+.cov:has(img){padding:0}
+.vers{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding-top:20px}
+.vcard{background:var(--pan);border:3px solid light-dark(#eceef2,#26262b);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.vft{padding:12px 14px;text-align:center}.vft h3{margin:0;font-size:16px;font-weight:650;line-height:1.25;color:light-dark(#0b0d12,var(--ink))}.vft span{color:var(--mut);font-size:14px}
+.vpcs .pill{background:light-dark(#f1f2f5,#26262b)}
+.vbody{padding:0;display:grid;gap:0;background:var(--pan);flex:1;align-content:start}.vbody .vimg{box-sizing:content-box;padding:14px;background:light-dark(#f8f9fb,#202024);border-radius:0}.vbody .vpcs{padding:0 14px 14px}
+.vimg{height:230px;display:flex;align-items:center;justify-content:center;background:transparent;border-radius:6px;overflow:hidden}
+.vimg img{mix-blend-mode:multiply}@media(prefers-color-scheme:dark){.vimg img{mix-blend-mode:normal}}
+.vimg img{width:100%;height:100%;object-fit:contain;display:block}
+.vimg .cov{height:100%;aspect-ratio:3/4}
+.vpcs{display:flex;justify-content:center;gap:8px}.vpcs .pc{flex:0 0 calc((100% - 16px) / 3)}.vpcs .cap{text-align:center}
+@media(max-width:600px){.albs{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}.alb b{font-size:14px}.alb>span{font-size:12px}.cov span{font-size:13px}
+.vers{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vcard{border-radius:8px;border-width:2px}.vft{padding:9px}.vft h3{font-size:13px}.vft span{font-size:11.5px}.alb{border-width:2px;border-radius:8px}.aft{padding:8px 9px 10px}.vbody .vimg{padding:8px}.vbody .vpcs{padding:0 8px 8px}.vimg{height:150px}.vpcs{gap:5px}.vpcs .pc{flex-basis:calc((100% - 10px) / 3)}.vpcs .cap{font-size:11px;padding-top:4px}.vpcs .pill{padding:0 3px}}
+.jhead{display:flex;align-items:center;gap:16px;padding:16px 0 8px}
+.jbanner{margin:10px 0 10px;border-radius:10px;overflow:hidden;background:#2f6db8;border:1px solid var(--line)}.jbanner.spooky{background:#e2505a}.jbanner img{display:block;width:100%;height:auto;aspect-ratio:1600/495;object-fit:cover}
+.jhead img{width:96px;height:auto;background:#fff;border-radius:9px;padding:6px;border:1px solid var(--line)}
+.jhead h2{font-size:32px;line-height:1.05}.jhead p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.jcats{padding:8px 0 4px;margin:0}
+.jseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:4px;margin:12px 0 0}
+.jseg button{font:inherit;font-size:15px;border:0;background:none;color:var(--mut);padding:8px 18px;border-radius:8px;cursor:pointer}
+.jseg button small{font-size:12px;opacity:.75;margin-left:2px}
+.jseg button[aria-pressed=true]{background:var(--acc);color:var(--accink);font-weight:600}
+/* Jakey colours, matched to the banners */
+.jseg button[data-jc=original][aria-pressed=true]{background:#3a7bc2;color:#fff}.jseg button[data-jc=spooky][aria-pressed=true]{background:#e34b57;color:#fff}
+.jcats,.jgrid{--acc:#3a7bc2;--tint:light-dark(#e6effa,#1a2a40)}.jcats.spooky,.jgrid.spooky{--acc:#e34b57;--tint:light-dark(#fdeaec,#3a1a1e)}
+.jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px 14px;padding-top:12px}
+.jit{font:inherit;color:inherit;text-align:left;padding:0;cursor:pointer;width:100%;display:flex;flex-direction:column;background:var(--pan);border:3px solid light-dark(#eceef2,#26262b);border-radius:10px;overflow:hidden}
+.jimg{aspect-ratio:1/1.05;background:light-dark(#f8f9fb,#202024);display:grid;place-items:center}
+.jimg img{width:86%;height:86%;object-fit:contain;display:block;mix-blend-mode:multiply}
+@media(prefers-color-scheme:dark){.jimg img{mix-blend-mode:normal;border-radius:6px}}
+.jtx{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px}
+.jtx b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;font-weight:500;font-size:16px;line-height:1.25;color:light-dark(#1b2235,var(--ink))}
+.jcell{display:flex;flex-direction:column}.jit:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.jw.off{visibility:hidden}
+.jd{aspect-ratio:1;background:light-dark(#f8f9fb,#202024);border-radius:9px;display:grid;place-items:center;max-width:320px;width:100%;margin:auto}.jd img{width:86%;height:86%;object-fit:contain;mix-blend-mode:multiply}
+@media(prefers-color-scheme:dark){.jd img{mix-blend-mode:normal}}.jcell .jit{flex:1}
+.jw{margin-top:6px;align-self:start;min-height:1.4em;background:var(--tint);color:var(--acc);font-size:12px;font-weight:600;border-radius:4px;padding:2px 7px}
+.jtx span{color:var(--mut);font-size:14px;line-height:1.3}
+@media(max-width:600px){.jgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}.jit{border-width:2px;border-radius:8px}.jtx{padding:8px 9px 10px}.jtx b{font-size:13px}.jtx span{font-size:11.5px}.jw{font-size:10.5px;padding:1px 5px}.jhead img{width:72px}.jhead h2{font-size:26px}}
+
+/* Compact spacing */
+.top{padding-top:10px}main{padding-block:6px 30px}
+section{padding-top:14px}
+.sh{margin-bottom:8px}.sh.shi{padding:10px 12px}
+.sub,.sub.asub{margin:0 0 8px;padding:6px 12px}
+.grid{margin-bottom:12px}
+.albs{padding-top:8px}.albs+.sub{margin-top:14px}
+.vers{padding-top:8px}.ahero{margin-bottom:8px}.aall{margin:12px 0 4px}
+.back{margin-top:2px;min-height:36px}.eback{margin-top:6px}
+.jseg{margin-top:8px}.jbanner{margin:8px 0}.jgrid{padding-top:4px}
+.dl dl{margin-bottom:0}.dl{padding-bottom:14px}
+/* Era cards (Eras tab overview) */
+.ecards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.ecard{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:12px;padding:12px;background:var(--pan);border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;min-width:0}
+.ecard:active{background:var(--tint)}.ecard:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.eimg{display:block;aspect-ratio:1;border-radius:7px;overflow:hidden;box-shadow:0 1px 4px #0000001f;position:relative}
+.eimg img{width:100%;height:100%;object-fit:cover;display:block}
+.eimg i{display:block;width:100%;height:100%;background:linear-gradient(150deg,#fff4,#0000 55%,#0002),var(--c)}
+.eimg::after{content:"";position:absolute;inset:0}
+.etx{display:grid;gap:3px;min-width:0}
+.etx b{font-size:16px;line-height:1.15;font-weight:700;color:light-dark(#0b0d12,var(--ink));overflow-wrap:normal}
+.etx span{font-size:13.5px;color:var(--mut);line-height:1.3}
+.ecards+.sub{margin-top:14px}.ecards{margin-bottom:4px}
+@media(max-width:600px){.ecards{grid-template-columns:1fr 1fr;gap:8px}.ecard{grid-template-columns:38% 1fr;gap:9px;padding:9px}.etx{gap:1px}.etx b{font-size:clamp(11.5px,3.45vw,14px);letter-spacing:-.01em}.etx span{font-size:clamp(10px,2.95vw,12px)}}
+.x{top:10px;right:10px;width:40px;height:40px;border:1px solid var(--line);background:var(--soft);border-radius:8px;font-size:22px;line-height:1;color:var(--ink);display:grid;place-items:center;padding:0;z-index:3}
+#dBody:focus{outline:none}
+/* Top menu */
+.tbar{position:relative;display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.tbar .brand{margin:0;color:inherit;text-decoration:none}
+.mbtn{width:40px;height:40px;border:1px solid var(--line);background:var(--pan);border-radius:8px;display:grid;place-items:center;padding:0;color:var(--ink)}
+.mbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mbtn[aria-expanded=true]{background:light-dark(#f4f5f7,#25272b)}
+.menu{position:absolute;top:calc(100% + 6px);right:0;z-index:30;min-width:220px;display:grid;gap:2px;padding:6px;background:var(--pan);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #0000001f}
+.menu[hidden]{display:none}
+.menu a{padding:11px 14px;border-radius:7px;color:var(--ink);text-decoration:none;font-weight:500;font-size:16px}
+.menu a:active,.menu a[aria-current=page]{background:light-dark(#f4f5f7,#25272b);font-weight:600}
+.ptl{font-size:24px;margin:8px 0 4px}.pmut{color:var(--mut);margin:0 0 12px;font-size:14px}
+.about{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:10px;line-height:1.5}.about p{margin:0 0 8px}.about p:last-child{margin:0}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:8px}
+.big div{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.big b{display:block;font-size:24px;line-height:1.1;font-weight:800}.big span{display:block;color:var(--mut);font-size:12.5px;line-height:1.25;margin-top:2px}
+.prog{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px;gap:8px;margin:8px 0 12px;max-width:none}
+.prog div{grid-template-columns:minmax(0,130px) minmax(0,1fr) 44px;gap:10px;font-size:13px}
+.prog span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog i{height:8px;background:light-dark(#e9ebef,#2a2c31)}
+.box{margin-top:16px;max-width:none;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:14px}.box h3{margin-top:0}
+/* Banner header */
+.hdr{box-shadow:0 3px 10px #00000024;background:linear-gradient(90deg,#5c6069 0%,#8a8e96 30%,#c4c7cc 62%,#fff 100%);color:#fff;box-shadow:0 3px 10px #0000002e;position:relative;z-index:30}
+.hdr .tbar{margin:0;min-height:64px;position:static}
+.hdr .brand{display:flex;align-items:center;gap:10px;color:#fff;text-shadow:0 1px 3px #00000040;font-size:24px;font-weight:800;letter-spacing:-.01em}
+.hdr .logo{width:30px;height:30px;border-radius:50%;border:2.5px solid #fff;flex:none;opacity:.95;box-shadow:0 1px 3px #00000030}
+.hdr .mbtn{width:42px;height:42px;background:#2e31380f;border:1px solid #2e31381f;color:#2e3138;border-radius:8px}
+.hdr .mbtn[aria-expanded=true]{background:#2e31381f}
+.hdr .menu{left:0;right:0;top:100%;min-width:0;border:0;border-top:1px solid #ffffff33;border-radius:0;background:#5c6069;box-shadow:0 8px 18px #00000033;padding:8px max(12px,calc((100% - 1240px)/2 + 12px)) 10px}
+.hdr .menu a{color:#fff;font-weight:500}
+.hdr .menu a:active,.hdr .menu a[aria-current=page]{background:#ffffff26;font-weight:600}
+.top{padding-top:12px}
+/* Footer */
+.ftr{border-top:1px solid light-dark(#d6d9e2,#33363d);margin-top:8px;padding:18px 0 14px;font:13.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:light-dark(#4a5466,#b4bac6)}
+.ftr p{margin:0 0 14px}.ftr p:last-child{margin:0;color:light-dark(#8a93a3,#8d939e)}.ftr b{color:light-dark(#3d4757,#d6dae2);font-weight:700}
+@media(max-width:600px){.ftr{font-size:clamp(10px,2.95vw,12px);padding-top:14px}.ftr p{margin-bottom:10px}}
+main.wrap{padding-top:12px;padding-bottom:22px}
+/* Smaller text in the category / search bar */
+.cats{padding:10px 12px 8px;gap:4px}
+.cat,.bar .cat{height:36px;padding:0 12px;font-size:14px;border-radius:7px}
+.row{padding:9px 12px;gap:8px}
+.srch input{height:38px;font-size:14px;padding-left:36px}
+.srch svg{left:12px;top:11px;width:16px;height:16px}
+.fbtn{height:38px;font-size:14px;padding:0 12px}
+.ptl{font-size:20px}.about{font-size:14.5px}.menu a{font-size:15px}
+.shi h2{font-size:20px}
+@media(max-width:600px){.shi h2{font-size:18px}.shi .sht span{font-size:13px}}
+.eback,.back{height:34px;min-height:34px;padding:0 12px;font-size:13.5px;display:inline-flex;align-items:center}.eback{margin:0 0 -4px}.aall .lnk{height:36px;font-size:13.5px}
+/* Scan source + submit page */
+#sback{margin-bottom:8px}.dl .acts .tg{height:auto;padding:5px 10px;font-size:13px;border-radius:7px;line-height:1.5}.dl .acts{gap:6px}.dl dd.sbrow{grid-column:1/-1;margin-top:2px}.sbrow .sbtn{margin-top:0}
+.sbtn{display:block;width:max-content;margin-top:6px;padding:5px 10px;border:1px solid var(--line);border-radius:7px;background:var(--soft);color:var(--ink);font-size:13px;font-weight:600;text-decoration:none}
+.scard{display:flex;gap:12px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0 12px}
+.scimg{width:64px;flex:none}.scard div{display:grid;gap:2px;font-size:13px;color:var(--mut)}.scard b{color:var(--ink);font-size:15px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.sbox{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13.5px}
+.sbox b{display:block;margin-bottom:4px}.sbox ul{margin:0;padding-left:18px;color:light-dark(#4a5466,#b4bac6);line-height:1.5}
+.sbox.good b{color:#2f8a57}.sbox.bad b{color:#c2414c}
+@media(max-width:600px){.sgrid{grid-template-columns:1fr}}
+/* About page */
+.aqa{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:13.5px;line-height:1.55;color:light-dark(#3f4552,#c4c8d0)}
+.aqa h3{margin:0 0 6px;font-size:15px;font-weight:800;color:var(--ink);text-transform:uppercase;letter-spacing:-.01em}
+.aqa p{margin:0 0 8px}.aqa p:last-child{margin:0}.aqa b{color:var(--ink)}
+.agrid2,.agrid3{display:grid;gap:8px;margin-bottom:8px}.agrid2>.aqa,.agrid3>.aqa{margin:0}
+.agrid2{grid-template-columns:1fr 1fr}.agrid3{grid-template-columns:repeat(3,1fr)}
+.anote{text-align:center;font-weight:600;color:var(--ink)}
+.jknows{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px;align-items:start}
+.alogo{display:block;width:min(150px,80%);height:auto;margin:10px auto 0}
+.jkp{display:grid;grid-template-columns:1fr 1fr;gap:6px}.jkp img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;display:block}
+@media(max-width:700px){.agrid2,.agrid3{grid-template-columns:1fr}.jknows{grid-template-columns:1fr}.alogo{width:120px}}
+/* Menu-bar header */
+.hdr{background:var(--pan)!important;box-shadow:none!important;border-bottom:1px solid var(--line);color:var(--ink)}
+.hdr .tbar{min-height:42px;justify-content:flex-start;gap:clamp(12px,4vw,34px);padding-inline:clamp(12px,4vw,20px)}
+.hdr .brand{gap:9px;color:light-dark(#111,#f2f2f2);text-shadow:none;font:700 clamp(11px,3.33vw,15px)/1 "Fira Sans","Segoe UI",system-ui,sans-serif;letter-spacing:.02em}
+.hdr .logo{width:clamp(18px,5.1vw,24px);height:clamp(18px,5.1vw,24px);border:0;border-radius:50%;box-shadow:none;opacity:1;object-fit:contain}
+.mnav{display:flex;gap:clamp(10px,3.4vw,30px);overflow-x:auto;scrollbar-width:none}
+.mnav a{color:light-dark(#1a1a1a,#e8e8e8);text-decoration:none;font:400 clamp(11px,3.33vw,15px)/1 "Fira Sans","Segoe UI",system-ui,sans-serif;padding:6px 0;white-space:nowrap}
+.mnav a[aria-current=page]{font-weight:600}
+.mbtn[hidden]{display:none}
+.oico{display:grid!important;place-items:center;font-style:normal;font-size:clamp(26px,9vw,40px);background:linear-gradient(150deg,#fff6,#0000 60%),var(--c)!important}
+.shc.oico{font-size:28px}.eback+.shi{margin-top:12px}
+/* Album versions: one per row, album on the left, info on the right */
+.vers{grid-template-columns:1fr!important;gap:10px}
+.vbody{grid-template-columns:36% minmax(0,1fr);grid-template-areas:"i t" "i p";align-content:stretch}
+.vbody .vimg{grid-area:i;height:auto!important;min-height:130px;padding:10px!important;box-sizing:border-box}
+.vbody .vimg img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)}
+.vft{grid-area:t;text-align:left;padding:12px 12px 8px!important}.vft h3{font-size:15px!important}
+.vbody .vpcs{grid-area:p;justify-content:flex-start;flex-wrap:wrap;row-gap:8px;padding:0 12px 12px!important;gap:6px}
+.vbody .vpcs .pc{flex:0 0 calc((100% - 12px) / 3)}
+@media(min-width:601px){.vbody{grid-template-columns:260px minmax(0,1fr)}.vbody .vpcs .pc{flex-basis:110px}}
+/* Album versions, compact like the album header */
+.vers .vcard{border:1px solid var(--line);border-radius:10px}
+.vbody{grid-template-columns:30% minmax(0,1fr)!important}
+.vbody .vimg{min-height:96px;padding:8px!important}
+.vbody .vimg img{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+.vft{padding:10px 12px 6px!important}.vft h3{font-size:14px!important}
+.vbody .vpcs{padding:0 12px 10px!important;gap:5px}
+.vbody .vpcs .pc{flex:0 0 calc((100% - 15px) / 4)}
+.vbody .vpcs .cap{font-size:10.5px;padding-top:3px}
+@media(min-width:601px){.vbody{grid-template-columns:200px minmax(0,1fr)!important}.vbody .vpcs .pc{flex-basis:90px}}
+/* Request a card */
+.rtop{display:flex;justify-content:center;margin:4px 0 18px}
+.rbtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 18px;border-radius:999px;background:var(--acc);color:light-dark(#fff,#111);font-size:13.5px;font-weight:600;text-decoration:none}
+.rbtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.eintro{margin:0 0 12px}.eintro h2{margin:0 0 4px;font-size:20px;font-weight:700;color:light-dark(#0b0d12,var(--ink))}.eintro p{margin:0;font-size:13.5px;color:var(--mut);line-height:1.45}
+@media(max-width:600px){.eintro h2{font-size:18px}.eintro p{font-size:13px}}
+.rform{display:grid;gap:12px;margin-top:12px;padding:16px;background:var(--pan);border:1px solid var(--line);border-radius:10px}
+.rform label{display:grid;gap:5px;font-size:13px;font-weight:500;color:light-dark(#3b3f48,#c9ccd3)}.rform label i{color:#c62828;font-style:normal}
+.rform input,.rform select,.rform textarea{font:inherit;font-size:14px;font-weight:400;color:var(--ink);background:var(--pan);border:1px solid light-dark(#d3d6dd,#3a3a40);border-radius:7px;padding:8px 10px;min-height:40px;box-sizing:border-box;width:100%}
+.rform textarea{resize:vertical}.rform input:focus,.rform select:focus,.rform textarea:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.rform .rbtn{justify-self:start}.rerr{color:#c62828;font-size:13px}
+.rnote{font-size:13px;line-height:1.45;padding:9px 11px;border-radius:7px;background:var(--soft);border:1px solid var(--line)}
+.rdone{display:grid;gap:8px;padding:12px;border-radius:8px;background:light-dark(#eef7ef,#1b2a1d);border:1px solid light-dark(#cfe6d2,#2c4a30);font-size:13px;line-height:1.45}.rdone .rbtn{justify-self:start}.rdone textarea{font-size:13px}
+/* Album versions: bigger album picture, 3 photocards fill the row */
+.vbody{grid-template-columns:38% minmax(0,1fr)!important}
+.vbody .vimg{min-height:120px}
+.vbody .vpcs .pc{flex:0 0 calc((100% - 10px) / 3)}
+@media(min-width:601px){.vbody{grid-template-columns:240px minmax(0,1fr)!important}.vbody .vpcs .pc{flex-basis:110px}}
+.vft h3 .vsub{color:var(--mut);font-weight:500;font-size:inherit}
+.nopc{font-size:12.5px;color:var(--mut)}
+.anav{display:flex;justify-content:space-between;align-items:center;gap:10px}.anav .nxt{margin-left:auto}
+dialog{max-height:calc(100dvh - 16px)}
+@media(max-height:760px){.dl{gap:10px;padding:16px 16px 10px}.dl h3{font-size:22px;margin:2px 0 8px}.dl dl{gap:3px 14px;font-size:14px}.nav{padding:4px 16px}.nav button{height:38px}}
+/* Photocard pop-up on phones: picture on the left, name and buttons on the right, details underneath */
+@media(max-width:600px){.dlc{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:12px 14px;padding-top:16px}.dlc .art,.dlc .jd{max-width:none;width:100%}.dlc .dinfo{padding-top:0}.dlc dl{grid-template-columns:1fr;gap:0;margin-top:6px;font-size:12px;line-height:1.2}.dlc dt{font-size:12px;color:var(--ink)}.dlc dd{font-size:10.5px;color:var(--mut)}.dlc dd{margin-bottom:3px}.dlc dd:last-child{margin-bottom:0}.dlc .sbrow .sbtn{font-size:11px;padding:3px 8px;margin-top:2px}
+.dlc .dtop{text-align:left;margin:0}.dlc .dera{margin-bottom:0}.dlc .dtop h3{font-size:17px;line-height:1.15;margin:0;padding-right:30px}.dlc .dera{line-height:1.2;margin-top:1px}#dlg .x{width:28px;height:28px;font-size:16px;border-radius:7px;top:8px;right:8px}.dlc .dera{font-size:12px}.dlc .dera .pill{font-size:12px}.dlc .dera{margin-bottom:10px}.dlc .dtop .acts{flex-direction:column;align-items:stretch;justify-content:flex-start}.dlc .acts .tg{text-align:center}}
+/* Update page */
+.udate{font-size:12px;color:var(--mut);margin:2px 0 6px}
+.ucell{display:flex;flex-direction:column;min-width:0}.ucell .pc{flex:1}.uera{display:block;font-size:11px;font-weight:700;text-align:center;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ulist{display:grid;gap:6px;margin-bottom:18px}.urow{display:flex;align-items:center;gap:10px;padding:8px;background:var(--pan);border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none}
+.ucov{flex:none;width:40px;height:40px;border-radius:5px;overflow:hidden;box-shadow:0 2px 4px -2px #00000033}.ucov img,.ucov i{display:block;width:100%;height:100%;object-fit:cover;background:var(--c)}
+.utx{display:grid;gap:1px;min-width:0}.utx b{font-size:14px}.utx span{font-size:12px;color:var(--mut)}
+/* Discourage saving pictures: no long-press menu, no drag, no right-click, and a clear layer over each picture */
+img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none;user-select:none;-webkit-user-select:none;pointer-events:none}
+.art,.cov,.vimg,.jimg{position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.art::after,.cov::after,.vimg::after,.jimg::after{content:"";position:absolute;inset:0;z-index:2;background:transparent}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="wrap tbar"><a class="brand" href="#eras"><img class="logo" src="images/engene-logo.webp" alt="" width="132" height="134">ENGENE</a>
+<nav class="mnav" aria-label="Menu"><a href="#about" data-m="about">About</a><a href="#update" data-m="update">Update</a><a href="#submit" data-m="submit">Submit</a></nav>
+<button class="mbtn" id="mbtn" type="button" hidden></button><div id="menu" hidden></div></div></header>
+<div class="wrap top">
+
+<div class="bar" id="bar">
+  <div class="cats" id="cats" role="group" aria-label="Photocard categories"></div>
+  <div class="row">
+    <label class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search photocards" aria-label="Search photocards"></label>
+    <button class="fbtn" id="fbtn" type="button" aria-expanded="false" aria-controls="more"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Filter cards</span><b id="fcount" hidden></b></button>
+  </div>
+  <div class="more" id="more" hidden>
+    <select id="fEra" aria-label="Era"><option value="">All eras</option></select>
+    <select id="fKind" aria-label="Release type"><option value="">All releases</option><option>Korean</option><option>Japanese</option><option>Special</option></select>
+    <select id="fReg" aria-label="Region"><option value="">All regions</option></select>
+    <select id="fSort" aria-label="Sort eras"><option value="old">Oldest first</option><option value="new">Newest first</option></select>
+    <button class="reset" id="reset" type="button">Reset filters</button>
+  </div>
+</div>
+</div>
+
+<main class="wrap"><div id="list"></div>
+</main>
+<footer class="ftr"><div class="wrap">
+<p><b>IKEUpedia</b> — a fan-made project, not affiliated with, endorsed or sponsored by BELIFT LAB, HYBE or ENHYPEN. All related names are trademarks of their respective owners. All credits for the photocards and photos are reserved to Jake.</p>
+<p>Unless stated otherwise, all scans on IKEUpedia are my own. Please don't steal, repost or edit them without permission and credit.</p>
+</div></footer>
+
+<nav class="tabs" aria-label="Sections"><div><button class="tab" type="button" data-v="eras"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="12" cy="14.5" r="1"/><circle cx="15.5" cy="14.5" r="1"/></svg>Eras</button><button class="tab" type="button" data-v="albums"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r=".6"/><path d="M5.8 8.4A7 7 0 0 1 9 5.6"/></svg>Albums</button><button class="tab" type="button" data-v="others"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12.5H6z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>Others</button><button class="tab" type="button" data-v="jakey"><svg viewBox="0.5 1.3 23 23"><path d="M4.8 11.6C3 11.9 2.2 13.1 2.7 14.1C2.2 15.4 3.4 16.5 5 16.1C7 15.2 9.5 15.6 10.8 14.8L12 12.6L13.2 14.8C14.5 15.6 17 15.2 19 15.8C20.6 16.2 21.8 15.1 21.3 13.8C21.8 12.8 21 11.6 19.2 11.3Z" fill="currentColor" fill-opacity=".35" stroke="none"/><path d="M4.6 11.2C4.6 6.8 7.6 4.7 12 4.7s7.3 2.1 7.3 6.4"/><path d="M10.9 4.7v-.4c0-.7 2.2-.7 2.2 0v.4"/><path d="M4.6 9.9c-1.7.2-3.2 1-3.2 1.8 0 .4.6.5 1.4.3"/><path d="M2.6 11.6L21.4 11"/><path d="M10 11.1V9.4c0-.6.4-.8 2-.8s2 .2 2 .8v1.7"/><path d="M4.8 11.6C3 11.9 2.2 13.1 2.7 14.1c-.5 1.3.7 2.4 2.3 2"/><path d="M19.2 11.3c1.8.3 2.6 1.5 2.1 2.5.5 1.3-.7 2.4-2.3 2"/><path d="M5 15.9c-.3 3.1 3 4.5 7 4.5s7.3-1.4 7-4.6"/><path d="M9 12.8c.45-.35 1-.35 1.45 0M13.55 12.8c.45-.35 1-.35 1.45 0" stroke-width="1.2"/><path d="M9.2 17.4c1.7 1.2 3.9 1.2 5.6 0M12 16.1v2"/><circle cx="9.7" cy="14.6" r=".7" fill="currentColor" stroke="none"/><circle cx="14.3" cy="14.6" r=".7" fill="currentColor" stroke="none"/><circle cx="12" cy="15.8" r=".8" fill="currentColor" stroke="none"/></svg>Jakey</button></div></nav>
+
+<dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
+<div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
+
+<script src="data.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eraOf = Object.fromEntries(ERAS.map(e => [e.id, e]));
+const cardOf = Object.fromEntries(CARDS.map(c => [c.id, c]));
+let mine = {}; try { mine = JSON.parse(localStorage.getItem("jakepc-mine") || "{}"); } catch {}
+const save = () => { try { localStorage.setItem("jakepc-mine", JSON.stringify(mine)); } catch {} };
+let view = "eras", era = "", colView = "have", shown = [], cur = -1;
+
+// Category buttons above the search bar. "Benefits" = every card that isn't an album card.
+const CATS = [["", "All"], ["Album", "Albums"], ["Benefits", "Benefits"], ["POB", "POB"], ["Lucky draw", "Lucky draws"], ["VCE", "VCE"], ["Broadcast", "Broadcast"], ["Event", "Events"], ["Tour", "Tour"], ["Merch", "Merch"]];
+let cat = "";
+const inCat = c => !cat || (cat === "Benefits" ? c.type !== "Album" : cat === "Merch" ? isMerch(c) : c.type === cat);
+$("fEra").innerHTML += [...ERAS].sort((a, b) => a.date.localeCompare(b.date)).map(e => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join("");
+$("fReg").innerHTML += Object.entries(REGIONS).map(([k, [f, n]]) => `<option value="${esc(k)}">${f} ${esc(n)}</option>`).join("");
+const tOrd = c => { const i = TYPES.indexOf(c.type); return i < 0 ? 99 : i; };
+const oOrd = c => c.group ?? 9999;
+const sortCards = arr => arr.sort((a, b) => oOrd(a) - oOrd(b) || tOrd(a) - tOrd(b));
+// Album photocards follow the album's version order (as in ERAS versions), then Ver. A, B, C
+const albSort = (e, arr) => { const vo = Object.keys(e.versions || {}), vi = c => { const i = vo.indexOf(c.version); return i < 0 ? 99 : i; };
+  return arr.sort((a, b) => vi(a) - vi(b) || (vi(a) === 99 && a.version.localeCompare(b.version)) || (a.detail || "").localeCompare(b.detail || "")); };
+const byDate = (dir = 1) => [...ERAS].sort((a, b) => dir * a.date.localeCompare(b.date));
+const isMerch = c => c.type === "Merch" || c.merch;
+const TNAME = { POB: "Pre-order benefit", VCE: "Video call event" };
+// Short labels for the listing only; the card detail view shows the full type.
+const SHORT = { "Lucky draw": "LD" }, HIDE = ["Tour", "Broadcast", "Event"];
+const line = c => c.type === "Album" ? `<i class="pill">${esc(c.detail || "Album")}</i>`
+  : esc([HIDE.includes(c.type) && c.detail ? "" : SHORT[c.type] || c.type, SHORT[c.detail] || c.detail].filter(Boolean).join(" · "));
+
+const art = (c, big) => {
+  const e = eraOf[c.era], m = mine[c.id] || {};
+  const tags = ""; // "Own" / "Want" badges are off until the tracking feature comes back
+  return `<div class="art" style="--c:${esc(e.color)}">${c.sp ? `<i class="spr" role="img" aria-label="Jake, ${esc(e.name)}, ${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}" style="background-image:url('${esc(c.sp[0])}');background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%"></i>` : c.img ? `<img src="${esc(c.img)}" alt="Jake, ${esc(e.name)}, ${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}" loading="lazy">` : `<div class="ph"><b>JAKE</b><i>${esc(e.name)}</i></div>`}${tags}</div>`;
+};
+const card = (c, cap) => { shown.push(c); return `<button class="pc" data-i="${shown.length - 1}"><span class="pbox">${art(c)}</span><div class="cap"><b>${esc(cap ?? c.version)}</b><span>${line(c)}</span></div></button>`; };
+const grid = arr => `<div class="grid">${arr.map(c => card(c)).join("")}</div>`;
+const eraHead = (e, extra) => `<div class="sh shi"><a class="shl" href="#album-${esc(e.id)}" aria-label="Open the ${esc(e.name)} album">${e.cover ? `<img class="shc" src="${esc(e.cover)}" alt="" loading="lazy">` : `<span class="shc shp" style="--c:${esc(e.color)}"></span>`}</a><div class="sht"><h2>${esc(e.name)}</h2><span>${esc(e.kind)} release · ${esc(e.date.slice(0, 4))}${extra ? " · " + extra : ""}</span></div></div>`;
+
+/* ---------- Eras ---------- */
+function filtered() {
+  const q = $("q").value.trim().toLowerCase(), k = $("fKind").value, rg = $("fReg").value;
+  return CARDS.filter(c => {
+    const e = eraOf[c.era], m = mine[c.id] || {};
+    if (!e || (era && c.era !== era) || (k && e.kind !== k) || !inCat(c) || (rg && c.region !== rg)) return false;
+    return !q || [e.name, c.who || "Jake", c.version, c.type, TNAME[c.type], c.detail, REGIONS[c.region]?.[1], e.kind].join(" ").toLowerCase().includes(q);
+  });
+}
+function vEras() {
+  const list = filtered(), eras = byDate($("fSort").value === "new" ? -1 : 1), k = $("fKind").value;
+  $("cats").innerHTML = CATS.filter(([v]) => !v || v === "Benefits" || CARDS.some(c => c.type === v)).map(([v, l]) => `<button class="cat" type="button" data-c="${esc(v)}" aria-pressed="${cat === v}">${esc(l)}</button>`).join("");
+  $("fEra").value = era;
+  const nf = ["fKind", "fReg"].filter(id => $(id).value).length + ($("fSort").value !== "old");
+  $("fcount").hidden = !nf; $("fcount").textContent = nf;
+  if (!era && !cat && !$("q").value.trim()) {
+    const rows = eras.map(e => [e, list.filter(c => c.era === e.id)]).filter(([e, cs]) => cs.length || !CARDS.some(c => c.era === e.id));
+    shown.length = 0;
+    try { localStorage.setItem("jakepc-filters", JSON.stringify({ k, cat, rg: $("fReg").value, s: $("fSort").value })); } catch {}
+    if (!rows.length) return `<p class="empty">No photocards match these filters.</p>`;
+    return `<div class="rtop"><a class="rbtn" href="#request">Request a card</a></div><div class="eintro"><h2>Browse by era</h2><p>Every photocard of the era, focused on selfie photocards only.</p></div>` + ["Korean", "Japanese"].map(kd => {
+      const rs = rows.filter(([e]) => e.kind === kd);
+      return rs.length ? `<h3 class="sub asub"><span>${kd === "Korean" ? "🇰🇷" : "🇯🇵"} Eras</span></h3><div class="ecards">${rs.map(([e, cs]) =>
+        `<a class="ecard" href="#${esc(e.id)}"><span class="eimg">${e.cover ? `<img src="${esc(e.cover)}" alt="" loading="lazy">` : `<i style="--c:${esc(e.color)}"></i>`}</span><span class="etx"><b>${twoLine(e.name)}</b><span>${esc(e.date.slice(0, 4))}</span><span>${cs.length} photocard${cs.length === 1 ? "" : "s"}</span></span></a>`).join("")}</div>` : "";
+    }).join("");
+  }
+  const html = eras.map(e => {
+    const cs = sortCards(list.filter(c => c.era === e.id));
+    if (!cs.length) return "";
+    const n = CARDS.filter(c => c.era === e.id), h = n.filter(c => mine[c.id]?.have).length;
+    const grp = (title, arr) => arr.length ? `<h3 class="sub">${title} (${arr.length})</h3>${grid(arr)}` : "";
+    return `<section id="${esc(e.id)}">${eraHead(e, `${n.length} cards`)}${grp("Album photocards", albSort(e, cs.filter(c => c.type === "Album")))}${grp("Benefits", cs.filter(c => c.type !== "Album"))}</section>`;
+  }).join("");
+  $("cats").querySelector("[aria-pressed=true]")?.scrollIntoView({ block: "nearest", inline: "center" });
+  try { localStorage.setItem("jakepc-filters", JSON.stringify({ k, cat, rg: $("fReg").value, s: $("fSort").value })); } catch {}
+  const back = era ? `<a class="tg lnk eback" href="#eras">← Go back to all eras</a>` : "";
+  return back + (html || (era && !CARDS.some(c => c.era === era) ? `<p class="empty">Photocards for this era are coming soon.</p>` : `<p class="empty">No photocards match these filters.</p>`));
+}
+
+/* ---------- Albums ---------- */
+let album = "";
+const twoLine = n => esc(n).replace(/:\s+/, ":<br>");
+const cover = (e, big) => `<div class="cov${big ? " lg" : ""}" style="--c:${esc(e.color)}">${e.cover ? `<img src="${esc(e.cover)}" alt="${esc(e.name)} album cover"${big ? "" : ' loading="lazy"'}>` : `<span>${twoLine(e.name)}</span>`}</div>`;
+function vAlbums() {
+  const e = eraOf[album];
+  if (!e) return ["Korean", "Japanese"].map(k => {
+    const list = byDate().filter(e => e.kind === k);
+    const pcs = CARDS.filter(c => c.type === "Album" && list.some(e => e.id === c.era)).length;
+    return list.length ? `<h3 class="sub asub"><span>${k === "Korean" ? "🇰🇷" : "🇯🇵"} ${list.length} ${k} album${list.length === 1 ? "" : "s"}</span><span>${pcs} Photocard${pcs === 1 ? "" : "s"}</span></h3><div class="albs">${list.map(e => {
+    const n = CARDS.filter(c => c.era === e.id && c.type === "Album").length;
+    return `<a class="alb" href="#album-${esc(e.id)}"><span class="abox">${cover(e)}</span><span class="aft"><b>${twoLine(e.name)}</b><span>${esc(e.date.slice(0, 4))} · ${n} PC${n === 1 ? "" : "s"}</span></span></a>`;
+  }).join("")}</div>` : "";
+  }).join("");
+  const cs = albSort(e, CARDS.filter(c => c.era === e.id && c.type === "Album"));
+  const vers = [...new Set([...Object.keys(e.versions || {}), ...cs.map(c => c.version)])];
+  const order = ["Korean", "Japanese"].flatMap(k => byDate().filter(x => x.kind === k)), nx = order[(order.indexOf(e) + 1) % order.length];
+  return `<div class="anav"><a class="back" href="#albums">← All albums</a><a class="back nxt" href="#album-${esc(nx.id)}" title="${esc(nx.name)}">Next album →</a></div>
+  <div class="ahero">${cover(e, true)}<div><h2>${esc(e.name)}</h2><p>${esc(e.kind)} release · ${esc(e.date.slice(0, 4))}</p>
+  <p>${vers.length} version${vers.length === 1 ? "" : "s"} · ${cs.length} album photocard${cs.length === 1 ? "" : "s"}</p></div></div>
+  ${vers.length ? `<div class="vers">${vers.map(v => {
+    const vc = cs.filter(c => c.version === v).sort((a, b) => (a.detail || "").localeCompare(b.detail || "")), img = e.versions?.[v];
+    return `<div class="vcard"><div class="vbody"><div class="vimg">${img ? `<img src="${esc(img)}" alt="${esc(e.name)}, ${esc(v)} version album" decoding="async">` : `<div class="cov" style="--c:${esc(e.color)}"><span>${esc(v)}</span></div>`}</div><div class="vft"><h3>${esc(v)}<span class="vsub"> · version</span></h3></div><div class="vpcs">${vc.map(c => { shown.push(c); return `<button class="pc" data-i="${shown.length - 1}">${art(c)}<div class="cap"><i class="pill">${esc(c.detail || "PC")}</i></div></button>`; }).join("") || `<span class="nopc">No photocard</span>`}</div></div></div>`;
+  }).join("")}</div>` : `<p class="empty">No album photocards added yet.</p>`}
+  <div class="aall"><a class="tg lnk" href="#${esc(e.id)}">See all ${esc(e.name)} cards</a></div>`;
+}
+
+/* ---------- Others ---------- */
+let other = "";
+function vOthers() {
+  const o = OTHERS.find(x => x.id === other);
+  if (!o) return `<h3 class="sub asub"><span>Others</span></h3><div class="ecards">${OTHERS.map(x => {
+    const n = CARDS.filter(c => c.other === x.id).length;
+    return `<a class="ecard" href="#others-${esc(x.id)}"><span class="eimg">${x.cover ? `<img src="${esc(x.cover)}" alt="" loading="lazy">` : `<i class="oico" style="--c:${esc(x.color)}">${x.icon}</i>`}</span><span class="etx"><b>${twoLine(x.name)}</b><span>${n ? `${n} photocard${n === 1 ? "" : "s"}` : "Coming soon"}</span></span></a>`;
+  }).join("")}</div>`;
+  const body = byDate().map(e => {
+    const cs = sortCards(CARDS.filter(c => c.era === e.id && c.other === o.id));
+    return cs.length ? `<section>${eraHead(e, `${cs.length} photocard${cs.length === 1 ? "" : "s"}`)}${grid(cs)}</section>` : "";
+  }).join("");
+  return `<a class="tg lnk eback" href="#others">← Go back to all categories</a><div class="sh shi"><span class="shc oico" style="--c:${esc(o.color)}">${o.icon}</span><div class="sht"><h2>${esc(o.name)}</h2><span>${CARDS.filter(c => c.other === o.id).length} photocards</span></div></div>${body || `<p class="empty">No ${esc(o.name)} photocards added yet.</p>`}`;
+}
+
+/* ---------- Jakey ---------- */
+let jWhere = "", jCol = "original", jShown = [], jShownCol = null, dMode = "card";
+const JCOLS = [
+  { id: "original", name: "Original", dir: "images/jakey/", items: () => JAKEY.items.map(([name, note, where], i) => ({ n: i + 1, name, note, where: where || "Weverse" })) },
+  { id: "spooky", name: "Spooky", dir: "images/jakey/spooky/", items: () => JAKEY.spooky.map(([n, name, note, where]) => ({ n, name, note, where: where || "Weverse" })) },
+];
+function vJakey() {
+  const j = JAKEY, col = JCOLS.find(c => c.id === jCol) || JCOLS[0], items = col.items();
+  const total = JCOLS.reduce((t, c) => t + c.items().length, 0);
+  const isPop = it => it.where !== "Weverse";
+  const places = ["Weverse", "Pop-up"].filter(p => items.some(it => p === "Pop-up" ? isPop(it) : it.where === p));
+  if (jWhere && !places.includes(jWhere)) jWhere = "";
+  const list = jShown = items.filter(it => !jWhere || (jWhere === "Pop-up" ? isPop(it) : it.where === jWhere)); jShownCol = col;
+  const pad = n => String(n).padStart(2, "0");
+  const spooky = col.id === "spooky";
+  return `<div class="jseg" role="group" aria-label="Collection">${JCOLS.map(c => `<button type="button" data-jc="${c.id}" aria-pressed="${c.id === col.id}">${esc(c.name)} <small>${c.items().length}</small></button>`).join("")}</div>
+  <div class="jbanner${spooky ? " spooky" : ""}"><img src="images/jakey/${spooky ? "banner-spooky" : "banner"}.webp" alt="${spooky ? "Spooky Jakey" : "Jakey, inside your pocket, enchin"}" width="1600" height="495"></div>
+  <div class="cats jcats${spooky ? " spooky" : ""}">${[["", "All"], ...places.map(p => [p, p.split(" / ")[0].replace(" pop-up", "")])].map(([v, l]) => `<button class="cat" type="button" data-jw="${esc(v)}" aria-pressed="${jWhere === v}">${esc(l)}</button>`).join("")}</div>
+  <div class="jgrid${spooky ? " spooky" : ""}">${list.map((it, k) => `<div class="jcell"><button class="jit" type="button" data-ji="${k}"><span class="jimg"><img src="${col.dir}${pad(it.n)}.webp" alt="" loading="lazy"></span>
+    <span class="jtx"><b>${esc(it.name)}</b></span></button><span class="jw${it.where ? "" : " off"}">${it.where ? esc(it.where) : "&nbsp;"}</span></div>`).join("")}</div>`;
+}
+
+/* ---------- Collection ---------- */
+const code = () => { const h = [], w = []; for (const [id, m] of Object.entries(mine)) { if (m.have) h.push(id); if (m.want) w.push(id); } return btoa(JSON.stringify({ h, w })); };
+function vCollection() {
+  const own = CARDS.filter(c => mine[c.id]?.have), want = CARDS.filter(c => mine[c.id]?.want);
+  const arr = colView === "have" ? own : want;
+  const prog = byDate().map(e => {
+    const n = CARDS.filter(c => c.era === e.id).length; if (!n) return "";
+    const h = own.filter(c => c.era === e.id).length;
+    return `<div><span>${esc(e.name)}</span><i><s style="width:${(h / n * 100).toFixed(1)}%"></s></i><em>${h}/${n}</em></div>`;
+  }).join("");
+  const list = byDate().map(e => { const cs = sortCards(arr.filter(c => c.era === e.id)); return cs.length ? `<section>${eraHead(e, `${cs.length} cards`)}${grid(cs)}</section>` : ""; }).join("");
+  if (colView === "want") return `<h2 class="ptl">⭐ Wishlist</h2><p class="pmut">${want.length} photocard${want.length === 1 ? "" : "s"} on my wishlist</p>${list || `<p class="empty">Open any photocard and tap “Add to wishlist” to add it here.</p>`}`;
+  return `<h2 class="ptl">My collection</h2><div class="big"><div><b>${own.length}</b><span>I own</span></div><div><b>${want.length}</b><span>on my wishlist</span></div><div><b>${CARDS.length ? Math.round(own.length / CARDS.length * 100) : 0}%</b><span>of all Jake PCs</span></div></div>
+  <div class="prog">${prog}</div>
+  <h3 class="sub">Photocards I own (${own.length})</h3>${list || `<p class="empty">Open any photocard and tap “I own it” to add it here.</p>`}
+  <div class="box"><h3>Your collection lives on this device</h3><p>No account needed. To move it to another phone or computer, copy your collection code here and paste it there.</p>
+  <div class="acts"><button class="tg" id="cpy" type="button">Copy my collection code</button><span class="msg" id="cmsg" role="status"></span></div>
+  <textarea id="imp" aria-label="Paste a collection code" placeholder="Paste a collection code here to restore it"></textarea>
+  <div class="acts"><button class="tg" id="rst" type="button">Restore from code</button><span class="msg" id="imsg" role="status"></span></div></div>`;
+}
+
+/* ---------- Shell ---------- */
+// Collection tab is turned off for now (planned for when the site has real accounts). To turn it back on,
+// add "collection: vCollection" here and its button back to the tab bar.
+function vUpdate() {
+  shown.length = 0;
+  const M = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const day = d => `${+d.slice(8, 10)} ${M[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+  const row = (id, title, sub) => { const e = eraOf[id];
+    return `<${e ? `a href="#${esc(id)}"` : "div"} class="urow">${e ? `<span class="ucov">${e.cover ? `<img src="${esc(e.cover)}" alt="" loading="lazy">` : `<i style="--c:${esc(e.color)}"></i>`}</span>` : ""}<span class="utx"><b>${esc(title)}</b><span>${sub}</span></span></${e ? "a" : "div"}>`; };
+  const cell = c => `<div class="ucell"><span class="uera">${esc(eraOf[c.era].name)}</span>${card(c)}</div>`;
+  // A recent entry is either [date, era id, text] (one line) or [date, [card ids]] (the photocards themselves)
+  const rec = UPDATES.recent.map(([d, id, what]) => Array.isArray(id)
+    ? `<div class="udate">${day(d)}</div><div class="grid">${id.map(x => CARDS.find(c => c.id === x)).filter(Boolean).map(cell).join("")}</div>`
+    : row(id, eraOf[id]?.name || what, `${eraOf[id] ? esc(what) + " · " : ""}${day(d)}`)).join("");
+  const und = UPDATES.undisclosed.map(id => CARDS.find(c => c.id === id)).filter(Boolean);
+  return `<h2 class="ptl">Update</h2><p class="pmut">What got added recently, and the photocards that aren't revealed yet.</p>
+  <h3 class="sub">Still undisclosed</h3>${und.length ? `<div class="grid">${und.map(cell).join("")}</div>` : `<p class="empty">No undisclosed photocards right now.</p>`}
+  <h3 class="sub">Recently added</h3><div class="ulist">${rec || `<p class="empty">Nothing new yet.</p>`}</div>`;
+}
+function vAbout() {
+  const q = (t, b) => `<div class="aqa"><h3>${t}</h3><p>${b}</p></div>`;
+  return `<h2 class="ptl">About</h2>
+  <div class="aqa"><h3>About IKEUpdate</h3>
+  <p>I created this account in December 2025 to share my photocard interests with everyone. I decided to focus on Jake because he is the member I fully collect. I have been collecting him since 2023 and I own almost all of his selfie photocards. This is also why I don't focus on concept cards. I have no particular interest in them, so I won't be adding them to my templates.</p>
+  <p>This account was created from my own idea. Since I was already keeping track with a Notion, I decided to make an account and share when a photocard is announced or gets released. Anyone is free to replicate it for another member, but please don't copy my account. Creativity is free. However, seeing anyone copy my account without even reaching out to me first would genuinely upset me.</p></div>
+  <div class="aqa jknows"><div class="jkt"><h3>Jake knows IKEUpdate!</h3><p>I showed him the account on October 22nd 2026. The official logo was picked by him directly.</p><img class="alogo" src="images/about/logo.webp" alt="IKEUpdate logo" width="262" height="252"></div>
+  <div class="jkp"><img src="images/about/call-1.webp" alt="Jake on a video call" loading="lazy"><img src="images/about/call-2.webp" alt="Jake on a video call" loading="lazy"></div></div>
+  <div class="agrid2">${q("Don't repost as your own", "You're welcome to use my templates as a collector, <b>but please do not steal, copy, or recreate my work if you're a template creator.</b>")}${q("Open DM / feel free to DM me", "<b>My DMs are open!</b> If you have any questions about photocards, feel free to ask! I'd be happy to help.")}</div>
+  <h3 class="sub">FAQ</h3>
+  <div class="agrid3">${q("How do you find scans?", "I have access to a lot of different international websites and I also have friends who send me pictures whenever something gets released. I've also reached out to some of the bigger Jake accounts that usually post previews to ask if I could use their pictures, and they agreed to it.")}${q("And for your templates?", "All templates that are currently on my Drive are scans taken directly by me. I purchase every single photocard of his, but it takes time for them to arrive until I can take my own pictures. That's why I'm comfortable sharing 4K templates on my Drive only when they're all made from my own scans.")}${q("Why do you watermark?", "It helps people trace back to my account, but also because I edit the scans that are either sent to me or found online to make them look as good as possible. My goal is to share this information with as many collectors as possible, and if I don't watermark my scans, I doubt many people would be able to find the original source.")}</div>
+  <div class="aqa anote"><p>If my watermark makes you uncomfortable because I happened to use one of your pictures that was shared online, please let me know. I will delete it and post another picture instead. My goal is to share information and help collectors, not to make anyone uncomfortable.</p></div>
+  <div class="agrid3">${q("Can I request a template?", "Yes! I'm trying to create as many as possible, but sometimes I run out of ideas, so if you have any suggestions, let me know!")}${q("How often do you update?", "During comeback season, I wait for a few drops before posting again as I don't want to spam everyone. I update every PC through tweets, so it's easy to keep track of new releases even if I don't update the template immediately.")}${q("Can I message you pictures?", "Yes! If you're at an event and you see that I haven't posted anything yet, DM me a picture of the photocard so I can post it.")}</div>`;
+}
+function vHelp() {
+  const q = (t, b) => `<div class="aqa"><h3>${t}</h3><p>${b}</p></div>`;
+  return `<h2 class="ptl">Help</h2>
+  ${q("Finding photocards", "Use the <b>Eras</b> tab to see every era, then tap one to see all of its photocards. The categories (Albums, Benefits, POB…), the search and the filter button help you find a specific card. The <b>Albums</b> tab shows each album's versions and their photocards, <b>Others</b> shows photocards from fansigns, fanmeetings, DVDs, tours, merch and more, and <b>Jakey</b> shows the Jakey collections.")}
+  ${q("Photocard details", "Tap any photocard to see its era, release year, card type, region and scan. Use Previous and Next to go through the cards.")}
+  ${q("My collection and wishlist", "Open a photocard and tap <b>I own it</b> or <b>Add to wishlist</b>. Your cards then show up in <b>Collection</b> and <b>Wishlist</b> at the top.")}
+  ${q("Moving your collection", "Your collection is saved on this device only, no account needed. In <b>Collection</b>, copy your collection code, then paste it on your other phone or computer and tap Restore.")}
+  ${q("Scans", "Scans marked <b>IKEUpdate</b> are mine. Scans marked <b>Other</b> aren't mine yet. You can help by tapping <b>Submit a scan</b> on that photocard.")}
+  ${q("Still need help?", "My DMs are open! Feel free to message me with any question.")}`;
+}
+let subCard = "";
+function vSubmit() {
+  const c = CARDS.find(x => x.id === subCard), e = c && eraOf[c.era];
+  if (!c) { // List of every card that isn't my scan yet
+    const list = sortCards(CARDS.filter(x => x.scan === "other"));
+    const order = byDate(1).map(er => er.id); list.sort((a, b) => order.indexOf(a.era) - order.indexOf(b.era));
+    return `<h2 class="ptl">Submit a scan</h2><p class="pmut">These photocards aren't scanned by me yet. Tap a card to send a better picture of it.</p>
+    ${list.length ? `<h3 class="sub">Cards that need a scan (${list.length})</h3><div class="grid">${list.map(x => `<a class="pc" href="#submit-${esc(x.id)}"><span class="pbox">${art(x)}</span><div class="cap"><b>${esc(x.version)}</b><span>${esc(eraOf[x.era].name)}</span><span>${line(x)}</span></div></a>`).join("")}</div>` : `<p class="empty">Every card is scanned, thank you!</p>`}`;
+  }
+  const back = prevH && prevH !== "submit-" + subCard ? prevH : c.era;
+  return `<a class="tg lnk eback" id="sback" href="#${esc(back)}">← Go back</a><h2 class="ptl">Submit a scan</h2><p class="pmut">Some photocards aren't scanned by me yet. Until I get them, you can help by sending a better picture.</p>
+  ${c ? `<div class="scard"><span class="scimg">${art(c)}</span><div><b>${esc(c.version)}</b><span>${esc(e.name)} · ${line(c)}</span><span>Current scan: Other</span></div></div>` : ""}
+  <h3 class="sub">What makes a good scan</h3>
+  <div class="sgrid"><div class="sbox good"><b>✓ Good scan</b><ul><li>Flat and straight, scanned or taken from right above</li><li>The whole card is visible, corners included</li><li>Out of its sleeve or toploader</li><li>No glare, shadows or fingers</li><li>No filters or edits</li><li>Sharp and in high quality</li></ul></div>
+  <div class="sbox bad"><b>✕ Not a good scan</b><ul><li>Blurry, tilted or cropped</li><li>Glare from the sleeve or a light</li><li>Screenshots or small pictures from social media</li></ul></div></div>
+  <h3 class="sub">How to send it</h3>
+  <div class="about"><p>Send your picture with the card's name and era. Your scan will be used until I receive the photocard, and you'll be credited.</p><p class="pmut" style="margin:0">Submission link coming soon.</p></div>`;
+}
+function vRequest() {
+  const eras = byDate(1).map(e => `<option value="${esc(e.name)}">${esc(e.name)} (${esc(e.date.slice(0, 4))})</option>`).join("");
+  return `<a class="tg lnk eback" id="sback" href="#eras">← Go back</a><h2 class="ptl">Request a missing card</h2><p class="pmut">Found a selfie photocard of Jake that isn't here? Tell me and I'll add it. Only the era is required, anything else you know makes it easier to find.</p>
+  <form class="rform" id="rform" novalidate>
+    <div class="rnote">IKEUpedia only lists <b>selfie photocards</b>.<br>Please don't request concept photocards.<br>(Units and Polaroids are accepted)</div>
+    <label><span>Era <i>*</i></span><select name="era" required><option value="">Choose an era…</option>${eras}<option value="Not sure / other">Not sure / other</option></select></label>
+    <label>Where it's from<input name="from" placeholder="Weverse POB, Soundwave lucky draw, fansign…" autocomplete="off"></label>
+    <label>Picture link<input name="link" type="url" placeholder="Link to a tweet, a shop, a picture…" autocomplete="off"></label>
+    <label>Anything else<textarea name="more" rows="3" placeholder="Version, outfit, lucky draw round…"></textarea></label>
+    <label><span>Your Twitter @ <em class="pmut" style="font-style:normal;font-weight:400">(To contact you if I have questions)</em></span><input name="who" placeholder="@yourname" autocomplete="off"></label>
+    <span class="rerr" id="rerr" hidden>Please choose an era.</span>
+    <button class="rbtn" type="submit">Send request</button>
+    <div class="rdone" id="rdone" hidden><b>Almost done!</b><span>Your request was copied. Paste it in a DM to <a href="https://x.com/ikeupdate" target="_blank" rel="noopener">@IKEUpdate</a> on X. If it didn't copy, copy it from here:</span><textarea id="rtext" rows="6" readonly></textarea><a class="rbtn" href="https://x.com/ikeupdate" target="_blank" rel="noopener">Open @IKEUpdate on X</a></div>
+  </form>`;
+}
+document.addEventListener("submit", async ev => {
+  if (ev.target.id !== "rform") return;
+  ev.preventDefault();
+  const f = new FormData(ev.target), v = k => (f.get(k) || "").toString().trim();
+  $("rerr").hidden = !!v("era");
+  if (!v("era")) { ev.target.era.focus(); return; }
+  const t = ["IKEUpedia card request (selfie PC)", "Era: " + v("era"), v("from") && "From: " + v("from"), v("link") && "Picture: " + v("link"), v("more") && "Info: " + v("more"), v("who") && "Sent by: " + v("who")].filter(Boolean).join("\n");
+  $("rtext").value = t; $("rdone").hidden = false;
+  try { await navigator.clipboard.writeText(t); } catch { $("rtext").select(); }
+  $("rdone").scrollIntoView({ block: "nearest", behavior: "smooth" });
+});
+const VIEWS = { eras: vEras, albums: vAlbums, others: vOthers, jakey: vJakey, about: vAbout, collection: () => (colView = "have", vCollection()), wishlist: () => (colView = "want", vCollection()), submit: vSubmit, update: vUpdate, help: vHelp, request: vRequest };
+function render() {
+  shown = [];
+  $("bar").hidden = view !== "eras";
+  for (const t of document.querySelectorAll(".tab")) t.dataset.v === view ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current");
+  $("list").innerHTML = VIEWS[view]();
+  for (const a of document.querySelectorAll("[data-m]")) a.dataset.m === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+  menu(false);
+}
+function menu(o) { $("menu").hidden = !o; $("mbtn").setAttribute("aria-expanded", o); }
+function go(v) {
+  if (v === "eras") { era = ""; cat = ""; $("q").value = ""; } // Eras tab always goes back to the start
+  const h = v;
+  if (location.hash.slice(1) !== h) location.hash = h; else route();
+  scrollTo(0, 0);
+}
+let prevH = "", curH = "";
+function route() {
+  const h = location.hash.slice(1);
+  if (h !== curH) { prevH = curH; curH = h; }
+  album = "";
+  subCard = "";
+  if (h === "submit" || h.startsWith("submit-")) { view = "submit"; subCard = h.slice(7); render(); return; }
+  if (h.startsWith("album-") && eraOf[h.slice(6)]) { view = "albums"; album = h.slice(6); }
+  else if (h === "merch" || h === "others" || h.startsWith("others-")) { view = "others"; other = h.slice(7); }
+  else if (eraOf[h]) { view = "eras"; era = h; } else { view = VIEWS[h] ? h : "eras"; if (view === "eras") era = ""; }
+  render();
+}
+
+function openJ(i) {
+  dMode = "jakey"; cur = i; const it = jShown[i], col = jShownCol, cat = JAKEY.category[it.name] || "";
+  $("dlg").setAttribute("aria-label", "Jakey item details");
+  $("dBody").innerHTML = `<div class="dl dlc"><div class="jd"><img src="${col.dir}${String(it.n).padStart(2, "0")}.webp" alt="${esc(col.name)} Jakey ${esc(it.name)}"></div><div class="dinfo">
+    <div class="dtop"><h3>${esc(it.name)}</h3><span class="dera">${esc(col.name)} collection</span></div>
+<dl>
+    <dt>Collection</dt><dd>${esc(col.name)}</dd>${cat ? `<dt>Category</dt><dd>${esc(cat)}</dd>` : ""}
+    ${it.where ? `<dt>${it.where === "Weverse" ? "Available on" : "Exclusive to"}</dt><dd>${esc(it.where)}</dd>` : ""}${it.note ? `<dt>Info</dt><dd>${esc(it.note)}</dd>` : ""}</dl></div></div>`;
+  $("prev").disabled = i === 0; $("next").disabled = i === jShown.length - 1;
+  if (!$("dlg").open) $("dlg").showModal(); fitDlg();
+}
+function open(i) {
+  dMode = "card"; $("dlg").setAttribute("aria-label", "Photocard details");
+  cur = i; const c = shown[i], e = eraOf[c.era], m = mine[c.id] || {};
+  $("dBody").innerHTML = `<div class="dl dlc">${art(c, true)}<div class="dinfo"><div class="dtop"><h3>${esc(c.version)}</h3><span class="dera">${line(c)}</span>
+    </div><dl>
+    <dt>Era</dt><dd>${esc(e.name)}</dd><dt>Released</dt><dd>${esc(e.date.slice(0, 4))}</dd><dt>Card type</dt><dd>${esc(TNAME[c.type] || c.type)}</dd><dt>Who</dt><dd>${esc(c.who || "Jake")}</dd>
+    ${c.detail && c.type !== "Album" ? `<dt>Detail</dt><dd>${esc(c.detail)}</dd>` : ""}${REGIONS[c.region] ? `<dt>Region</dt><dd>${REGIONS[c.region][0]} ${esc(REGIONS[c.region][1])}</dd>` : ""}
+    <dt>Scan</dt><dd>${c.scan === "other" ? "Other" : "IKEUpdate"}</dd>${c.scan === "other" ? `<dd class="sbrow"><a class="sbtn" href="#submit-${esc(c.id)}">Submit a scan</a></dd>` : ""}</dl></div></div>`;
+  $("prev").disabled = i === 0; $("next").disabled = i === shown.length - 1;
+  if (!$("dlg").open) $("dlg").showModal(); fitDlg();
+}
+
+document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) go(b.dataset.v); });
+$("list").addEventListener("click", e => {
+  const b = e.target.closest(".pc"); if (b && b.dataset.i) return open(+b.dataset.i);
+  const ji = e.target.closest("[data-ji]"); if (ji) return openJ(+ji.dataset.ji);
+  const jc = e.target.closest("[data-jc]"); if (jc) { jCol = jc.dataset.jc; jWhere = ""; return render(); }
+  const jw = e.target.closest("[data-jw]"); if (jw) { jWhere = jw.dataset.jw; render(); return document.querySelector(".jcats [aria-pressed=true]")?.scrollIntoView({ block: "nearest", inline: "center" }); }
+  const s = e.target.closest("[data-cv]"); if (s) { colView = s.dataset.cv; return render(); }
+  if (e.target.id === "cpy") {
+    const c = code();
+    navigator.clipboard.writeText(c).then(() => $("cmsg").textContent = "Copied!", () => { $("imp").value = c; $("imp").select(); $("cmsg").textContent = "Copy the code shown below."; });
+  }
+  if (e.target.id === "rst") {
+    try {
+      const d = JSON.parse(atob($("imp").value.trim())), n = {};
+      for (const id of d.h || []) if (cardOf[id]) (n[id] = n[id] || {}).have = true;
+      for (const id of d.w || []) if (cardOf[id]) (n[id] = n[id] || {}).want = true;
+      mine = n; save(); render(); $("imsg").textContent = `Restored ${Object.keys(n).length} cards.`;
+    } catch { $("imsg").textContent = "That code didn't work. Check it was copied in full."; }
+  }
+});
+$("cats").addEventListener("click", e => { const b = e.target.closest(".cat"); if (!b) return; cat = b.dataset.c; render(); });
+$("fbtn").onclick = () => { const o = $("more").hidden; $("more").hidden = !o; $("fbtn").setAttribute("aria-expanded", o); };
+$("fEra").addEventListener("input", () => { era = $("fEra").value; history.replaceState(null, "", "#" + (era || "eras")); render(); });
+$("dBody").addEventListener("click", e => {
+  const b = e.target.closest(".tg"); if (!b) return;
+  const c = shown[cur], m = mine[c.id] = mine[c.id] || {};
+  m[b.dataset.k] = !m[b.dataset.k]; if (!m.have && !m.want) delete mine[c.id];
+  save(); render(); const i = shown.findIndex(x => x.id === c.id); i < 0 ? $("dlg").close() : open(i);
+});
+$("prev").onclick = () => cur > 0 && (dMode === "jakey" ? openJ(cur - 1) : open(cur - 1));
+$("next").onclick = () => dMode === "jakey" ? cur < jShown.length - 1 && openJ(cur + 1) : cur < shown.length - 1 && open(cur + 1);
+// Make the pop-up fit the screen without scrolling: shrink the picture until everything fits
+function fitDlg() {
+  const d = $("dlg"), el = d.querySelector(".dl .art, .dl .jd"); if (!el) return;
+  el.style.width = ""; el.style.maxWidth = ""; el.style.justifySelf = "";
+  const over = d.scrollHeight - d.clientHeight;
+  if (over > 0) { const r = el.getBoundingClientRect(), nh = Math.max(90, r.height - over - 1); el.style.width = (r.width * nh / r.height) + "px"; el.style.maxWidth = "none"; el.style.justifySelf = "center"; }
+  d.scrollTop = 0;
+}
+addEventListener("resize", () => { if ($("dlg").open) fitDlg(); });
+$("x").onclick = () => $("dlg").close();
+$("dlg").addEventListener("click", e => { if (e.target === $("dlg")) $("dlg").close(); });
+document.addEventListener("keydown", e => { if (!$("dlg").open) return; if (e.key === "ArrowLeft") $("prev").click(); if (e.key === "ArrowRight") $("next").click(); });
+for (const id of ["q", "fKind", "fReg", "fSort"]) $(id).addEventListener("input", render);
+$("reset").onclick = () => { for (const id of ["q", "fKind", "fReg"]) $(id).value = ""; cat = ""; $("fSort").value = "old"; era = ""; history.replaceState(null, "", "#eras"); render(); };
+
+let scrollTarget = "";
+document.addEventListener("click", e => { const a = e.target.closest("a[data-to]"); if (a) scrollTarget = a.dataset.to; });
+document.addEventListener("click", e => { if (e.target.closest(".sbtn") && $("dlg").open) $("dlg").close(); });
+$("mbtn").onclick = () => menu($("menu").hidden);
+document.addEventListener("click", e => { if (!$("menu").hidden && !e.target.closest(".tbar")) menu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
+let inApp = false;
+document.addEventListener("click", e => { if (e.target.closest("#sback") && inApp) { e.preventDefault(); history.back(); } });
+addEventListener("hashchange", () => { inApp = true; });
+addEventListener("hashchange", () => {
+  const was = view + album; route();
+  const t = scrollTarget && document.getElementById(scrollTarget); scrollTarget = "";
+  if (t) t.scrollIntoView({ block: "start" }); else if (view + album !== was) scrollTo(0, 0);
+});
+try { const f = JSON.parse(localStorage.getItem("jakepc-filters") || "{}"); $("fKind").value = f.k || ""; cat = CATS.some(([v]) => v === f.cat) ? f.cat : ""; $("fReg").value = f.rg || ""; $("fSort").value = f.s || "old"; } catch {}
+// Opening the site always starts at the beginning (the eras list), even if the browser remembers an old page
+if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+cat = "";
+route();
+
+}
+(window.requestIdleCallback||setTimeout)(() => ERAS.forEach(e => [e.cover, ...Object.values(e.versions || {})].forEach(u => { if (u) { const im = new Image(); im.decoding = "async"; im.src = u; } })));
+// Discourage saving pictures: block the right-click / long-press menu and dragging on pictures
+document.addEventListener("contextmenu", e => { if (e.target.closest("img, .art, .cov, .vimg, .jimg, .jd, .dl")) e.preventDefault(); });
+document.addEventListener("dragstart", e => { if (e.target.closest("img, .art, .cov, .vimg, .jimg")) e.preventDefault(); });
+</script>
+</body>
+</html>

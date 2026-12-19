@@ -1,0 +1,302 @@
+// ===== Jake photocard archive: data =====
+// Edit this file to add real photocards.
+// ERAS: one entry per album/era. kind: "Korean" | "Japanese" | "Special".
+// date: "YYYY-MM" (used for sorting). color: tile colour used when a card has no photo yet.
+// versions: { "Version name": "picture of that album version" } for the album page (optional).
+// cover: album cover picture for the Albums tab, e.g. "images/covers/dark-blood.webp" (optional; a coloured cover is shown until you add one).
+const ERAS = [
+  { id: "border-day-one",    name: "Border: Day One",            kind: "Korean",   date: "2020-11", color: "#3d5a80", cover: "images/albums/border-day-one-cover.webp", versions: { Dusk: "", Dawn: "" } },
+  { id: "border-carnival",   name: "Border: Carnival",           kind: "Korean",   date: "2021-04", color: "#e07a5f", cover: "images/albums/border-carnival-cover.webp" },
+  { id: "border-hakanai",    name: "Border: Hakanai",            kind: "Japanese", date: "2021-07", color: "#81b29a", cover: "images/albums/border-hakanai-cover.webp" },
+  { id: "dimension-dilemma", name: "Dimension: Dilemma",         kind: "Korean",   date: "2021-10", color: "#6d597a", cover: "images/albums/dimension-dilemma-cover.webp" },
+  { id: "dimension-answer",  name: "Dimension: Answer",          kind: "Korean",   date: "2022-01", color: "#b56576", cover: "images/albums/dimension-answer-cover.webp" },
+  { id: "dimension-senkou",  name: "Dimension: Senkou",          kind: "Japanese", date: "2022-05", color: "#e5989b", cover: "images/albums/dimension-senkou-cover.webp" },
+  { id: "manifesto-day-1",   name: "Manifesto: Day 1",           kind: "Korean",   date: "2022-07", color: "#264653", cover: "images/albums/manifesto-day-1-cover.webp",
+    versions: { J: "images/albums/manifesto-day-1-j.webp", M: "images/albums/manifesto-day-1-m.webp", D: "images/albums/manifesto-day-1-d.webp",
+      "Engene J": "images/albums/manifesto-day-1-j-engene.webp", "Engene M": "images/albums/manifesto-day-1-m-engene.webp", "Engene D": "images/albums/manifesto-day-1-d-engene.webp", Weverse: "images/albums/manifesto-day-1-weverse.webp" } },
+  { id: "sadame",            name: "Sadame",                     kind: "Japanese", date: "2022-11", color: "#2a9d8f", cover: "images/albums/sadame-cover.webp", versions: { Standard: "", Limited: "", Solo: "" } },
+  { id: "you",               name: "You",                        kind: "Japanese", date: "2023-07", color: "#5e8fb8", cover: "images/albums/you-cover.webp", versions: { Standard: "", Limited: "", Solo: "" } },
+  { id: "dark-blood",        name: "Dark Blood",                 kind: "Korean",   date: "2023-05", color: "#6a040f",
+    cover: "images/albums/dark-blood-cover.webp",
+    versions: { Half: "images/albums/dark-blood-half.webp", New: "images/albums/dark-blood-new.webp", Full: "images/albums/dark-blood-full.webp",
+                Engene: "images/albums/dark-blood-engene.webp", Weverse: "images/albums/dark-blood-weverse.webp" } },
+  { id: "orange-blood",      name: "Orange Blood",               kind: "Korean",   date: "2023-11", color: "#f77f00",
+    cover: "images/albums/orange-blood-cover.webp",
+    versions: { Ksana: "images/albums/orange-blood-ksana.webp", Kalpa: "images/albums/orange-blood-kalpa.webp",
+                Engene: "images/albums/orange-blood-engene.webp", Weverse: "images/albums/orange-blood-weverse.webp" } },
+  { id: "memorabilia",       name: "Memorabilia",                kind: "Korean",   date: "2024-05", color: "#9c6644",
+    cover: "images/albums/memorabilia-cover.webp",
+    versions: { Moon: "images/albums/memorabilia-moon.webp", Vargr: "images/albums/memorabilia-vargr.webp", "Decelis Kit": "images/albums/memorabilia-decelis-kit.webp" } },
+  { id: "romance-untold",    name: "Romance: Untold",            kind: "Korean",   date: "2024-07", color: "#c9184a", cover: "images/albums/romance-untold-cover.webp",
+    versions: { Inceptio: "images/albums/romance-untold-inceptio.webp", Arcanum: "images/albums/romance-untold-arcanum.webp", Concessio: "images/albums/romance-untold-concessio.webp", Engene: "images/albums/romance-untold-engene.webp", Weverse: "images/albums/romance-untold-weverse.webp", Vinyl: "images/albums/romance-untold-vinyl.webp" } },
+  { id: "romance-daydream",  name: "Daydream", kind: "Korean",   date: "2024-11", color: "#7209b7", cover: "images/albums/romance-daydream-cover.webp",
+    versions: { "Blue Noon": "images/albums/romance-daydream-blue-noon.webp", "White Midnight": "images/albums/romance-daydream-white-midnight.webp", Japanese: "images/albums/romance-daydream-japanese.webp", Weverse: "images/albums/romance-daydream-weverse.webp" } },
+  { id: "desire-unleash",    name: "Desire: Unleash",            kind: "Korean",   date: "2025-06", color: "#1d3557", cover: "images/albums/desire-unleash-cover.webp",
+    versions: { Make: "images/albums/desire-unleash-make.webp", You: "images/albums/desire-unleash-you.webp", Mine: "images/albums/desire-unleash-mine.webp", Engene: "images/albums/desire-unleash-engene.webp", Weverse: "images/albums/desire-unleash-weverse.webp", Vinyl: "images/albums/desire-unleash-vinyl.webp", "Bath Bomb": "images/albums/desire-unleash-bath-bomb.webp", Keyring: "images/albums/desire-unleash-keyring.webp" } },
+  { id: "the-sin-vanish",    name: "The Sin: Vanish",            kind: "Korean",   date: "2026-01", color: "#3c1518", cover: "images/albums/the-sin-vanish-cover.webp",
+    versions: { Forbidden: "images/albums/the-sin-vanish-forbidden.webp", Afterlight: "images/albums/the-sin-vanish-afterlight.webp", Storm: "images/albums/the-sin-vanish-storm.webp", Engene: "images/albums/the-sin-vanish-engene.webp", Weverse: "images/albums/the-sin-vanish-weverse.webp", "Plush Keyring": "images/albums/the-sin-vanish-plush-keyring.webp", Japanese: "images/albums/the-sin-vanish-japanese.webp" } },
+  { id: "the-sin-bliss",     name: "The Sin: Bliss",             kind: "Korean",   date: "2026-06", color: "#b5838d", cover: "images/albums/the-sin-bliss-cover.webp",
+    versions: { "Take 1": "images/albums/the-sin-bliss-take-1.webp", "Take 2": "images/albums/the-sin-bliss-take-2.webp", "Take 3": "images/albums/the-sin-bliss-take-3.webp", "Take 4": "images/albums/the-sin-bliss-take-4.webp", Engene: "images/albums/the-sin-bliss-engene.webp", Weverse: "images/albums/the-sin-bliss-weverse.webp", ID: "images/albums/the-sin-bliss-id.webp", Vinyl: "images/albums/the-sin-bliss-vinyl.webp" } },
+  { id: "parallel-world",    name: "Parallel World",             kind: "Korean",   date: "2026-10", color: "#457b9d", cover: "images/albums/parallel-world-cover.webp",
+    versions: { Day: "images/albums/parallel-world-day.webp", Night: "images/albums/parallel-world-night.webp", Dream: "images/albums/parallel-world-dream.webp", "Engene Day": "images/albums/parallel-world-engene-day.webp", "Engene Night": "images/albums/parallel-world-engene-night.webp", Weverse: "images/albums/parallel-world-weverse.webp", "Locket Necklace": "images/albums/parallel-world-locket-necklace.webp" } },
+  { id: "yoi",               name: "Yoi",                        kind: "Japanese", date: "2025-07", color: "#4a3f6b", cover: "images/albums/yoi-cover.webp", versions: { Standard: "", Solo: "" } },
+];
+
+// CARD TYPES shown in the filter, in this order. Within an era, cards are listed in this order too.
+const TYPES = ["Album", "POB", "Lucky draw", "VCE", "Broadcast", "Event", "Tour", "Merch", "Other"];
+
+// REGIONS: where a card was released. Shown as a flag next to the card.
+const REGIONS = { KR: ["🇰🇷", "Korea"], JP: ["🇯🇵", "Japan"], US: ["🇺🇸", "USA"], CN: ["🇨🇳", "China"], MO: ["🇲🇴", "Macau"], PH: ["🇵🇭", "Philippines"], TH: ["🇹🇭", "Thailand"], TW: ["🇹🇼", "Taiwan"], HK: ["🇭🇰", "Hong Kong"], SG: ["🇸🇬", "Singapore"], ID: ["🇮🇩", "Indonesia"] };
+
+// CARDS: one entry per photocard.
+//   era: an ERAS id · version: the bold name (album version or store) · type: one of TYPES
+//   detail: small text under the name, e.g. "Ver. A", "R2", "Engene zone" (optional)
+//   region: a REGIONS code (optional) · merch: true to list it in the Merch tab (optional) · group: number, used only for sorting (optional) · img: path to the card photo (optional)
+const CARDS = [];
+const add = (era, version, type, detail = "", region = "", img = "") =>
+  CARDS.push({ id: `${era}-${CARDS.filter(c => c.era === era).length + 1}`, era, version, type, detail, region, img });
+
+// ---- Dark Blood (real cards, from the template, in template order) ----
+[
+  ["Half", "Album", "Ver. A"], ["Naver", "POB", "", "KR"], ["Namil", "POB", "R2", "KR"], ["Kpopmerch", "VCE", "R2", "KR"],
+  ["Soundwave", "Lucky draw", "", "KR"], ["Yizhiyu", "VCE", "", "CN"], ["Fate tour", "Tour", "Engene zone", "US"], ["Weverse", "POB", "", "US"],
+  ["Weverse", "Lucky draw", "", "JP"], ["Half", "Album", "Ver. B"],
+  ["New", "Album", "Ver. A"], ["UMS", "POB", "", "JP"], ["Kpopmerch", "VCE", "R2", "KR"], ["New", "Album", "Ver. B"],
+  ["Showcase", "Event", "Attendee gift", "KR"], ["Chocker", "Merch", "", "KR"], ["Yizhiyu", "VCE", "R2", "CN"], ["Naver", "POB", "", "KR"],
+  ["UMS", "POB", "", "JP"], ["Full", "Album", "Ver. B"],
+  ["Engene", "Album", "Ver. A"], ["Kpopmerch", "VCE", "R1", "KR"], ["M2U", "Lucky draw", "R2", "KR"], ["Full", "Album", "Ver. A"],
+  ["Broadcast", "Broadcast", "Bite Me", "KR"], ["Namil", "POB", "", "KR"], ["Powerstation", "Lucky draw", "R2", "KR"], ["Target", "POB", "", "US"],
+  ["Soundwave", "Lucky draw", "R2", "KR"], ["Engene", "Album", "Ver. B"],
+  ["Weverse", "POB", "", "JP"], ["Weverse", "Album", "Ver. A"], ["UMS", "Lucky draw", "", "JP"], ["M2U", "Lucky draw", "", "KR"],
+  ["Weverse", "Album", "Ver. B"], ["Namil", "Lucky draw", "", "KR"], ["Dear My Muse", "POB", "", "KR"], ["Showcase", "Lucky draw", "", "KR"],
+  ["Showcase", "Lucky draw", "", "KR"], ["Powerstation", "Lucky draw", "", "KR"],
+  ["Fate tour", "Tour", "Trading card", "KR"], ["Fate tour", "Tour", "Windbreaker", "KR"], ["Fate tour", "Tour", "Hoodie", "US"], ["Fate tour", "Tour", "Engene zone", "KR"],
+  ["Fate tour", "Tour", "Hoodie", "JP"], ["Yizhiyu", "Lucky draw", "", "CN"], ["Yizhiyu", "Lucky draw", "R2", "CN"], ["Kpopmerch", "VCE", "R3", "KR"],
+  ["Broadcast", "Broadcast", "Sacrifice", "KR"], ["Yizhiyu", "VCE", "R5", "CN"],
+  ["Yizhiyu", "VCE", "R3", "CN"], ["Yizhiyu", "VCE", "R6", "CN"], ["Yizhiyu", "VCE", "R4", "CN"], ["Fate tour", "Tour", "Lucky draw", "US"],
+  ["Fate tour", "Tour", "Engene zone", "JP"],
+].forEach(([v, t, d, r = ""], i) => add("dark-blood", v, t, d, r, `images/dark-blood/${String(i + 1).padStart(2, "0")}.webp`));
+
+// Dark Blood display order: [first card, last card] groups of visually similar cards, in template order
+// (card 1 = top-left of the template). Cards are sorted on the site in the order of these groups.
+[[1, 10], [11, 13], [14, 14], [15, 19], [20, 20], [21, 31], [32, 34], [35, 36], [37, 38], [39, 39], [40, 40], [41, 41], [42, 42], [43, 43], [44, 44], [45, 45], [46, 46], [47, 47], [48, 48], [49, 49], [50, 50], [51, 51], [52, 52], [53, 53], [54, 54], [55, 55]].forEach(([a, b], g) => { for (let n = a; n <= b; n++) CARDS.find(c => c.id === "dark-blood-" + n).group = g + 1; });
+
+// Cards that come with official merch (shown in the Merch tab). Cards with type "Merch" are included automatically.
+for (const n of [41, 42, 43, 45]) CARDS.find(c => c.id === "dark-blood-" + n).merch = true; // Fate tour trading card, windbreaker, hoodies
+
+// ---- Orange Blood (real cards, from the template, in template order) ----
+[
+  ["Comeback live", "Lucky draw", "", "KR"], ["Yizhiyu", "VCE", "R3", "CN"], ["Fate+ tour", "Tour", "Engene zone", "MO"], ["Ksana", "Album", "Ver. B"],
+  ["Weverse", "POB", "", "JP"], ["Ksana", "Album", "Ver. A"], ["Yizhiyu", "VCE", "R4", "CN"], ["Weverse", "POB", "", "KR"],
+  ["Powerstation", "Lucky draw", "", "KR"], ["QQ Music", "Lucky draw", "", "CN"],
+  ["Kalpa", "Album", "Ver. A"], ["Weverse", "POB", "", "JP"], ["Soundwave", "Lucky draw", "", "KR"], ["Yizhiyu", "Lucky draw", "R1", "CN"],
+  ["Broadcast", "Broadcast", "Sweet Venom", "KR"], ["Kalpa", "Album", "Ver. B"], ["YouTube", "Lucky draw", "", "KR"], ["Yizhiyu", "VCE", "R1", "CN"],
+  ["UMS", "POB", "", "JP"], ["Broadcast", "Broadcast", "Gayo 2023", "KR"],
+  ["Earrings", "Merch", "", "KR"], ["UMS", "POB", "", "JP"], ["Yizhiyu", "Lucky draw", "R2", "CN"], ["Kakaotalk", "POB", "", "KR"],
+  ["Engene", "Album", "Ver. B"], ["Weverse", "Album", "Ver. C"], ["Powerstation", "Lucky draw", "", "KR"], ["M2U", "Lucky draw", "", "KR"],
+  ["Engene", "Album", "Ver. A"], ["Kpopmerch", "VCE", "R2", "KR"],
+  ["Comeback live", "Lucky draw", "", "KR"], ["Kpopmerch", "VCE", "R1", "KR"], ["M2U", "Lucky draw", "", "KR"], ["Fate+ tour", "Tour", "Lucky draw", "KR"],
+  ["Showcase", "Event", "Attendee benefit", "KR"], ["Weverse", "Album", "Ver. A"], ["Weverse", "Album", "Ver. B"], ["Weverse", "Lucky draw", "", "JP"],
+  ["Fate+ tour", "Tour", "Engene zone", "KR"], ["Fate+ tour", "Tour", "Hoodie", "US"],
+  ["Kpopmerch", "VCE", "R3", "KR"], ["Soundwave", "Lucky draw", "", "KR"], ["Fate+ tour", "Tour", "Lucky draw", "KR"], ["GS25", "Lucky draw", "", "KR"],
+  ["Yizhiyu", "VCE", "R2", "CN"], ["UMS", "Lucky draw", "", "JP"], ["Fate+ tour", "Tour", "Hoodie", "KR"], ["Fate+ tour", "Tour", "Necklace", "KR"],
+  ["Fate+ tour", "Tour", "Slogan", "KR"], ["Akasaka", "Lucky draw", "", "JP"],
+  ["Akasaka", "Lucky draw", "", "JP"], ["Akasaka", "Event", "After party", "JP"], ["UMS", "Lucky draw", "", "JP"], ["Weverse", "Lucky draw", "", "JP"],
+  ["Yizhiyu", "VCE", "R6", "CN"], ["Music Korea", "Lucky draw", "", "KR"], ["Sponge Music", "Lucky draw", "", "KR"], ["Sponge Music", "Lucky draw", "", "KR"],
+  ["Yizhiyu", "Event", "Fansign", "CN"], ["Yizhiyu", "Event", "Fansign", "CN"],
+  ["Yizhiyu", "VCE", "R5", "CN"], ["Fate+ tour", "Tour", "Hoodie", "JP"], ["Fate+ tour", "Tour", "Spending benefit", "JP"],
+].forEach(([v, t, d, r = ""], i) => add("orange-blood", v, t, d, r, `images/orange-blood/${String(i + 1).padStart(2, "0")}.webp`));
+// Orange Blood display order (outfit groups, template numbering)
+[[1, 10], [11, 19], [20, 20], [21, 30], [31, 38], [39, 40], [41, 46], [47, 49], [50, 52], [53, 53], [54, 54], [55, 55], [56, 56], [57, 58], [59, 60], [61, 61], [62, 63]].forEach(([a, b], g) => { for (let n = a; n <= b; n++) CARDS.find(c => c.id === "orange-blood-" + n).group = g + 1; });
+for (const n of [40, 47, 48, 49, 62]) CARDS.find(c => c.id === "orange-blood-" + n).merch = true; // Fate+ tour hoodies, necklace, slogan
+// ---- Memorabilia (real cards, from the template, in template order; 18-19 are the illustrated album cards) ----
+[
+  ["Moon", "Album", "Ver. A"], ["Moon", "Album", "Ver. B"], ["Decelis Kit", "Album", "Pack"], ["Weverse", "POB", "", "KR"],
+  ["Weverse live", "Lucky draw", "", "KR"], ["UMS", "POB", "", "JP"],
+  ["Pop up", "Lucky draw", "", "KR"], ["Pop up", "Lucky draw", "", "KR"], ["Weverse", "Lucky draw", "", "KR"],
+  ["Withmuu", "Lucky draw", "", "KR"], ["Withmuu", "Lucky draw", "", "KR"], ["Musicart", "Lucky draw", "", "KR"],
+  ["Musicart", "Lucky draw", "", "KR"], ["Powerstation", "Lucky draw", "", "KR"], ["Powerstation", "Lucky draw", "", "KR"],
+  ["Yizhiyu", "Lucky draw", "", "CN"], ["Broadcast", "Broadcast", "Fatal Trouble", "KR"],
+  ["Moon", "Album", "Ver. C"], ["Vargr", "Album", ""],
+].forEach(([v, t, d, r = ""], i) => add("memorabilia", v, t, d, r, `images/memorabilia/${String(i + 1).padStart(2, "0")}.webp`));
+// Memorabilia display order (outfit groups, template numbering)
+[[1, 15], [16, 16], [17, 17], [18, 19]].forEach(([a, b], g) => { for (let n = a; n <= b; n++) CARDS.find(c => c.id === "memorabilia-" + n).group = g + 1; });
+// ---- Manifesto: Day 1 (template order) ----
+[
+  ["J", "Album", "Ver. A"], ["Hybe Insight", "Lucky draw", "", "KR"], ["Weverse", "POB", "", "KR"], ["Engene J", "Album", "Ver. A"], ["Lazada", "Lucky draw", "", "KR"],
+  ["Weverse", "Lucky draw", "", "JP"], ["Engene Zone", "Event", "Manila", "PH"], ["Soundwave", "Lucky draw", "", "KR"], ["Tower Record", "POB", "", "JP"],
+  ["Naver", "POB", "", "KR"], ["M", "Album", "Ver. A"], ["Yizhiyu", "VCE", "", "CN"], ["Broadcast", "Broadcast", "Future Perfect", "KR"], ["Powerstation", "Lucky draw", "", "KR"],
+  ["Engene M", "Album", "Ver. A"], ["Weverse", "POB", "", "JP"], ["UMS", "Lucky draw", "", "JP"], ["Engene Zone", "Event", "Seoul", "KR"],
+  ["Engene Zone", "Event", "Bangkok", "TH"], ["Target", "POB", "", "US"], ["M2U", "Lucky draw", "", "KR"], ["Yizhiyu", "VCE", "", "CN"], ["D", "Album", "Ver. A"],
+  ["Engene D", "Album", "Ver. A"], ["Weverse", "POB", "", "JP"], ["D", "Album", "Ver. B"], ["Engene D", "Album", "Ver. B"],
+  ["J", "Album", "Ver. B"], ["Engene J", "Album", "Ver. B"], ["M", "Album", "Ver. B"], ["Engene M", "Album", "Ver. B"], ["Weverse", "Album", "Ver. B"],
+  ["Powerstation", "Lucky draw", "", "KR"], ["Weverse", "Album", "Ver. A"], ["Yizhiyu", "VCE", "", "CN"], ["Broadcast", "Broadcast", "Gayo 2022", "KR"],
+  ["Weverse", "POB", "", "KR"], ["Lazada", "Lucky draw", "", "PH"], ["Manifesto tour", "Tour", "Hoodie", "KR"], ["Manifesto tour", "Tour", "Trading card", "KR"],
+  ["M2U", "Lucky draw", "", "KR"], ["Soundwave", "Lucky draw", "", "KR"],
+].forEach(([v, t, d, r = ""], i) => { add("manifesto-day-1", v, t, d, r, `images/manifesto-day-1/${String(i + 1).padStart(2, "0")}.webp`); CARDS[CARDS.length - 1].group = i + 1; });
+for (const n of [39, 40]) CARDS.find(c => c.id === "manifesto-day-1-" + n).merch = true; // Manifesto tour hoodie, trading card
+for (const n of [7, 18, 19]) CARDS.find(c => c.id === "manifesto-day-1-" + n).other = "engene-zone";
+// ---- Album photocards from the album templates (template order) ----
+[["Forbidden", "Album", "Ver. A"], ["Forbidden", "Album", "Ver. B"], ["Afterlight", "Album", "Ver. A"], ["Afterlight", "Album", "Ver. B"], ["Storm", "Album", "Ver. A"], ["Storm", "Album", "Ver. B"], ["Engene", "Album", "Ver. A"], ["Engene", "Album", "Ver. B"], ["Weverse", "Album", "Ver. A"], ["Weverse", "Album", "Ver. B"], ["Weverse", "Album", "Ver. C"], ["Plush Keyring", "Album", ""], ["Japanese", "Album", ""]].forEach(([v, t, d], i) => { add("the-sin-vanish", v, t, d, "", `images/the-sin-vanish/${String(i + 1).padStart(2, "0")}.webp`); CARDS[CARDS.length - 1].group = i + 1; });
+[["Blue Noon", "Album", "Ver. A"], ["Blue Noon", "Album", "Ver. B"], ["White Midnight", "Album", "Ver. A"], ["White Midnight", "Album", "Ver. B"], ["Japanese", "Album", ""], ["Weverse", "Album", "Ver. A"], ["Weverse", "Album", "Ver. B"]].forEach(([v, t, d], i) => { add("romance-daydream", v, t, d, "", `images/romance-daydream/${String(i + 1).padStart(2, "0")}.webp`); CARDS[CARDS.length - 1].group = i + 1; });
+[["Inceptio", "Album", "Ver. A"], ["Inceptio", "Album", "Ver. B"], ["Arcanum", "Album", "Ver. A"], ["Arcanum", "Album", "Ver. B"], ["Concessio", "Album", "Ver. A"], ["Concessio", "Album", "Ver. B"], ["Engene", "Album", "Ver. A"], ["Engene", "Album", "Ver. B"], ["Weverse", "Album", "Ver. A"], ["Weverse", "Album", "Ver. B"], ["Weverse", "Album", "Ver. C"]].forEach(([v, t, d], i) => { add("romance-untold", v, t, d, "", `images/romance-untold/${String(i + 1).padStart(2, "0")}.webp`); CARDS[CARDS.length - 1].group = i + 1; });
+[["Take 1", "Album", "Ver. A"], ["Take 1", "Album", "Ver. B"], ["Take 2", "Album", "Ver. A"], ["Take 2", "Album", "Ver. B"], ["Take 3", "Album", "Ver. A"], ["Take 3", "Album", "Ver. B"], ["Take 4", "Album", "Ver. A"], ["Take 4", "Album", "Ver. B"], ["Engene", "Album", "Ver. A"], ["Engene", "Album", "Ver. B (Member)"], ["Engene", "Album", "Ver. C (Group)"], ["Weverse", "Album", "Ver. A"], ["Weverse", "Album", "Ver. B"], ["Weverse", "Album", "Ver. C"], ["ID", "Album", ""], ["Vinyl", "Album", ""]].forEach(([v, t, d], i) => { add("the-sin-bliss", v, t, d, "", `images/the-sin-bliss/${String(i + 1).padStart(2, "0")}.webp`); CARDS[CARDS.length - 1].group = i + 1; });
+[["Day", "Album", "Ver. A"], ["Day", "Album", "Ver. B"], ["Night", "Album", "Ver. A"], ["Night", "Album", "Ver. B"], ["Dream", "Album", "Ver. A"], ["Dream", "Album", "Ver. B"], ["Engene Day", "Album", "Ver. A"], ["Engene Day", "Album", "Ver. B"], ["Engene Night", "Album", "Ver. A"], ["Engene Night", "Album", "Ver. B"], ["Weverse", "Album", "Ver. A"], ["Weverse", "Album", "Ver. B"], ["Weverse", "Album", "Ver. C"], ["Locket Necklace", "Album", ""]].forEach(([v, t, d], i) => { add("parallel-world", v, t, d, "", `images/parallel-world/${String(i + 1).padStart(2, "0")}.webp`); CARDS[CARDS.length - 1].group = i + 1; });
+[["Make", "Album", "Ver. A"], ["Make", "Album", "Ver. B"], ["You", "Album", "Ver. A"], ["You", "Album", "Ver. B"], ["Mine", "Album", "Ver. A"], ["Mine", "Album", "Ver. B"], ["Engene", "Album", "Ver. A"], ["Engene", "Album", "Ver. B"], ["Weverse", "Album", "Ver. A"], ["Weverse", "Album", "Ver. B"], ["Weverse", "Album", "Ver. C"], ["Vinyl", "Album", ""], ["Bath Bomb", "Album", ""], ["Keyring", "Album", ""]].forEach(([v, t, d], i) => { add("desire-unleash", v, t, d, "", `images/desire-unleash/${String(i + 1).padStart(2, "0")}.webp`); CARDS[CARDS.length - 1].group = i + 1; });
+// ---- Benefits from the era templates (template order; group = position in the template) ----
+// sp: [picture sheet, place on it]. Each sheet holds 10 cards, 5 across and 2 down, in the same order as the list.
+[[2, "Weverse Pop-up", "Event", "Spending +70k", "KR"], [5, "Ktown4u", "Lucky draw", "", "KR"], [6, "Weverse", "Lucky draw", "", "JP"], [7, "Bloody Paradise", "Broadcast", "W1 broadcast", "KR"], [8, "HMV", "POB", "", "JP"], [9, "Soundwave", "Lucky draw", "", "KR"], [10, "Everline", "Lucky draw", "", "KR"], [12, "Makestar", "VCE", "R2 POB", "CN"], [13, "Signed", "Event", "Lottery", "JP"], [14, "Weverse", "POB", "", "JP"], [15, "Weverse", "Lucky draw", "", "KR"], [16, "UMS", "POB", "Engene", "JP"], [17, "UMS", "Lucky draw", "", "JP"], [18, "Weverse", "POB", "", "KR"], [19, "Hello82", "POB", "", "US"], [20, "Musinsa", "POB", "", "KR"], [21, "Tower Record", "Lucky draw", "", "JP"], [22, "Olive Young", "POB", "", "KR"], [25, "Makestar", "VCE", "R4 POB", "CN"], [26, "Walmart", "POB", "", "US"], [27, "Pop-up", "Lucky draw", "", "KR"], [29, "Pop-up", "Event", "Spending +70k", "KR"], [30, "Kpopnara", "POB", "", "US"], [31, "GS25", "POB", "", "KR"], [33, "Target", "POB", "", "US"], [35, "Makestar", "VCE", "R3 POB", "CN"], [36, "Kakaotalk", "POB", "", "KR"], [37, "Nymusic", "VCE", "R1 POB", "KR"], [38, "HMV", "Lucky draw", "", "JP"], [40, "Kpopnara", "POB", "Engene", "US"], [41, "Hello82", "POB", "Engene", "US"], [43, "Jingdong", "POB", "", "CN"], [45, "Weverse", "POB", "Engene", "KR"], [46, "Makestar", "Lucky draw", "", "CN"], [47, "Weverse", "POB", "Engene", "JP"], [48, "Makestar", "VCE", "R1 POB", "CN"], [49, "UMS", "POB", "", "JP"], [51, "Comeback live", "Lucky draw", "", "KR"], [55, "Blood Saga", "Event", "Engene Zone", "KR"], [56, "Blood Saga", "Lucky draw", "", "KR"], [57, "Busan event", "Lucky draw", "D1", "KR"], [58, "Ticketlink", "Lucky draw", "", "KR"], [59, "Busan event", "Lucky draw", "D2", "KR"], [60, "Makestar", "Event", "Fansign", "CN"], [61, "Makestar", "Event", "Picture", "CN"], [62, "Makestar", "Event", "Fansign winner", "CN"], [63, "Special", "Lucky draw", "", "KR"], [64, "Nymusic", "VCE", "R2 POB", "KR"], [65, "Comeback live", "Lucky draw", "", "KR"], [66, "Ticketlink", "Lucky draw", "R2", "KR"], [67, "Nymusic", "Lucky draw", "R2", "KR"], [68, "Nymusic", "Lucky draw", "R5", "KR"], [69, "Makestar", "Event", "Fansign", "TW"], [70, "Makestar", "Event", "Picture", "TW"], [71, "Youtube", "Lucky draw", "", "KR"], [72, "Weverse", "Lucky draw", "", "JP"], [73, "Makestar", "Lucky draw", "", "CN"], [74, "Makestar", "VCE", "R5 POB", "CN"], [75, "UMS", "Lucky draw", "", "JP"], [76, "Bloody Paradise", "Broadcast", "W2 broadcast", "KR"], [77, "Nymusic", "Lucky draw", "R3", "KR"], [78, "Muvve", "VCE", "R3 POB", "KR"], [79, "Muvve", "VCE", "R1 POB", "KR"], [80, "Shopee", "Event", "Café", "PH"], [81, "Nymusic", "Lucky draw", "R4", "KR"], [82, "Muvve", "VCE", "R2 POB", "KR"], [83, "Makestar", "Event", "Fansign winner", "TW"], [84, "Shopee", "Event", "Fansign", "PH"], [85, "Shopee", "Event", "Fansign", "TH"], [86, "Blood Saga", "Event", "Engene Zone", "MO"], [87, "Nymusic", "Lucky draw", "", "KR"], [88, "Shopee", "Event", "Café", "TH"], [89, "Blood Saga", "Event", "Spending +¥7k", "JP"], [90, "Tour merch", "Tour", "Knit", "JP"], [91, "Blood Saga", "Event", "Spending +¥7k", "JP"], [92, "Tour merch", "Tour", "Half zip up", "JP"], [93, "Youtube", "Lucky draw", "R2", "KR"], [94, "Ktown4u", "Lucky draw", "R2", "KR"], [95, "Nymusic", "VCE", "R3 POB", "KR"], [96, "Weverse", "Lucky draw", "R2", "KR"], [97, "Everline", "Lucky draw", "R2", "KR"], [98, "Nymusic", "VCE", "R4 POB", "KR"], [99, "Soundwave", "Lucky draw", "R2", "KR"], [100, "Mcountdown", "Lucky draw", "", "KR"], [101, "Makestar", "Lucky draw", "R2", "CN"], [102, "Muvve", "Lucky draw", "", "KR"], [103, "Makestar", "Lucky draw", "R3", "CN"], [104, "Makestar", "Lucky draw", "R3", "CN"], [105, "Tour pop up", "Lucky draw", "", "JP"], [106, "Weverse merch", "Event", "Spending +70k", "KR"]].forEach(([n, v, t, d, r], p) => { add("the-sin-bliss", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/the-sin-bliss/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = n; if (/engene zone/i.test(d)) c.other = "engene-zone"; else if (d === "Fansign") c.other = "fansign"; });
+[[2, "Weverse", "Lucky draw", "", "KR"], [3, "Tower Record", "Lucky draw", "", "JP"], [5, "Weverse", "Lucky draw", "", "KR"], [6, "Target", "POB", "", "US"], [7, "Yizhiyu", "VCE", "R2", "CN"], [8, "Weverse", "POB", "", "KR"], [9, "Pop-up", "Lucky draw", "", "CN"], [10, "Comeback live", "Lucky draw", "", "KR"], [11, "Musicplant", "Lucky draw", "R1", "KR"], [12, "GS25", "Lucky draw", "", "KR"], [14, "Broadcast", "Broadcast", "Daydream", "KR"], [15, "UMS", "POB", "", "JP"], [17, "Apple Music", "Lucky draw", "R2", "KR"], [18, "Weverse", "POB", "", "JP"], [19, "Yizhiyu", "VCE", "R1", "CN"], [20, "Broadcast", "Broadcast", "No Doubt", "KR"], [22, "Powerstation", "Lucky draw", "R1", "KR"], [23, "Weverse", "Event", "Spending benefit", "KR"], [25, "Walmart", "POB", "", "US"], [27, "Yizhiyu", "VCE", "R4", "CN"], [28, "Signed", "Event", "Lottery", "JP"], [29, "Apple Music", "Lucky draw", "R1", "KR"], [30, "Kakaotalk", "POB", "", "KR"], [31, "Kpopmerch", "VCE", "R1", "KR"], [32, "Weverse", "Lucky draw", "", "JP"], [33, "Yizhiyu", "VCE", "R3", "CN"], [34, "Yizhiyu", "Lucky draw", "R1", "CN"], [35, "Musicplant", "Lucky draw", "R2", "KR"], [36, "UMS", "Lucky draw", "", "JP"], [37, "Pop-up", "Lucky draw", "", "CN"], [38, "Yizhiyu", "POB", "", "CN"], [39, "Youtube gift", "Lucky draw", "", "KR"], [40, "Weverse", "Lucky draw", "", "KR"], [41, "Olive Young", "Lucky draw", "", "KR"], [42, "Kpopmerch", "Lucky draw", "", "KR"], [43, "Powerstation", "Lucky draw", "R2", "KR"], [44, "Unseen", "Merch", "Trading card", "KR"], [45, "Unseen", "Merch", "Trading card", "KR"], [46, "Weverse", "Lucky draw", "", "JP"], [47, "Yizhiyu", "Lucky draw", "R2", "CN"], [48, "Yizhiyu", "Lucky draw", "R3", "CN"], [49, "Weverse", "Lucky draw", "", "JP"], [50, "Gayo", "Broadcast", "2024", "KR"], [51, "Yizhiyu", "Lucky draw", "R4", "CN"], [52, "Studio Choom", "Lucky draw", "", "KR"], [53, "Yizhiyu", "Event", "Fansign", "CN"], [54, "Pop-up", "Lucky draw", "", "CN"], [55, "QQ Music", "POB", "", "CN"]].forEach(([n, v, t, d, r], p) => { add("romance-daydream", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/romance-daydream/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = n; if (/engene zone/i.test(d)) c.other = "engene-zone"; else if (d === "Fansign") c.other = "fansign"; });
+[[2, "Weverse", "POB", "", "KR"], [3, "Target", "POB", "", "US"], [5, "Musicplant", "Lucky draw", "", "KR"], [6, "UMS", "POB", "", "JP"], [7, "Pop-up", "Event", "Spending benefit", "CN"], [10, "Kpopmerch", "VCE", "", "KR"], [11, "Yizhiyu", "VCE", "R2", "CN"], [12, "Showcase", "Lucky draw", "", "KR"], [13, "Kpopmerch", "POB", "", "KR"], [16, "UMS", "Lucky draw", "", "JP"], [17, "Showcase", "Lucky draw", "", "KR"], [18, "Walk the Line", "Lucky draw", "", "JP"], [19, "Yizhiyu", "Event", "Fansign", "CN"], [20, "Pop-up", "Lucky draw", "", "KR"], [21, "Withmuu", "Lucky draw", "", "KR"], [23, "Kakaotalk", "POB", "", "KR"], [24, "Walmart", "POB", "", "US"], [26, "Yizhiyu", "VCE", "R3", "CN"], [28, "Kpopnara", "POB", "", "US"], [30, "Ktown4u", "Lucky draw", "", "KR"], [31, "Signed", "Event", "Lottery", "JP"], [32, "Yizhiyu", "Event", "Fansign", "CN"], [33, "Ktown4u", "Lucky draw", "", "KR"], [35, "Weverse", "POB", "", "KR"], [36, "Showcase", "Event", "Attendee gift", "KR"], [37, "Weverse", "POB", "", "JP"], [39, "GS25", "Lucky draw", "", "KR"], [40, "Shopee", "Event", "Fansign", "TH"], [41, "Yizhiyu", "Lucky draw", "", "CN"], [42, "Pop-up", "Lucky draw", "", "CN"], [43, "Tower Record", "Lucky draw", "", "JP"], [45, "Yizhiyu", "Lucky draw", "R2", "CN"], [46, "Olive Young", "POB", "", "KR"], [47, "Weverse", "Lucky draw", "", "KR"], [49, "Comeback", "Lucky draw", "", "KR"], [50, "Weverse", "Lucky draw", "", "JP"], [51, "Yizhiyu", "VCE", "R1", "CN"], [52, "Broadcast", "Broadcast", "Bad Desire", "KR"], [53, "Yizhiyu", "POB", "R2", "CN"], [54, "Youtube", "Lucky draw", "", "KR"], [55, "Yizhiyu", "POB", "R1", "CN"], [56, "Withmuu", "Lucky draw", "R2", "KR"], [57, "Weverse", "Lucky draw", "", "JP"], [58, "Musicplant", "Lucky draw", "R2", "KR"], [59, "Youtube", "Lucky draw", "R2", "KR"], [60, "Yizhiyu", "VCE", "R5", "CN"], [61, "Walk the Line", "Lucky draw", "", "SG"], [62, "Broadcast", "Broadcast", "Outside", "KR"], [63, "Youtube", "Lucky draw", "R2", "KR"], [64, "Ktown4u", "Lucky draw", "R2", "KR"], [65, "Yizhiyu", "VCE", "R4", "CN"], [66, "Ktown4u", "Lucky draw", "R3", "KR"], [67, "HMV", "Lucky draw", "", "JP"], [68, "Shopee", "Event", "Café", "TH"], [69, "Killing Voice", "Lucky draw", "", "KR"], [70, "Hello82", "Lucky draw", "", "US"], [71, "Weverse", "Lucky draw", "R3", "KR"], [72, "Musicplant", "Lucky draw", "R3", "KR"], [73, "Studio Choom", "Lucky draw", "", "KR"], [74, "Studio Choom", "Lucky draw", "", "KR"], [75, "Withmuu", "Lucky draw", "R3", "KR"], [76, "Weverse", "Lucky draw", "R3", "KR"], [77, "Withmuu", "Lucky draw", "R3", "KR"], [78, "Musicplant", "Lucky draw", "R3", "KR"], [79, "Ktown4u", "Lucky draw", "R3", "KR"], [80, "Yizhiyu", "Lucky draw", "R4", "CN"], [81, "Weverse", "Lucky draw", "", "US"], [82, "Kpopnara", "Lucky draw", "", "US"], [83, "Kpopnara", "Lucky draw", "", "US"], [84, "Pop-up", "Lucky draw", "", "KR"], [85, "Yizhiyu", "VCE", "R7", "CN"], [86, "Yizhiyu", "VCE", "R6", "CN"], [87, "Yizhiyu", "Lucky draw", "R3", "CN"]].forEach(([n, v, t, d, r], p) => { add("desire-unleash", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/desire-unleash/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = n; if (/engene zone/i.test(d)) c.other = "engene-zone"; else if (d === "Fansign") c.other = "fansign"; });
+[[2, "Necklace", "Merch", "Ring", "KR"], [4, "Showcase", "Lucky draw", "", "KR"], [5, "Kakaotalk", "POB", "", "KR"], [6, "Broadcast", "Broadcast", "XO", "KR"], [7, "Yizhiyu", "VCE", "R1", "CN"], [8, "Powerstation", "Lucky draw", "R2", "KR"], [10, "GS25", "Lucky draw", "", "KR"], [11, "Yetimall", "Lucky draw", "R1", "CN"], [12, "Yizhiyu", "VCE", "R5", "CN"], [13, "Musicart", "Lucky draw", "R2", "KR"], [14, "UMS", "Lucky draw", "", "JP"], [16, "Powerstation", "Lucky draw", "", "KR"], [18, "Musicart", "Lucky draw", "", "KR"], [19, "Dear My Muse", "Lucky draw", "", "KR"], [20, "Showcase", "Lucky draw", "", "KR"], [21, "KCON LA", "Lucky draw", "", "US"], [22, "Fate+", "Event", "Engene Zone", "ID"], [23, "Signed", "Event", "Lottery", "JP"], [25, "Yizhiyu", "VCE", "R3", "CN"], [28, "Musicplant", "Lucky draw", "R2", "KR"], [29, "Weverse", "POB", "", "KR"], [31, "Kpopmerch", "Lucky draw", "", "KR"], [32, "Idoustage", "Lucky draw", "", "CN"], [33, "Yizhiyu", "VCE", "R6", "CN"], [34, "Yizhiyu", "VCE", "R2", "CN"], [35, "Fate+", "Lucky draw", "", "ID"], [36, "Showcase", "Event", "Attendee gift", "KR"], [37, "Weverse", "Lucky draw", "", "JP"], [38, "UMS", "Lucky draw", "", "JP"], [39, "Yizhiyu", "VCE", "R4", "CN"], [40, "Comeback live", "Lucky draw", "", "KR"], [42, "Weverse", "POB", "Engene", "JP"], [43, "Weverse", "POB", "", "KR"], [44, "Necklace", "Merch", "Ring", "KR"], [45, "Target", "POB", "", "US"], [46, "Weverse", "POB", "", "JP"], [47, "Fate+", "Lucky draw", "", "ID"], [48, "Yizhiyu", "Lucky draw", "R5", "CN"], [49, "Yizhiyu", "Lucky draw", "R2", "CN"], [50, "Yizhiyu", "Event", "Fansign", "CN"], [52, "Kpopmerch", "VCE", "R1", "KR"], [53, "Pop-up", "Lucky draw", "", "KR"], [54, "Yetimall", "Lucky draw", "R2", "CN"], [55, "Musicplant", "Lucky draw", "", "KR"], [56, "Youtube", "Lucky draw", "R1", "KR"], [57, "Yizhiyu", "Event", "Fansign", "CN"], [58, "Youtube", "Lucky draw", "R2", "KR"], [59, "Broadcast", "Broadcast", "BTHB", "KR"], [60, "Yizhiyu", "Lucky draw", "R5", "CN"], [61, "Weverse", "Event", "Lottery", "JP"], [62, "UMS", "Event", "Lottery", "JP"], [63, "Yizhiyu", "Lucky draw", "R1", "CN"], [64, "Yizhiyu", "Lucky draw", "R3", "CN"], [65, "Yizhiyu", "Lucky draw", "R6", "CN"], [66, "Yizhiyu", "Lucky draw", "R7", "CN"]].forEach(([n, v, t, d, r], p) => { add("romance-untold", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/romance-untold/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = n; if (/engene zone/i.test(d)) c.other = "engene-zone"; else if (d === "Fansign") c.other = "fansign"; });
+[[2, "Weverse Pop-up", "Event", "Spending +70k", "KR"], [5, "UMS", "POB", "", "JP"], [6, "Weverse Japan", "POB", "Engene", "JP"], [7, "GS25", "Lucky draw", "", "KR"], [8, "Makestar", "VCE", "R1 POB", "CN"], [9, "Comeback live", "Lucky draw", "", "KR"], [10, "Olive Young", "Lucky draw", "", "KR"], [14, "Pop-up", "Event", "Spending +70k", "KR"], [16, "Pop-up", "Lucky draw", "", "KR"], [18, "Weverse Global", "POB", "Engene", "KR"], [19, "Weverse Japan", "POB", "", "JP"], [21, "Makestar", "POB", "", "CN"], [22, "UMS", "Lucky draw", "", "JP"], [23, "Musinsa", "POB", "", "KR"], [24, "Kakaotalk", "POB", "", "KR"], [27, "Target", "POB", "", "US"], [28, "Weverse Global", "POB", "Engene", "KR"], [30, "Broadcast", "Broadcast", "I Want You", "KR"], [32, "Weverse", "Lucky draw", "R1", "KR"], [33, "UMS", "POB", "Engene", "JP"], [35, "Weverse Japan", "Lucky draw", "", "JP"], [36, "Walmart", "POB", "", "US"], [37, "Blood Saga", "Event", "Engene Zone", "JP"], [38, "Barnes & Noble", "POB", "", "US"], [39, "Hello82", "POB", "", "US"], [40, "Kpopnara", "POB", "", "US"], [41, "Musickorea", "Lucky draw", "R2", "KR"], [42, "Musicplant", "Lucky draw", "R1", "KR"], [43, "Musickorea", "Lucky draw", "R1", "KR"], [44, "Youtube", "Lucky draw", "", "KR"], [45, "Makestar", "VCE", "R2 POB", "CN"], [46, "Hellolive", "VCE", "R1", "KR"], [47, "Blood Saga", "Lucky draw", "", "JP"], [48, "Makestar", "Lucky draw", "R1", "CN"], [49, "Makestar", "Event", "Fansign", "HK"], [50, "Apple Music", "Lucky draw", "R2", "KR"], [51, "Tower Record", "Lucky draw", "", "JP"], [52, "Musicplant", "Lucky draw", "R2", "KR"], [53, "Apple Music", "Lucky draw", "R1", "KR"], [54, "HMV", "Lucky draw", "", "JP"], [55, "Weverse", "Lucky draw", "R2", "KR"], [56, "Studio Choom", "Lucky draw", "", "KR"]].forEach(([n, v, t, d, r], p) => { add("parallel-world", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/parallel-world/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = n; if (/engene zone/i.test(d)) c.other = "engene-zone"; else if (d === "Fansign") c.other = "fansign"; });
+[[1, "Dusk", "Album", "", ""], [2, "Dusk", "Album", "", ""], [3, "Fansign", "Event", "Lottery", "JP"], [4, "Dusk", "Album", "", ""], [5, "Broadcast", "Broadcast", "Given-Taken", "KR"], [6, "Yizhiyu", "VCE", "", "CN"], [7, "Dawn", "Album", "", ""], [8, "Dawn", "Album", "", ""], [9, "Dawn", "Album", "", ""], [10, "Weverse", "Lucky draw", "", "KR"], [11, "Weverse", "POB", "", "KR"]].forEach(([n, v, t, d, r], p) => { add("border-day-one", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/border-day-one/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = n; if (/engene zone/i.test(d)) c.other = "engene-zone"; else if (d === "Fansign") c.other = "fansign"; });
+[[1, "Weverse", "POB", "", "JP"], [2, "UMS", "Lucky draw", "", "JP"], [3, "Manifesto tour", "Event", "Engene Zone", "JP"], [4, "Tower Record", "Lucky draw", "", "JP"], [5, "Standard", "Album", "", ""], [6, "Limited", "Album", "", ""], [7, "Solo", "Album", "", ""], [8, "Solo", "Album", "", ""], [9, "Weverse", "POB", "", "JP"], [10, "Standard", "Album", "", ""], [11, "Limited", "Album", "", ""], [12, "UMS", "Lucky draw", "", "JP"], [13, "HMV", "Lucky draw", "", "JP"]].forEach(([n, v, t, d, r], p) => { add("sadame", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/sadame/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = n; if (/engene zone/i.test(d)) c.other = "engene-zone"; else if (d === "Fansign") c.other = "fansign"; else if (d === "Renewal gift") c.other = "membership"; });
+[[1, "UMS", "Lucky draw", "", "JP"], [2, "Membership", "Event", "Renewal gift", "JP"], [3, "Solo", "Album", "", ""], [4, "Merch", "Merch", "Trading card", "JP"], [5, "UMS", "Lucky draw", "", "JP"], [6, "Limited", "Album", "", ""], [7, "Standard", "Album", "", ""], [8, "Standard", "Album", "", ""], [9, "Weverse", "POB", "", "JP"], [10, "Solo", "Album", "", ""], [11, "Weverse", "POB", "", "JP"], [12, "Weverse", "POB", "", "JP"], [13, "Limited", "Album", "", ""], [14, "UMS", "Lucky draw", "", "JP"], [15, "Tower Record", "POB", "", "JP"], [16, "HMV", "POB", "", "JP"]].forEach(([n, v, t, d, r], p) => { add("you", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/you/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = n; if (/engene zone/i.test(d)) c.other = "engene-zone"; else if (d === "Fansign") c.other = "fansign"; else if (d === "Renewal gift") c.other = "membership"; });
+[[1, "Solo", "Album", "", ""], [2, "Standard", "Album", "", ""], [3, "Weverse", "POB", "", "KR"], [4, "Weverse", "POB", "", "JP"], [5, "Tower Record", "Lucky draw", "", "JP"], [6, "Target", "POB", "", "US"], [7, "HMV", "Lucky draw", "", "JP"], [8, "Weverse", "Lucky draw", "", "JP"], [9, "UMS", "Lucky draw", "", "JP"], [10, "Standard", "Album", "", ""], [11, "Signed", "Event", "Lottery", "JP"], [12, "UMS", "POB", "", "JP"], [13, "Weverse", "Lucky draw", "", "JP"], [14, "UMS", "Lucky draw", "", "JP"], [15, "Solo", "Album", "", ""], [16, "Standard", "Album", "", ""], [17, "Amazon Japan", "POB", "", "JP"], [18, "Walk the Line tour", "Lucky draw", "", "JP"], [19, "Walk the Line tour", "Lucky draw", "", "JP"]].forEach(([n, v, t, d, r], p) => { add("yoi", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/yoi/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = n; if (/engene zone/i.test(d)) c.other = "engene-zone"; else if (d === "Fansign") c.other = "fansign"; else if (d === "Renewal gift") c.other = "membership"; });
+for (const c of CARDS) if (c.era === "the-sin-bliss" && c.version === "Tour merch") c.merch = true; // Bliss tour knit, half zip up
+// Who: every card shows Jake unless listed here ("Jino" = the illustrated character, "Jakey" = the puppy character)
+for (const id of ["memorabilia-18", "memorabilia-19"]) CARDS.find(c => c.id === id).who = "Jino";
+// Scans: every card is an IKEUpdate scan unless listed here
+for (const id of ["orange-blood-46", "memorabilia-17", "manifesto-day-1-2"]) CARDS.find(c => c.id === id).scan = "other";
+CARDS.find(c => c.id === "parallel-world-55").scan = "other";
+
+// ---- Other eras: SAMPLE placeholders, replace with real cards ----
+for (const e of ERAS) {
+  if (["dark-blood", "orange-blood", "memorabilia", "manifesto-day-1", "the-sin-vanish", "romance-daydream", "romance-untold", "the-sin-bliss", "parallel-world", "desire-unleash", "border-carnival", "border-day-one", "sadame", "you", "yoi"].includes(e.id)) continue;
+  if (e.kind === "Korean") {
+    for (const v of ["Version A", "Version B", "Version C"]) add(e.id, v, "Album");
+    add(e.id, "Weverse", "POB", "", "KR");
+    add(e.id, "Soundwave", "Lucky draw", "", "KR");
+  } else {
+    add(e.id, "Limited A", "Album"); add(e.id, "Tower Records", "POB", "", "JP");
+  }
+}
+
+// ===== Jakey tab =====
+// img: Jakey's picture at the top of the tab · tagline: the line under his name.
+// items: Jakey merch, in order: [name, note (optional), where it's exclusive to (optional)].
+//   Item pictures are images/jakey/01.webp, 02.webp, … in the same order.
+const JAKEY = {
+  name: "Jakey",
+  img: "images/jakey/jakey.webp",
+  tagline: "Jake's enchin character",
+  items: [
+    ["Plush keyring", "", ""],
+    ["Plush PC holder", "", ""],
+    ["Lightstick cover", "", ""],
+    ["Pouch", "", ""],
+    ["Face cushion", "", ""],
+    ["Mini photo holder", "", ""],
+    ["Cushion keyring", "1 random out of 6", ""],
+    ["Shaker keyring", "", ""],
+    ["Shopping bag", "", ""],
+    ["Acrylic keyring", "1 random out of 6", ""],
+    ["Lenti badge", "", ""],
+    ["Hair clips", "", ""],
+    ["3D sticker", "", ""],
+    ["Plush bag", "", ""],
+    ["Mini tarpaulin bag", "", "Global pop-up"],
+    ["Smart tok", "", "Global pop-up"],
+    ["Tin case keyring", "", "Global pop-up"],
+    ["Pill pin button", "", "Global pop-up"],
+    ["Smart tok", "", "China pop-up"],
+    ["Passport case", "", "China pop-up"],
+    ["Carabiner", "", "China pop-up"],
+    ["Neck pillow", "", "China pop-up"],
+    ["Phone chain", "", "Philippines pop-up"],
+    ["Smart tok", "", "Philippines pop-up"],
+    ["Sticky note pad", "", "Philippines pop-up"],
+    ["Raglan shirt", "", "Philippines pop-up"],
+    ["Hood towel", "", "Philippines pop-up"],
+    ["Plush keyring", "", "Japan pop-up"],
+    ["Eye mask", "", "Japan pop-up"],
+    ["Passport case", "", "Japan pop-up"],
+    ["Travel pouch", "", "Japan pop-up"],
+    ["Accessory case", "", "Japan pop-up"],
+    ["Hair scrunchie", "", "Japan pop-up"],
+    ["Sticker", "Random", "Japan pop-up"],
+    ["Hand towel", "Membership only", "Japan pop-up"],
+    ["Luggage tag", "Membership only", "Japan pop-up"],
+    ["Luggage belt", "", "Japan pop-up"],
+    ["Boston bag", "", "Japan pop-up"],
+    ["Phone holder", "", "Taipei pop-up"],
+    ["Slipper", "", "Taipei pop-up"],
+    ["Scrunchie band", "", "Taipei pop-up"],
+    ["Cup sleeve", "", "Taipei pop-up"],
+    ["Lanyard set", "", "Taipei pop-up"],
+    ["Spending benefit", "Every 70,000 won at the pop-up", "Pop-up"],
+    ["Spending benefit", "Every 70,000 won on Weverse", ""],
+  ],
+  // Category of each item, by name
+  category: {
+    "Plush keyring": "Plush", "Plush PC holder": "Plush", "Face cushion": "Plush", "Plush pillow": "Plush", "Plush pouch keyring": "Plush", "Spooky keyring": "Plush",
+    "Mini photo holder": "Keyring", "Cushion keyring": "Keyring", "Shaker keyring": "Keyring", "Acrylic keyring": "Keyring", "Tin case keyring": "Keyring", "Carabiner": "Keyring", "Band keyring": "Keyring", "Mini keyring": "Keyring", "Glow in the dark keychain": "Keyring", "Lenticular keychain": "Keyring", "Keychain": "Keyring", "Reflector keychain": "Keyring", "Clicker keychain": "Keyring",
+    "Pouch": "Bag & pouch", "Shopping bag": "Bag & pouch", "Plush bag": "Bag & pouch", "Mini tarpaulin bag": "Bag & pouch", "Accessory case": "Bag & pouch", "Boston bag": "Bag & pouch", "Pouch bag": "Bag & pouch", "Eco-friendly bag": "Bag & pouch",
+    "Lenti badge": "Badge & pin", "Pill pin button": "Badge & pin", "Badge keychain": "Badge & pin",
+    "3D sticker": "Stationery", "Sticky note pad": "Stationery", "Sticker": "Stationery", "Stickers": "Stationery", "Pen": "Stationery", "Stamp": "Stationery",
+    "Smart tok": "Phone accessory", "Phone chain": "Phone accessory", "Phone holder": "Phone accessory", "Cleaner strap": "Phone accessory", "Lanyard set": "Phone accessory",
+    "Hair clips": "Hair accessory", "Hair scrunchie": "Hair accessory", "Scrunchie band": "Hair accessory", "Hair sticker": "Hair accessory",
+    "Passport case": "Travel", "Neck pillow": "Travel", "Eye mask": "Travel", "Travel pouch": "Travel", "Luggage tag": "Travel", "Luggage belt": "Travel", "Passport holder": "Travel",
+    "Hood towel": "Home", "Hand towel": "Home", "Cup sleeve": "Home", "Mood lamp": "Home",
+    "Raglan shirt": "Clothing", "Slipper": "Clothing",
+    "Lightstick cover": "Lightstick deco", "Lightstick deco": "Lightstick deco",
+    "Figure": "Figure & toy", "Stress ball": "Figure & toy",
+    "Spending benefit": "Spending benefit",
+  },
+  // Spooky collection: [number, name, note, exclusive to]
+  spooky: [
+    [1, "Plush keyring", "", ""],
+    [2, "Plush pillow", "", ""],
+    [3, "Plush pouch keyring", "", ""],
+    [4, "Figure", "", ""],
+    [5, "Hand towel", "", ""],
+    [6, "Pen", "", ""],
+    [7, "Stamp", "1 random out of 6", ""],
+    [8, "Stickers", "", ""],
+    [9, "Band keyring", "", ""],
+    [10, "Spooky keyring", "", ""],
+    [11, "Stress ball", "", ""],
+    [12, "Lightstick deco", "", ""],
+    [13, "Cleaner strap", "1 random out of 6", ""],
+    [14, "Mini keyring", "1 random out of 6", ""],
+    [15, "Mood lamp", "", ""],
+    [16, "Pouch bag", "", ""],
+    [17, "Glow in the dark keychain", "", "Global pop-up"],
+    [18, "Lenticular keychain", "", "Global pop-up"],
+    [19, "Keychain", "", "Global pop-up"],
+    [20, "Reflector keychain", "", "Global pop-up"],
+    [21, "Clicker keychain", "", "Global pop-up"],
+    [22, "Passport holder", "", "China pop-up"],
+    [23, "Badge keychain", "", "China pop-up"],
+    [24, "Eco-friendly bag", "", "China pop-up"],
+    [25, "Hair sticker", "", "China pop-up"],
+    [27, "Spending benefit", "Every 70,000 won at the pop-up", "Pop-up"],
+    [28, "Spending benefit", "Every 70,000 won on Weverse", ""],
+  ],
+};
+
+// ===== Update page =====
+// recent: cards that were undisclosed and got their clear picture, newest first: [date "YYYY-MM-DD", [card ids]]
+// undisclosed: ids of the photocards that aren't revealed yet (their pictures are still blurry)
+const UPDATES = {
+  recent: [
+  ],
+  undisclosed: ["parallel-world-14", "parallel-world-45", "parallel-world-46", "parallel-world-49"],
+};
+
+// Others tab: categories shown on its first page, in this order. cover (optional): "images/others/<id>.webp"
+const OTHERS = [
+  { id: "fansign",         name: "Fansign",          icon: "✍️", color: "#e9c6cf" },
+  { id: "fanmeeting",      name: "Fanmeeting",       icon: "💌", color: "#f3d5c0" },
+  { id: "dvd",             name: "DVD",              icon: "📀", color: "#cfd8e8" },
+  { id: "tour",            name: "Tour",             icon: "🎤", color: "#d9cfe8" },
+  { id: "engene-zone",     name: "Engene Zone",      icon: "🎪", color: "#cde6dc" },
+  { id: "ggu-ggu-package", name: "Ggu Ggu Package",  icon: "📦", color: "#f0e2bf" },
+  { id: "season-greeting", name: "Season's Greeting", icon: "📅", color: "#d4e4ef" },
+  { id: "membership",      name: "Membership",       icon: "🪪", color: "#e2dccf" },
+  { id: "merch",           name: "Merch",            icon: "🛍️", color: "#e6d3e3" },
+];
+// Which Others category a card goes in: set other: "<category id>" on a card.
+// Cards marked merch are sorted automatically: tour merch goes in Tour, the rest in Merch.
+for (const c of CARDS) if (!c.other && (c.type === "Merch" || c.merch)) c.other = c.type === "Tour" ? "tour" : "merch";
