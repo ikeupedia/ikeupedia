@@ -361,10 +361,10 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none;user-select
 .art::after,.cov::after,.vimg::after,.jimg::after{content:"";position:absolute;inset:0;z-index:2;background:transparent}
 .flinks a{color:inherit;font-weight:600}
 
-/* Opened from the home screen (app mode): keep the top bar visible below the status bar, bigger bottom tabs */
-@media (display-mode: standalone){
+/* Top bar stays visible while scrolling (Safari and app); bigger bottom tabs when opened from the home screen */
 .hdr{position:sticky!important;top:0;padding-top:env(safe-area-inset-top)}
 .bar{top:calc(53px + env(safe-area-inset-top))}
+@media (display-mode: standalone){
 .tabs div{padding:6px 8px 4px}
 .tab{padding:7px 0 5px;gap:3px;font-size:13px}
 .tab svg,.tab img{width:27px;height:27px}
@@ -408,7 +408,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=app1"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=app2"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
