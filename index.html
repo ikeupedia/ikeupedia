@@ -751,10 +751,22 @@ addEventListener("hashchange", () => {
   if (t) t.scrollIntoView({ block: "start" }); else if (view + album !== was) scrollTo(0, 0);
 });
 try { const f = JSON.parse(localStorage.getItem("jakepc-filters") || "{}"); $("fKind").value = f.k || ""; cat = CATS.some(([v]) => v === f.cat) ? f.cat : ""; $("fReg").value = f.rg || ""; $("fSort").value = f.s || "old"; } catch {}
-// Opening the site always starts at the beginning (the eras list), even if the browser remembers an old page
-if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-cat = "";
+// Refreshing (pulling the page down) keeps the same page and spot. Opening the site any other way,
+// or coming back to it later, starts at the beginning (the eras list), even if the browser remembers an old page.
+let keepY = 0;
+const nav = performance.getEntriesByType?.("navigation")[0];
+let keep = false;
+try { keep = nav?.type === "reload" && Date.now() - (+sessionStorage.getItem("ikeu-left") || 0) < 60000; } catch {}
+if (keep) { try { const st = JSON.parse(sessionStorage.getItem("ikeu-state") || "{}"); cat = CATS.some(([v]) => v === st.cat) ? st.cat : ""; $("q").value = st.q || ""; keepY = st.y || 0; } catch {} }
+else { if (location.hash) history.replaceState(null, "", location.pathname + location.search); cat = ""; }
 route();
+if (keepY) { history.scrollRestoration = "manual"; scrollTo(0, keepY); requestAnimationFrame(() => scrollTo(0, keepY)); }
+let hidAt = 0; // when the person switched to another app or tab
+document.addEventListener("visibilitychange", () => { hidAt = document.hidden ? Date.now() : 0; });
+addEventListener("pagehide", () => { try {
+  if (!hidAt || Date.now() - hidAt < 1500) { sessionStorage.setItem("ikeu-left", Date.now()); sessionStorage.setItem("ikeu-state", JSON.stringify({ cat, q: $("q").value, y: scrollY })); }
+  else sessionStorage.removeItem("ikeu-left"); // the page was in the background: next time, start from the beginning
+} catch {} });
 
 }
 (window.requestIdleCallback||setTimeout)(() => ERAS.forEach(e => [e.cover, ...Object.values(e.versions || {})].forEach(u => { if (u) { const im = new Image(); im.decoding = "async"; im.src = u; } })));
