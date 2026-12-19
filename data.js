@@ -329,6 +329,7 @@ const OTHERS = [
   { id: "japanese-events", name: "Japanese Events",  icon: "🗾", color: "#d6dde0", order: ["japanese-events-1", "japanese-events-2", "japanese-events-3", "japanese-events-4", "japanese-events-5", "japanese-events-6", "you-2", "romance-untold-29", "romance-daydream-28", "japanese-events-7", "desire-unleash-35", "the-sin-vanish-14", "yoi-11", "japanese-events-8", "the-sin-bliss-25", "japanese-events-9"] },
   { id: "season-greeting", name: "Season's Greeting", icon: "📅", color: "#d4e4ef" },
   { id: "cinema",          name: "Cinema",           icon: "🎬", color: "#dbe3fb", sections: [["Immersion", ["cinema-1", "cinema-2", "cinema-3"]], ["Destiny", ["cinema-4", "cinema-5", "cinema-6"]]] }, // sections: separators, each with its cards in order
+  { id: "house-of-vampire", name: "House of Vampire", icon: "🧛", color: "#e8cfd3" },
   { id: "dicon",           name: "Dicon",            icon: "📖", color: "#e3d9ec" },
   // order: show these cards as one list in this order (Dark Moon template order) instead of by era
   { id: "jino",            name: "Jino",             icon: "🌙", color: "#ecc8cc", order: ["dark-moon-1", "dark-moon-2", "memorabilia-18", "memorabilia-19", "dark-moon-3", "dark-moon-4", "dark-moon-5", "dark-moon-6", "dark-moon-7", "dark-moon-8"] },
@@ -337,7 +338,7 @@ const OTHERS = [
 const OTHER_GROUPS = [
   ["Merch", ["ggu-ggu-package", "season-greeting", "dicon", "dvd"]],
   ["Tour", ["tour/manifesto", "tour/fate", "tour/walk-the-line", "tour/blood-saga", "engene-zone"]],
-  ["Other", ["fanmeeting", "japanese-events", "jino", "cinema"]],
+  ["Other", ["fanmeeting", "japanese-events", "jino", "cinema", "house-of-vampire"]],
 ];
 // Tours (inside Others → Tours), in this order. cover (optional): "images/others/<id>.webp"
 const TOURS = [
