@@ -77,7 +77,7 @@ h2{font-size:26px;line-height:1.1;margin:0;font-weight:800}
 .grid .pc:focus-visible{outline-offset:2px}
 .cap b{display:block;font-weight:600}
 .cap span{color:var(--mut)}
-.albs+.sub{margin-top:26px}.sub.asub{display:flex;justify-content:space-between;gap:10px;background:var(--pan)}.sub{font-size:14px;font-weight:600;color:var(--mut);margin:4px 0 12px;background:var(--pan);border:1px solid var(--line);border-radius:0;padding:8px 14px}.sub+.grid{margin-bottom:12px}
+.albs+.sub{margin-top:26px}.sub.asub{display:flex;justify-content:space-between;gap:10px;background:var(--pan)}.myear{margin-top:14px;background:#3a3a40!important;color:#fff!important;border-color:#3a3a40!important}#list>.myear:first-of-type{margin-top:0}.sub{font-size:14px;font-weight:600;color:var(--mut);margin:4px 0 12px;background:var(--pan);border:1px solid var(--line);border-radius:0;padding:8px 14px}.sub+.grid{margin-bottom:12px}
 .pill{background:light-dark(#f1f2f5,#26262b);border-radius:3px;padding:1px 6px;font-style:normal}.fl{font-style:normal;margin-right:5px}
 .empty{text-align:center;color:var(--mut);padding:80px 0}
 .note{color:var(--mut);font-size:13px;margin-top:40px}
@@ -388,7 +388,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none;user-select
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=sp1"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=ms1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -440,12 +440,20 @@ function filtered() {
 }
 // Every card that isn't from a comeback/album era (tours, webtoon, events, Dicon, cinema…)
 const otherCards = () => chrono(CARDS.filter(c => eraOf[c.era] && side(eraOf[c.era])));
+// Masterlist (Eras → Masterlist): every photocard on the site, by year, then by concept (era / category)
+const MASTER_TITLE = { "dark-moon": "Jino" };
+const SIDE_REAL_DATE = new Set(["walk-the-line", "blood-saga", "dark-moon"]); // side eras whose date is the real year
+const cardYear = c => { const e = eraOf[c.era]; if (c.year) return String(c.year); if (e.tbd) return ""; if (!side(e)) return e.date.slice(0, 4);
+  const m = `${c.version} ${c.detail}`.match(/\b(20\d\d)\b/); return m ? m[1] : SIDE_REAL_DATE.has(e.id) ? e.date.slice(0, 4) : ""; };
 function vOtherCards() {
-  const q = $("q").value.trim().toLowerCase(), cs = otherCards().filter(c => inCat(c) && (!q || [eraOf[c.era].name, c.who || "Jake", c.version, c.type, TNAME[c.type], c.detail, REGIONS[c.region]?.[1]].join(" ").toLowerCase().includes(q)));
-  return `<a class="tg lnk eback" href="#eras">← Go back to all eras</a><div class="sh shi"><span class="shc shp" style="--c:#c9c3d6"></span><div class="sht"><h2>Other</h2><span>Not from an album era · ${cs.length} cards</span></div></div>${cs.length ? OTHER_SECS.map(([id, title]) => (g => g.length ? `<h3 class="sub">${esc(title)}</h3>${grid(g)}` : "")(sortCards(cs.filter(c => c.era === id)))).join("") + (g => g.length ? `<h3 class="sub">More</h3>${grid(g)}` : "")(cs.filter(c => !OTHER_SECS.some(([id]) => id === c.era))) : `<p class="empty">No photocards here yet.</p>`}`;
+  const q = $("q").value.trim().toLowerCase(), dir = $("fSort").value === "new" ? -1 : 1;
+  const cs = CARDS.filter(c => eraOf[c.era] && inCat(c) && (!q || [eraOf[c.era].name, c.who || "Jake", c.version, c.type, TNAME[c.type], c.detail, REGIONS[c.region]?.[1], cardYear(c)].join(" ").toLowerCase().includes(q)));
+  const years = [...new Set(cs.map(cardYear))].sort((a, b) => !a ? 1 : !b ? -1 : dir * a.localeCompare(b));
+  const eraRank = e => (e.tbd ? "2" : side(e) ? "1" : "0") + e.date;
+  const body = years.map(y => { const ys = cs.filter(c => cardYear(c) === y), concepts = [...new Set(ys.map(c => c.era))].map(id => eraOf[id]).sort((a, b) => eraRank(a).localeCompare(eraRank(b)));
+    return `<h3 class="sub asub myear"><span>${y ? esc(y) : "Year unknown"}</span><span>${ys.length}</span></h3>` + concepts.map(e => `<h3 class="sub">${esc(MASTER_TITLE[e.id] || e.name)}</h3>${grid(sortCards(ys.filter(c => c.era === e.id)))}`).join(""); }).join("");
+  return `<a class="tg lnk eback" href="#eras">← Go back to all eras</a><div class="sh shi"><span class="shc shp" style="--c:#c9c3d6"></span><div class="sht"><h2>Masterlist</h2><span>Every photocard · ${cs.length} cards</span></div></div>${body || `<p class="empty">No photocards here yet.</p>`}`;
 }
-// Separators on the Eras → Other page, in the same order as the Others tab
-const OTHER_SECS = [["season-greeting", "Season's Greeting"], ["dicon", "Dicon"], ["enniversary", "Enniversary"], ["walk-the-line", "Walk the Line"], ["blood-saga", "Blood Saga"], ["japanese-events", "Japanese Events"], ["dark-moon", "Jino"], ["cinema", "Cinema"]];
 function vEras() {
   const list = filtered(), eras = byDate($("fSort").value === "new" ? -1 : 1), k = $("fKind").value;
   $("cats").innerHTML = CATS.filter(([v]) => !v || v === "Benefits" || CARDS.some(c => c.type === v)).map(([v, l]) => `<button class="cat" type="button" data-c="${esc(v)}" aria-pressed="${cat === v}">${esc(l)}</button>`).join("");
@@ -462,7 +470,7 @@ function vEras() {
       const rs = rows.filter(([e]) => e.kind === kd);
       return rs.length ? `<h3 class="sub asub"><span>${kd === "Korean" ? "🇰🇷" : "🇯🇵"} Eras</span></h3><div class="ecards">${rs.map(([e, cs]) =>
         `<a class="ecard" href="#${esc(e.id)}"><span class="eimg">${e.cover ? `<img src="${esc(e.cover)}" alt="" loading="lazy">` : `<i style="--c:${esc(e.color)}"></i>`}</span><span class="etx"><b>${twoLine(e.name)}</b><span>${e.tbd ? "Era unknown" : esc(e.date.slice(0, 4))}</span><span>${cs.length} photocard${cs.length === 1 ? "" : "s"}</span></span></a>`).join("")}</div>` : "";
-    }).join("") + (n => n ? `<h3 class="sub asub"><span>✨ Other</span></h3><div class="ecards"><a class="ecard" href="#other-cards"><span class="eimg"><i style="--c:#c9c3d6"></i></span><span class="etx"><b>Other</b><span>Various</span><span>${n} photocard${n === 1 ? "" : "s"}</span></span></a></div>` : "")(otherCards().length);
+    }).join("") + (n => n ? `<h3 class="sub asub"><span>📖 Masterlist</span></h3><div class="ecards"><a class="ecard" href="#other-cards"><span class="eimg"><i style="--c:#c9c3d6"></i></span><span class="etx"><b>Masterlist</b><span>All years</span><span>${n} photocard${n === 1 ? "" : "s"}</span></span></a></div>` : "")(otherCards().length);
   }
   const html = eras.map(e => {
     const cs = sortCards(list.filter(c => c.era === e.id));
