@@ -482,6 +482,7 @@ let other = "";
 const chrono = cs => [...ERAS].sort((a, b) => a.date.localeCompare(b.date)).flatMap(e => sortCards(cs.filter(c => c.era === e.id)));
 const inOther = (c, id) => id === "tour" ? !!c.tour : c.other === id;
 const tile = (href, x, n) => `<a class="ecard" href="${href}"><span class="eimg">${x.cover ? `<img src="${esc(x.cover)}" alt="" loading="lazy">` : `<i class="oico" style="--c:${esc(x.color)}">${x.icon}</i>`}</span><span class="etx"><b>${twoLine(x.name)}</b><span>${n ? `${n} photocard${n === 1 ? "" : "s"}` : "Coming soon"}</span></span></a>`;
+const ezld = c => /engene zone|lucky draw/i.test(c.detail) || c.type === "Lucky draw"; // tour cards for the "Engene Zone & Lucky draw" list
 function vTours(sub) {
   const t = TOURS.find(x => x.id === sub), head = (x, n) => `<div class="sh shi"><span class="shc oico" style="--c:${esc(x.color)}">${x.icon}</span><div class="sht"><h2>${esc(x.name)}</h2><span>${n} photocard${n === 1 ? "" : "s"}</span></div></div>`;
   if (!t) {
@@ -491,7 +492,10 @@ function vTours(sub) {
   // Two lists, like the templates: the template's own order first, then any other card of the tour where it fits
   const secs = (t.sections || [["Engene Zone & Lucky draw", []], ["Merchandise", []]]).map(([title, ids]) => [title, ids.map(id => CARDS.find(c => c.id === id)).filter(Boolean)]);
   const listed = new Set(secs.flatMap(([, cs]) => cs.map(c => c.id)));
-  for (const c of chrono(CARDS.filter(c => c.tour === t.id && !listed.has(c.id)))) secs[c.type === "Tour" || c.type === "Merch" || c.merch ? secs.length - 1 : 0][1].push(c);
+  for (const c of chrono(CARDS.filter(c => c.tour === t.id && !listed.has(c.id)))) secs[ezld(c) ? 0 : secs.length - 1][1].push(c);
+  // First list: Engene Zone cards, then lucky draws, then the rest (each kept in template order)
+  const rank = c => /engene zone/i.test(c.detail) ? 0 : ezld(c) ? 1 : 2;
+  secs[0][1] = secs[0][1].map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([c]) => c);
   const body = secs.map(([title, cs]) => cs.length ? `<h3 class="sub">${esc(title)}</h3>${grid(cs)}` : "").join("");
   return `<a class="tg lnk eback" href="#others-tour">← Go back to all tours</a>${head(t, CARDS.filter(c => c.tour === t.id).length)}${body || `<p class="empty">Photocards for this tour are coming soon.</p>`}`;
 }
