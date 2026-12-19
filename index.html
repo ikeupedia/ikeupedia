@@ -384,7 +384,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none;user-select
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=nt1"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=bp1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -423,7 +423,7 @@ const art = (c, big) => {
 };
 const card = (c, cap) => { shown.push(c); return `<button class="pc" data-i="${shown.length - 1}"><span class="pbox">${art(c)}</span><div class="cap"><b>${esc(cap ?? c.version)}</b><span>${line(c)}</span></div></button>`; };
 const grid = arr => `<div class="grid">${arr.map(c => card(c)).join("")}</div>`;
-const eraHead = (e, extra) => side(e) ? `<div class="sh shi"><span class="shc shp" style="--c:${esc(e.color)}"></span><div class="sht"><h2>${esc(e.name)}</h2><span>${esc(e.kind)}${extra ? " · " + extra : ""}</span></div></div>` : `<div class="sh shi"><a class="shl" href="#album-${esc(e.id)}" aria-label="Open the ${esc(e.name)} album">${e.cover ? `<img class="shc" src="${esc(e.cover)}" alt="" loading="lazy">` : `<span class="shc shp" style="--c:${esc(e.color)}"></span>`}</a><div class="sht"><h2>${esc(e.name)}</h2><span>${esc(e.kind)} release · ${esc(e.date.slice(0, 4))}${extra ? " · " + extra : ""}</span></div></div>`;
+const eraHead = (e, extra) => side(e) || e.tbd ? `<div class="sh shi"><span class="shc shp" style="--c:${esc(e.color)}"></span><div class="sht"><h2>${esc(e.name)}</h2><span>${esc(e.tbd ? "Era unknown" : e.kind)}${extra ? " · " + extra : ""}</span></div></div>` : `<div class="sh shi"><a class="shl" href="#album-${esc(e.id)}" aria-label="Open the ${esc(e.name)} album">${e.cover ? `<img class="shc" src="${esc(e.cover)}" alt="" loading="lazy">` : `<span class="shc shp" style="--c:${esc(e.color)}"></span>`}</a><div class="sht"><h2>${esc(e.name)}</h2><span>${esc(e.kind)} release · ${esc(e.date.slice(0, 4))}${extra ? " · " + extra : ""}</span></div></div>`;
 
 /* ---------- Eras ---------- */
 function filtered() {
@@ -448,7 +448,7 @@ function vEras() {
     return `<div class="rtop"><a class="rbtn" href="#request">Request a card</a></div><div class="eintro"><h2>Browse by era</h2><p>Every photocard of the era, focused on selfie photocards only.</p></div>` + ["Korean", "Japanese"].map(kd => {
       const rs = rows.filter(([e]) => e.kind === kd);
       return rs.length ? `<h3 class="sub asub"><span>${kd === "Korean" ? "🇰🇷" : "🇯🇵"} Eras</span></h3><div class="ecards">${rs.map(([e, cs]) =>
-        `<a class="ecard" href="#${esc(e.id)}"><span class="eimg">${e.cover ? `<img src="${esc(e.cover)}" alt="" loading="lazy">` : `<i style="--c:${esc(e.color)}"></i>`}</span><span class="etx"><b>${twoLine(e.name)}</b><span>${esc(e.date.slice(0, 4))}</span><span>${cs.length} photocard${cs.length === 1 ? "" : "s"}</span></span></a>`).join("")}</div>` : "";
+        `<a class="ecard" href="#${esc(e.id)}"><span class="eimg">${e.cover ? `<img src="${esc(e.cover)}" alt="" loading="lazy">` : `<i style="--c:${esc(e.color)}"></i>`}</span><span class="etx"><b>${twoLine(e.name)}</b><span>${e.tbd ? "Era unknown" : esc(e.date.slice(0, 4))}</span><span>${cs.length} photocard${cs.length === 1 ? "" : "s"}</span></span></a>`).join("")}</div>` : "";
     }).join("");
   }
   const html = eras.map(e => {
@@ -471,7 +471,7 @@ const cover = (e, big) => `<div class="cov${big ? " lg" : ""}" style="--c:${esc(
 function vAlbums() {
   const e = eraOf[album];
   if (!e) return ["Korean", "Japanese"].map(k => {
-    const list = byDate().filter(e => e.kind === k);
+    const list = byDate().filter(e => e.kind === k && !e.tbd);
     const pcs = CARDS.filter(c => c.type === "Album" && list.some(e => e.id === c.era)).length;
     return list.length ? `<h3 class="sub asub"><span>${k === "Korean" ? "🇰🇷" : "🇯🇵"} ${list.length} ${k} album${list.length === 1 ? "" : "s"}</span><span>${pcs} Photocard${pcs === 1 ? "" : "s"}</span></h3><div class="albs">${list.map(e => {
     const n = CARDS.filter(c => c.era === e.id && c.type === "Album").length;
@@ -480,7 +480,7 @@ function vAlbums() {
   }).join("");
   const cs = albSort(e, CARDS.filter(c => c.era === e.id && c.type === "Album"));
   const vers = [...new Set([...Object.keys(e.versions || {}), ...cs.map(c => c.version)])];
-  const order = ["Korean", "Japanese"].flatMap(k => byDate().filter(x => x.kind === k)), nx = order[(order.indexOf(e) + 1) % order.length];
+  const order = ["Korean", "Japanese"].flatMap(k => byDate().filter(x => x.kind === k && !x.tbd)), nx = order[(order.indexOf(e) + 1) % order.length];
   return `<div class="anav"><a class="back" href="#albums">← All albums</a><a class="back nxt" href="#album-${esc(nx.id)}" title="${esc(nx.name)}">Next album →</a></div>
   <div class="ahero">${cover(e, true)}<div><h2>${esc(e.name)}</h2><p>${esc(e.kind)} release · ${esc(e.date.slice(0, 4))}</p>
   <p>${vers.length} version${vers.length === 1 ? "" : "s"} · ${cs.length} album photocard${cs.length === 1 ? "" : "s"}</p></div></div>
@@ -631,7 +631,7 @@ function vSubmit() {
   <div class="about"><p>Send your picture with the card's name and era. Your scan will be used until I receive the photocard, and you'll be credited.</p><p class="pmut" style="margin:0">Submission link coming soon.</p></div>`;
 }
 function vRequest() {
-  const eras = byDate(1).map(e => `<option value="${esc(e.name)}">${esc(e.name)} (${esc(e.date.slice(0, 4))})</option>`).join("");
+  const eras = byDate(1).filter(e => !e.tbd).map(e => `<option value="${esc(e.name)}">${esc(e.name)} (${esc(e.date.slice(0, 4))})</option>`).join("");
   return `<a class="tg lnk eback" id="sback" href="#eras">← Go back</a><h2 class="ptl">Request a missing card</h2><p class="pmut">Found a selfie photocard of Jake that isn't here? Tell me and I'll add it. Only the era is required, anything else you know makes it easier to find.</p>
   <form class="rform" id="rform" novalidate>
     <div class="rnote">IKEUpedia only lists <b>selfie photocards</b>.<br>Please don't request concept photocards.<br>(Units and Polaroids are accepted)</div>
@@ -701,7 +701,7 @@ function open(i) {
   cur = i; const c = shown[i], e = eraOf[c.era], m = mine[c.id] || {};
   $("dBody").innerHTML = `<div class="dl dlc">${art(c, true)}<div class="dinfo"><div class="dtop"><h3>${esc(c.version)}</h3><span class="dera">${line(c)}</span>
     </div><dl>
-    <dt>${e.kind === "Tour" ? "Tour" : "Era"}</dt><dd>${esc(e.name)}</dd>${side(e) ? "" : `<dt>Released</dt><dd>${esc(e.date.slice(0, 4))}</dd>`}<dt>Card type</dt><dd>${esc(TNAME[c.type] || c.type)}</dd><dt>Who</dt><dd>${esc(c.who || "Jake")}</dd>
+    <dt>${e.kind === "Tour" ? "Tour" : "Era"}</dt><dd>${esc(e.name)}</dd>${side(e) || e.tbd ? "" : `<dt>Released</dt><dd>${esc(e.date.slice(0, 4))}</dd>`}<dt>Card type</dt><dd>${esc(TNAME[c.type] || c.type)}</dd><dt>Who</dt><dd>${esc(c.who || "Jake")}</dd>
     ${c.detail && c.type !== "Album" ? `<dt>Detail</dt><dd>${esc(c.detail)}</dd>` : ""}${REGIONS[c.region] ? `<dt>Region</dt><dd>${REGIONS[c.region][0]} ${esc(REGIONS[c.region][1])}</dd>` : ""}
     <dt>Scan</dt><dd>${c.scan === "other" ? "Other" : "IKEUpdate"}</dd>${c.scan === "other" ? `<dd class="sbrow"><a class="sbtn" href="#submit-${esc(c.id)}">Submit a scan</a></dd>` : ""}</dl></div></div>`;
   $("prev").disabled = i === 0; $("next").disabled = i === shown.length - 1;
