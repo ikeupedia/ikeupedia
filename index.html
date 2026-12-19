@@ -388,7 +388,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none;user-select
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=ot1"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=ot2"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -442,8 +442,10 @@ function filtered() {
 const otherCards = () => chrono(CARDS.filter(c => eraOf[c.era] && side(eraOf[c.era])));
 function vOtherCards() {
   const q = $("q").value.trim().toLowerCase(), cs = otherCards().filter(c => inCat(c) && (!q || [eraOf[c.era].name, c.who || "Jake", c.version, c.type, TNAME[c.type], c.detail, REGIONS[c.region]?.[1]].join(" ").toLowerCase().includes(q)));
-  return `<a class="tg lnk eback" href="#eras">← Go back to all eras</a><div class="sh shi"><span class="shc shp" style="--c:#c9c3d6"></span><div class="sht"><h2>Other</h2><span>Not from an album era · ${cs.length} cards</span></div></div>${cs.length ? grid(cs) : `<p class="empty">No photocards here yet.</p>`}`;
+  return `<a class="tg lnk eback" href="#eras">← Go back to all eras</a><div class="sh shi"><span class="shc shp" style="--c:#c9c3d6"></span><div class="sht"><h2>Other</h2><span>Not from an album era · ${cs.length} cards</span></div></div>${cs.length ? OTHER_SECS.map(([id, title]) => (g => g.length ? `<h3 class="sub">${esc(title)}</h3>${grid(g)}` : "")(sortCards(cs.filter(c => c.era === id)))).join("") + (g => g.length ? `<h3 class="sub">More</h3>${grid(g)}` : "")(cs.filter(c => !OTHER_SECS.some(([id]) => id === c.era))) : `<p class="empty">No photocards here yet.</p>`}`;
 }
+// Separators on the Eras → Other page, in the same order as the Others tab
+const OTHER_SECS = [["season-greeting", "Season's Greeting"], ["dicon", "Dicon"], ["walk-the-line", "Walk the Line"], ["blood-saga", "Blood Saga"], ["japanese-events", "Japanese Events"], ["dark-moon", "Jino"], ["cinema", "Cinema"]];
 function vEras() {
   const list = filtered(), eras = byDate($("fSort").value === "new" ? -1 : 1), k = $("fKind").value;
   $("cats").innerHTML = CATS.filter(([v]) => !v || v === "Benefits" || CARDS.some(c => c.type === v)).map(([v, l]) => `<button class="cat" type="button" data-c="${esc(v)}" aria-pressed="${cat === v}">${esc(l)}</button>`).join("");
