@@ -443,7 +443,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=dc4"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=jk1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -623,10 +623,11 @@ const JCOLS = [
 function vJakey() {
   const j = JAKEY, col = JCOLS.find(c => c.id === jCol) || JCOLS[0], items = col.items();
   const total = JCOLS.reduce((t, c) => t + c.items().length, 0);
-  const isPop = it => it.where !== "Weverse";
-  const places = ["Weverse", "Pop-up"].filter(p => items.some(it => p === "Pop-up" ? isPop(it) : it.where === p));
+  const isTour = it => /blood saga|tour/i.test(it.where), isPop = it => it.where !== "Weverse" && !isTour(it);
+  const inPlace = (it, p) => p === "Pop-up" ? isPop(it) : p === "Tour" ? isTour(it) : it.where === p;
+  const places = ["Weverse", "Pop-up", "Tour"].filter(p => items.some(it => inPlace(it, p)));
   if (jWhere && !places.includes(jWhere)) jWhere = "";
-  const list = jShown = items.filter(it => !jWhere || (jWhere === "Pop-up" ? isPop(it) : it.where === jWhere)); jShownCol = col;
+  const list = jShown = items.filter(it => !jWhere || inPlace(it, jWhere)); jShownCol = col;
   const pad = n => String(n).padStart(2, "0");
   const spooky = col.id === "spooky";
   return `<div class="jseg" role="group" aria-label="Collection">${JCOLS.map(c => `<button type="button" data-jc="${c.id}" aria-pressed="${c.id === col.id}">${esc(c.name)} <small>${c.items().length}</small></button>`).join("")}</div>
