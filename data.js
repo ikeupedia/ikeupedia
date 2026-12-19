@@ -10,6 +10,7 @@ const ERAS = [
   { id: "japanese-events",   name: "Japanese Events",            kind: "Event",    date: "2021-01", color: "#6f7f86" }, // only shown in Others → Japanese Events
   { id: "season-greeting",   name: "Season's Greeting",          kind: "Season's Greeting", date: "2021-01", color: "#5a6a8a" }, // only shown in Others → Season's Greeting
   { id: "dicon",             name: "Dicon",                      kind: "Dicon",    date: "2021-01", color: "#b7a6c9" }, // only shown in Others → Dicon
+  { id: "enniversary",       name: "Enniversary",                kind: "Enniversary", date: "2021-01", color: "#9a9a9a" }, // only shown in Others → Enniversary
   { id: "cinema",            name: "Cinema",                     kind: "Cinema",   date: "2021-01", color: "#b9c8f5" }, // only shown in Others → Cinema
   { id: "dark-moon",         name: "Dark Moon",                  kind: "Webtoon",  date: "2023-01", color: "#a8323e" }, // webtoon cards: only shown in Others → Jino
   { id: "border-day-one",    name: "Border: Day One",            kind: "Korean",   date: "2020-11", color: "#3d5a80", cover: "images/albums/border-day-one-cover.webp", versions: { Dusk: "", Dawn: "" } },
@@ -169,7 +170,7 @@ for (const id of ["memorabilia-18", "memorabilia-19"]) CARDS.find(c => c.id === 
 [[1, "Goyang", "Event", "Engene Zone", "KR"], [2, "Japan", "Event", "Engene Zone", "JP"], [3, "Bulacan", "Event", "Engene Zone", "PH"], [4, "Bangkok", "Event", "Engene Zone", "TH"], [5, "Japan", "Event", "Engene Zone", "JP"], [7, "Los Angeles", "Event", "Engene Zone", "US"], [8, "London", "Event", "Engene Zone", "GB"], [10, "Seoul", "Event", "Engene Zone", "KR"], [11, "Walk the Line", "Lucky draw", "", "KR"],
  [12, "WTL", "Tour", "Trading card", ""], [13, "WTL", "Tour", "Jacket", ""], [14, "WTL Japan", "Tour", "Spending benefit", "JP"], [15, "WTL Japan", "Tour", "Trading card", "JP"], [16, "WTL Japan", "Tour", "Trading card", "JP"], [17, "WTL DVD", "POB", "", ""], [18, "WTL Summer", "Tour", "Spending benefit", ""], [19, "WTL Summer", "Tour", "Jersey", ""], [20, "WTL Final", "Tour", "Spending benefit", ""], [21, "WTL Final", "Tour", "Trading card", ""]].forEach(([n, v, t, d, r], p) => { add("walk-the-line", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/walk-the-line/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = n; c.tour = "walk-the-line"; if (d === "Engene Zone") c.other = "engene-zone"; else if (v === "WTL DVD") c.other = "dvd"; else if (t === "Tour") c.other = "tour"; });
 // ---- Binder previews (Dec 2026): cards not on the site yet, info coming from the user. "Preview N" = number on the preview sheet ----
-const PREVIEW_DONE = new Set([3, 6, 23, 30, 31, 36, 37, 42, 52, 62, 67, 99, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 88, 89, 90, 91, 103, 104, 105, 121, 122, 123]); // previews now added as real cards
+const PREVIEW_DONE = new Set([24, 45, 53, 51, 98, 118, 117, 116, 119, 3, 6, 23, 30, 31, 36, 37, 42, 52, 62, 67, 99, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 88, 89, 90, 91, 103, 104, 105, 121, 122, 123]); // previews now added as real cards
 Array.from({ length: 67 }).forEach((_, p) => { if (PREVIEW_DONE.has(p + 1)) return; add("to-sort", `Preview ${p + 1}`, "Other"); const c = CARDS[CARDS.length - 1]; c.sp = [`images/preview/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = 1000 + p; c.preview = true; c.scan = "other"; });
 // second batch of binder pages: Preview 68–123
 Array.from({ length: 56 }).forEach((_, p) => { if (PREVIEW_DONE.has(p + 68)) return; add("to-sort", `Preview ${p + 68}`, "Other"); const c = CARDS[CARDS.length - 1]; c.sp = [`images/preview/b2-s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = 1067 + p; c.preview = true; c.scan = "other"; });
@@ -186,6 +187,8 @@ for (const id of ["you-2", "romance-untold-29", "romance-daydream-28", "desire-u
 [["D'festa", "Mini photobook"], ["D'festa", "Special photobook"], ["D'festa", "Mini photobook"], ["D'festa", "Special photobook"], ["D'festa", "Mini photobook"], ["D'festa", "Special photobook"], ["D'festa", "Special photobook"], ["Volume N°19", "Unit photobook"], ["Volume N°19", "Unit photobook"], ["Volume N°19", "Group photobook"], ["Volume N°19", "Unit photobook"], ["Volume N°19", "Unit photobook"], ["Volume N°19", "Group photobook"], ["Volume N°30", "Golden Age photobook"], ["Volume N°30", "Golden Age photobook"], ["Volume N°30", "Golden Age photobook"], ["Volume N°30", "Even More photobook"], ["Volume N°30", "Even More photobook"], ["Volume N°30", "Even More photobook"], ["D'festa The Origin", "Photobook"], ["D'festa The Origin", "Photobook"], ["D'festa The Origin", "Photobook"]].forEach(([v, d], p) => { add("dicon", v, "Merch", d); const c = CARDS[CARDS.length - 1]; c.sp = [`images/dicon/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = p + 1; c.other = "dicon"; });
 // ---- Cinema: VR concert template (template order) ----
 [["Immersion VR", "1st set"], ["Immersion VR", "2nd set"], ["Immersion VR", "Special"], ["Destiny VR", "1st set"], ["Destiny VR", "2nd set"], ["Destiny VR", "Special"]].forEach(([v, d], p) => { add("cinema", v, "Event", d); const c = CARDS[CARDS.length - 1]; c.sp = ["images/cinema/s1.webp", p]; c.group = p + 1; c.other = "cinema"; });
+// ---- Enniversary template (template order) ----
+[["Frame", "Merch", "2021"], ["Frame", "Merch", "2022"], ["Frame", "Merch", "2023"], ["Carabiner", "Merch", "2023"], ["Photolamp", "Merch", "2024"], ["Numbering", "Event", "2025 · Spending benefit"], ["Numbering", "Event", "2025 · Spending benefit"], ["Numbering", "Event", "2025 · Spending benefit"], ["Weverse", "Lucky draw", "2025"]].forEach(([v, t, d], p) => { add("enniversary", v, t, d, "KR"); const c = CARDS[CARDS.length - 1]; c.sp = ["images/enniversary/s1.webp", p]; c.group = p + 1; c.other = "enniversary"; });
 for (const c of CARDS) if (c.era === "the-sin-bliss" && c.version === "Tour merch") c.merch = true; // Bliss tour knit, half zip up
 for (const c of CARDS) if (/^engene zone$/i.test(c.detail)) c.detail = "Engene Zone";
 // Who: every card shows Jake unless listed here ("Jino" = the illustrated character, "Jakey" = the puppy character)
@@ -196,7 +199,7 @@ CARDS.find(c => c.id === "parallel-world-55").scan = "other";
 
 // ---- Other eras: SAMPLE placeholders, replace with real cards ----
 for (const e of ERAS) {
-  if (["dark-blood", "orange-blood", "memorabilia", "manifesto-day-1", "the-sin-vanish", "romance-daydream", "romance-untold", "the-sin-bliss", "parallel-world", "desire-unleash", "border-carnival", "border-day-one", "sadame", "you", "yoi", "dark-moon", "walk-the-line", "blood-saga", "to-sort", "japanese-events", "season-greeting", "dicon", "cinema"].includes(e.id)) continue;
+  if (["dark-blood", "orange-blood", "memorabilia", "manifesto-day-1", "the-sin-vanish", "romance-daydream", "romance-untold", "the-sin-bliss", "parallel-world", "desire-unleash", "border-carnival", "border-day-one", "sadame", "you", "yoi", "dark-moon", "walk-the-line", "blood-saga", "to-sort", "japanese-events", "season-greeting", "dicon", "cinema", "enniversary"].includes(e.id)) continue;
   if (e.kind === "Korean") {
     for (const v of ["Version A", "Version B", "Version C"]) add(e.id, v, "Album");
     add(e.id, "Weverse", "POB", "", "KR");
@@ -329,6 +332,7 @@ const OTHERS = [
   { id: "japanese-events", name: "Japanese Events",  icon: "🗾", color: "#d6dde0", order: ["japanese-events-1", "japanese-events-2", "japanese-events-3", "japanese-events-4", "japanese-events-5", "japanese-events-6", "you-2", "romance-untold-29", "romance-daydream-28", "japanese-events-7", "desire-unleash-35", "the-sin-vanish-14", "yoi-11", "japanese-events-8", "the-sin-bliss-25", "japanese-events-9"] },
   { id: "season-greeting", name: "Season's Greeting", icon: "📅", color: "#d4e4ef" },
   { id: "cinema",          name: "Cinema",           icon: "🎬", color: "#dbe3fb", sections: [["Immersion", ["cinema-1", "cinema-2", "cinema-3"]], ["Destiny", ["cinema-4", "cinema-5", "cinema-6"]]] }, // sections: separators, each with its cards in order
+  { id: "enniversary",     name: "Enniversary",      icon: "🎂", color: "#e4e4e4" },
   { id: "house-of-vampire", name: "House of Vampire", icon: "🧛", color: "#e8cfd3" },
   { id: "dicon",           name: "Dicon",            icon: "📖", color: "#e3d9ec" },
   // order: show these cards as one list in this order (Dark Moon template order) instead of by era
@@ -336,7 +340,7 @@ const OTHERS = [
 ];
 // Others tab first page: groups of tiles, in this order. "tour/<id>" = a tour from TOURS below
 const OTHER_GROUPS = [
-  ["Merch", ["ggu-ggu-package", "season-greeting", "dicon", "dvd"]],
+  ["Merch", ["ggu-ggu-package", "season-greeting", "dicon", "enniversary", "dvd"]],
   ["Tour", ["tour/manifesto", "tour/fate", "tour/walk-the-line", "tour/blood-saga", "engene-zone"]],
   ["Other", ["fanmeeting", "japanese-events", "jino", "cinema", "house-of-vampire"]],
 ];
