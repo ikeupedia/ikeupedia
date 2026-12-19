@@ -402,6 +402,10 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .dvers .vbody .vpcs .pc{flex:0 0 calc((100% - 15px) / 4)}
 .dvers .vft h3{font-size:13.5px!important}
 @media(min-width:601px){.dvers .vbody{grid-template-columns:170px minmax(0,1fr)!important}.dvers .vbody .vpcs .pc{flex-basis:100px}}
+
+/* Dicon previews fill the whole left side (cropped if needed) */
+.dvers .vbody .vimg{padding:0!important;background:none}
+.dvers .vbody .vimg img{inset:0!important;width:100%!important;height:100%!important;object-fit:cover;object-position:center;mix-blend-mode:normal}
 </style>
 </head>
 <body>
@@ -439,7 +443,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=dc3"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=dc4"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
