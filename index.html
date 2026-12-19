@@ -384,7 +384,7 @@ let view = "eras", era = "", colView = "have", shown = [], cur = -1;
 const CATS = [["", "All"], ["Album", "Albums"], ["Benefits", "Benefits"], ["POB", "POB"], ["Lucky draw", "Lucky draws"], ["VCE", "VCE"], ["Broadcast", "Broadcast"], ["Event", "Events"], ["Tour", "Tour"], ["Merch", "Merch"]];
 let cat = "";
 const inCat = c => !cat || (cat === "Benefits" ? c.type !== "Album" : cat === "Merch" ? isMerch(c) : c.type === cat);
-$("fEra").innerHTML += ERAS.filter(e => e.kind !== "Webtoon").sort((a, b) => a.date.localeCompare(b.date)).map(e => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join("");
+$("fEra").innerHTML += ERAS.filter(e => e.kind === "Korean" || e.kind === "Japanese").sort((a, b) => a.date.localeCompare(b.date)).map(e => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join("");
 $("fReg").innerHTML += Object.entries(REGIONS).map(([k, [f, n]]) => `<option value="${esc(k)}">${f} ${esc(n)}</option>`).join("");
 const tOrd = c => { const i = TYPES.indexOf(c.type); return i < 0 ? 99 : i; };
 const oOrd = c => c.group ?? 9999;
@@ -392,7 +392,8 @@ const sortCards = arr => arr.sort((a, b) => oOrd(a) - oOrd(b) || tOrd(a) - tOrd(
 // Album photocards follow the album's version order (as in ERAS versions), then Ver. A, B, C
 const albSort = (e, arr) => { const vo = Object.keys(e.versions || {}), vi = c => { const i = vo.indexOf(c.version); return i < 0 ? 99 : i; };
   return arr.sort((a, b) => vi(a) - vi(b) || (vi(a) === 99 && a.version.localeCompare(b.version)) || (a.detail || "").localeCompare(b.detail || "")); };
-const byDate = (dir = 1) => ERAS.filter(e => e.kind !== "Webtoon").sort((a, b) => dir * a.date.localeCompare(b.date));
+const side = e => e.kind !== "Korean" && e.kind !== "Japanese"; // webtoon / tour pages: only shown in Others
+const byDate = (dir = 1) => ERAS.filter(e => !side(e)).sort((a, b) => dir * a.date.localeCompare(b.date));
 const isMerch = c => c.type === "Merch" || c.merch;
 const TNAME = { POB: "Pre-order benefit", VCE: "Video call event" };
 // Short labels for the listing only; the card detail view shows the full type.
@@ -407,14 +408,14 @@ const art = (c, big) => {
 };
 const card = (c, cap) => { shown.push(c); return `<button class="pc" data-i="${shown.length - 1}"><span class="pbox">${art(c)}</span><div class="cap"><b>${esc(cap ?? c.version)}</b><span>${line(c)}</span></div></button>`; };
 const grid = arr => `<div class="grid">${arr.map(c => card(c)).join("")}</div>`;
-const eraHead = (e, extra) => `<div class="sh shi"><a class="shl" href="#album-${esc(e.id)}" aria-label="Open the ${esc(e.name)} album">${e.cover ? `<img class="shc" src="${esc(e.cover)}" alt="" loading="lazy">` : `<span class="shc shp" style="--c:${esc(e.color)}"></span>`}</a><div class="sht"><h2>${esc(e.name)}</h2><span>${esc(e.kind)} release · ${esc(e.date.slice(0, 4))}${extra ? " · " + extra : ""}</span></div></div>`;
+const eraHead = (e, extra) => side(e) ? `<div class="sh shi"><span class="shc shp" style="--c:${esc(e.color)}"></span><div class="sht"><h2>${esc(e.name)}</h2><span>${esc(e.kind)}${extra ? " · " + extra : ""}</span></div></div>` : `<div class="sh shi"><a class="shl" href="#album-${esc(e.id)}" aria-label="Open the ${esc(e.name)} album">${e.cover ? `<img class="shc" src="${esc(e.cover)}" alt="" loading="lazy">` : `<span class="shc shp" style="--c:${esc(e.color)}"></span>`}</a><div class="sht"><h2>${esc(e.name)}</h2><span>${esc(e.kind)} release · ${esc(e.date.slice(0, 4))}${extra ? " · " + extra : ""}</span></div></div>`;
 
 /* ---------- Eras ---------- */
 function filtered() {
   const q = $("q").value.trim().toLowerCase(), k = $("fKind").value, rg = $("fReg").value;
   return CARDS.filter(c => {
     const e = eraOf[c.era], m = mine[c.id] || {};
-    if (!e || e.kind === "Webtoon" || (era && c.era !== era) || (k && e.kind !== k) || !inCat(c) || (rg && c.region !== rg)) return false;
+    if (!e || side(e) || (era && c.era !== era) || (k && e.kind !== k) || !inCat(c) || (rg && c.region !== rg)) return false;
     return !q || [e.name, c.who || "Jake", c.version, c.type, TNAME[c.type], c.detail, REGIONS[c.region]?.[1], e.kind].join(" ").toLowerCase().includes(q);
   });
 }
@@ -485,8 +486,9 @@ function vTours(sub) {
     const o = OTHERS.find(x => x.id === "tour");
     return `<a class="tg lnk eback" href="#others">← Go back to all categories</a>${head(o, CARDS.filter(c => c.tour).length)}<div class="ecards">${TOURS.map(x => tile(`#others-tour/${esc(x.id)}`, x, CARDS.filter(c => c.tour === x.id).length)).join("")}</div>`;
   }
-  const body = byDate().map(e => {
-    const cs = sortCards(CARDS.filter(c => c.era === e.id && c.tour === t.id));
+  const listed = new Set((t.sections || []).flatMap(([, ids]) => ids));
+  const body = (t.sections || []).map(([title, ids]) => { const cs = ids.map(id => CARDS.find(c => c.id === id)).filter(Boolean); return cs.length ? `<h3 class="sub">${esc(title)}</h3>${grid(cs)}` : ""; }).join("") + byDate().map(e => {
+    const cs = sortCards(CARDS.filter(c => c.era === e.id && c.tour === t.id && !listed.has(c.id)));
     return cs.length ? `<section>${eraHead(e, `${cs.length} photocard${cs.length === 1 ? "" : "s"}`)}${grid(cs)}</section>` : "";
   }).join("");
   return `<a class="tg lnk eback" href="#others-tour">← Go back to all tours</a>${head(t, CARDS.filter(c => c.tour === t.id).length)}${body || `<p class="empty">Photocards for this tour are coming soon.</p>`}`;
@@ -499,7 +501,7 @@ function vOthers() {
     const n = CARDS.filter(c => inOther(c, x.id)).length;
     return `<a class="ecard" href="#others-${esc(x.id)}"><span class="eimg">${x.cover ? `<img src="${esc(x.cover)}" alt="" loading="lazy">` : `<i class="oico" style="--c:${esc(x.color)}">${x.icon}</i>`}</span><span class="etx"><b>${twoLine(x.name)}</b><span>${n ? `${n} photocard${n === 1 ? "" : "s"}` : "Coming soon"}</span></span></a>`;
   }).join("")}</div>`;
-  const body = o.order ? grid(o.order.map(id => CARDS.find(c => c.id === id)).filter(c => c && c.other === o.id)) : byDate().map(e => {
+  const body = o.order ? grid(o.order.map(id => CARDS.find(c => c.id === id)).filter(c => c && c.other === o.id)) : [...ERAS].sort((a, b) => a.date.localeCompare(b.date)).map(e => {
     const cs = sortCards(CARDS.filter(c => c.era === e.id && c.other === o.id));
     return cs.length ? `<section>${eraHead(e, `${cs.length} photocard${cs.length === 1 ? "" : "s"}`)}${grid(cs)}</section>` : "";
   }).join("");
@@ -681,7 +683,7 @@ function open(i) {
   cur = i; const c = shown[i], e = eraOf[c.era], m = mine[c.id] || {};
   $("dBody").innerHTML = `<div class="dl dlc">${art(c, true)}<div class="dinfo"><div class="dtop"><h3>${esc(c.version)}</h3><span class="dera">${line(c)}</span>
     </div><dl>
-    <dt>Era</dt><dd>${esc(e.name)}</dd>${e.kind === "Webtoon" ? "" : `<dt>Released</dt><dd>${esc(e.date.slice(0, 4))}</dd>`}<dt>Card type</dt><dd>${esc(TNAME[c.type] || c.type)}</dd><dt>Who</dt><dd>${esc(c.who || "Jake")}</dd>
+    <dt>${e.kind === "Tour" ? "Tour" : "Era"}</dt><dd>${esc(e.name)}</dd>${side(e) ? "" : `<dt>Released</dt><dd>${esc(e.date.slice(0, 4))}</dd>`}<dt>Card type</dt><dd>${esc(TNAME[c.type] || c.type)}</dd><dt>Who</dt><dd>${esc(c.who || "Jake")}</dd>
     ${c.detail && c.type !== "Album" ? `<dt>Detail</dt><dd>${esc(c.detail)}</dd>` : ""}${REGIONS[c.region] ? `<dt>Region</dt><dd>${REGIONS[c.region][0]} ${esc(REGIONS[c.region][1])}</dd>` : ""}
     <dt>Scan</dt><dd>${c.scan === "other" ? "Other" : "IKEUpdate"}</dd>${c.scan === "other" ? `<dd class="sbrow"><a class="sbtn" href="#submit-${esc(c.id)}">Submit a scan</a></dd>` : ""}</dl></div></div>`;
   $("prev").disabled = i === 0; $("next").disabled = i === shown.length - 1;
