@@ -329,7 +329,6 @@ const UPDATES = {
 
 // Others tab: categories shown on its first page, in this order. cover (optional): "images/others/<id>.webp"
 const OTHERS = [
-  { id: "fanmeeting",      name: "Fanmeeting",       icon: "💌", color: "#f3d5c0" },
   { id: "dvd",             name: "DVD",              icon: "📀", color: "#cfd8e8" },
   { id: "tour",            name: "Tours",            icon: "🎤", color: "#d9cfe8" }, // shows the TOURS below, every card with tour: "<tour id>"
   { id: "engene-zone",     name: "Engene Zones",     icon: "🎪", color: "#cde6dc" },
@@ -347,7 +346,7 @@ const OTHERS = [
 const OTHER_GROUPS = [
   ["Merch", ["ggu-ggu-package", "season-greeting", "dicon", "enniversary", "dvd"]],
   ["Tour", ["tour/manifesto", "tour/fate", "tour/walk-the-line", "tour/blood-saga", "engene-zone"]],
-  ["Other", ["fanmeeting", "japanese-events", "jino", "cinema", "house-of-vampire"]],
+  ["Other", ["japanese-events", "jino", "cinema", "house-of-vampire"]],
 ];
 // Tours (inside Others → Tours), in this order. cover (optional): "images/others/<id>.webp"
 const TOURS = [

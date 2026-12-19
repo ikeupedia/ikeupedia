@@ -388,7 +388,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none;user-select
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=hi1"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=fm1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -630,7 +630,7 @@ function vAbout() {
 function vHelp() {
   const q = (t, b) => `<div class="aqa"><h3>${t}</h3><p>${b}</p></div>`;
   return `<h2 class="ptl">Help</h2>
-  ${q("Finding photocards", "Use the <b>Eras</b> tab to see every era, then tap one to see all of its photocards. The categories (Albums, Benefits, POB…), the search and the filter button help you find a specific card. The <b>Albums</b> tab shows each album's versions and their photocards, <b>Others</b> shows photocards from fansigns, fanmeetings, DVDs, tours, merch and more, and <b>Jakey</b> shows the Jakey collections.")}
+  ${q("Finding photocards", "Use the <b>Eras</b> tab to see every era, then tap one to see all of its photocards. The categories (Albums, Benefits, POB…), the search and the filter button help you find a specific card. The <b>Albums</b> tab shows each album's versions and their photocards, <b>Others</b> shows photocards from merch, tours, events, DVDs and more, and <b>Jakey</b> shows the Jakey collections.")}
   ${q("Photocard details", "Tap any photocard to see its era, release year, card type, region and scan. Use Previous and Next to go through the cards.")}
   ${q("My collection and wishlist", "Open a photocard and tap <b>I own it</b> or <b>Add to wishlist</b>. Your cards then show up in <b>Collection</b> and <b>Wishlist</b> at the top.")}
   ${q("Moving your collection", "Your collection is saved on this device only, no account needed. In <b>Collection</b>, copy your collection code, then paste it on your other phone or computer and tap Restore.")}
