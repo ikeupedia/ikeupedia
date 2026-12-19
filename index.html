@@ -391,6 +391,9 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 
 /* separators: light gray */
 .sub,.sub.asub{background:light-dark(#e8e9ed,#26272c)!important;border-color:light-dark(#e8e9ed,#26272c)!important}
+
+/* single-word separators centered */
+.sub.one{justify-content:center!important;text-align:center}
 </style>
 </head>
 <body>
@@ -428,7 +431,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=sb3"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=sb4"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -931,6 +934,11 @@ document.addEventListener("submit", async ev => {
   }
 });
 }
+</script>
+
+<script>
+// Center separators whose label is a single word (emoji/flags ignored)
+(()=>{const mark=()=>{for(const h of document.querySelectorAll('.sub:not([data-ck])')){h.dataset.ck=1;const t=h.textContent.replace(/[^\p{L}\p{N}()\s]/gu,'').trim();if(t&&!/\s/.test(t))h.classList.add('one')}};mark();new MutationObserver(mark).observe(document.body,{childList:true,subtree:true})})();
 </script>
 </body>
 </html>
