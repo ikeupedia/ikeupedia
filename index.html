@@ -388,7 +388,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none;user-select
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=ez1"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=hi1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -548,7 +548,7 @@ function vOthers() {
     const x = OTHERS.find(y => y.id === a); return x ? tile(`#others-${esc(x.id)}`, x, CARDS.filter(c => inOther(c, x.id)).length) : "";
   }).join("")}</div>`).join("");
   const body = o.sections ? o.sections.map(([title, ids]) => { const cs = ids.map(id => CARDS.find(c => c.id === id)).filter(Boolean); return cs.length ? `<h3 class="sub">${esc(title)}</h3>${grid(cs)}` : ""; }).join("") : o.order ? grid(o.order.map(id => CARDS.find(c => c.id === id)).filter(c => c && c.other === o.id)) : (cs => cs.length ? grid(cs) : "")(chrono(CARDS.filter(c => c.other === o.id)));
-  return `<a class="tg lnk eback" href="#others">← Go back to all categories</a><div class="sh shi"><span class="shc oico" style="--c:${esc(o.color)}">${o.icon}</span><div class="sht"><h2>${esc(o.name)}</h2><span>${CARDS.filter(c => c.other === o.id).length} photocards</span></div></div>${body || `<p class="empty">No ${esc(o.name)} photocards added yet.</p>`}`;
+  return `<a class="tg lnk eback" href="#others">← Go back to all categories</a><div class="sh shi"><span class="shc oico" style="--c:${esc(o.color)}${o.cover ? `;background:url(${esc(o.cover)}) center/cover!important` : ""}">${o.cover ? "" : o.icon}</span><div class="sht"><h2>${esc(o.name)}</h2><span>${CARDS.filter(c => c.other === o.id).length} photocards</span></div></div>${body || `<p class="empty">No ${esc(o.name)} photocards added yet.</p>`}`;
 }
 
 /* ---------- Jakey ---------- */
