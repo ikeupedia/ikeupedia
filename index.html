@@ -388,7 +388,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none;user-select
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=ml1"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=ml2"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -789,9 +789,9 @@ let inApp = false;
 document.addEventListener("click", e => { if (e.target.closest("#sback") && inApp) { e.preventDefault(); history.back(); } });
 addEventListener("hashchange", () => { inApp = true; });
 addEventListener("hashchange", () => {
-  const was = view + album; route();
+  const was = view + album + (era === "other-cards"); route();
   const t = scrollTarget && document.getElementById(scrollTarget); scrollTarget = "";
-  if (t) t.scrollIntoView({ block: "start" }); else if (view + album !== was) scrollTo(0, 0);
+  if (t) t.scrollIntoView({ block: "start" }); else if (view + album + (era === "other-cards") !== was) scrollTo(0, 0);
 });
 try { const f = JSON.parse(localStorage.getItem("jakepc-filters") || "{}"); $("fKind").value = f.k || ""; cat = CATS.some(([v]) => v === f.cat) ? f.cat : ""; $("fReg").value = f.rg || ""; $("fSort").value = f.s || "old"; } catch {}
 // Refreshing (pulling the page down) keeps the same page and spot. Opening the site any other way,
