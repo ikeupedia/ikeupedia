@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>IKEUpedia · Back office</title>
+<link rel="icon" href="images/about/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#121214);--pan:light-dark(#fff,#1b1b1f);--tint:light-dark(#eef0f3,#2a2c31);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#6b6b70,#a2a2a8);--line:light-dark(#e6e6e8,#2a2a2e);--acc:light-dark(#2e3138,#e4e6eb);--accink:light-dark(#fff,#141414);--new:#2f7d4f;--bad:#c62828}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Archivo,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:12px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--pan);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header b{font-size:16px;font-weight:800}header span{color:var(--mut);font-weight:500}
+button,.btn{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--pan);color:var(--ink);border-radius:8px;padding:6px 11px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+button.pri{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+button[aria-pressed=true]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+button:disabled{opacity:.5}
+.tabs,.rng{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.box{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+h2{font-size:15px;font-weight:800;margin:0 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.kpi{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px}.kpi b{display:block;font-size:22px;font-weight:800;line-height:1.1}.kpi span{color:var(--mut);font-size:12px}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.chart{display:flex;align-items:flex-end;gap:2px;height:110px;padding-top:6px}
+.chart i{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.chart i:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:11px;font-style:normal;padding:2px 5px;border-radius:4px;white-space:nowrap}
+.axis{display:flex;justify-content:space-between;color:var(--mut);font-size:11px;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+.rows{display:grid;gap:4px}
+.row{display:flex;align-items:center;gap:8px;font-size:13px;position:relative;padding:3px 6px;border-radius:6px;overflow:hidden}
+.row .bar{position:absolute;inset:0 auto 0 0;background:var(--tint);z-index:0}
+.row>*:not(.bar){position:relative;z-index:1}.row .n{margin-left:auto;font-weight:700}
+.thumb{width:28px;height:42px;border-radius:4px;flex:none;background:var(--tint) no-repeat;background-size:500% 200%}
+.empty{color:var(--mut);font-size:13px;margin:4px 0}
+.msg{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.msg.new{border-left:4px solid var(--new)}
+.msg .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-bottom:4px}
+.tag{font-size:11px;font-weight:700;padding:1px 7px;border-radius:20px;background:var(--tint);color:var(--ink)}
+.tag.new{background:var(--new);color:#fff}
+.msg p{margin:2px 0;white-space:pre-wrap;word-break:break-word}.msg p b{font-weight:600}
+.acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.scan{display:grid;grid-template-columns:auto auto 1fr;gap:12px;align-items:start}
+.scan img.up{width:150px;border-radius:6px;background:var(--tint);display:block}
+.scan .cur{width:100px}.scan .cur .thumb{width:100px;height:151px}
+@media(max-width:560px){.scan{grid-template-columns:1fr 1fr}.scan .info{grid-column:1/-1}.scan img.up{width:100%}.scan .cur{width:auto}.scan .cur .thumb{width:100%;height:auto;aspect-ratio:308/466}}
+.login{max-width:340px;margin:60px auto;display:grid;gap:10px}
+.login input{font:inherit;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--pan);color:var(--ink)}
+.err{color:var(--bad);font-size:13px}
+.note{color:var(--mut);font-size:12px}
+a{color:inherit}
+</style>
+</head>
+<body>
+<header><div><b>IKEUpedia</b> <span>· Back office</span></div><div id="hr"></div></header>
+<div class="wrap" id="app"><p class="empty">Loading…</p></div>
+
+<script src="backoffice/supabase.js"></script>
+<script>
+document.write('<script src="data.js?v=' + Date.now() + '"><\/script>');
+</script>
+<script>
+const SB = "https://peesmzkbluaxcllwdxgs.supabase.co", SBK = "sb_publishable_YeY_cdg7PsbWJB5BQG-sdA_3W4VeoVB";
+const sb = supabase.createClient(SB, SBK);
+try { localStorage.setItem("ikeu-owner", "1"); } catch {} // don't count my own visits on the site
+const $ = id => document.getElementById(id), app = $("app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const cardOf = {}; for (const c of CARDS) cardOf[c.id] = c;
+const eraOf = {}; for (const e of ERAS) eraOf[e.id] = e;
+const otherOf = {}; for (const o of OTHERS) otherOf[o.id] = o;
+const tourOf = {}; for (const t of (typeof TOURS !== "undefined" ? TOURS : [])) tourOf[t.id] = t;
+const thumb = c => { if (!c) return `<span class="thumb"></span>`; if (c.sp) { const [p, i] = c.sp; return `<span class="thumb" style="background-image:url('${esc(p)}');background-position:${(i % 5) * 25}% ${(i / 5 | 0) * 100}%"></span>`; } return c.img ? `<span class="thumb" style="background:url('${esc(c.img)}') center/cover"></span>` : `<span class="thumb"></span>`; };
+const cardName = id => { const c = cardOf[id]; if (!c) return esc(id); const e = eraOf[c.era]; return `<b>${esc(c.version)}</b>${c.detail ? " · " + esc(c.detail) : ""} <span style="color:var(--mut)">${esc(e ? e.name : c.era)}</span>`; };
+const PAGES = { eras: "Eras (home)", albums: "Albums", others: "Others", jakey: "Jakey", about: "About", update: "Update", submit: "Submit a scan", request: "Request a card", feedback: "Feedback", help: "Help", collection: "My collection", wishlist: "Wishlist", "other-cards": "Masterlist" };
+function pageName(p) {
+  if (PAGES[p]) return PAGES[p];
+  if (eraOf[p]) return "Era · " + eraOf[p].name;
+  if (p.startsWith("album-") && eraOf[p.slice(6)]) return "Album · " + eraOf[p.slice(6)].name;
+  if (p.startsWith("others-tour/")) return "Tour · " + (tourOf[p.slice(12)]?.name || p.slice(12));
+  if (p.startsWith("others-")) return "Others · " + (otherOf[p.slice(7)]?.name || p.slice(7));
+  if (p.startsWith("submit-")) return "Submit a scan · " + (cardOf[p.slice(7)] ? cardOf[p.slice(7)].version : p.slice(7));
+  return p;
+}
+const when = t => new Date(t).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const rows = (arr, label, max) => arr.length ? `<div class="rows">${arr.map(x => `<div class="row"><span class="bar" style="width:${Math.round(100 * x.n / max)}%"></span>${label(x)}<span class="n">${x.n}</span></div>`).join("")}</div>` : `<p class="empty">Nothing yet.</p>`;
+
+let tab = "stats", range = 7, inboxShow = "new", scanShow = "new", counts = { msg: 0, scan: 0 };
+
+async function login(ev) {
+  ev.preventDefault();
+  const f = new FormData(ev.target); $("lerr").hidden = true; ev.target.querySelector("button").disabled = true;
+  const { error } = await sb.auth.signInWithPassword({ email: f.get("email").trim(), password: f.get("password") });
+  ev.target.querySelector("button").disabled = false;
+  if (error) { $("lerr").textContent = "Wrong email or password."; $("lerr").hidden = false; return; }
+  start();
+}
+function showLogin() {
+  $("hr").innerHTML = "";
+  app.innerHTML = `<form class="login" id="lf"><h2>Log in</h2><input name="email" type="email" placeholder="Email" autocomplete="username" required><input name="password" type="password" placeholder="Password" autocomplete="current-password" required><button class="pri" type="submit">Log in</button><span class="err" id="lerr" hidden></span><span class="note">Only the owner of IKEUpedia can log in here.</span></form>`;
+  $("lf").onsubmit = login;
+}
+async function refreshCounts() {
+  const [a, b] = await Promise.all([sb.from("messages").select("id", { count: "exact", head: true }).eq("status", "new"), sb.from("scans").select("id", { count: "exact", head: true }).eq("status", "new")]);
+  counts = { msg: a.count || 0, scan: b.count || 0 };
+}
+function shell(body) {
+  $("hr").innerHTML = `<button id="out" type="button">Log out</button>`; $("out").onclick = async () => { await sb.auth.signOut(); showLogin(); };
+  const t = (id, l) => `<button type="button" data-tab="${id}" aria-pressed="${tab === id}">${l}</button>`;
+  app.innerHTML = `<div class="tabs">${t("stats", "📊 Stats")}${t("inbox", `💌 Inbox${counts.msg ? ` (${counts.msg})` : ""}`)}${t("scans", `🖼️ Scans${counts.scan ? ` (${counts.scan})` : ""}`)}</div>${body}`;
+  app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); });
+}
+async function drawStats() {
+  shell(`<p class="empty">Loading stats…</p>`);
+  const since = range ? new Date(Date.now() - range * 864e5).toISOString() : "2000-01-01T00:00:00Z";
+  const { data: s, error } = await sb.rpc("ikeu_stats", { since });
+  if (error) return shell(`<div class="box err">Couldn't load the stats: ${esc(error.message)}</div>`);
+  const r = (d, l) => `<button type="button" data-r="${d}" aria-pressed="${range === d}">${l}</button>`;
+  const days = s.days || [], mx = Math.max(1, ...days.map(d => d.visits));
+  const pages = s.pages || [], cards = s.cards || [], qs = s.searches || [], refs = s.refs || [];
+  shell(`<div class="rng">${r(1, "Today")}${r(7, "7 days")}${r(30, "30 days")}${r(0, "All time")}</div>
+  <div class="kpis"><div class="kpi"><b>${s.visits}</b><span>Visits</span></div><div class="kpi"><b>${s.visitors}</b><span>Different people</span></div><div class="kpi"><b>${s.from_x}</b><span>Came from X</span></div><div class="kpi"><b>${s.views}</b><span>Pages opened</span></div></div>
+  <div class="box"><h2>Visits per day</h2>${days.length ? `<div class="chart">${days.map(d => `<i style="height:${Math.round(100 * d.visits / mx)}%" data-t="${esc(d.day)}: ${d.visits} visits"></i>`).join("")}</div><div class="axis"><span>${esc(days[0].day)}</span><span>${esc(days[days.length - 1].day)}</span></div>` : `<p class="empty">No visits yet.</p>`}<p class="note">${s.visits ? Math.round(100 * s.mobile / s.visits) : 0}% on a phone</p></div>
+  <div class="two"><div class="box"><h2>Most opened pages</h2>${rows(pages, x => `<span>${esc(pageName(x.path || "eras"))}</span>`, pages[0]?.n || 1)}</div>
+  <div class="box"><h2>Where visitors come from</h2>${rows(refs, x => `<span>${esc(x.ref === "x" || /t\.co$|x\.com$|twitter\.com$/.test(x.ref) ? "X / Twitter" + (x.ref === "x" ? " (your link)" : "") : x.ref)}</span>`, refs[0]?.n || 1)}<p class="note">Visits that typed the address or used a bookmark aren't listed.</p></div></div>
+  <div class="two"><div class="box"><h2>Most opened photocards</h2>${rows(cards, x => `${thumb(cardOf[x.card])}<span>${cardName(x.card)}</span>`, cards[0]?.n || 1)}</div>
+  <div class="box"><h2>Most searched</h2>${rows(qs, x => `<span>${esc(x.q)}</span>`, qs[0]?.n || 1)}</div></div>`);
+  app.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { range = +b.dataset.r; drawStats(); });
+}
+async function drawInbox() {
+  shell(`<p class="empty">Loading…</p>`);
+  let q = sb.from("messages").select("*").order("created_at", { ascending: false }).limit(200);
+  if (inboxShow !== "all") q = q.eq("status", inboxShow);
+  const { data, error } = await q;
+  if (error) return shell(`<div class="box err">Couldn't load the inbox: ${esc(error.message)}</div>`);
+  const f = (v, l) => `<button type="button" data-f="${v}" aria-pressed="${inboxShow === v}">${l}</button>`;
+  shell(`<div class="rng">${f("new", "New")}${f("done", "Done")}${f("all", "All")}</div>${data.length ? data.map(m => `<div class="msg ${m.status === "new" ? "new" : ""}">
+    <div class="top"><span class="tag ${m.status === "new" ? "new" : ""}">${m.kind === "request" ? "Card request" : "Feedback"}</span><span>${when(m.created_at)}</span>${m.who ? `<span>from <b>${esc(m.who)}</b></span>` : ""}</div>
+    ${m.era ? `<p><b>Era:</b> ${esc(m.era)}</p>` : ""}${m.source ? `<p><b>From:</b> ${esc(m.source)}</p>` : ""}${m.link ? `<p><b>Picture:</b> <a href="${esc(m.link)}" target="_blank" rel="noopener noreferrer">${esc(m.link)}</a></p>` : ""}${m.body ? `<p>${esc(m.body)}</p>` : ""}
+    <div class="acts">${m.status === "new" ? `<button type="button" data-done="${m.id}">✓ Mark as done</button>` : `<button type="button" data-undo="${m.id}">Move back to new</button>`}<button type="button" data-del="${m.id}">Delete</button></div></div>`).join("") : `<p class="empty">${inboxShow === "new" ? "No new messages." : "Nothing here."}</p>`}`);
+  app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { inboxShow = b.dataset.f; drawInbox(); });
+  const act = async (sel, fn) => app.querySelectorAll(sel).forEach(b => b.onclick = async () => { b.disabled = true; await fn(+Object.values(b.dataset)[0]); await refreshCounts(); drawInbox(); });
+  act("[data-done]", id => sb.from("messages").update({ status: "done" }).eq("id", id));
+  act("[data-undo]", id => sb.from("messages").update({ status: "new" }).eq("id", id));
+  act("[data-del]", id => confirm("Delete this message?") ? sb.from("messages").delete().eq("id", id) : null);
+}
+async function drawScans() {
+  shell(`<p class="empty">Loading…</p>`);
+  let q = sb.from("scans").select("*").order("created_at", { ascending: false }).limit(100);
+  if (scanShow !== "all") q = q.eq("status", scanShow);
+  const { data, error } = await q;
+  if (error) return shell(`<div class="box err">Couldn't load the scans: ${esc(error.message)}</div>`);
+  const urls = {};
+  if (data.length) { const { data: signed } = await sb.storage.from("scans").createSignedUrls(data.map(s => s.file), 3600); (signed || []).forEach((u, i) => { urls[data[i].file] = u.signedUrl; }); }
+  const f = (v, l) => `<button type="button" data-f="${v}" aria-pressed="${scanShow === v}">${l}</button>`;
+  shell(`<div class="rng">${f("new", "New")}${f("approved", "Approved")}${f("rejected", "Rejected")}${f("all", "All")}</div>${data.length ? data.map(s => `<div class="msg ${s.status === "new" ? "new" : ""}"><div class="scan">
+    <div><a href="${esc(urls[s.file] || "#")}" target="_blank" rel="noopener"><img class="up" src="${esc(urls[s.file] || "")}" alt="Uploaded scan"></a><span class="note">Their scan</span></div>
+    <div class="cur">${thumb(cardOf[s.card])}<span class="note">On the site now</span></div>
+    <div class="info"><div class="top"><span class="tag ${s.status === "new" ? "new" : ""}">${s.status === "new" ? "New" : s.status === "approved" ? "Approved" : "Rejected"}</span><span>${when(s.created_at)}</span></div>
+    <p>${cardName(s.card)}</p>${s.who ? `<p><b>Credit:</b> ${esc(s.who)}</p>` : `<p class="note">No @ given</p>`}${s.note ? `<p>${esc(s.note)}</p>` : ""}
+    <div class="acts">${s.status !== "approved" ? `<button type="button" data-ok="${s.id}">✓ Approve</button>` : ""}${s.status !== "rejected" ? `<button type="button" data-no="${s.id}">✕ Reject</button>` : ""}<a class="btn" href="${esc(urls[s.file] || "#")}" download target="_blank" rel="noopener">Download</a><button type="button" data-del="${s.id}" data-file="${esc(s.file)}">Delete</button></div>
+    <p class="note">To put an approved scan on the site, download it and add it to the site with the @ to credit.</p></div></div></div>`).join("") : `<p class="empty">${scanShow === "new" ? "No new scans." : "Nothing here."}</p>`}`);
+  app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { scanShow = b.dataset.f; drawScans(); });
+  const act = (sel, fn) => app.querySelectorAll(sel).forEach(b => b.onclick = async () => { b.disabled = true; await fn(b); await refreshCounts(); drawScans(); });
+  act("[data-ok]", b => sb.from("scans").update({ status: "approved" }).eq("id", +b.dataset.ok));
+  act("[data-no]", b => sb.from("scans").update({ status: "rejected" }).eq("id", +b.dataset.no));
+  act("[data-del]", async b => { if (!confirm("Delete this scan and its picture?")) return; await sb.storage.from("scans").remove([b.dataset.file]); await sb.from("scans").delete().eq("id", +b.dataset.del); });
+}
+function draw() { if (tab === "inbox") drawInbox(); else if (tab === "scans") drawScans(); else drawStats(); }
+async function start() { await refreshCounts(); draw(); }
+sb.auth.getSession().then(({ data }) => data.session ? start() : showLogin());
+</script>
+</body>
+</html>
