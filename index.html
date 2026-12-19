@@ -384,7 +384,7 @@ let view = "eras", era = "", colView = "have", shown = [], cur = -1;
 const CATS = [["", "All"], ["Album", "Albums"], ["Benefits", "Benefits"], ["POB", "POB"], ["Lucky draw", "Lucky draws"], ["VCE", "VCE"], ["Broadcast", "Broadcast"], ["Event", "Events"], ["Tour", "Tour"], ["Merch", "Merch"]];
 let cat = "";
 const inCat = c => !cat || (cat === "Benefits" ? c.type !== "Album" : cat === "Merch" ? isMerch(c) : c.type === cat);
-$("fEra").innerHTML += [...ERAS].sort((a, b) => a.date.localeCompare(b.date)).map(e => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join("");
+$("fEra").innerHTML += ERAS.filter(e => e.kind !== "Webtoon").sort((a, b) => a.date.localeCompare(b.date)).map(e => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join("");
 $("fReg").innerHTML += Object.entries(REGIONS).map(([k, [f, n]]) => `<option value="${esc(k)}">${f} ${esc(n)}</option>`).join("");
 const tOrd = c => { const i = TYPES.indexOf(c.type); return i < 0 ? 99 : i; };
 const oOrd = c => c.group ?? 9999;
@@ -392,7 +392,7 @@ const sortCards = arr => arr.sort((a, b) => oOrd(a) - oOrd(b) || tOrd(a) - tOrd(
 // Album photocards follow the album's version order (as in ERAS versions), then Ver. A, B, C
 const albSort = (e, arr) => { const vo = Object.keys(e.versions || {}), vi = c => { const i = vo.indexOf(c.version); return i < 0 ? 99 : i; };
   return arr.sort((a, b) => vi(a) - vi(b) || (vi(a) === 99 && a.version.localeCompare(b.version)) || (a.detail || "").localeCompare(b.detail || "")); };
-const byDate = (dir = 1) => [...ERAS].sort((a, b) => dir * a.date.localeCompare(b.date));
+const byDate = (dir = 1) => ERAS.filter(e => e.kind !== "Webtoon").sort((a, b) => dir * a.date.localeCompare(b.date));
 const isMerch = c => c.type === "Merch" || c.merch;
 const TNAME = { POB: "Pre-order benefit", VCE: "Video call event" };
 // Short labels for the listing only; the card detail view shows the full type.
@@ -414,7 +414,7 @@ function filtered() {
   const q = $("q").value.trim().toLowerCase(), k = $("fKind").value, rg = $("fReg").value;
   return CARDS.filter(c => {
     const e = eraOf[c.era], m = mine[c.id] || {};
-    if (!e || (era && c.era !== era) || (k && e.kind !== k) || !inCat(c) || (rg && c.region !== rg)) return false;
+    if (!e || e.kind === "Webtoon" || (era && c.era !== era) || (k && e.kind !== k) || !inCat(c) || (rg && c.region !== rg)) return false;
     return !q || [e.name, c.who || "Jake", c.version, c.type, TNAME[c.type], c.detail, REGIONS[c.region]?.[1], e.kind].join(" ").toLowerCase().includes(q);
   });
 }
@@ -483,7 +483,7 @@ function vOthers() {
     const n = CARDS.filter(c => c.other === x.id).length;
     return `<a class="ecard" href="#others-${esc(x.id)}"><span class="eimg">${x.cover ? `<img src="${esc(x.cover)}" alt="" loading="lazy">` : `<i class="oico" style="--c:${esc(x.color)}">${x.icon}</i>`}</span><span class="etx"><b>${twoLine(x.name)}</b><span>${n ? `${n} photocard${n === 1 ? "" : "s"}` : "Coming soon"}</span></span></a>`;
   }).join("")}</div>`;
-  const body = byDate().map(e => {
+  const body = o.order ? grid(o.order.map(id => CARDS.find(c => c.id === id)).filter(c => c && c.other === o.id)) : byDate().map(e => {
     const cs = sortCards(CARDS.filter(c => c.era === e.id && c.other === o.id));
     return cs.length ? `<section>${eraHead(e, `${cs.length} photocard${cs.length === 1 ? "" : "s"}`)}${grid(cs)}</section>` : "";
   }).join("");
@@ -665,7 +665,7 @@ function open(i) {
   cur = i; const c = shown[i], e = eraOf[c.era], m = mine[c.id] || {};
   $("dBody").innerHTML = `<div class="dl dlc">${art(c, true)}<div class="dinfo"><div class="dtop"><h3>${esc(c.version)}</h3><span class="dera">${line(c)}</span>
     </div><dl>
-    <dt>Era</dt><dd>${esc(e.name)}</dd><dt>Released</dt><dd>${esc(e.date.slice(0, 4))}</dd><dt>Card type</dt><dd>${esc(TNAME[c.type] || c.type)}</dd><dt>Who</dt><dd>${esc(c.who || "Jake")}</dd>
+    <dt>Era</dt><dd>${esc(e.name)}</dd>${e.kind === "Webtoon" ? "" : `<dt>Released</dt><dd>${esc(e.date.slice(0, 4))}</dd>`}<dt>Card type</dt><dd>${esc(TNAME[c.type] || c.type)}</dd><dt>Who</dt><dd>${esc(c.who || "Jake")}</dd>
     ${c.detail && c.type !== "Album" ? `<dt>Detail</dt><dd>${esc(c.detail)}</dd>` : ""}${REGIONS[c.region] ? `<dt>Region</dt><dd>${REGIONS[c.region][0]} ${esc(REGIONS[c.region][1])}</dd>` : ""}
     <dt>Scan</dt><dd>${c.scan === "other" ? "Other" : "IKEUpdate"}</dd>${c.scan === "other" ? `<dd class="sbrow"><a class="sbtn" href="#submit-${esc(c.id)}">Submit a scan</a></dd>` : ""}</dl></div></div>`;
   $("prev").disabled = i === 0; $("next").disabled = i === shown.length - 1;

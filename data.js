@@ -5,6 +5,7 @@
 // versions: { "Version name": "picture of that album version" } for the album page (optional).
 // cover: album cover picture for the Albums tab, e.g. "images/covers/dark-blood.webp" (optional; a coloured cover is shown until you add one).
 const ERAS = [
+  { id: "dark-moon",         name: "Dark Moon",                  kind: "Webtoon",  date: "2023-01", color: "#a8323e" }, // webtoon cards: only shown in Others → Jino
   { id: "border-day-one",    name: "Border: Day One",            kind: "Korean",   date: "2020-11", color: "#3d5a80", cover: "images/albums/border-day-one-cover.webp", versions: { Dusk: "", Dawn: "" } },
   { id: "border-carnival",   name: "Border: Carnival",           kind: "Korean",   date: "2021-04", color: "#e07a5f", cover: "images/albums/border-carnival-cover.webp" },
   { id: "border-hakanai",    name: "Border: Hakanai",            kind: "Japanese", date: "2021-07", color: "#81b29a", cover: "images/albums/border-hakanai-cover.webp" },
@@ -154,6 +155,9 @@ for (const n of [7, 18, 19]) CARDS.find(c => c.id === "manifesto-day-1-" + n).ot
 [[1, "Weverse", "POB", "", "JP"], [2, "UMS", "Lucky draw", "", "JP"], [3, "Manifesto tour", "Event", "Engene Zone", "JP"], [4, "Tower Record", "Lucky draw", "", "JP"], [5, "Standard", "Album", "", ""], [6, "Limited", "Album", "", ""], [7, "Solo", "Album", "", ""], [8, "Solo", "Album", "", ""], [9, "Weverse", "POB", "", "JP"], [10, "Standard", "Album", "", ""], [11, "Limited", "Album", "", ""], [12, "UMS", "Lucky draw", "", "JP"], [13, "HMV", "Lucky draw", "", "JP"]].forEach(([n, v, t, d, r], p) => { add("sadame", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/sadame/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = n; if (/engene zone/i.test(d)) c.other = "engene-zone"; else if (d === "Fansign") c.other = "fansign"; else if (d === "Renewal gift") c.other = "membership"; });
 [[1, "UMS", "Lucky draw", "", "JP"], [2, "Membership", "Event", "Renewal gift", "JP"], [3, "Solo", "Album", "", ""], [4, "Merch", "Merch", "Trading card", "JP"], [5, "UMS", "Lucky draw", "", "JP"], [6, "Limited", "Album", "", ""], [7, "Standard", "Album", "", ""], [8, "Standard", "Album", "", ""], [9, "Weverse", "POB", "", "JP"], [10, "Solo", "Album", "", ""], [11, "Weverse", "POB", "", "JP"], [12, "Weverse", "POB", "", "JP"], [13, "Limited", "Album", "", ""], [14, "UMS", "Lucky draw", "", "JP"], [15, "Tower Record", "POB", "", "JP"], [16, "HMV", "POB", "", "JP"]].forEach(([n, v, t, d, r], p) => { add("you", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/you/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = n; if (/engene zone/i.test(d)) c.other = "engene-zone"; else if (d === "Fansign") c.other = "fansign"; else if (d === "Renewal gift") c.other = "membership"; });
 [[1, "Solo", "Album", "", ""], [2, "Standard", "Album", "", ""], [3, "Weverse", "POB", "", "KR"], [4, "Weverse", "POB", "", "JP"], [5, "Tower Record", "Lucky draw", "", "JP"], [6, "Target", "POB", "", "US"], [7, "HMV", "Lucky draw", "", "JP"], [8, "Weverse", "Lucky draw", "", "JP"], [9, "UMS", "Lucky draw", "", "JP"], [10, "Standard", "Album", "", ""], [11, "Signed", "Event", "Lottery", "JP"], [12, "UMS", "POB", "", "JP"], [13, "Weverse", "Lucky draw", "", "JP"], [14, "UMS", "Lucky draw", "", "JP"], [15, "Solo", "Album", "", ""], [16, "Standard", "Album", "", ""], [17, "Amazon Japan", "POB", "", "JP"], [18, "Walk the Line tour", "Lucky draw", "", "JP"], [19, "Walk the Line tour", "Lucky draw", "", "JP"]].forEach(([n, v, t, d, r], p) => { add("yoi", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/yoi/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = n; if (/engene zone/i.test(d)) c.other = "engene-zone"; else if (d === "Fansign") c.other = "fansign"; else if (d === "Renewal gift") c.other = "membership"; });
+// ---- Dark Moon webtoon cards of Jino (template order; 3-4 are memorabilia-18/19) ----
+[[1, "Weverse", "Event", "Spending benefit", "KR"], [2, "Lotte World", "Event", "Ticket", "KR"], [5, "Pop-up", "Lucky draw", "", "KR"], [6, "Naver", "Event", "", "KR"], [7, "Lotte World", "Event", "Lenti", "KR"], [8, "Lotte World", "Event", "Ticket", "KR"], [9, "Lalasweet", "Event", "", "KR"], [10, "Blood Night", "Event", "", "KR"]].forEach(([n, v, t, d, r], p) => { add("dark-moon", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = ["images/dark-moon/s1.webp", p]; c.group = n; c.who = "Jino"; c.other = "jino"; });
+for (const id of ["memorabilia-18", "memorabilia-19"]) CARDS.find(c => c.id === id).other = "jino";
 for (const c of CARDS) if (c.era === "the-sin-bliss" && c.version === "Tour merch") c.merch = true; // Bliss tour knit, half zip up
 // Who: every card shows Jake unless listed here ("Jino" = the illustrated character, "Jakey" = the puppy character)
 for (const id of ["memorabilia-18", "memorabilia-19"]) CARDS.find(c => c.id === id).who = "Jino";
@@ -163,7 +167,7 @@ CARDS.find(c => c.id === "parallel-world-55").scan = "other";
 
 // ---- Other eras: SAMPLE placeholders, replace with real cards ----
 for (const e of ERAS) {
-  if (["dark-blood", "orange-blood", "memorabilia", "manifesto-day-1", "the-sin-vanish", "romance-daydream", "romance-untold", "the-sin-bliss", "parallel-world", "desire-unleash", "border-carnival", "border-day-one", "sadame", "you", "yoi"].includes(e.id)) continue;
+  if (["dark-blood", "orange-blood", "memorabilia", "manifesto-day-1", "the-sin-vanish", "romance-daydream", "romance-untold", "the-sin-bliss", "parallel-world", "desire-unleash", "border-carnival", "border-day-one", "sadame", "you", "yoi", "dark-moon"].includes(e.id)) continue;
   if (e.kind === "Korean") {
     for (const v of ["Version A", "Version B", "Version C"]) add(e.id, v, "Album");
     add(e.id, "Weverse", "POB", "", "KR");
@@ -296,6 +300,8 @@ const OTHERS = [
   { id: "season-greeting", name: "Season's Greeting", icon: "📅", color: "#d4e4ef" },
   { id: "membership",      name: "Membership",       icon: "🪪", color: "#e2dccf" },
   { id: "merch",           name: "Merch",            icon: "🛍️", color: "#e6d3e3" },
+  // order: show these cards as one list in this order (Dark Moon template order) instead of by era
+  { id: "jino",            name: "Jino",             icon: "🌙", color: "#ecc8cc", order: ["dark-moon-1", "dark-moon-2", "memorabilia-18", "memorabilia-19", "dark-moon-3", "dark-moon-4", "dark-moon-5", "dark-moon-6", "dark-moon-7", "dark-moon-8"] },
 ];
 // Which Others category a card goes in: set other: "<category id>" on a card.
 // Cards marked merch are sorted automatically: tour merch goes in Tour, the rest in Merch.
