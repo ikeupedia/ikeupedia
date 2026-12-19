@@ -431,7 +431,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=sb4"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=sb5"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -512,7 +512,7 @@ function vEras() {
     if (!rows.length) return `<p class="empty">No photocards match these filters.</p>`;
     return `<div class="rtop"><a class="rbtn" href="#feedback">Send feedback</a><a class="rbtn" href="#request">Request a card</a></div><div class="eintro"><h2>Browse by era</h2><p>Every photocard of the era, focused on selfie photocards only.</p></div>` + ["Korean", "Japanese"].map(kd => {
       const rs = rows.filter(([e]) => e.kind === kd);
-      return rs.length ? `<h3 class="sub asub"><span>${kd === "Korean" ? "🇰🇷" : "🇯🇵"} Eras</span></h3><div class="ecards">${rs.map(([e, cs]) =>
+      return rs.length ? `<h3 class="sub asub"><span>${kd}</span></h3><div class="ecards">${rs.map(([e, cs]) =>
         `<a class="ecard" href="#${esc(e.id)}"><span class="eimg">${e.cover ? `<img src="${esc(e.cover)}" alt="" loading="lazy">` : `<i style="--c:${esc(e.color)}"></i>`}</span><span class="etx"><b>${twoLine(e.name)}</b><span>${e.tbd ? "Era unknown" : esc(e.date.slice(0, 4))}</span><span>${cs.length} photocard${cs.length === 1 ? "" : "s"}</span></span></a>`).join("")}</div>` : "";
     }).join("") + (n => n ? `<h3 class="sub asub"><span>📖 Masterlist</span></h3><div class="ecards"><a class="ecard" href="#other-cards"><span class="eimg"><img src="images/others/masterlist.webp" alt="" loading="lazy" style="background:#fff;padding:12%;box-sizing:border-box;object-fit:contain"></span><span class="etx"><b>Masterlist</b><span>All years</span><span>${n} photocard${n === 1 ? "" : "s"}</span></span></a></div>` : "")(CARDS.filter(c => eraOf[c.era]).length);
   }
