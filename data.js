@@ -294,7 +294,7 @@ const OTHERS = [
   { id: "fansign",         name: "Fansign",          icon: "✍️", color: "#e9c6cf" },
   { id: "fanmeeting",      name: "Fanmeeting",       icon: "💌", color: "#f3d5c0" },
   { id: "dvd",             name: "DVD",              icon: "📀", color: "#cfd8e8" },
-  { id: "tour",            name: "Tour",             icon: "🎤", color: "#d9cfe8" },
+  { id: "tour",            name: "Tours",            icon: "🎤", color: "#d9cfe8" }, // shows the TOURS below, every card with tour: "<tour id>"
   { id: "engene-zone",     name: "Engene Zone",      icon: "🎪", color: "#cde6dc" },
   { id: "ggu-ggu-package", name: "Ggu Ggu Package",  icon: "📦", color: "#f0e2bf" },
   { id: "season-greeting", name: "Season's Greeting", icon: "📅", color: "#d4e4ef" },
@@ -303,6 +303,21 @@ const OTHERS = [
   // order: show these cards as one list in this order (Dark Moon template order) instead of by era
   { id: "jino",            name: "Jino",             icon: "🌙", color: "#ecc8cc", order: ["dark-moon-1", "dark-moon-2", "memorabilia-18", "memorabilia-19", "dark-moon-3", "dark-moon-4", "dark-moon-5", "dark-moon-6", "dark-moon-7", "dark-moon-8"] },
 ];
+// Tours (inside Others → Tours), in this order. cover (optional): "images/others/<id>.webp"
+const TOURS = [
+  { id: "manifesto",     name: "Manifesto",     icon: "📜", color: "#e6dccb" },
+  { id: "fate",          name: "Fate / Fate+",  icon: "🔮", color: "#e3cfe3" },
+  { id: "walk-the-line", name: "Walk the Line", icon: "🛣️", color: "#cfe0e6" },
+  { id: "blood-saga",    name: "Blood Saga",    icon: "🩸", color: "#ecc8cc" },
+];
+// Which tour a card belongs to, from its name (set tour: "<tour id>" on a card to choose by hand)
+for (const c of CARDS) if (!c.tour) {
+  const v = c.version;
+  if (/^manifesto/i.test(v)) c.tour = "manifesto";
+  else if (/^fate/i.test(v)) c.tour = "fate";
+  else if (/^walk the line/i.test(v)) c.tour = "walk-the-line";
+  else if (/^blood saga/i.test(v) || (c.era === "the-sin-bliss" && /^tour /i.test(v))) c.tour = "blood-saga";
+}
 // Which Others category a card goes in: set other: "<category id>" on a card.
 // Cards marked merch are sorted automatically: tour merch goes in Tour, the rest in Merch.
 for (const c of CARDS) if (!c.other && (c.type === "Merch" || c.merch)) c.other = c.type === "Tour" ? "tour" : "merch";
