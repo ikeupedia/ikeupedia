@@ -90,3 +90,4 @@ returns json language sql stable security invoker as $$
 $$;
 revoke execute on function public.ikeu_stats(timestamptz) from public, anon;
 grant execute on function public.ikeu_stats(timestamptz) to authenticated;
+alter table public.messages add column if not exists file text check (char_length(file) <= 200);

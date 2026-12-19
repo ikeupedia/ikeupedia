@@ -135,16 +135,18 @@ async function drawInbox() {
   if (inboxShow !== "all") q = q.eq("status", inboxShow);
   const { data, error } = await q;
   if (error) return shell(`<div class="box err">Couldn't load the inbox: ${esc(error.message)}</div>`);
+  const urls = {}, files = data.filter(m => m.file).map(m => m.file);
+  if (files.length) { const { data: signed } = await sb.storage.from("scans").createSignedUrls(files, 3600); (signed || []).forEach((u, i) => { urls[files[i]] = u.signedUrl; }); }
   const f = (v, l) => `<button type="button" data-f="${v}" aria-pressed="${inboxShow === v}">${l}</button>`;
   shell(`<div class="rng">${f("new", "New")}${f("done", "Done")}${f("all", "All")}</div>${data.length ? data.map(m => `<div class="msg ${m.status === "new" ? "new" : ""}">
     <div class="top"><span class="tag ${m.status === "new" ? "new" : ""}">${m.kind === "request" ? "Card request" : "Feedback"}</span><span>${when(m.created_at)}</span>${m.who ? `<span>from <b>${esc(m.who)}</b></span>` : ""}</div>
-    ${m.era ? `<p><b>Era:</b> ${esc(m.era)}</p>` : ""}${m.source ? `<p><b>From:</b> ${esc(m.source)}</p>` : ""}${m.link ? `<p><b>Picture:</b> <a href="${esc(m.link)}" target="_blank" rel="noopener noreferrer">${esc(m.link)}</a></p>` : ""}${m.body ? `<p>${esc(m.body)}</p>` : ""}
-    <div class="acts">${m.status === "new" ? `<button type="button" data-done="${m.id}">✓ Mark as done</button>` : `<button type="button" data-undo="${m.id}">Move back to new</button>`}<button type="button" data-del="${m.id}">Delete</button></div></div>`).join("") : `<p class="empty">${inboxShow === "new" ? "No new messages." : "Nothing here."}</p>`}`);
+    ${m.era ? `<p><b>Era:</b> ${esc(m.era)}</p>` : ""}${m.source ? `<p><b>From:</b> ${esc(m.source)}</p>` : ""}${m.link ? `<p><b>Picture:</b> <a href="${esc(m.link)}" target="_blank" rel="noopener noreferrer">${esc(m.link)}</a></p>` : ""}${m.body ? `<p>${esc(m.body)}</p>` : ""}${m.file ? `<a href="${esc(urls[m.file] || "#")}" target="_blank" rel="noopener"><img class="up" src="${esc(urls[m.file] || "")}" alt="Picture sent with the request" style="width:150px;margin-top:6px"></a>` : ""}
+    <div class="acts">${m.status === "new" ? `<button type="button" data-done="${m.id}">✓ Mark as done</button>` : `<button type="button" data-undo="${m.id}">Move back to new</button>`}${m.file ? `<a class="btn" href="${esc(urls[m.file] || "#")}" download target="_blank" rel="noopener">Download picture</a>` : ""}<button type="button" data-del="${m.id}" data-file="${esc(m.file || "")}">Delete</button></div></div>`).join("") : `<p class="empty">${inboxShow === "new" ? "No new messages." : "Nothing here."}</p>`}`);
   app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { inboxShow = b.dataset.f; drawInbox(); });
   const act = async (sel, fn) => app.querySelectorAll(sel).forEach(b => b.onclick = async () => { b.disabled = true; await fn(+Object.values(b.dataset)[0]); await refreshCounts(); drawInbox(); });
   act("[data-done]", id => sb.from("messages").update({ status: "done" }).eq("id", id));
   act("[data-undo]", id => sb.from("messages").update({ status: "new" }).eq("id", id));
-  act("[data-del]", id => confirm("Delete this message?") ? sb.from("messages").delete().eq("id", id) : null);
+  app.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => { if (!confirm("Delete this message?")) return; b.disabled = true; if (b.dataset.file) await sb.storage.from("scans").remove([b.dataset.file]); await sb.from("messages").delete().eq("id", +b.dataset.del); await refreshCounts(); drawInbox(); });
 }
 async function drawScans() {
   shell(`<p class="empty">Loading…</p>`);
