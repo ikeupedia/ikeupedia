@@ -388,7 +388,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none;user-select
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=ms1"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=ms2"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -451,7 +451,7 @@ function vOtherCards() {
   const years = [...new Set(cs.map(cardYear))].sort((a, b) => !a ? 1 : !b ? -1 : dir * a.localeCompare(b));
   const eraRank = e => (e.tbd ? "2" : side(e) ? "1" : "0") + e.date;
   const body = years.map(y => { const ys = cs.filter(c => cardYear(c) === y), concepts = [...new Set(ys.map(c => c.era))].map(id => eraOf[id]).sort((a, b) => eraRank(a).localeCompare(eraRank(b)));
-    return `<h3 class="sub asub myear"><span>${y ? esc(y) : "Year unknown"}</span><span>${ys.length}</span></h3>` + concepts.map(e => `<h3 class="sub">${esc(MASTER_TITLE[e.id] || e.name)}</h3>${grid(sortCards(ys.filter(c => c.era === e.id)))}`).join(""); }).join("");
+    return `<h3 class="sub asub myear"><span>${y ? esc(y) : "Year unknown"}</span><span>${ys.length}</span></h3>` + grid(concepts.flatMap(e => sortCards(ys.filter(c => c.era === e.id)))); }).join("");
   return `<a class="tg lnk eback" href="#eras">← Go back to all eras</a><div class="sh shi"><span class="shc shp" style="--c:#c9c3d6"></span><div class="sht"><h2>Masterlist</h2><span>Every photocard · ${cs.length} cards</span></div></div>${body || `<p class="empty">No photocards here yet.</p>`}`;
 }
 function vEras() {
