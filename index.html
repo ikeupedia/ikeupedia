@@ -250,6 +250,8 @@ section{padding-top:14px}
 .ftr p{margin:0 0 14px}.ftr p:last-child{margin:0;color:light-dark(#8a93a3,#8d939e)}.ftr b{color:light-dark(#3d4757,#d6dae2);font-weight:700}
 @media(max-width:600px){.ftr{font-size:clamp(10px,2.95vw,12px);padding-top:14px}.ftr p{margin-bottom:10px}}
 main.wrap{padding-top:12px;padding-bottom:22px}
+/* same gap under the top bar on every tab */
+#list>:first-child,#list>:first-child>:first-child{margin-top:0!important}.top:has(>#bar[hidden]){padding-top:0}
 /* Smaller text in the category / search bar */
 .cats{padding:10px 12px 8px;gap:4px}
 .cat,.bar .cat{height:36px;padding:0 12px;font-size:14px;border-radius:7px}
@@ -384,7 +386,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none;user-select
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=oc1"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=gp1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
