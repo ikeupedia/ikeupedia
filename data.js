@@ -185,7 +185,7 @@ for (const id of ["you-2", "romance-untold-29", "romance-daydream-28", "desire-u
 // ---- Season's Greeting template (template order) ----
 [[1, "2021", "Merch", "Photocard", ""], [2, "2022", "Merch", "Photocard", ""], [3, "2023", "Merch", "Photocard", ""], [4, "2024", "Merch", "Photocard", ""], [5, "Yes24 (2025)", "POB", "", "KR"], [6, "Pop up (2027)", "Event", "Spending benefit", "KR"], [7, "Pop up (2027)", "Event", "Spending benefit", "CN"]].forEach(([n, v, t, d, r], p) => { add("season-greeting", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = ["images/season-greeting/s1.webp", p]; c.group = n; c.other = "season-greeting"; });
 // ---- Dicon template (template order; 20-22 = The Origin, still undisclosed) ----
-[["D'festa", "Mini photobook"], ["D'festa", "Special photobook"], ["D'festa", "Mini photobook"], ["D'festa", "Special photobook"], ["D'festa", "Mini photobook"], ["D'festa", "Special photobook"], ["D'festa", "Special photobook"], ["Volume N°19", "Unit photobook"], ["Volume N°19", "Unit photobook"], ["Volume N°19", "Group photobook"], ["Volume N°19", "Unit photobook"], ["Volume N°19", "Unit photobook"], ["Volume N°19", "Group photobook"], ["Volume N°30", "Golden Age photobook"], ["Volume N°30", "Golden Age photobook"], ["Volume N°30", "Golden Age photobook"], ["Volume N°30", "Even More photobook"], ["Volume N°30", "Even More photobook"], ["Volume N°30", "Even More photobook"], ["D'festa The Origin", "Photobook"], ["D'festa The Origin", "Photobook"], ["D'festa The Origin", "Photobook"]].forEach(([v, d], p) => { add("dicon", v, "Merch", d); const c = CARDS[CARDS.length - 1]; c.sp = [`images/dicon/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = p + 1; c.other = "dicon"; });
+[["D'festa", "Mini photobook"], ["D'festa", "Special photobook"], ["D'festa", "Mini photobook"], ["D'festa", "Special photobook"], ["D'festa", "Mini photobook"], ["D'festa", "Special photobook"], ["D'festa", "Special photobook"], ["Volume N°19", "Unit photobook"], ["Volume N°19", "Unit photobook"], ["Volume N°19", "Single photobook"], ["Volume N°19", "Unit photobook"], ["Volume N°19", "Unit photobook"], ["Volume N°19", "Single photobook"], ["Volume N°30", "Golden Age photobook"], ["Volume N°30", "Golden Age photobook"], ["Volume N°30", "Golden Age photobook"], ["Volume N°30", "Even More photobook"], ["Volume N°30", "Even More photobook"], ["Volume N°30", "Even More photobook"], ["D'festa The Origin", "Photobook"], ["D'festa The Origin", "Photobook"], ["D'festa The Origin", "Photobook"]].forEach(([v, d], p) => { add("dicon", v, "Merch", d); const c = CARDS[CARDS.length - 1]; c.sp = [`images/dicon/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = p + 1; c.other = "dicon"; });
 // ---- Cinema: VR concert template (template order) ----
 [["Immersion VR", "1st set"], ["Immersion VR", "2nd set"], ["Immersion VR", "Special"], ["Destiny VR", "1st set"], ["Destiny VR", "2nd set"], ["Destiny VR", "Special"]].forEach(([v, d], p) => { add("cinema", v, "Event", d); const c = CARDS[CARDS.length - 1]; c.sp = ["images/cinema/s1.webp", p]; c.group = p + 1; c.other = "cinema"; });
 // ---- Fate+ Japan Engene Zone (from the Engene Zone template; was binder Preview 48) ----
@@ -338,7 +338,14 @@ const OTHERS = [
   { id: "cinema",          name: "Cinema",           icon: "🎬", color: "#dbe3fb", sections: [["Immersion", ["cinema-1", "cinema-2", "cinema-3"]], ["Destiny", ["cinema-4", "cinema-5", "cinema-6"]]] }, // sections: separators, each with its cards in order
   { id: "enniversary",     name: "Enniversary",      icon: "🎂", color: "#e4e4e4" },
   { id: "house-of-vampire", name: "House of Vampire", icon: "🧛", color: "#e8cfd3", cover: "images/others/house-of-vampire.webp" },
-  { id: "dicon",           name: "Dicon",            icon: "📖", color: "#e3d9ec" },
+  { id: "dicon",           name: "Dicon",            icon: "📖", color: "#e3d9ec", vcovers: {
+    "D'festa · Mini photobook": "images/dicon/dfesta-mini.webp",
+    "D'festa · Special photobook": "images/dicon/dfesta-special.webp",
+    "Volume N°19 · Single photobook": "images/dicon/vol19-single.webp",
+    "Volume N°19 · Unit photobook": "images/dicon/vol19-unit.webp",
+    "Volume N°30 · Golden Age photobook": "images/dicon/vol30-golden-age.webp",
+    "Volume N°30 · Even More photobook": "images/dicon/vol30-even-more.webp",
+    "D'festa The Origin · Photobook": "images/dicon/dfesta-origin.webp" } },
   // order: show these cards as one list in this order (Dark Moon template order) instead of by era
   { id: "jino",            name: "Jino",             icon: "🌙", color: "#ecc8cc", order: ["dark-moon-1", "dark-moon-2", "memorabilia-18", "memorabilia-19", "dark-moon-3", "dark-moon-4", "dark-moon-5", "dark-moon-6", "dark-moon-7", "dark-moon-8"] },
 ];
