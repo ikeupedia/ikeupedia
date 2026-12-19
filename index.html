@@ -371,6 +371,18 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none;user-select
 .tabs{padding-bottom:max(env(safe-area-inset-bottom),12px)}
 body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 }
+
+/* Search + categories, own look: search on top (rounded), category chips below */
+.bar{display:flex;flex-direction:column;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;overflow:visible;gap:8px;margin-bottom:6px}
+.bar .row{order:0;padding:0;border-top:0;gap:8px}
+.bar .cats{order:1;padding:0 2px 2px;gap:6px;scroll-padding-inline:2px}
+.bar .more{order:2;padding:10px;background:var(--pan);border:1px solid var(--line);border-radius:14px}
+.bar .srch input{height:42px;border-radius:999px;background:var(--pan);border:1px solid var(--line);padding-left:40px;font-size:14.5px;box-shadow:0 1px 2px #0000000a}
+.bar .srch svg{left:15px;top:13px;width:16px;height:16px}
+.bar .fbtn{height:42px;width:42px;padding:0;justify-content:center;border-radius:50%;position:relative;box-shadow:0 1px 2px #0000000a}
+.bar .fbtn b{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;font-size:11px;padding:0 5px}
+.bar .cat{height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--pan);color:var(--mut);font-size:13.5px;font-weight:500}
+.bar .cat[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#111);font-weight:600}
 </style>
 </head>
 <body>
@@ -408,7 +420,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=rq1"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=sb1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
