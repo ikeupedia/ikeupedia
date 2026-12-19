@@ -9,6 +9,7 @@ const ERAS = [
   { id: "walk-the-line",     name: "Walk the Line",              kind: "Tour",     date: "2024-07", color: "#2b5370" }, // tour cards: only shown in Others → Tours
   { id: "japanese-events",   name: "Japanese Events",            kind: "Event",    date: "2021-01", color: "#6f7f86" }, // only shown in Others → Japanese Events
   { id: "season-greeting",   name: "Season's Greeting",          kind: "Season's Greeting", date: "2021-01", color: "#5a6a8a" }, // only shown in Others → Season's Greeting
+  { id: "dicon",             name: "Dicon",                      kind: "Dicon",    date: "2021-01", color: "#b7a6c9" }, // only shown in Others → Dicon
   { id: "dark-moon",         name: "Dark Moon",                  kind: "Webtoon",  date: "2023-01", color: "#a8323e" }, // webtoon cards: only shown in Others → Jino
   { id: "border-day-one",    name: "Border: Day One",            kind: "Korean",   date: "2020-11", color: "#3d5a80", cover: "images/albums/border-day-one-cover.webp", versions: { Dusk: "", Dawn: "" } },
   { id: "border-carnival",   name: "Border: Carnival",           kind: "Korean",   date: "2021-04", color: "#e07a5f", cover: "images/albums/border-carnival-cover.webp" },
@@ -169,7 +170,7 @@ for (const id of ["memorabilia-18", "memorabilia-19"]) CARDS.find(c => c.id === 
 [[1, "Goyang", "Event", "Engene Zone", "KR"], [2, "Japan", "Event", "Engene Zone", "JP"], [3, "Bulacan", "Event", "Engene Zone", "PH"], [4, "Bangkok", "Event", "Engene Zone", "TH"], [5, "Japan", "Event", "Engene Zone", "JP"], [7, "Los Angeles", "Event", "Engene Zone", "US"], [8, "London", "Event", "Engene Zone", "GB"], [10, "Seoul", "Event", "Engene Zone", "KR"], [11, "Seoul", "Lucky draw", "", "KR"],
  [12, "WTL", "Tour", "Trading card", ""], [13, "WTL", "Tour", "Jacket", ""], [14, "WTL Japan", "Tour", "Spending benefit", "JP"], [15, "WTL Japan", "Tour", "Trading card", "JP"], [16, "WTL Japan", "Tour", "Trading card", "JP"], [17, "WTL DVD", "POB", "", ""], [18, "WTL Summer", "Tour", "Spending benefit", ""], [19, "WTL Summer", "Tour", "Jersey", ""], [20, "WTL Final", "Tour", "Spending benefit", ""], [21, "WTL Final", "Tour", "Trading card", ""]].forEach(([n, v, t, d, r], p) => { add("walk-the-line", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/walk-the-line/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = n; c.tour = "walk-the-line"; if (d === "Engene Zone") c.other = "engene-zone"; else if (v === "WTL DVD") c.other = "dvd"; else if (t === "Tour") c.other = "tour"; });
 // ---- Binder previews (Dec 2026): cards not on the site yet, info coming from the user. "Preview N" = number on the preview sheet ----
-const PREVIEW_DONE = new Set([3, 6, 23, 30, 31, 36, 37, 42, 52, 62, 67, 99]); // previews now added as real cards
+const PREVIEW_DONE = new Set([3, 6, 23, 30, 31, 36, 37, 42, 52, 62, 67, 99, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 88, 89, 90, 91]); // previews now added as real cards
 Array.from({ length: 67 }).forEach((_, p) => { if (PREVIEW_DONE.has(p + 1)) return; add("to-sort", `Preview ${p + 1}`, "Other"); const c = CARDS[CARDS.length - 1]; c.sp = [`images/preview/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = 1000 + p; c.preview = true; c.scan = "other"; });
 // second batch of binder pages: Preview 68–123
 Array.from({ length: 56 }).forEach((_, p) => { if (PREVIEW_DONE.has(p + 68)) return; add("to-sort", `Preview ${p + 68}`, "Other"); const c = CARDS[CARDS.length - 1]; c.sp = [`images/preview/b2-s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = 1067 + p; c.preview = true; c.scan = "other"; });
@@ -179,6 +180,8 @@ add("the-sin-vanish", "Signed", "Event", "Lottery", "JP"); Object.assign(CARDS[C
 for (const id of ["you-2", "romance-untold-29", "romance-daydream-28", "desire-unleash-35", "the-sin-vanish-14", "yoi-11", "the-sin-bliss-25"]) CARDS.find(c => c.id === id).other = "japanese-events";
 // ---- Season's Greeting template (template order) ----
 [[1, "2021", "Merch", "Photocard", ""], [2, "2022", "Merch", "Photocard", ""], [3, "2023", "Merch", "Photocard", ""], [4, "2024", "Merch", "Photocard", ""], [5, "Yes24 (2025)", "POB", "", "KR"], [6, "Pop up (2027)", "Event", "Spending benefit", "KR"], [7, "Pop up (2027)", "Event", "Spending benefit", "CN"]].forEach(([n, v, t, d, r], p) => { add("season-greeting", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = ["images/season-greeting/s1.webp", p]; c.group = n; c.other = "season-greeting"; });
+// ---- Dicon template (template order; 20-22 = The Origin, still undisclosed) ----
+[["D'festa", "Mini photobook"], ["D'festa", "Special photobook"], ["D'festa", "Mini photobook"], ["D'festa", "Special photobook"], ["D'festa", "Mini photobook"], ["D'festa", "Special photobook"], ["D'festa", "Special photobook"], ["Volume N°19", "Unit photobook"], ["Volume N°19", "Unit photobook"], ["Volume N°19", "Group photobook"], ["Volume N°19", "Unit photobook"], ["Volume N°19", "Unit photobook"], ["Volume N°19", "Group photobook"], ["Volume N°30", "Golden Age photobook"], ["Volume N°30", "Golden Age photobook"], ["Volume N°30", "Golden Age photobook"], ["Volume N°30", "Even More photobook"], ["Volume N°30", "Even More photobook"], ["Volume N°30", "Even More photobook"], ["D'festa The Origin", "Photobook"], ["D'festa The Origin", "Photobook"], ["D'festa The Origin", "Photobook"]].forEach(([v, d], p) => { add("dicon", v, "Merch", d); const c = CARDS[CARDS.length - 1]; c.sp = [`images/dicon/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = p + 1; c.other = "dicon"; });
 for (const c of CARDS) if (c.era === "the-sin-bliss" && c.version === "Tour merch") c.merch = true; // Bliss tour knit, half zip up
 for (const c of CARDS) if (/^engene zone$/i.test(c.detail)) c.detail = "Engene Zone";
 // Who: every card shows Jake unless listed here ("Jino" = the illustrated character, "Jakey" = the puppy character)
@@ -189,7 +192,7 @@ CARDS.find(c => c.id === "parallel-world-55").scan = "other";
 
 // ---- Other eras: SAMPLE placeholders, replace with real cards ----
 for (const e of ERAS) {
-  if (["dark-blood", "orange-blood", "memorabilia", "manifesto-day-1", "the-sin-vanish", "romance-daydream", "romance-untold", "the-sin-bliss", "parallel-world", "desire-unleash", "border-carnival", "border-day-one", "sadame", "you", "yoi", "dark-moon", "walk-the-line", "blood-saga", "to-sort", "japanese-events", "season-greeting"].includes(e.id)) continue;
+  if (["dark-blood", "orange-blood", "memorabilia", "manifesto-day-1", "the-sin-vanish", "romance-daydream", "romance-untold", "the-sin-bliss", "parallel-world", "desire-unleash", "border-carnival", "border-day-one", "sadame", "you", "yoi", "dark-moon", "walk-the-line", "blood-saga", "to-sort", "japanese-events", "season-greeting", "dicon"].includes(e.id)) continue;
   if (e.kind === "Korean") {
     for (const v of ["Version A", "Version B", "Version C"]) add(e.id, v, "Album");
     add(e.id, "Weverse", "POB", "", "KR");
@@ -307,9 +310,9 @@ const JAKEY = {
 // undisclosed: ids of the photocards that aren't revealed yet (their pictures are still blurry)
 const UPDATES = {
   recent: [
-    ["2026-12-19", ["japanese-events-1", "japanese-events-2", "japanese-events-3", "japanese-events-4", "japanese-events-5", "japanese-events-6", "japanese-events-7", "japanese-events-8", "japanese-events-9", "the-sin-vanish-14", "season-greeting-1", "season-greeting-2", "season-greeting-3", "season-greeting-4", "season-greeting-5", "season-greeting-6", "season-greeting-7"]],
+    ["2026-12-19", ["japanese-events-1", "japanese-events-2", "japanese-events-3", "japanese-events-4", "japanese-events-5", "japanese-events-6", "japanese-events-7", "japanese-events-8", "japanese-events-9", "the-sin-vanish-14", "season-greeting-1", "season-greeting-2", "season-greeting-3", "season-greeting-4", "season-greeting-5", "season-greeting-6", "season-greeting-7", "dicon-1", "dicon-2", "dicon-3", "dicon-4", "dicon-5", "dicon-6", "dicon-7", "dicon-8", "dicon-9", "dicon-10", "dicon-11", "dicon-12", "dicon-13", "dicon-14", "dicon-15", "dicon-16", "dicon-17", "dicon-18", "dicon-19"]],
   ],
-  undisclosed: ["parallel-world-14", "parallel-world-45", "parallel-world-46", "parallel-world-49"],
+  undisclosed: ["parallel-world-14", "parallel-world-45", "parallel-world-46", "parallel-world-49", "dicon-20", "dicon-21", "dicon-22"],
 };
 
 // Others tab: categories shown on its first page, in this order. cover (optional): "images/others/<id>.webp"
@@ -322,6 +325,7 @@ const OTHERS = [
   { id: "ggu-ggu-package", name: "Ggu Ggu Package",  icon: "📦", color: "#f0e2bf" },
   { id: "japanese-events", name: "Japanese Events",  icon: "🗾", color: "#d6dde0", order: ["japanese-events-1", "japanese-events-2", "japanese-events-3", "japanese-events-4", "japanese-events-5", "japanese-events-6", "you-2", "romance-untold-29", "romance-daydream-28", "japanese-events-7", "desire-unleash-35", "the-sin-vanish-14", "yoi-11", "japanese-events-8", "the-sin-bliss-25", "japanese-events-9"] },
   { id: "season-greeting", name: "Season's Greeting", icon: "📅", color: "#d4e4ef" },
+  { id: "dicon",           name: "Dicon",            icon: "📖", color: "#e3d9ec" },
   { id: "membership",      name: "Membership",       icon: "🪪", color: "#e2dccf" },
   { id: "merch",           name: "Merch",            icon: "🛍️", color: "#e6d3e3" },
   // order: show these cards as one list in this order (Dark Moon template order) instead of by era
