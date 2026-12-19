@@ -5,6 +5,7 @@
 // versions: { "Version name": "picture of that album version" } for the album page (optional).
 // cover: album cover picture for the Albums tab, e.g. "images/covers/dark-blood.webp" (optional; a coloured cover is shown until you add one).
 const ERAS = [
+  { id: "blood-saga",        name: "Blood Saga",                 kind: "Tour",     date: "2025-07", color: "#9aa0bd" }, // tour cards: only shown in Others → Tours
   { id: "walk-the-line",     name: "Walk the Line",              kind: "Tour",     date: "2024-07", color: "#2b5370" }, // tour cards: only shown in Others → Tours
   { id: "dark-moon",         name: "Dark Moon",                  kind: "Webtoon",  date: "2023-01", color: "#a8323e" }, // webtoon cards: only shown in Others → Jino
   { id: "border-day-one",    name: "Border: Day One",            kind: "Korean",   date: "2020-11", color: "#3d5a80", cover: "images/albums/border-day-one-cover.webp", versions: { Dusk: "", Dawn: "" } },
@@ -159,6 +160,8 @@ for (const n of [7, 18, 19]) CARDS.find(c => c.id === "manifesto-day-1-" + n).ot
 // ---- Dark Moon webtoon cards of Jino (template order; 3-4 are memorabilia-18/19) ----
 [[1, "Weverse", "Event", "Spending benefit", "KR"], [2, "Lotte World", "Event", "Ticket", "KR"], [5, "Pop-up", "Lucky draw", "", "KR"], [6, "Naver", "Event", "", "KR"], [7, "Lotte World", "Event", "Lenti", "KR"], [8, "Lotte World", "Event", "Ticket", "KR"], [9, "Lalasweet", "Event", "", "KR"], [10, "Blood Night", "Event", "", "KR"]].forEach(([n, v, t, d, r], p) => { add("dark-moon", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = ["images/dark-moon/s1.webp", p]; c.group = n; c.who = "Jino"; c.other = "jino"; });
 for (const id of ["memorabilia-18", "memorabilia-19"]) CARDS.find(c => c.id === id).other = "jino";
+// ---- Blood Saga tour: the cards not already listed with their eras (template numbers 1, 2, 8, 9, 10) ----
+[[1, "Seoul", "Event", "Engene Zone", "KR"], [2, "Seoul", "Lucky draw", "", "KR"], [8, "Merch", "Tour", "Spending benefit", ""], [9, "Merch", "Tour", "Spending benefit", ""], [10, "Merch", "Tour", "Jacket", ""]].forEach(([n, v, t, d, r], p) => { add("blood-saga", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = ["images/blood-saga/s1.webp", p]; c.group = n; c.tour = "blood-saga"; c.other = d === "Engene Zone" ? "engene-zone" : t === "Tour" ? "tour" : undefined; });
 // ---- Walk the Line tour (template order; 6 = yoi-19 and 9 = desire-unleash-61, already listed with their eras) ----
 [[1, "Goyang", "Event", "Engene Zone", "KR"], [2, "Japan", "Event", "Engene Zone", "JP"], [3, "Bulacan", "Event", "Engene Zone", "PH"], [4, "Bangkok", "Event", "Engene Zone", "TH"], [5, "Japan", "Event", "Engene Zone", "JP"], [7, "Los Angeles", "Event", "Engene Zone", "US"], [8, "London", "Event", "Engene Zone", "GB"], [10, "Seoul", "Event", "Engene Zone", "KR"], [11, "Seoul", "Lucky draw", "", "KR"],
  [12, "WTL", "Tour", "Trading card", ""], [13, "WTL", "Tour", "Jacket", ""], [14, "WTL Japan", "Tour", "Spending benefit", "JP"], [15, "WTL Japan", "Tour", "Trading card", "JP"], [16, "WTL Japan", "Tour", "Trading card", "JP"], [17, "WTL DVD", "POB", "", ""], [18, "WTL Summer", "Tour", "Spending benefit", ""], [19, "WTL Summer", "Tour", "Jersey", ""], [20, "WTL Final", "Tour", "Spending benefit", ""], [21, "WTL Final", "Tour", "Trading card", ""]].forEach(([n, v, t, d, r], p) => { add("walk-the-line", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/walk-the-line/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = n; c.tour = "walk-the-line"; if (d === "Engene Zone") c.other = "engene-zone"; else if (v === "WTL DVD") c.other = "dvd"; else if (t === "Tour") c.other = "tour"; });
@@ -171,7 +174,7 @@ CARDS.find(c => c.id === "parallel-world-55").scan = "other";
 
 // ---- Other eras: SAMPLE placeholders, replace with real cards ----
 for (const e of ERAS) {
-  if (["dark-blood", "orange-blood", "memorabilia", "manifesto-day-1", "the-sin-vanish", "romance-daydream", "romance-untold", "the-sin-bliss", "parallel-world", "desire-unleash", "border-carnival", "border-day-one", "sadame", "you", "yoi", "dark-moon", "walk-the-line"].includes(e.id)) continue;
+  if (["dark-blood", "orange-blood", "memorabilia", "manifesto-day-1", "the-sin-vanish", "romance-daydream", "romance-untold", "the-sin-bliss", "parallel-world", "desire-unleash", "border-carnival", "border-day-one", "sadame", "you", "yoi", "dark-moon", "walk-the-line", "blood-saga"].includes(e.id)) continue;
   if (e.kind === "Korean") {
     for (const v of ["Version A", "Version B", "Version C"]) add(e.id, v, "Album");
     add(e.id, "Weverse", "POB", "", "KR");
@@ -315,7 +318,9 @@ const TOURS = [
     // sections: the tour page in template order: [title, [card ids]]; tour cards not listed here show after them
     sections: [["Engene Zone & Lucky draw", ["walk-the-line-1", "walk-the-line-2", "walk-the-line-3", "walk-the-line-4", "walk-the-line-5", "yoi-19", "walk-the-line-6", "walk-the-line-7", "desire-unleash-61", "walk-the-line-8", "walk-the-line-9"]],
                ["Merchandise", ["walk-the-line-10", "walk-the-line-11", "walk-the-line-12", "walk-the-line-13", "walk-the-line-14", "walk-the-line-15", "walk-the-line-16", "walk-the-line-17", "walk-the-line-18", "walk-the-line-19"]]] },
-  { id: "blood-saga",    name: "Blood Saga",    icon: "🩸", color: "#ecc8cc" },
+  { id: "blood-saga",    name: "Blood Saga",    icon: "🩸", color: "#ecc8cc",
+    sections: [["Engene Zone & Lucky draw", ["blood-saga-1", "blood-saga-2", "the-sin-bliss-55", "the-sin-bliss-56", "the-sin-bliss-86", "parallel-world-37", "parallel-world-47"]],
+               ["Merchandise", ["blood-saga-3", "blood-saga-4", "blood-saga-5", "the-sin-bliss-89", "the-sin-bliss-91", "the-sin-bliss-90", "the-sin-bliss-92", "the-sin-bliss-105"]]] },
 ];
 // Which tour a card belongs to, from its name (set tour: "<tour id>" on a card to choose by hand)
 for (const c of CARDS) if (!c.tour) {
