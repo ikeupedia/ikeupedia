@@ -388,7 +388,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none;user-select
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=ms2"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=ms3"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -448,10 +448,11 @@ const cardYear = c => { const e = eraOf[c.era]; if (c.year) return String(c.year
 function vOtherCards() {
   const q = $("q").value.trim().toLowerCase(), dir = $("fSort").value === "new" ? -1 : 1;
   const cs = CARDS.filter(c => eraOf[c.era] && inCat(c) && (!q || [eraOf[c.era].name, c.who || "Jake", c.version, c.type, TNAME[c.type], c.detail, REGIONS[c.region]?.[1], cardYear(c)].join(" ").toLowerCase().includes(q)));
-  const years = [...new Set(cs.map(cardYear))].sort((a, b) => !a ? 1 : !b ? -1 : dir * a.localeCompare(b));
-  const eraRank = e => (e.tbd ? "2" : side(e) ? "1" : "0") + e.date;
-  const body = years.map(y => { const ys = cs.filter(c => cardYear(c) === y), concepts = [...new Set(ys.map(c => c.era))].map(id => eraOf[id]).sort((a, b) => eraRank(a).localeCompare(eraRank(b)));
-    return `<h3 class="sub asub myear"><span>${y ? esc(y) : "Year unknown"}</span><span>${ys.length}</span></h3>` + grid(concepts.flatMap(e => sortCards(ys.filter(c => c.era === e.id)))); }).join("");
+  // order: year, then comeback (release date; other categories after the albums), then template order so same-outfit cards sit together
+  const yk = c => cardYear(c) || "9999", eraRank = e => (e.tbd ? "2" : side(e) ? "1" : "0") + e.date, idx = new Map(CARDS.map((c, i) => [c, i]));
+  const key = c => [yk(c), eraRank(eraOf[c.era]) + c.era, c.tpos ?? c.group ?? 0, idx.get(c)];
+  const ord = cs.map(c => [key(c), c]).sort(([a], [b]) => (a[0] === "9999" ? 1 : 0) - (b[0] === "9999" ? 1 : 0) || dir * a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]) || a[2] - b[2] || a[3] - b[3]).map(([, c]) => c);
+  const body = ord.length ? grid(ord) : "";
   return `<a class="tg lnk eback" href="#eras">← Go back to all eras</a><div class="sh shi"><span class="shc shp" style="--c:#c9c3d6"></span><div class="sht"><h2>Masterlist</h2><span>Every photocard · ${cs.length} cards</span></div></div>${body || `<p class="empty">No photocards here yet.</p>`}`;
 }
 function vEras() {
