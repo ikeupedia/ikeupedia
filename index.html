@@ -388,7 +388,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none;user-select
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=mz1"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=ot1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -438,9 +438,16 @@ function filtered() {
     return !q || [e.name, c.who || "Jake", c.version, c.type, TNAME[c.type], c.detail, REGIONS[c.region]?.[1], e.kind].join(" ").toLowerCase().includes(q);
   });
 }
+// Every card that isn't from a comeback/album era (tours, webtoon, events, Dicon, cinema…)
+const otherCards = () => chrono(CARDS.filter(c => eraOf[c.era] && side(eraOf[c.era])));
+function vOtherCards() {
+  const q = $("q").value.trim().toLowerCase(), cs = otherCards().filter(c => inCat(c) && (!q || [eraOf[c.era].name, c.who || "Jake", c.version, c.type, TNAME[c.type], c.detail, REGIONS[c.region]?.[1]].join(" ").toLowerCase().includes(q)));
+  return `<a class="tg lnk eback" href="#eras">← Go back to all eras</a><div class="sh shi"><span class="shc shp" style="--c:#c9c3d6"></span><div class="sht"><h2>Other</h2><span>Not from an album era · ${cs.length} cards</span></div></div>${cs.length ? grid(cs) : `<p class="empty">No photocards here yet.</p>`}`;
+}
 function vEras() {
   const list = filtered(), eras = byDate($("fSort").value === "new" ? -1 : 1), k = $("fKind").value;
   $("cats").innerHTML = CATS.filter(([v]) => !v || v === "Benefits" || CARDS.some(c => c.type === v)).map(([v, l]) => `<button class="cat" type="button" data-c="${esc(v)}" aria-pressed="${cat === v}">${esc(l)}</button>`).join("");
+  if (era === "other-cards") return vOtherCards();
   $("fEra").value = era;
   const nf = ["fKind", "fReg"].filter(id => $(id).value).length + ($("fSort").value !== "old");
   $("fcount").hidden = !nf; $("fcount").textContent = nf;
@@ -453,7 +460,7 @@ function vEras() {
       const rs = rows.filter(([e]) => e.kind === kd);
       return rs.length ? `<h3 class="sub asub"><span>${kd === "Korean" ? "🇰🇷" : "🇯🇵"} Eras</span></h3><div class="ecards">${rs.map(([e, cs]) =>
         `<a class="ecard" href="#${esc(e.id)}"><span class="eimg">${e.cover ? `<img src="${esc(e.cover)}" alt="" loading="lazy">` : `<i style="--c:${esc(e.color)}"></i>`}</span><span class="etx"><b>${twoLine(e.name)}</b><span>${e.tbd ? "Era unknown" : esc(e.date.slice(0, 4))}</span><span>${cs.length} photocard${cs.length === 1 ? "" : "s"}</span></span></a>`).join("")}</div>` : "";
-    }).join("");
+    }).join("") + (n => n ? `<h3 class="sub asub"><span>✨ Other</span></h3><div class="ecards"><a class="ecard" href="#other-cards"><span class="eimg"><i style="--c:#c9c3d6"></i></span><span class="etx"><b>Other</b><span>Various</span><span>${n} photocard${n === 1 ? "" : "s"}</span></span></a></div>` : "")(otherCards().length);
   }
   const html = eras.map(e => {
     const cs = sortCards(list.filter(c => c.era === e.id));
@@ -688,7 +695,7 @@ function route() {
   if (h === "submit" || h.startsWith("submit-")) { view = "submit"; subCard = h.slice(7); render(); return; }
   if (h.startsWith("album-") && eraOf[h.slice(6)]) { view = "albums"; album = h.slice(6); }
   else if (h === "merch" || h === "others" || h.startsWith("others-")) { view = "others"; other = h.slice(7); }
-  else if (eraOf[h]) { view = "eras"; era = h; } else { view = VIEWS[h] ? h : "eras"; if (view === "eras") era = ""; }
+  else if (eraOf[h] || h === "other-cards") { view = "eras"; era = h; } else { view = VIEWS[h] ? h : "eras"; if (view === "eras") era = ""; }
   render();
 }
 
