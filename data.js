@@ -317,19 +317,22 @@ const UPDATES = {
 
 // Others tab: categories shown on its first page, in this order. cover (optional): "images/others/<id>.webp"
 const OTHERS = [
-  { id: "fansign",         name: "Fansign",          icon: "✍️", color: "#e9c6cf" },
   { id: "fanmeeting",      name: "Fanmeeting",       icon: "💌", color: "#f3d5c0" },
   { id: "dvd",             name: "DVD",              icon: "📀", color: "#cfd8e8" },
   { id: "tour",            name: "Tours",            icon: "🎤", color: "#d9cfe8" }, // shows the TOURS below, every card with tour: "<tour id>"
-  { id: "engene-zone",     name: "Engene Zone",      icon: "🎪", color: "#cde6dc" },
+  { id: "engene-zone",     name: "Engene Zones",     icon: "🎪", color: "#cde6dc" },
   { id: "ggu-ggu-package", name: "Ggu Ggu Package",  icon: "📦", color: "#f0e2bf" },
   { id: "japanese-events", name: "Japanese Events",  icon: "🗾", color: "#d6dde0", order: ["japanese-events-1", "japanese-events-2", "japanese-events-3", "japanese-events-4", "japanese-events-5", "japanese-events-6", "you-2", "romance-untold-29", "romance-daydream-28", "japanese-events-7", "desire-unleash-35", "the-sin-vanish-14", "yoi-11", "japanese-events-8", "the-sin-bliss-25", "japanese-events-9"] },
   { id: "season-greeting", name: "Season's Greeting", icon: "📅", color: "#d4e4ef" },
   { id: "dicon",           name: "Dicon",            icon: "📖", color: "#e3d9ec" },
-  { id: "membership",      name: "Membership",       icon: "🪪", color: "#e2dccf" },
-  { id: "merch",           name: "Merch",            icon: "🛍️", color: "#e6d3e3" },
   // order: show these cards as one list in this order (Dark Moon template order) instead of by era
   { id: "jino",            name: "Jino",             icon: "🌙", color: "#ecc8cc", order: ["dark-moon-1", "dark-moon-2", "memorabilia-18", "memorabilia-19", "dark-moon-3", "dark-moon-4", "dark-moon-5", "dark-moon-6", "dark-moon-7", "dark-moon-8"] },
+];
+// Others tab first page: groups of tiles, in this order. "tour/<id>" = a tour from TOURS below
+const OTHER_GROUPS = [
+  ["Merch", ["ggu-ggu-package", "season-greeting", "dicon", "dvd"]],
+  ["Tour", ["tour/manifesto", "tour/fate", "tour/walk-the-line", "tour/blood-saga", "engene-zone"]],
+  ["Other", ["fanmeeting", "japanese-events", "jino"]],
 ];
 // Tours (inside Others → Tours), in this order. cover (optional): "images/others/<id>.webp"
 const TOURS = [
