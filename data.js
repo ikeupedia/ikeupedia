@@ -132,10 +132,10 @@ for (const n of [40, 47, 48, 49, 62]) CARDS.find(c => c.id === "orange-blood-" +
 // ---- Manifesto: Day 1 (template order) ----
 [
   ["J", "Album", "Ver. A"], ["Hybe Insight", "Lucky draw", "", "KR"], ["Weverse", "POB", "", "KR"], ["Engene J", "Album", "Ver. A"], ["Lazada", "Lucky draw", "", "KR"],
-  ["Weverse", "Lucky draw", "", "JP"], ["Engene Zone", "Event", "Manila", "PH"], ["Soundwave", "Lucky draw", "", "KR"], ["Tower Record", "POB", "", "JP"],
+  ["Weverse", "Lucky draw", "", "JP"], ["Manifesto", "Event", "Engene Zone", "PH"], ["Soundwave", "Lucky draw", "", "KR"], ["Tower Record", "POB", "", "JP"],
   ["Naver", "POB", "", "KR"], ["M", "Album", "Ver. A"], ["Yizhiyu", "VCE", "", "CN"], ["Broadcast", "Broadcast", "Future Perfect", "KR"], ["Powerstation", "Lucky draw", "", "KR"],
-  ["Engene M", "Album", "Ver. A"], ["Weverse", "POB", "", "JP"], ["UMS", "Lucky draw", "", "JP"], ["Engene Zone", "Event", "Seoul", "KR"],
-  ["Engene Zone", "Event", "Bangkok", "TH"], ["Target", "POB", "", "US"], ["M2U", "Lucky draw", "", "KR"], ["Yizhiyu", "VCE", "", "CN"], ["D", "Album", "Ver. A"],
+  ["Engene M", "Album", "Ver. A"], ["Weverse", "POB", "", "JP"], ["UMS", "Lucky draw", "", "JP"], ["Manifesto", "Event", "Engene Zone", "KR"],
+  ["Manifesto", "Event", "Engene Zone", "TH"], ["Target", "POB", "", "US"], ["M2U", "Lucky draw", "", "KR"], ["Yizhiyu", "VCE", "", "CN"], ["D", "Album", "Ver. A"],
   ["Engene D", "Album", "Ver. A"], ["Weverse", "POB", "", "JP"], ["D", "Album", "Ver. B"], ["Engene D", "Album", "Ver. B"],
   ["J", "Album", "Ver. B"], ["Engene J", "Album", "Ver. B"], ["M", "Album", "Ver. B"], ["Engene M", "Album", "Ver. B"], ["Weverse", "Album", "Ver. B"],
   ["Powerstation", "Lucky draw", "", "KR"], ["Weverse", "Album", "Ver. A"], ["Yizhiyu", "VCE", "", "CN"], ["Broadcast", "Broadcast", "Gayo 2022", "KR"],
