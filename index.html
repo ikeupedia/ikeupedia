@@ -416,6 +416,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .tdl{display:flex;justify-content:center;margin:4px 0 18px}.tdl{gap:8px;flex-wrap:wrap}.tdl .rbtn{text-decoration:none}.tdl .rbtn.soft{background:light-dark(#e8e9ed,#2a2b30)!important;color:light-dark(#4a4b52,#d6d6db)!important}@media(max-width:420px){.tdl .rbtn{padding:0 14px;font-size:13.5px}}.tdl [aria-disabled]{opacity:.55;cursor:default}
 .tgrid{display:grid;margin-bottom:18px;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(min-width:601px){.tgrid{gap:16px}}
 .tcard{display:flex;flex-direction:column;background:var(--pan);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 1px 3px #0000000f}.tcard .timg{display:block;position:relative;overflow:hidden;aspect-ratio:1;background:light-dark(#f8f9fb,#202024)}.tcard .timg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.tcard b{font-size:13px;font-weight:600;padding:8px 10px 2px;line-height:1.2;text-align:center;color:var(--mut)}.tcard>span:last-child:not(.timg){font-size:12px;color:var(--mut);padding:0 12px 10px;text-align:center}.tcard b:last-child{padding-bottom:10px}
+.atit{text-align:center;padding:10px 14px}.atit h3{margin:0}.apair{grid-template-columns:1fr!important}
 </style>
 </head>
 <body>
@@ -453,7 +454,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=tp8"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=ab1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -694,10 +695,9 @@ function vTemplates() {
 }
 function vAbout() {
   const q = (t, b) => `<div class="aqa"><h3>${t}</h3><p>${b}</p></div>`;
-  return `<h2 class="ptl">About</h2>
-  <div class="aqa"><h3>About IKEUpdate</h3>
-  <p>I created this account in December 2025 to share my photocard interests with everyone. I decided to focus on Jake because he is the member I fully collect. I have been collecting him since 2023 and I own almost all of his selfie photocards. This is also why I don't focus on concept cards. I have no particular interest in them, so I won't be adding them to my templates.</p>
-  <p>This account was created from my own idea. Since I was already keeping track with a Notion, I decided to make an account and share when a photocard is announced or gets released. Anyone is free to replicate it for another member, but please don't copy my account. Creativity is free. However, seeing anyone copy my account without even reaching out to me first would genuinely upset me.</p></div>
+  return `<div class="aqa atit"><h3>About IKEUpdate</h3></div>
+  <div class="agrid2 apair"><div class="aqa"><p>I created this account in December 2025 to share my photocard interests with everyone. I decided to focus on Jake because he is the member I fully collect. I have been collecting him since 2023 and I own almost all of his selfie photocards. This is also why I don't focus on concept cards. I have no particular interest in them, so I won't be adding them to my templates.</p></div>
+  <div class="aqa"><p>This account was created from my own idea. Since I was already keeping track with a Notion, I decided to make an account and share when a photocard is announced or gets released. Anyone is free to replicate it for another member, but please don't copy my account. Creativity is free. However, seeing anyone copy my account without even reaching out to me first would genuinely upset me.</p></div></div>
   <div class="aqa jknows"><div class="jkt"><h3>Jake knows IKEUpdate!</h3><p>I showed him the account on October 22nd 2026. The official logo was picked by him directly.</p><img class="alogo" src="images/about/logo.webp" alt="IKEUpdate logo" width="262" height="252"></div>
   <div class="jkp"><img src="images/about/call-1.webp" alt="Jake on a video call" loading="lazy"><img src="images/about/call-2.webp" alt="Jake on a video call" loading="lazy"></div></div>
   <div class="agrid2">${q("Don't repost as your own", "You're welcome to use my templates as a collector, <b>but please do not steal, copy, or recreate my work if you're a template creator.</b>")}${q("Open DM / feel free to DM me", "<b>My DMs are open!</b> If you have any questions about photocards, feel free to ask! I'd be happy to help.")}</div>
