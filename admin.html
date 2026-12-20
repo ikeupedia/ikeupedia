@@ -52,6 +52,10 @@ h2{font-size:15px;font-weight:800;margin:0 0 8px}
 .login input{font:inherit;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--pan);color:var(--ink)}
 .err{color:var(--bad);font-size:13px}
 .note{color:var(--mut);font-size:12px}
+.srch{width:100%;font:inherit;font-size:15px;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:var(--pan);color:var(--ink)}
+.otw{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.otw:first-child{border-top:0}
+.otw .thumb{width:44px;height:66px}.otw .tx{flex:1;min-width:0;font-size:13px}.otw .tx p{margin:1px 0}.otw .acts{margin:0;flex:none}
+.res{margin-top:8px}.res .otw button{white-space:nowrap}
 a{color:inherit}
 </style>
 </head>
@@ -88,7 +92,7 @@ function pageName(p) {
 const when = t => new Date(t).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const rows = (arr, label, max) => arr.length ? `<div class="rows">${arr.map(x => `<div class="row"><span class="bar" style="width:${Math.round(100 * x.n / max)}%"></span>${label(x)}<span class="n">${x.n}</span></div>`).join("")}</div>` : `<p class="empty">Nothing yet.</p>`;
 
-let tab = "stats", range = 7, inboxShow = "new", scanShow = "new", counts = { msg: 0, scan: 0 };
+let tab = "stats", range = 7, inboxShow = "new", scanShow = "new", counts = { msg: 0, scan: 0, otw: 0 }, otwQ = "";
 
 async function login(ev) {
   ev.preventDefault();
@@ -104,13 +108,13 @@ function showLogin() {
   $("lf").onsubmit = login;
 }
 async function refreshCounts() {
-  const [a, b] = await Promise.all([sb.from("messages").select("id", { count: "exact", head: true }).eq("status", "new"), sb.from("scans").select("id", { count: "exact", head: true }).eq("status", "new")]);
-  counts = { msg: a.count || 0, scan: b.count || 0 };
+  const [a, b, c] = await Promise.all([sb.from("messages").select("id", { count: "exact", head: true }).eq("status", "new"), sb.from("scans").select("id", { count: "exact", head: true }).eq("status", "new"), sb.from("otw").select("id", { count: "exact", head: true })]);
+  counts = { msg: a.count || 0, scan: b.count || 0, otw: c.count || 0 };
 }
 function shell(body) {
   $("hr").innerHTML = `<button id="out" type="button">Log out</button>`; $("out").onclick = async () => { await sb.auth.signOut(); showLogin(); };
   const t = (id, l) => `<button type="button" data-tab="${id}" aria-pressed="${tab === id}">${l}</button>`;
-  app.innerHTML = `<div class="tabs">${t("stats", "📊 Stats")}${t("inbox", `💌 Inbox${counts.msg ? ` (${counts.msg})` : ""}`)}${t("scans", `🖼️ Scans${counts.scan ? ` (${counts.scan})` : ""}`)}</div>${body}`;
+  app.innerHTML = `<div class="tabs">${t("stats", "📊 Stats")}${t("inbox", `💌 Inbox${counts.msg ? ` (${counts.msg})` : ""}`)}${t("scans", `🖼️ Scans${counts.scan ? ` (${counts.scan})` : ""}`)}${t("otw", `📦 OTW${counts.otw ? ` (${counts.otw})` : ""}`)}</div>${body}`;
   app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); });
 }
 const dlab = d => { const [y, m, dd] = d.split("-"); return `${+dd} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m - 1]}`; };
@@ -167,7 +171,31 @@ async function drawScans() {
   act("[data-no]", b => sb.from("scans").update({ status: "rejected" }).eq("id", +b.dataset.no));
   act("[data-del]", async b => { if (!confirm("Delete this scan and its picture?")) return; await sb.storage.from("scans").remove([b.dataset.file]); await sb.from("scans").delete().eq("id", +b.dataset.del); });
 }
-function draw() { if (tab === "inbox") drawInbox(); else if (tab === "scans") drawScans(); else drawStats(); }
+const cardText = c => { const e = eraOf[c.era]; return [c.version, c.detail, c.type, c.region, e && e.name, c.id].join(" ").toLowerCase(); };
+function otwSearch(have) {
+  const q = otwQ.trim().toLowerCase(); if (q.length < 2) return `<p class="note">Type at least 2 letters, for example "yoi ums" or "sadame hmv".</p>`;
+  const words = q.split(/\s+/), found = CARDS.filter(c => !c.preview && words.every(w => cardText(c).includes(w))).slice(0, 25);
+  const free = `<div class="otw"><span class="thumb"></span><div class="tx"><p>Not on the site yet: <b>${esc(otwQ.trim())}</b></p></div><div class="acts"><button type="button" data-addfree="1">+ Add</button></div></div>`;
+  return (found.length ? found.map(c => `<div class="otw">${thumb(c)}<div class="tx"><p>${cardName(c.id)}</p></div><div class="acts">${have.has(c.id) ? `<span class="note">Already OTW</span>` : `<button type="button" data-add="${esc(c.id)}">+ Add</button>`}</div></div>`).join("") : `<p class="empty">No card found.</p>`) + free;
+}
+async function drawOtw() {
+  shell(`<p class="empty">Loading…</p>`);
+  const { data, error } = await sb.from("otw").select("*").order("created_at", { ascending: false });
+  if (error) return shell(`<div class="box err">Couldn't load OTW: ${esc(error.message)}${/otw/.test(error.message) ? "<br>The OTW table isn't set up yet: run the OTW part of backoffice/setup.sql in Supabase → SQL Editor." : ""}</div>`);
+  const have = new Set(data.map(r => r.card).filter(Boolean));
+  shell(`<div class="box"><h2>Add a photocard</h2><input class="srch" id="oq" type="search" placeholder="Search a card (era, store, version…)" value="${esc(otwQ)}" autocomplete="off"><div class="res" id="ores">${otwQ ? otwSearch(have) : ""}</div></div>
+  <div class="box"><h2>On the way (${data.length})</h2>${data.length ? data.map(r => `<div class="otw">${thumb(cardOf[r.card])}<div class="tx"><p>${r.card ? cardName(r.card) : `<b>${esc(r.label)}</b>`}</p>${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}<p class="note">Added ${esc(new Date(r.created_at).toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" }))}</p></div><div class="acts" style="flex-direction:column;align-items:stretch"><button type="button" class="pri" data-got="${r.id}">✓ In my binder</button><button type="button" data-note="${r.id}">${r.note ? "Edit note" : "Add note"}</button></div></div>`).join("") : `<p class="empty">Nothing on the way.</p>`}</div>`);
+  const box = $("oq"), res = $("ores");
+  const wire = () => {
+    res.querySelectorAll("[data-add]").forEach(b => b.onclick = async () => { b.disabled = true; const { error } = await sb.from("otw").insert({ card: b.dataset.add }); if (error) return alert(error.message); otwQ = ""; await refreshCounts(); drawOtw(); });
+    res.querySelectorAll("[data-addfree]").forEach(b => b.onclick = async () => { b.disabled = true; const { error } = await sb.from("otw").insert({ label: otwQ.trim().slice(0, 200) }); if (error) return alert(error.message); otwQ = ""; await refreshCounts(); drawOtw(); });
+  };
+  box.oninput = () => { otwQ = box.value; res.innerHTML = otwQ ? otwSearch(have) : ""; wire(); };
+  wire();
+  app.querySelectorAll("[data-got]").forEach(b => b.onclick = async () => { if (!confirm("It's in your binder? This removes it from OTW.")) return; b.disabled = true; await sb.from("otw").delete().eq("id", +b.dataset.got); await refreshCounts(); drawOtw(); });
+  app.querySelectorAll("[data-note]").forEach(b => b.onclick = async () => { const r = data.find(x => x.id === +b.dataset.note); const n = prompt("Note (where it's coming from, tracking…)", r.note || ""); if (n === null) return; await sb.from("otw").update({ note: n.trim().slice(0, 500) || null }).eq("id", r.id); drawOtw(); });
+}
+function draw() { if (tab === "otw") drawOtw(); else if (tab === "inbox") drawInbox(); else if (tab === "scans") drawScans(); else drawStats(); }
 async function start() { await refreshCounts(); draw(); }
 sb.auth.getSession().then(({ data }) => data.session ? start() : showLogin());
 </script>

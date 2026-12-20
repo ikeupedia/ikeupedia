@@ -91,3 +91,17 @@ $$;
 revoke execute on function public.ikeu_stats(timestamptz) from public, anon;
 grant execute on function public.ikeu_stats(timestamptz) to authenticated;
 alter table public.messages add column if not exists file text check (char_length(file) <= 200);
+
+-- OTW: photocards on the way (only you, logged in, can see or change them)
+create table if not exists public.otw (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  card text check (char_length(card) <= 80),
+  label text check (char_length(label) <= 200),
+  note text check (char_length(note) <= 500)
+);
+alter table public.otw enable row level security;
+revoke all on public.otw from anon;
+grant select, insert, update, delete on public.otw to authenticated;
+drop policy if exists "owner only" on public.otw;
+create policy "owner only" on public.otw for all to authenticated using (true) with check (true);
