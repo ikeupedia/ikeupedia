@@ -405,3 +405,7 @@ window.TEMPLATES_DRIVE = "https://drive.google.com/drive/folders/1lPhhM29XTkqyor
 window.TEMPLATES = [
   { name: "Engene Zone", group: "Tours", img: "images/templates/engene-zone-t.webp?2" },
 ];
+
+// ---- About page buttons: personal accounts (leave "" until set) ----
+window.PERSONAL_TWITTER = "";
+window.PERSONAL_INSTAGRAM = "";

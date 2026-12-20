@@ -420,6 +420,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .achats{display:block;width:100%;height:auto;border-radius:8px;margin-top:10px}
 .aqa.anote2{background:light-dark(#eceef1,#232428);border-color:transparent;border-radius:10px;text-align:center;font-size:12.5px;font-weight:400;color:var(--mut);padding:10px 14px}
 .aqb{display:block;margin-top:10px}.aqb .rbtn{text-decoration:none}
+.alinks{display:grid;gap:8px;margin:2px 0 14px}.alinks .rbtn{width:100%;text-decoration:none;text-align:center}.alinks .arow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.alinks [aria-disabled]{cursor:default}@media(max-width:420px){.alinks .rbtn{font-size:13.5px;padding:0 10px}}
 </style>
 </head>
 <body>
@@ -457,7 +458,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=ab16"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=ab17"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -698,7 +699,7 @@ function vTemplates() {
 }
 function vAbout() {
   const q = (t, b) => `<div class="aqa"><h3>${t}</h3><p>${b}</p></div>`;
-  return `<h3 class="sub one">About IKEUpdate</h3>
+  return `<div class="alinks"><a class="rbtn awide" href="https://x.com/ikeupdate" target="_blank" rel="noopener">Click here to go back to IKEUpdate on Twitter</a><div class="arow">${[["Personal Twitter", window.PERSONAL_TWITTER], ["Personal Instagram", window.PERSONAL_INSTAGRAM]].map(([t, u]) => u ? `<a class="rbtn" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : `<span class="rbtn" aria-disabled="true">${t}</span>`).join("")}</div></div><h3 class="sub one">About IKEUpdate</h3>
   <div class="agrid2 apair"><div class="aqa"><p>I created this account in December 2025 to share my photocard interests with everyone. I decided to focus on Jake because he is the member I fully collect. I have been collecting him since 2023 and I own almost all of his selfie photocards. This is also why I don't focus on concept cards. I have no particular interest in them, so I won't be adding them to my templates.</p></div>
   <div class="aqa"><p>This account was created from my own idea. Since I was already keeping track with a Notion, I decided to make an account and share when a photocard is announced or gets released. Anyone is free to replicate it for another member, but please don't copy my account. Creativity is free. However, seeing anyone copy my account without even reaching out to me first would genuinely upset me.</p></div></div>
   <div class="aqa"><p>I showed him the account on October 22nd 2026.</p><div class="jkp"><img src="images/about/call-1.webp" alt="Jake on a video call" loading="lazy"><img src="images/about/call-2.webp" alt="Jake on a video call" loading="lazy"></div></div>
