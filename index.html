@@ -417,7 +417,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .tgrid{display:grid;margin-bottom:18px;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(min-width:601px){.tgrid{gap:16px}}
 .tcard{display:flex;flex-direction:column;background:var(--pan);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 1px 3px #0000000f}.tcard .timg{display:block;position:relative;overflow:hidden;aspect-ratio:1;background:light-dark(#f8f9fb,#202024)}.tcard .timg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.tcard b{font-size:13px;font-weight:600;padding:8px 10px 2px;line-height:1.2;text-align:center;color:var(--mut)}.tcard>span:last-child:not(.timg){font-size:12px;color:var(--mut);padding:0 12px 10px;text-align:center}.tcard b:last-child{padding-bottom:10px}
 .atit{text-align:center;padding:10px 14px}.atit h3{margin:0}.apair{grid-template-columns:1fr!important}
-.achats{display:block;width:100%;height:auto;border-radius:8px;margin-top:10px}
+.achats{display:block;width:78%;max-width:360px;height:auto;border-radius:8px;margin-top:10px}
 .aqa.anote2{background:light-dark(#eceef1,#232428);border-color:transparent;border-radius:10px;text-align:center;font-size:12.5px;font-weight:400;color:var(--mut);padding:10px 14px}
 .aqb{display:block;margin-top:10px}.aqb .rbtn{text-decoration:none}
 .alinks{display:grid;gap:8px;margin:2px 0 14px}.alinks .rbtn{width:100%;text-decoration:none;text-align:center}.alinks .arow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.alinks [aria-disabled]{cursor:default}@media(max-width:420px){.alinks .rbtn{font-size:13.5px;padding:0 10px}}
@@ -461,7 +461,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=kc4"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=kc5"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
