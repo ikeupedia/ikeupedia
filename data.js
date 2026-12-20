@@ -357,7 +357,7 @@ const OTHERS = [
     "Version 1 · Lightstick": "images/lightstick/v1.webp?2",
     "Version 2 · Lightstick": "images/lightstick/v2.webp?2",
     "Renewal · Lightstick": "images/lightstick/renewal.webp?2" } },
-  { id: "house-of-vampire", name: "House of Vampire", icon: "🧛", color: "#e8cfd3", cover: "images/others/house-of-vampire.webp" },
+  { id: "house-of-vampire", name: "House of Vampire", icon: "🦇", color: "#e8cfd3" },
   { id: "dicon",           name: "Dicon",            icon: "📸", color: "#e3d9ec", vcovers: {
     "D'festa · Mini photobook": "images/dicon/dfesta-mini.webp",
     "D'festa · Special photobook": "images/dicon/dfesta-special.webp",
@@ -377,7 +377,7 @@ const OTHER_GROUPS = [
 ];
 // Tours (inside Others → Tours), in this order. cover (optional): "images/others/<id>.webp"
 const TOURS = [
-  { id: "manifesto",     name: "Manifesto",     icon: "📜", color: "#e6dccb" },
+  { id: "manifesto",     name: "Manifesto",     icon: "📢", color: "#e6dccb" },
   { id: "fate",          name: "Fate / Fate+",  icon: "⭐", color: "#e3cfe3" },
   { id: "walk-the-line", name: "Walk the Line", icon: "🎤", color: "#cfe0e6",
     // sections: the tour page in template order: [title, [card ids]]; tour cards not listed here show after them
