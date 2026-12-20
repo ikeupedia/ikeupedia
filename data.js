@@ -367,7 +367,7 @@ const OTHERS = [
     "Volume N°30 · Even More photobook": "images/dicon/vol30-even-more.webp",
     "D'festa The Origin · Photobook": "images/dicon/dfesta-origin.webp" } },
   // order: show these cards as one list in this order (Dark Moon template order) instead of by era
-  { id: "jino",            name: "Jino",             icon: "🌙", color: "#ecc8cc", order: ["dark-moon-1", "dark-moon-2", "memorabilia-18", "memorabilia-19", "dark-moon-3", "dark-moon-4", "dark-moon-5", "dark-moon-6", "dark-moon-7", "dark-moon-8"] },
+  { id: "jino",            name: "Jino",             icon: "🌙", color: "#ecc8cc", cover: "images/others/jino.webp", order: ["dark-moon-1", "dark-moon-2", "memorabilia-18", "memorabilia-19", "dark-moon-3", "dark-moon-4", "dark-moon-5", "dark-moon-6", "dark-moon-7", "dark-moon-8"] },
 ];
 // Others tab first page: groups of tiles, in this order. "tour/<id>" = a tour from TOURS below
 const OTHER_GROUPS = [
