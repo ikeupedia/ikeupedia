@@ -336,12 +336,10 @@ const JAKEY = {
 };
 
 // ===== Update page =====
-// recent: cards that were undisclosed and got their clear picture, newest first: [date "YYYY-MM-DD", [card ids]]
+// recent: ONLY cards that were in undisclosed and got their clear picture (nothing else goes here), newest first: [date "YYYY-MM-DD", [card ids]]
 // undisclosed: ids of the photocards that aren't revealed yet (their pictures are still blurry)
 const UPDATES = {
-  recent: [
-    ["2026-12-19", ["japanese-events-1", "japanese-events-2", "border-hakanai-6", "japanese-events-4", "japanese-events-5", "japanese-events-6", "japanese-events-7", "japanese-events-8", "japanese-events-9", "the-sin-vanish-14", "season-greeting-1", "season-greeting-2", "season-greeting-3", "season-greeting-4", "season-greeting-5", "season-greeting-6", "season-greeting-7", "dicon-1", "dicon-2", "dicon-3", "dicon-4", "dicon-5", "dicon-6", "dicon-7", "dicon-8", "dicon-9", "dicon-10", "dicon-11", "dicon-12", "dicon-13", "dicon-14", "dicon-15", "dicon-16", "dicon-17", "dicon-18", "dicon-19", "cinema-1", "cinema-2", "cinema-3", "cinema-4", "cinema-5", "cinema-6"]],
-  ],
+  recent: [],
   undisclosed: ["parallel-world-14", "parallel-world-45", "parallel-world-46", "parallel-world-49", "dicon-20", "dicon-21", "dicon-22"],
 };
 
