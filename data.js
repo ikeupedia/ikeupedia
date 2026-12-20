@@ -345,7 +345,7 @@ const UPDATES = {
 
 // Others tab: categories shown on its first page, in this order. cover (optional): "images/others/<id>.webp"
 const OTHERS = [
-  { id: "dvd",             name: "DVD",              icon: "📀", color: "#cfd8e8" },
+  { id: "dvd",             name: "Media",            icon: "📀", color: "#cfd8e8" },
   { id: "tour",            name: "Tours",            icon: "🎤", color: "#d9cfe8" }, // shows the TOURS below, every card with tour: "<tour id>"
   { id: "engene-zone",     name: "Engene Zones",     icon: "🎪", color: "#cde6dc", cover: "images/others/engene-zone.webp?2" },
   { id: "ggu-ggu-package", name: "Ggu Ggu Package",  icon: "📦", color: "#f0e2bf", compact: true, unit: "package", fit: "contain", vkey: "version", vcovers: { "2021": "images/others/v/gg-2021.webp", "2022": "images/others/v/gg-2022.webp", "2023": "images/others/v/gg-2023.webp", "2024": "images/others/v/gg-2024.webp" } },
