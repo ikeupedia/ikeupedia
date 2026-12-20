@@ -102,7 +102,7 @@ for (const n of [41, 42, 43, 45]) CARDS.find(c => c.id === "dark-blood-" + n).me
   ["Powerstation", "Lucky draw", "", "KR"], ["QQ Music", "Lucky draw", "", "CN"],
   ["Kalpa", "Album", "Ver. A"], ["Weverse", "POB", "", "JP"], ["Soundwave", "Lucky draw", "", "KR"], ["Yizhiyu", "Lucky draw", "R1", "CN"],
   ["Broadcast", "Broadcast", "Sweet Venom", "KR"], ["Kalpa", "Album", "Ver. B"], ["YouTube", "Lucky draw", "", "KR"], ["Yizhiyu", "VCE", "R1", "CN"],
-  ["UMS", "POB", "", "JP"], ["Broadcast", "Broadcast", "Gayo 2023", "KR"],
+  ["UMS", "POB", "", "JP"], ["Gayo", "Broadcast", "2023", "KR"],
   ["Earrings", "Merch", "", "KR"], ["UMS", "POB", "", "JP"], ["Yizhiyu", "Lucky draw", "R2", "CN"], ["Kakaotalk", "POB", "", "KR"],
   ["Engene", "Album", "Ver. B"], ["Weverse", "Album", "Ver. C"], ["Powerstation", "Lucky draw", "", "KR"], ["M2U", "Lucky draw", "", "KR"],
   ["Engene", "Album", "Ver. A"], ["Kpopmerch", "VCE", "R2", "KR"],
@@ -141,7 +141,7 @@ for (const n of [40, 47, 48, 49, 62]) CARDS.find(c => c.id === "orange-blood-" +
   ["Manifesto", "Event", "Engene Zone", "TH"], ["Target", "POB", "", "US"], ["M2U", "Lucky draw", "", "KR"], ["Yizhiyu", "VCE", "", "CN"], ["D", "Album", "Ver. A"],
   ["Engene D", "Album", "Ver. A"], ["Weverse", "POB", "", "JP"], ["D", "Album", "Ver. B"], ["Engene D", "Album", "Ver. B"],
   ["J", "Album", "Ver. B"], ["Engene J", "Album", "Ver. B"], ["M", "Album", "Ver. B"], ["Engene M", "Album", "Ver. B"], ["Weverse", "Album", "Ver. B"],
-  ["Powerstation", "Lucky draw", "", "KR"], ["Weverse", "Album", "Ver. A"], ["Yizhiyu", "VCE", "", "CN"], ["Broadcast", "Broadcast", "Gayo 2022", "KR"],
+  ["Powerstation", "Lucky draw", "", "KR"], ["Weverse", "Album", "Ver. A"], ["Yizhiyu", "VCE", "", "CN"], ["Gayo", "Broadcast", "2022", "KR"],
   ["Weverse", "POB", "", "KR"], ["Lazada", "Lucky draw", "", "PH"], ["Manifesto tour", "Tour", "Hoodie", "KR"], ["Manifesto tour", "Tour", "Trading card", "KR"],
   ["M2U", "Lucky draw", "", "KR"], ["Soundwave", "Lucky draw", "", "KR"],
 ].forEach(([v, t, d, r = ""], i) => { add("manifesto-day-1", v, t, d, r, `images/manifesto-day-1/${String(i + 1).padStart(2, "0")}.webp`); CARDS[CARDS.length - 1].group = i + 1; });
