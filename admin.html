@@ -100,7 +100,7 @@ function pageName(p) {
 const when = t => new Date(t).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const rows = (arr, label, max) => arr.length ? `<div class="rows">${arr.map(x => `<div class="row"><span class="bar" style="width:${Math.round(100 * x.n / max)}%"></span>${label(x)}<span class="n">${x.n}</span></div>`).join("")}</div>` : `<p class="empty">Nothing yet.</p>`;
 
-let tab = "stats", range = 7, inboxShow = "new", scanShow = "new", counts = { msg: 0, scan: 0, otw: 0 }, otwQ = "";
+let tab = "otw", range = 7, inboxShow = "new", scanShow = "new", counts = { msg: 0, scan: 0, otw: 0 }, otwQ = "";
 
 async function login(ev) {
   ev.preventDefault();
@@ -122,7 +122,7 @@ async function refreshCounts() {
 function shell(body) {
   $("hr").innerHTML = `<button id="out" type="button">Log out</button>`; $("out").onclick = async () => { await sb.auth.signOut(); showLogin(); };
   const t = (id, l) => `<button type="button" data-tab="${id}" aria-pressed="${tab === id}">${l}</button>`;
-  app.innerHTML = `<div class="tabs">${t("stats", "📊 Stats")}${t("inbox", `💌 Inbox${counts.msg ? ` (${counts.msg})` : ""}`)}${t("scans", `🖼️ Scans${counts.scan ? ` (${counts.scan})` : ""}`)}${t("otw", `📦 OTW${counts.otw ? ` (${counts.otw})` : ""}`)}</div>${body}`;
+  app.innerHTML = `<div class="tabs">${t("otw", `📦 OTW${counts.otw ? ` (${counts.otw})` : ""}`)}${t("stats", "📊 Stats")}${t("inbox", `💌 Inbox${counts.msg ? ` (${counts.msg})` : ""}`)}${t("scans", `🖼️ Scans${counts.scan ? ` (${counts.scan})` : ""}`)}</div>${body}`;
   app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); });
 }
 const dlab = d => { const [y, m, dd] = d.split("-"); return `${+dd} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m - 1]}`; };
