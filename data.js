@@ -401,5 +401,5 @@ for (const c of CARDS) if (!c.other && (c.type === "Merch" || c.merch)) c.other 
 // ---- Templates page (top menu → Templates) ----
 // TEMPLATES_DRIVE: the Google Drive link people open to download the templates.
 // TEMPLATES: { name, img, note } shown as previews, in order.
-window.TEMPLATES_DRIVE = "";
+window.TEMPLATES_DRIVE = "https://drive.google.com/drive/folders/1lPhhM29XTkqyorWVj8pnHM5aZZnzrkfZ";
 window.TEMPLATES = [];

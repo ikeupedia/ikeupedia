@@ -453,7 +453,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=tp1"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=tp2"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -690,7 +690,7 @@ function vUpdate() {
 function vTemplates() {
   const T = window.TEMPLATES || [], link = window.TEMPLATES_DRIVE || "";
   const btn = link ? `<a class="rbtn tdrive" href="${esc(link)}" target="_blank" rel="noopener">Download on Google Drive</a>` : `<span class="rbtn tdrive" aria-disabled="true">Google Drive link coming soon</span>`;
-  return `<div class="eintro"><h2>Templates</h2><p>My photocard templates, free to download. Please credit @IKEUpdate when you use them.</p></div><div class="tdl">${btn}</div>${T.length ? `<div class="tgrid">${T.map(t => `<a class="tcard" href="${esc(t.img)}" target="_blank" rel="noopener"><span class="timg"><img src="${esc(t.img)}" alt="${esc(t.name)}" loading="lazy" decoding="async"></span><b>${esc(t.name)}</b>${t.note ? `<span>${esc(t.note)}</span>` : ""}</a>`).join("")}</div>` : `<p class="empty">Templates coming soon.</p>`}`;
+  return `<div class="eintro"><h2>Templates</h2><p>My photocard templates, free to download.</p></div><div class="tdl">${btn}</div>${T.length ? `<div class="tgrid">${T.map(t => `<a class="tcard" href="${esc(t.img)}" target="_blank" rel="noopener"><span class="timg"><img src="${esc(t.img)}" alt="${esc(t.name)}" loading="lazy" decoding="async"></span><b>${esc(t.name)}</b>${t.note ? `<span>${esc(t.note)}</span>` : ""}</a>`).join("")}</div>` : `<p class="empty">Templates coming soon.</p>`}`;
 }
 function vAbout() {
   const q = (t, b) => `<div class="aqa"><h3>${t}</h3><p>${b}</p></div>`;
