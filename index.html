@@ -450,7 +450,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=yo2"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=al1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -554,7 +554,7 @@ const twoLine = n => esc(n).replace(/:\s+/, ":<br>");
 const cover = (e, big) => `<div class="cov${big ? " lg" : ""}" style="--c:${esc(e.color)}">${e.cover ? `<img src="${esc(e.cover)}" alt="${esc(e.name)} album cover"${big ? "" : ' loading="lazy"'}>` : `<span>${twoLine(e.name)}</span>`}</div>`;
 function vAlbums() {
   const e = eraOf[album];
-  if (!e) return ["Korean", "Japanese"].map(k => {
+  if (!e) return `<div class="eintro"><h2>Browse by album</h2><p>Every photocard from each album, with previews to visualize.</p></div>` + ["Korean", "Japanese"].map(k => {
     const list = byDate().filter(e => e.kind === k && !e.tbd);
     const pcs = CARDS.filter(c => c.type === "Album" && list.some(e => e.id === c.era)).length;
     return list.length ? `<h3 class="sub asub"><span>${k === "Korean" ? "🇰🇷" : "🇯🇵"} ${list.length} ${k} album${list.length === 1 ? "" : "s"}</span><span>${pcs} Photocard${pcs === 1 ? "" : "s"}</span></h3><div class="albs">${list.map(e => {
