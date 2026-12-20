@@ -471,7 +471,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=kf8"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=kf9"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -600,7 +600,7 @@ function vAlbums() {
 let other = "";
 // Cards from oldest to newest era, in each era's usual order (Others pages show one combined list, no album headings)
 const chrono = cs => [...ERAS].sort((a, b) => a.date.localeCompare(b.date)).flatMap(e => sortCards(cs.filter(c => c.era === e.id)));
-const inOther = (c, id) => id === "tour" ? !!c.tour : c.other === id || !!OTHERS.find(o => o.id === id)?.sections?.some(([, ids]) => ids.includes(c.id)); // sections can also list cards from other places (Events → Broadcast)
+const inOther = (c, id) => { if (id === "tour") return !!c.tour; const o = OTHERS.find(o => o.id === id); return o?.sections && !o.vcovers ? o.sections.some(([, ids]) => ids.includes(c.id)) : c.other === id; }; // sections can also list cards from other places (Events → Broadcast)
 const tile = (href, x, n) => `<a class="ecard" href="${href}"><span class="eimg">${x.cover ? `<img src="${esc(x.cover)}" alt="" loading="lazy">` : `<i class="oico" style="--c:${esc(x.color)}">${x.icon}</i>`}</span><span class="etx"><b>${twoLine(x.name)}</b><span>${n ? `${n} photocard${n === 1 ? "" : "s"}` : "Coming soon"}</span></span></a>`;
 const ezld = c => /engene zone|lucky draw/i.test(c.detail) || c.type === "Lucky draw"; // tour cards for the "Engene Zone & Lucky draw" list
 function vTours(sub) {
@@ -639,7 +639,7 @@ function vOthers() {
     const body = `<div class="vers dvers${o.fit === "contain" ? " dfit" : ""}${o.compact ? " dcomp" : ""}">${rows.map(([k, c0, vc]) => { const img = (o.vcovers || {})[k]; return `<div class="vcard"><div class="vbody"><div class="vimg">${img ? `<img src="${esc(img)}" alt="${esc(o.name)} ${esc(k)}" decoding="async">` : `<div class="cov" style="--c:${esc(o.color)}"><span>${esc(c0.version)}</span></div>`}</div><div class="vft"><h3>${vk ? esc(k.split(" · ")[0]) : `${esc(c0.version)}<span class="vsub"> · ${esc(c0.detail)}</span>`}</h3></div><div class="vpcs">${vc.length ? vc.map(c => { shown.push(c); return `<button class="pc" data-i="${shown.length - 1}">${art(c)}</button>`; }).join("") : `<span class="pc vph"><span>Coming soon</span></span>`}</div></div></div>`; }).join("")}</div>${rest.length ? `<h3 class="sub">Other</h3>${grid(rest)}` : ""}`;
     return `<a class="tg lnk eback" href="#others">← Go back to all categories</a><div class="sh shi"><span class="shc oico" style="--c:${esc(o.color)}${o.cover ? `;background:url(${esc(o.cover)}) center/cover!important` : ""}">${o.cover ? "" : o.icon}</span><div class="sht"><h2>${esc(o.name)}</h2><span>${rows.length} ${o.unit || "photobook"}${rows.length === 1 ? "" : "s"} · ${cs.length} photocard${cs.length === 1 ? "" : "s"}</span></div></div>${body}`;
   }
-  const body = o.sections ? o.sections.map(([title, ids]) => { const cs = ids.map(id => CARDS.find(c => c.id === id)).filter(Boolean); return cs.length ? `<h3 class="sub">${esc(title)}</h3>${grid(cs)}` : ""; }).join("") : o.order ? grid(o.order.map(id => CARDS.find(c => c.id === id)).filter(c => c && c.other === o.id)) : (cs => cs.length ? grid(cs) : "")(chrono(CARDS.filter(c => c.other === o.id)));
+  const body = o.sections ? o.sections.map(([title, ids]) => { const cs = ids.map(id => CARDS.find(c => c.id === id)).filter(Boolean); return cs.length ? `${title ? `<h3 class="sub">${esc(title)}</h3>` : ""}${grid(cs)}` : ""; }).join("") : o.order ? grid(o.order.map(id => CARDS.find(c => c.id === id)).filter(c => c && c.other === o.id)) : (cs => cs.length ? grid(cs) : "")(chrono(CARDS.filter(c => c.other === o.id)));
   return `<a class="tg lnk eback" href="#others">← Go back to all categories</a><div class="sh shi"><span class="shc oico" style="--c:${esc(o.color)}${o.cover ? `;background:url(${esc(o.cover)}) center/cover!important` : ""}">${o.cover ? "" : o.icon}</span><div class="sht"><h2>${esc(o.name)}</h2><span>${CARDS.filter(c => inOther(c, o.id)).length} photocards</span></div></div>${body || `<p class="empty">No ${esc(o.name)} photocards added yet.</p>`}`;
 }
 
