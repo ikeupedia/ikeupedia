@@ -411,6 +411,10 @@ for (const c of CARDS) if (!c.other && (c.type === "Merch" || c.merch)) c.other 
 window.TEMPLATES_DRIVE = "https://drive.google.com/drive/folders/1lPhhM29XTkqyorWVj8pnHM5aZZnzrkfZ";
 window.TEMPLATES = [
   { name: "Engene Zone", group: "Tours", img: "images/templates/engene-zone-t.webp?2" },
+  { name: "Hakanai & Senkou", group: "Japanese comebacks", img: "images/templates/hakanai-senkou-t.webp" },
+  { name: "Sadame", group: "Japanese comebacks", img: "images/templates/sadame-t.webp" },
+  { name: "You", group: "Japanese comebacks", img: "images/templates/you-t.webp" },
+  { name: "Yoi", group: "Japanese comebacks", img: "images/templates/yoi-t.webp" },
 ];
 
 // ---- About page buttons: personal accounts (leave "" until set) ----
