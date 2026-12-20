@@ -429,7 +429,7 @@ window.PERSONAL_TWITTER = "https://x.com/simyoiyun";
 window.PERSONAL_INSTAGRAM = "https://www.instagram.com/simyoiyun";
 
 // Pictures redone with the centered watermark: force browsers to load the new files
-// album page order (user asked): 2nd Odysseus and Scylla PCs shown first
-for (const id of ["dimension-dilemma-5", "dimension-dilemma-8"]) CARDS.find(c => c.id === id).ao = -1;
+// album page order (user asked): 2nd Odysseus, Scylla and Charybdis PCs shown first
+for (const id of ["dimension-dilemma-5", "dimension-dilemma-8", "dimension-dilemma-16"]) CARDS.find(c => c.id === id).ao = -1;
 const RENEW = new Set(["images/border-day-one/s1.webp", "images/border-day-one/s2.webp", "images/blood-saga/s1.webp", "images/cinema/s1.webp", "images/desire-unleash/s5.webp", "images/parallel-world/s3.webp", "images/parallel-world/s4.webp", "images/romance-untold/s2.webp", "images/romance-untold/s3.webp", "images/romance-untold/s4.webp", "images/sadame/s1.webp", "images/the-sin-bliss/s4.webp", "images/the-sin-bliss/s7.webp", "images/walk-the-line/s1.webp", "images/yoi/s2.webp", "images/manifesto-day-1/18.webp", "images/manifesto-day-1/19.webp", "images/manifesto-day-1/07.webp", "images/dark-blood/44.webp", "images/dark-blood/55.webp", "images/dark-blood/07.webp", "images/dark-blood/54.webp", "images/orange-blood/39.webp", "images/orange-blood/43.webp", "images/orange-blood/34.webp", "images/orange-blood/fate-plus-japan.webp", "images/orange-blood/03.webp"]);
 for (const c of CARDS) { if (c.sp && RENEW.has(c.sp[0].split("?")[0])) c.sp = [c.sp[0].split("?")[0] + "?r1", c.sp[1]]; if (c.img && RENEW.has(c.img.split("?")[0])) c.img = c.img.split("?")[0] + "?r1"; }
