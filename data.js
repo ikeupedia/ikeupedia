@@ -415,6 +415,7 @@ window.TEMPLATES = [
   { name: "Sadame", group: "Japanese comebacks", img: "images/templates/sadame-t.webp?2" },
   { name: "You", group: "Japanese comebacks", img: "images/templates/you-t.webp?2" },
   { name: "Yoi", group: "Japanese comebacks", img: "images/templates/yoi-t.webp?2" },
+  { name: "VR Concert", group: "Others", img: "images/templates/vr-concert-t.webp" },
 ];
 
 // ---- About page buttons: personal accounts (leave "" until set) ----
