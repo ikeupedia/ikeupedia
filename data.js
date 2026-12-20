@@ -343,9 +343,9 @@ const OTHERS = [
   { id: "cinema",          name: "Cinema",           icon: "🎬", color: "#dbe3fb", sections: [["Immersion", ["cinema-1", "cinema-2", "cinema-3"]], ["Destiny", ["cinema-4", "cinema-5", "cinema-6"]]] }, // sections: separators, each with its cards in order
   { id: "enniversary",     name: "Enniversary",      icon: "🎂", color: "#e4e4e4" },
   { id: "lightstick",      name: "Lightstick",       icon: "🔦", color: "#dfe3f0", unit: "lightstick", fit: "contain", vcovers: {
-    "Version 1 · Lightstick": "images/lightstick/v1.webp",
-    "Version 2 · Lightstick": "images/lightstick/v2.webp",
-    "Renewal · Lightstick": "images/lightstick/renewal.webp" } },
+    "Version 1 · Lightstick": "images/lightstick/v1.webp?2",
+    "Version 2 · Lightstick": "images/lightstick/v2.webp?2",
+    "Renewal · Lightstick": "images/lightstick/renewal.webp?2" } },
   { id: "house-of-vampire", name: "House of Vampire", icon: "🧛", color: "#e8cfd3", cover: "images/others/house-of-vampire.webp" },
   { id: "dicon",           name: "Dicon",            icon: "📖", color: "#e3d9ec", vcovers: {
     "D'festa · Mini photobook": "images/dicon/dfesta-mini.webp",
