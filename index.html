@@ -443,7 +443,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=jk1"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=rq2"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -745,8 +745,7 @@ function vRequest() {
     <div class="rnote">IKEUpedia only lists <b>selfie photocards</b>.<br>Please don't request concept photocards.<br>(Units and Polaroids are accepted)</div>
     <label><span>Era <i>*</i></span><select name="era" required><option value="">Choose an era…</option>${eras}<option value="Not sure / other">Not sure / other</option></select></label>
     <label>Where it's from<input name="from" placeholder="Weverse POB, Soundwave lucky draw, fansign…" autocomplete="off"></label>
-    <label>Picture<input name="file" type="file" accept="image/*"></label>
-    <label>Or a link<input name="link" type="url" placeholder="Link to a tweet, a shop, a picture…" autocomplete="off"></label>
+    <label><span>Picture <i>*</i></span><input name="file" type="file" accept="image/*" required></label>
     <label>Anything else<textarea name="more" rows="3" placeholder="Version, outfit, lucky draw round…"></textarea></label>
     <label><span>Your Twitter @ <em class="pmut" style="font-style:normal;font-weight:400">(To contact you if I have questions)</em></span><input name="who" placeholder="@yourname" autocomplete="off"></label>
     <span class="rerr" id="rerr" hidden>Please choose an era.</span>
@@ -761,6 +760,7 @@ document.addEventListener("submit", async ev => {
   $("rerr").textContent = "Please choose an era."; $("rerr").hidden = !!v("era");
   if (!v("era")) { ev.target.era.focus(); return; }
   const file = f.get("file"), hasFile = file && file.size > 0;
+  if (!hasFile) { $("rerr").textContent = "Please add a picture of the card."; $("rerr").hidden = false; ev.target.file.focus(); return; }
   if (hasFile && file.size > 15 * 1024 * 1024) { $("rerr").textContent = "This picture is too big (15 MB max)."; $("rerr").hidden = false; return; }
   const btn = ev.target.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Sending…";
   let path = null, ok = true;
