@@ -471,7 +471,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=kf6"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=kf7"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -660,7 +660,7 @@ function vJakey() {
   const pad = n => String(n).padStart(2, "0");
   const spooky = col.id === "spooky";
   return `<div class="eintro"><h2>Browse by collection</h2><p>Dedicated page to Jakey and all his merch.</p></div><div class="jseg" role="group" aria-label="Collection">${JCOLS.map(c => `<button type="button" data-jc="${c.id}" aria-pressed="${c.id === col.id}">${esc(c.name)} <small>${c.items().length}</small></button>`).join("")}</div>
-  <div class="jbanner${spooky ? " spooky" : ""}"><img src="images/jakey/${spooky ? "banner-spooky" : "banner"}.webp" alt="${spooky ? "Spooky Jakey" : "Jakey, inside your pocket, enchin"}" width="1600" height="495"></div>
+  <div class="jbanner${spooky ? " spooky" : ""}"><img src="images/jakey/${spooky ? "banner-spooky" : "banner"}.webp?2" alt="${spooky ? "Spooky Jakey" : "Jakey, inside your pocket, enchin"}" width="1600" height="495"></div>
   <div class="cats jcats${spooky ? " spooky" : ""}">${[["", "All"], ...places.map(p => [p, p.split(" / ")[0].replace(" pop-up", "")])].map(([v, l]) => `<button class="cat" type="button" data-jw="${esc(v)}" aria-pressed="${jWhere === v}">${esc(l)}</button>`).join("")}</div>
   <div class="jgrid${spooky ? " spooky" : ""}">${list.map((it, k) => `<div class="jcell"><button class="jit" type="button" data-ji="${k}"><span class="jimg"><img src="${col.dir}${pad(it.n)}.webp" alt="" loading="lazy"></span>
     <span class="jtx"><b>${esc(it.name)}</b></span></button><span class="jw${it.where ? "" : " off"}">${it.where ? esc(it.where) : "&nbsp;"}</span></div>`).join("")}</div>`;
