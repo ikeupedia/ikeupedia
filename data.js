@@ -350,15 +350,15 @@ const OTHERS = [
   { id: "engene-zone",     name: "Engene Zones",     icon: "🎪", color: "#cde6dc", cover: "images/others/engene-zone.webp" },
   { id: "ggu-ggu-package", name: "Ggu Ggu Package",  icon: "📦", color: "#f0e2bf" },
   { id: "japanese-events", name: "Japanese Events",  icon: "🗾", color: "#d6dde0", cover: "images/others/japanese-events.webp", order: ["japanese-events-1", "japanese-events-2", "border-hakanai-6", "japanese-events-4", "japanese-events-5", "japanese-events-6", "you-2", "romance-untold-29", "romance-daydream-28", "japanese-events-7", "desire-unleash-35", "the-sin-vanish-14", "yoi-11", "japanese-events-8", "the-sin-bliss-25", "japanese-events-9", "romance-untold-61", "romance-untold-62"], sections: [["Questionnaire", ["japanese-events-2", "japanese-events-4", "japanese-events-6", "japanese-events-7", "japanese-events-8", "japanese-events-9"]], ["Signed", ["romance-untold-29", "romance-daydream-28", "desire-unleash-35", "the-sin-vanish-14", "yoi-11", "the-sin-bliss-25"]], ["Others", ["japanese-events-1", "border-hakanai-6", "japanese-events-5", "you-2", "romance-untold-61", "romance-untold-62"]]] },
-  { id: "season-greeting", name: "Season's Greeting", icon: "📅", color: "#d4e4ef" },
-  { id: "cinema",          name: "Cinema",           icon: "🎬", color: "#dbe3fb", sections: [["Immersion", ["cinema-1", "cinema-2", "cinema-3"]], ["Destiny", ["cinema-4", "cinema-5", "cinema-6"]]] }, // sections: separators, each with its cards in order
-  { id: "enniversary",     name: "Enniversary",      icon: "🎂", color: "#e4e4e4" },
+  { id: "season-greeting", name: "Season's Greeting", icon: "📅", color: "#d4e4ef", cover: "images/others/season-greeting.webp" },
+  { id: "cinema",          name: "Cinema",           icon: "🎬", color: "#dbe3fb", cover: "images/others/cinema.webp", sections: [["Immersion", ["cinema-1", "cinema-2", "cinema-3"]], ["Destiny", ["cinema-4", "cinema-5", "cinema-6"]]] }, // sections: separators, each with its cards in order
+  { id: "enniversary",     name: "Enniversary",      icon: "🎂", color: "#e4e4e4", cover: "images/others/enniversary.webp" },
   { id: "lightstick",      name: "Lightstick",       icon: "🔦", color: "#dfe3f0", unit: "lightstick", fit: "contain", vcovers: {
     "Version 1 · Lightstick": "images/lightstick/v1.webp?2",
     "Version 2 · Lightstick": "images/lightstick/v2.webp?2",
     "Renewal · Lightstick": "images/lightstick/renewal.webp?2" } },
   { id: "house-of-vampire", name: "House of Vampire", icon: "🧛", color: "#e8cfd3", cover: "images/others/house-of-vampire.webp" },
-  { id: "dicon",           name: "Dicon",            icon: "📖", color: "#e3d9ec", vcovers: {
+  { id: "dicon",           name: "Dicon",            icon: "📖", color: "#e3d9ec", cover: "images/others/dicon.webp", vcovers: {
     "D'festa · Mini photobook": "images/dicon/dfesta-mini.webp",
     "D'festa · Special photobook": "images/dicon/dfesta-special.webp",
     "Volume N°19 · Single photobook": "images/dicon/vol19-single.webp",
@@ -379,11 +379,11 @@ const OTHER_GROUPS = [
 const TOURS = [
   { id: "manifesto",     name: "Manifesto",     icon: "📜", color: "#e6dccb" },
   { id: "fate",          name: "Fate / Fate+",  icon: "🔮", color: "#e3cfe3", cover: "images/others/fate.webp" },
-  { id: "walk-the-line", name: "Walk the Line", icon: "🛣️", color: "#cfe0e6",
+  { id: "walk-the-line", name: "Walk the Line", icon: "🛣️", color: "#cfe0e6", cover: "images/others/walk-the-line.webp",
     // sections: the tour page in template order: [title, [card ids]]; tour cards not listed here show after them
     sections: [["Engene Zone & Lucky draw", ["walk-the-line-1", "walk-the-line-2", "walk-the-line-3", "walk-the-line-4", "walk-the-line-5", "yoi-19", "walk-the-line-6", "walk-the-line-7", "desire-unleash-61", "walk-the-line-8", "walk-the-line-9"]],
                ["Merchandise", ["walk-the-line-10", "walk-the-line-11", "walk-the-line-12", "walk-the-line-13", "walk-the-line-14", "walk-the-line-15", "walk-the-line-16", "walk-the-line-17", "walk-the-line-18", "walk-the-line-19"]]] },
-  { id: "blood-saga",    name: "Blood Saga",    icon: "🩸", color: "#ecc8cc",
+  { id: "blood-saga",    name: "Blood Saga",    icon: "🩸", color: "#ecc8cc", cover: "images/others/blood-saga.webp",
     sections: [["Engene Zone & Lucky draw", ["the-sin-vanish-87", "the-sin-vanish-88", "the-sin-bliss-55", "the-sin-bliss-56", "the-sin-bliss-86", "parallel-world-37", "parallel-world-47"]],
                ["Merchandise", ["the-sin-vanish-89", "the-sin-vanish-90", "the-sin-vanish-91", "the-sin-bliss-89", "the-sin-bliss-91", "the-sin-bliss-90", "the-sin-bliss-92", "the-sin-bliss-105"]]] },
 ];
