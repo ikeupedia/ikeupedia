@@ -409,7 +409,7 @@ for (const c of CARDS) if (!c.other && (c.type === "Merch" || c.merch)) c.other 
 // TEMPLATES: { name, group ("Korean comebacks" | "Japanese comebacks" | "Tours" | "Others"), img (top square crop of the template, 600px — the full file is not on the site), note } shown as previews, in order.
 window.TEMPLATES_DRIVE = "https://drive.google.com/drive/folders/1lPhhM29XTkqyorWVj8pnHM5aZZnzrkfZ";
 window.TEMPLATES = [
-  { name: "Engene Zone", group: "Tours", img: "images/templates/engene-zone-t.webp?2" },
+  { name: "Engene Zone", group: "Tours", img: "images/templates/engene-zone-t.webp?3" },
   { name: "Hakanai & Senkou", group: "Japanese comebacks", img: "images/templates/hakanai-senkou-t.webp?2" },
   { name: "Sadame", group: "Japanese comebacks", img: "images/templates/sadame-t.webp?2" },
   { name: "You", group: "Japanese comebacks", img: "images/templates/you-t.webp?2" },
