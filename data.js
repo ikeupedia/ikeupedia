@@ -400,8 +400,8 @@ for (const c of CARDS) if (!c.other && (c.type === "Merch" || c.merch)) c.other 
 
 // ---- Templates page (top menu → Templates) ----
 // TEMPLATES_DRIVE: the Google Drive link people open to download the templates.
-// TEMPLATES: { name, img (top square crop of the template, 600px — the full file is not on the site), note } shown as previews, in order.
+// TEMPLATES: { name, group ("Korean comebacks" | "Japanese comebacks" | "Tours" | "Others"), img (top square crop of the template, 600px — the full file is not on the site), note } shown as previews, in order.
 window.TEMPLATES_DRIVE = "https://drive.google.com/drive/folders/1lPhhM29XTkqyorWVj8pnHM5aZZnzrkfZ";
 window.TEMPLATES = [
-  { name: "Engene Zone", img: "images/templates/engene-zone-t.webp?2" },
+  { name: "Engene Zone", group: "Tours", img: "images/templates/engene-zone-t.webp?2" },
 ];
