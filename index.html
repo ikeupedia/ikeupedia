@@ -458,7 +458,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=ab18"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=bo1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -836,7 +836,7 @@ function openJ(i) {
 }
 function open(i) {
   dMode = "card"; $("dlg").setAttribute("aria-label", "Photocard details");
-  cur = i; const c = shown[i], e = eraOf[c.era], m = mine[c.id] || {}; track("card", { card: c.id });
+  cur = i; const c = shown[i], e = eraOf[c.era], m = mine[c.id] || {};
   $("dBody").innerHTML = `<div class="dl dlc">${art(c, true)}<div class="dinfo"><div class="dtop"><h3>${esc(c.version)}</h3><span class="dera">${line(c)}</span>
     </div><dl>
     <dt>${e.kind === "Tour" ? "Tour" : "Era"}</dt><dd>${esc(e.name)}</dd>${side(e) || e.tbd ? "" : `<dt>Released</dt><dd>${esc(e.date.slice(0, 4))}</dd>`}<dt>Card type</dt><dd>${esc(TNAME[c.type] || c.type)}</dd>
@@ -947,9 +947,7 @@ const device = matchMedia("(pointer: coarse)").matches ? "mobile" : "desktop";
 function track(kind, extra) { if (noTrack) return; try { sbPost("events", { kind, session: sessionId, visitor: visitorId, device, ...extra }).catch(() => {}); } catch {} }
 let firstView = true, lastPath = "";
 function trackView() { const p = (location.hash.slice(1) || view || "eras").slice(0, 120); if (p === lastPath) return; lastPath = p; track("view", { path: p, ...(firstView ? { ref: firstRef || null, src: srcParam || null } : {}) }); firstView = false; }
-trackView(); addEventListener("hashchange", trackView);
-let searchT = 0, lastQ = "";
-$("q").addEventListener("input", () => { clearTimeout(searchT); searchT = setTimeout(() => { const q = $("q").value.trim().toLowerCase(); if (q.length >= 2 && q !== lastQ) { lastQ = q; track("search", { q: q.slice(0, 80) }); } }, 1500); });
+trackView();
 document.addEventListener("submit", async ev => {
   if (ev.target.id === "fform") {
     ev.preventDefault();

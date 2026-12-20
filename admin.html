@@ -119,14 +119,9 @@ async function drawStats() {
   if (error) return shell(`<div class="box err">Couldn't load the stats: ${esc(error.message)}</div>`);
   const r = (d, l) => `<button type="button" data-r="${d}" aria-pressed="${range === d}">${l}</button>`;
   const days = s.days || [], mx = Math.max(1, ...days.map(d => d.visits));
-  const pages = s.pages || [], cards = s.cards || [], qs = s.searches || [], refs = s.refs || [];
   shell(`<div class="rng">${r(1, "Today")}${r(7, "7 days")}${r(30, "30 days")}${r(0, "All time")}</div>
-  <div class="kpis"><div class="kpi"><b>${s.visits}</b><span>Visits</span></div><div class="kpi"><b>${s.visitors}</b><span>Different people</span></div><div class="kpi"><b>${s.from_x}</b><span>Came from X</span></div><div class="kpi"><b>${s.views}</b><span>Pages opened</span></div></div>
-  <div class="box"><h2>Visits per day</h2>${days.length ? `<div class="chart">${days.map(d => `<i style="height:${Math.round(100 * d.visits / mx)}%" data-t="${esc(d.day)}: ${d.visits} visits"></i>`).join("")}</div><div class="axis"><span>${esc(days[0].day)}</span><span>${esc(days[days.length - 1].day)}</span></div>` : `<p class="empty">No visits yet.</p>`}<p class="note">${s.visits ? Math.round(100 * s.mobile / s.visits) : 0}% on a phone</p></div>
-  <div class="two"><div class="box"><h2>Most opened pages</h2>${rows(pages, x => `<span>${esc(pageName(x.path || "eras"))}</span>`, pages[0]?.n || 1)}</div>
-  <div class="box"><h2>Where visitors come from</h2>${rows(refs, x => `<span>${esc(x.ref === "x" || /t\.co$|x\.com$|twitter\.com$/.test(x.ref) ? "X / Twitter" + (x.ref === "x" ? " (your link)" : "") : x.ref)}</span>`, refs[0]?.n || 1)}<p class="note">Visits that typed the address or used a bookmark aren't listed.</p></div></div>
-  <div class="two"><div class="box"><h2>Most opened photocards</h2>${rows(cards, x => `${thumb(cardOf[x.card])}<span>${cardName(x.card)}</span>`, cards[0]?.n || 1)}</div>
-  <div class="box"><h2>Most searched</h2>${rows(qs, x => `<span>${esc(x.q)}</span>`, qs[0]?.n || 1)}</div></div>`);
+  <div class="kpis"><div class="kpi"><b>${s.visits}</b><span>Visits</span></div></div>
+  <div class="box"><h2>Visits per day</h2>${days.length ? `<div class="chart">${days.map(d => `<i style="height:${Math.round(100 * d.visits / mx)}%" data-t="${esc(d.day)}: ${d.visits} visits"></i>`).join("")}</div><div class="axis"><span>${esc(days[0].day)}</span><span>${esc(days[days.length - 1].day)}</span></div>` : `<p class="empty">No visits yet.</p>`}</div>`);
   app.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { range = +b.dataset.r; drawStats(); });
 }
 async function drawInbox() {
