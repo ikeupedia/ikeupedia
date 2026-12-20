@@ -173,9 +173,9 @@ for (const id of ["memorabilia-18", "memorabilia-19"]) CARDS.find(c => c.id === 
  [12, "WTL", "Tour", "Trading card", ""], [13, "WTL", "Tour", "Jacket", ""], [14, "WTL Japan", "Tour", "Spending benefit", "JP"], [15, "WTL Japan", "Tour", "Trading card", "JP"], [16, "WTL Japan", "Tour", "Trading card", "JP"], [17, "WTL DVD", "POB", "", ""], [18, "WTL Summer", "Tour", "Spending benefit", ""], [19, "WTL Summer", "Tour", "Jersey", ""], [20, "WTL Final", "Tour", "Spending benefit", ""], [21, "WTL Final", "Tour", "Trading card", ""]].forEach(([n, v, t, d, r], p) => { add("walk-the-line", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/walk-the-line/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = n; c.tour = "walk-the-line"; if (d === "Engene Zone") c.other = "engene-zone"; else if (v === "WTL DVD") c.other = "dvd"; else if (t === "Tour") c.other = "tour"; });
 // ---- Binder previews (Dec 2026): cards not on the site yet, info coming from the user. "Preview N" = number on the preview sheet ----
 const PREVIEW_DONE = new Set([48, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 24, 45, 53, 51, 98, 118, 117, 116, 119, 3, 6, 23, 30, 31, 36, 37, 42, 52, 62, 67, 99, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 88, 89, 90, 91, 103, 104, 105, 121, 122, 123]); // previews now added as real cards
-Array.from({ length: 67 }).forEach((_, p) => { if (PREVIEW_DONE.has(p + 1)) return; add("to-sort", `Preview ${p + 1}`, "Other"); const c = CARDS[CARDS.length - 1]; c.sp = [`images/preview/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = 1000 + p; c.preview = true; c.scan = "other"; });
+Array.from({ length: 67 }).forEach((_, p) => { if (PREVIEW_DONE.has(p + 1)) return; add("to-sort", `Preview ${p + 1}`, "Other"); const c = CARDS[CARDS.length - 1]; c.sp = [`images/preview/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = 1000 + p; c.preview = true; });
 // second batch of binder pages: Preview 68–123
-Array.from({ length: 56 }).forEach((_, p) => { if (PREVIEW_DONE.has(p + 68)) return; add("to-sort", `Preview ${p + 68}`, "Other"); const c = CARDS[CARDS.length - 1]; c.sp = [`images/preview/b2-s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = 1067 + p; c.preview = true; c.scan = "other"; });
+Array.from({ length: 56 }).forEach((_, p) => { if (PREVIEW_DONE.has(p + 68)) return; add("to-sort", `Preview ${p + 68}`, "Other"); const c = CARDS[CARDS.length - 1]; c.sp = [`images/preview/b2-s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = 1067 + p; c.preview = true; });
 // ---- Japanese Events template (new cards; the others are already listed with their eras) ----
 [[1, "Fleet event", "Event", "Photocard", "JP"], [2, "Questionnaire", "Event", "2021", "JP"], [3, "Line Music", "Event", "Lottery", "JP"], [4, "Questionnaire", "Event", "2022", "JP"], [5, "Membership", "Event", "Renewal gift", "JP"], [6, "Questionnaire", "Event", "2023", "JP"], [10, "Questionnaire", "Event", "2024", "JP"], [14, "Questionnaire", "Event", "2025", "JP"], [16, "Questionnaire", "Event", "2026", "JP"]].forEach(([n, v, t, d, r], p) => { add("japanese-events", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = ["images/japanese-events/s1.webp", p]; c.group = n; c.other = "japanese-events"; });
 add("the-sin-vanish", "Signed", "Event", "Lottery", "JP"); Object.assign(CARDS[CARDS.length - 1], { sp: ["images/japanese-events/s1.webp", 9], group: 44 });
@@ -201,8 +201,6 @@ for (const c of CARDS) if (/^engene zone$/i.test(c.detail)) c.detail = "Engene Z
 // Who: every card shows Jake unless listed here ("Jino" = the illustrated character, "Jakey" = the puppy character)
 for (const id of ["memorabilia-18", "memorabilia-19"]) CARDS.find(c => c.id === id).who = "Jino";
 // Scans: every card is an IKEUpdate scan unless listed here
-for (const id of ["orange-blood-46", "memorabilia-17", "manifesto-day-1-2"]) CARDS.find(c => c.id === id).scan = "other";
-CARDS.find(c => c.id === "parallel-world-55").scan = "other";
 CARDS.find(c => c.id === "yoi-11").scan = "other";
 CARDS.find(c => c.id === "parallel-world-37").scan = "other";
 
