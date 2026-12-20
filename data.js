@@ -347,7 +347,7 @@ const UPDATES = {
 const OTHERS = [
   { id: "dvd",             name: "DVD",              icon: "📀", color: "#cfd8e8" },
   { id: "tour",            name: "Tours",            icon: "🎤", color: "#d9cfe8" }, // shows the TOURS below, every card with tour: "<tour id>"
-  { id: "engene-zone",     name: "Engene Zones",     icon: "🎪", color: "#cde6dc" },
+  { id: "engene-zone",     name: "Engene Zones",     icon: "🎪", color: "#cde6dc", cover: "images/others/engene-zone.webp" },
   { id: "ggu-ggu-package", name: "Ggu Ggu Package",  icon: "📦", color: "#f0e2bf" },
   { id: "japanese-events", name: "Japanese Events",  icon: "🗾", color: "#d6dde0", order: ["japanese-events-1", "japanese-events-2", "border-hakanai-6", "japanese-events-4", "japanese-events-5", "japanese-events-6", "you-2", "romance-untold-29", "romance-daydream-28", "japanese-events-7", "desire-unleash-35", "the-sin-vanish-14", "yoi-11", "japanese-events-8", "the-sin-bliss-25", "japanese-events-9", "romance-untold-61", "romance-untold-62"], sections: [["Questionnaire", ["japanese-events-2", "japanese-events-4", "japanese-events-6", "japanese-events-7", "japanese-events-8", "japanese-events-9"]], ["Signed", ["romance-untold-29", "romance-daydream-28", "desire-unleash-35", "the-sin-vanish-14", "yoi-11", "the-sin-bliss-25"]], ["Others", ["japanese-events-1", "border-hakanai-6", "japanese-events-5", "you-2", "romance-untold-61", "romance-untold-62"]]] },
   { id: "season-greeting", name: "Season's Greeting", icon: "📅", color: "#d4e4ef" },
