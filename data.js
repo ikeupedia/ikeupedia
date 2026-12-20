@@ -349,7 +349,7 @@ const OTHERS = [
   { id: "tour",            name: "Tours",            icon: "🎤", color: "#d9cfe8" }, // shows the TOURS below, every card with tour: "<tour id>"
   { id: "engene-zone",     name: "Engene Zones",     icon: "🎪", color: "#cde6dc", cover: "images/others/engene-zone.webp" },
   { id: "ggu-ggu-package", name: "Ggu Ggu Package",  icon: "📦", color: "#f0e2bf" },
-  { id: "japanese-events", name: "Japanese Events",  icon: "🗾", color: "#d6dde0", order: ["japanese-events-1", "japanese-events-2", "border-hakanai-6", "japanese-events-4", "japanese-events-5", "japanese-events-6", "you-2", "romance-untold-29", "romance-daydream-28", "japanese-events-7", "desire-unleash-35", "the-sin-vanish-14", "yoi-11", "japanese-events-8", "the-sin-bliss-25", "japanese-events-9", "romance-untold-61", "romance-untold-62"], sections: [["Questionnaire", ["japanese-events-2", "japanese-events-4", "japanese-events-6", "japanese-events-7", "japanese-events-8", "japanese-events-9"]], ["Signed", ["romance-untold-29", "romance-daydream-28", "desire-unleash-35", "the-sin-vanish-14", "yoi-11", "the-sin-bliss-25"]], ["Others", ["japanese-events-1", "border-hakanai-6", "japanese-events-5", "you-2", "romance-untold-61", "romance-untold-62"]]] },
+  { id: "japanese-events", name: "Japanese Events",  icon: "🗾", color: "#d6dde0", cover: "images/others/japanese-events.webp", order: ["japanese-events-1", "japanese-events-2", "border-hakanai-6", "japanese-events-4", "japanese-events-5", "japanese-events-6", "you-2", "romance-untold-29", "romance-daydream-28", "japanese-events-7", "desire-unleash-35", "the-sin-vanish-14", "yoi-11", "japanese-events-8", "the-sin-bliss-25", "japanese-events-9", "romance-untold-61", "romance-untold-62"], sections: [["Questionnaire", ["japanese-events-2", "japanese-events-4", "japanese-events-6", "japanese-events-7", "japanese-events-8", "japanese-events-9"]], ["Signed", ["romance-untold-29", "romance-daydream-28", "desire-unleash-35", "the-sin-vanish-14", "yoi-11", "the-sin-bliss-25"]], ["Others", ["japanese-events-1", "border-hakanai-6", "japanese-events-5", "you-2", "romance-untold-61", "romance-untold-62"]]] },
   { id: "season-greeting", name: "Season's Greeting", icon: "📅", color: "#d4e4ef" },
   { id: "cinema",          name: "Cinema",           icon: "🎬", color: "#dbe3fb", sections: [["Immersion", ["cinema-1", "cinema-2", "cinema-3"]], ["Destiny", ["cinema-4", "cinema-5", "cinema-6"]]] }, // sections: separators, each with its cards in order
   { id: "enniversary",     name: "Enniversary",      icon: "🎂", color: "#e4e4e4" },
@@ -378,7 +378,7 @@ const OTHER_GROUPS = [
 // Tours (inside Others → Tours), in this order. cover (optional): "images/others/<id>.webp"
 const TOURS = [
   { id: "manifesto",     name: "Manifesto",     icon: "📜", color: "#e6dccb" },
-  { id: "fate",          name: "Fate / Fate+",  icon: "🔮", color: "#e3cfe3" },
+  { id: "fate",          name: "Fate / Fate+",  icon: "🔮", color: "#e3cfe3", cover: "images/others/fate.webp" },
   { id: "walk-the-line", name: "Walk the Line", icon: "🛣️", color: "#cfe0e6",
     // sections: the tour page in template order: [title, [card ids]]; tour cards not listed here show after them
     sections: [["Engene Zone & Lucky draw", ["walk-the-line-1", "walk-the-line-2", "walk-the-line-3", "walk-the-line-4", "walk-the-line-5", "yoi-19", "walk-the-line-6", "walk-the-line-7", "desire-unleash-61", "walk-the-line-8", "walk-the-line-9"]],

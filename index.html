@@ -461,7 +461,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=kc9"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=kd1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -594,7 +594,7 @@ const inOther = (c, id) => id === "tour" ? !!c.tour : c.other === id;
 const tile = (href, x, n) => `<a class="ecard" href="${href}"><span class="eimg">${x.cover ? `<img src="${esc(x.cover)}" alt="" loading="lazy">` : `<i class="oico" style="--c:${esc(x.color)}">${x.icon}</i>`}</span><span class="etx"><b>${twoLine(x.name)}</b><span>${n ? `${n} photocard${n === 1 ? "" : "s"}` : "Coming soon"}</span></span></a>`;
 const ezld = c => /engene zone|lucky draw/i.test(c.detail) || c.type === "Lucky draw"; // tour cards for the "Engene Zone & Lucky draw" list
 function vTours(sub) {
-  const t = TOURS.find(x => x.id === sub), head = (x, n) => `<div class="sh shi"><span class="shc oico" style="--c:${esc(x.color)}">${x.icon}</span><div class="sht"><h2>${esc(x.name)}</h2><span>${n} photocard${n === 1 ? "" : "s"}</span></div></div>`;
+  const t = TOURS.find(x => x.id === sub), head = (x, n) => `<div class="sh shi"><span class="shc oico" style="--c:${esc(x.color)}${x.cover ? `;background:url(${esc(x.cover)}) center/cover!important` : ""}">${x.cover ? "" : x.icon}</span><div class="sht"><h2>${esc(x.name)}</h2><span>${n} photocard${n === 1 ? "" : "s"}</span></div></div>`;
   if (!t) {
     const o = OTHERS.find(x => x.id === "tour");
     return `<a class="tg lnk eback" href="#others">← Go back to all categories</a>${head(o, CARDS.filter(c => c.tour).length)}<div class="ecards">${TOURS.map(x => tile(`#others-tour/${esc(x.id)}`, x, CARDS.filter(c => c.tour === x.id).length)).join("")}</div>`;
