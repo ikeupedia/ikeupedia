@@ -200,11 +200,23 @@ function otwSheet(r, save) {
   el.onclick = e => { if (e.target === el) el.remove(); }; el.querySelector("#scl").onclick = () => el.remove();
   el.querySelector("#sok").onclick = async e => { e.target.disabled = true; const txt = el.querySelector("#stx").value.trim(); const note = (src ? src + (txt ? "\n" + txt : "") : txt).slice(0, 500) || null; el.remove(); await save(note); };
 }
+// Cards seeded into OTW: each one is added once (on this device), then I manage it myself
+const OTW_SEED = ["parallel-world-37", "parallel-world-47"];
+async function seedOtw(have) {
+  let done = []; try { done = JSON.parse(localStorage.getItem("otw-seeded") || "[]"); } catch {}
+  const todo = OTW_SEED.filter(id => !done.includes(id) && cardOf[id]);
+  if (!todo.length) return false;
+  const add = todo.filter(id => !have.has(id));
+  if (add.length) { const { error } = await sb.from("otw").insert(add.map(card => ({ card }))); if (error) return false; }
+  try { localStorage.setItem("otw-seeded", JSON.stringify(done.concat(todo))); } catch {}
+  return add.length > 0;
+}
 async function drawOtw() {
   shell(`<p class="empty">Loading…</p>`);
   const { data, error } = await sb.from("otw").select("*").order("created_at", { ascending: false });
   if (error) return shell(`<div class="box err">Couldn't load OTW: ${esc(error.message)}${/otw/.test(error.message) ? "<br>The OTW table isn't set up yet: run the OTW part of backoffice/setup.sql in Supabase → SQL Editor." : ""}</div>`);
   const have = new Set(data.map(r => r.card).filter(Boolean));
+  if (await seedOtw(have)) { await refreshCounts(); return drawOtw(); }
   shell(`<div class="box"><h2>Add a photocard</h2><input class="srch" id="oq" type="search" placeholder="Search a card (era, store, version…)" value="${esc(otwQ)}" autocomplete="off"><div class="res" id="ores">${otwQ ? otwSearch(have) : ""}</div></div>
   <div class="box"><h2>On the way (${data.length})</h2>${data.length ? data.map(r => `<div class="otw">${thumb(cardOf[r.card])}<div class="tx" data-edit="${r.id}"><p>${r.card ? cardName(r.card) : `<b>${esc(r.label)}</b>`}</p>${(n => `${n.src ? `<span class="src">${esc(n.src)}</span>` : ""}${n.txt ? `<p class="note">${esc(n.txt)}</p>` : ""}`)(parseNote(r.note))}</div><div class="acts"><button type="button" class="pri" data-got="${r.id}">✓ In my binder</button></div></div>`).join("") : `<p class="empty">Nothing on the way.</p>`}</div>`);
   const box = $("oq"), res = $("ores");

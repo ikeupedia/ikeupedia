@@ -204,6 +204,7 @@ for (const id of ["memorabilia-18", "memorabilia-19"]) CARDS.find(c => c.id === 
 for (const id of ["orange-blood-46", "memorabilia-17", "manifesto-day-1-2"]) CARDS.find(c => c.id === id).scan = "other";
 CARDS.find(c => c.id === "parallel-world-55").scan = "other";
 CARDS.find(c => c.id === "yoi-11").scan = "other";
+CARDS.find(c => c.id === "parallel-world-37").scan = "other";
 
 // ---- Border: Hakanai & Dimension: Senkou (template order) ----
 [[1, "Solo", "Album", "", ""], [2, "Solo", "Album", "", ""], [3, "Tower Record", "Lucky draw", "", "JP"], [4, "UMS", "Lucky draw", "", "JP"], [5, "UMS", "Lucky draw", "", "JP"], [6, "Line Music", "Event", "Lottery", "JP"]].forEach(([n, v, t, d, r], p) => { add("border-hakanai", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/border-hakanai/s1.webp?2`, p]; c.group = n; });
