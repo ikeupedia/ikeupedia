@@ -302,8 +302,8 @@ main.wrap{padding-top:12px;padding-bottom:22px}
 .mnav a{color:light-dark(#1a1a1a,#e8e8e8);text-decoration:none;font:400 clamp(11px,3.33vw,15px)/1 "Fira Sans","Segoe UI",system-ui,sans-serif;padding:6px 0;white-space:nowrap}
 .mnav a[aria-current=page]{font-weight:600}
 .mbtn[hidden]{display:none}
-.oico{display:grid!important;place-items:center;font-style:normal;font-size:clamp(26px,9vw,40px);background:linear-gradient(150deg,#fff6,#0000 60%),light-dark(#e8e9ed,#2a2b30)!important}
-.shc.oico{font-size:28px}.eback+.shi{margin-top:12px}
+.oico{display:grid!important;place-items:center;font-style:normal;font-size:clamp(20px,7vw,30px);background:linear-gradient(150deg,#fff6,#0000 60%),light-dark(#e8e9ed,#2a2b30)!important}
+.shc.oico{font-size:22px}.eback+.shi{margin-top:12px}
 /* Album versions: one per row, album on the left, info on the right */
 .vers{grid-template-columns:1fr!important;gap:10px}
 .vbody{grid-template-columns:36% minmax(0,1fr);grid-template-areas:"i t" "i p";align-content:stretch}
@@ -471,7 +471,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=kf5"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=kf6"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
