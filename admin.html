@@ -55,6 +55,14 @@ h2{font-size:15px;font-weight:800;margin:0 0 8px}
 .srch{width:100%;font:inherit;font-size:15px;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:var(--pan);color:var(--ink)}
 .otw{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.otw:first-child{border-top:0}
 .otw .thumb{width:44px;height:66px}.otw .tx{flex:1;min-width:0;font-size:13px}.otw .tx p{margin:1px 0}.otw .acts{margin:0;flex:none}
+.sheet{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet>div{background:var(--pan);width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));display:grid;gap:12px}
+.sheet .hd{display:flex;align-items:center;gap:10px}.sheet .hd .thumb{width:40px;height:60px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chips button{font-size:14px;padding:8px 13px;border-radius:20px}
+.sheet textarea{font:inherit;font-size:15px;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:70px;resize:vertical}
+.sheet .row2{display:flex;gap:8px;justify-content:flex-end}
+.src{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:20px;background:var(--tint);margin-top:3px}
+.otw .tx{cursor:pointer}
 .res{margin-top:8px}.res .otw button{white-space:nowrap}
 a{color:inherit}
 </style>
@@ -178,22 +186,36 @@ function otwSearch(have) {
   const free = `<div class="otw"><span class="thumb"></span><div class="tx"><p>Not on the site yet: <b>${esc(otwQ.trim())}</b></p></div><div class="acts"><button type="button" data-addfree="1">+ Add</button></div></div>`;
   return (found.length ? found.map(c => `<div class="otw">${thumb(c)}<div class="tx"><p>${cardName(c.id)}</p></div><div class="acts">${have.has(c.id) ? `<span class="note">Already OTW</span>` : `<button type="button" data-add="${esc(c.id)}">+ Add</button>`}</div></div>`).join("") : `<p class="empty">No card found.</p>`) + free;
 }
+const SOURCES = ["Kelsey", "Blanca", "Elena", "Xianyu", "Bunjang", "Mercari", "Other"];
+const parseNote = n => { n = n || ""; const i = n.indexOf("\n"), first = i < 0 ? n : n.slice(0, i); return SOURCES.includes(first) ? { src: first, txt: i < 0 ? "" : n.slice(i + 1) } : { src: "", txt: n }; };
+function otwSheet(r, save) {
+  const cur = parseNote(r.note); let src = cur.src;
+  const el = document.createElement("div"); el.className = "sheet";
+  el.innerHTML = `<div><div class="hd">${thumb(cardOf[r.card])}<div>${r.card ? cardName(r.card) : `<b>${esc(r.label)}</b>`}</div></div>
+  <div class="chips">${SOURCES.map(x => `<button type="button" data-s="${x}" aria-pressed="${src === x}">${x}</button>`).join("")}</div>
+  <textarea id="stx" placeholder="Write anything (price, tracking, date…)" maxlength="400">${esc(cur.txt)}</textarea>
+  <div class="row2"><button type="button" id="scl">Cancel</button><button type="button" class="pri" id="sok">Save</button></div></div>`;
+  document.body.appendChild(el);
+  el.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { src = src === b.dataset.s ? "" : b.dataset.s; el.querySelectorAll("[data-s]").forEach(x => x.setAttribute("aria-pressed", x.dataset.s === src)); });
+  el.onclick = e => { if (e.target === el) el.remove(); }; el.querySelector("#scl").onclick = () => el.remove();
+  el.querySelector("#sok").onclick = async e => { e.target.disabled = true; const txt = el.querySelector("#stx").value.trim(); const note = (src ? src + (txt ? "\n" + txt : "") : txt).slice(0, 500) || null; el.remove(); await save(note); };
+}
 async function drawOtw() {
   shell(`<p class="empty">Loading…</p>`);
   const { data, error } = await sb.from("otw").select("*").order("created_at", { ascending: false });
   if (error) return shell(`<div class="box err">Couldn't load OTW: ${esc(error.message)}${/otw/.test(error.message) ? "<br>The OTW table isn't set up yet: run the OTW part of backoffice/setup.sql in Supabase → SQL Editor." : ""}</div>`);
   const have = new Set(data.map(r => r.card).filter(Boolean));
   shell(`<div class="box"><h2>Add a photocard</h2><input class="srch" id="oq" type="search" placeholder="Search a card (era, store, version…)" value="${esc(otwQ)}" autocomplete="off"><div class="res" id="ores">${otwQ ? otwSearch(have) : ""}</div></div>
-  <div class="box"><h2>On the way (${data.length})</h2>${data.length ? data.map(r => `<div class="otw">${thumb(cardOf[r.card])}<div class="tx"><p>${r.card ? cardName(r.card) : `<b>${esc(r.label)}</b>`}</p>${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}<p class="note">Added ${esc(new Date(r.created_at).toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" }))}</p></div><div class="acts" style="flex-direction:column;align-items:stretch"><button type="button" class="pri" data-got="${r.id}">✓ In my binder</button><button type="button" data-note="${r.id}">${r.note ? "Edit note" : "Add note"}</button></div></div>`).join("") : `<p class="empty">Nothing on the way.</p>`}</div>`);
+  <div class="box"><h2>On the way (${data.length})</h2>${data.length ? data.map(r => `<div class="otw">${thumb(cardOf[r.card])}<div class="tx" data-edit="${r.id}"><p>${r.card ? cardName(r.card) : `<b>${esc(r.label)}</b>`}</p>${(n => `${n.src ? `<span class="src">${esc(n.src)}</span>` : ""}${n.txt ? `<p class="note">${esc(n.txt)}</p>` : ""}`)(parseNote(r.note))}</div><div class="acts"><button type="button" class="pri" data-got="${r.id}">✓ In my binder</button></div></div>`).join("") : `<p class="empty">Nothing on the way.</p>`}</div>`);
   const box = $("oq"), res = $("ores");
   const wire = () => {
-    res.querySelectorAll("[data-add]").forEach(b => b.onclick = async () => { b.disabled = true; const { error } = await sb.from("otw").insert({ card: b.dataset.add }); if (error) return alert(error.message); otwQ = ""; await refreshCounts(); drawOtw(); });
-    res.querySelectorAll("[data-addfree]").forEach(b => b.onclick = async () => { b.disabled = true; const { error } = await sb.from("otw").insert({ label: otwQ.trim().slice(0, 200) }); if (error) return alert(error.message); otwQ = ""; await refreshCounts(); drawOtw(); });
+    res.querySelectorAll("[data-add]").forEach(b => b.onclick = () => otwSheet({ card: b.dataset.add }, async note => { const { error } = await sb.from("otw").insert({ card: b.dataset.add, note }); if (error) return alert(error.message); otwQ = ""; await refreshCounts(); drawOtw(); }));
+    res.querySelectorAll("[data-addfree]").forEach(b => b.onclick = () => { const label = otwQ.trim().slice(0, 200); otwSheet({ label }, async note => { const { error } = await sb.from("otw").insert({ label, note }); if (error) return alert(error.message); otwQ = ""; await refreshCounts(); drawOtw(); }); });
   };
   box.oninput = () => { otwQ = box.value; res.innerHTML = otwQ ? otwSearch(have) : ""; wire(); };
   wire();
   app.querySelectorAll("[data-got]").forEach(b => b.onclick = async () => { if (!confirm("It's in your binder? This removes it from OTW.")) return; b.disabled = true; await sb.from("otw").delete().eq("id", +b.dataset.got); await refreshCounts(); drawOtw(); });
-  app.querySelectorAll("[data-note]").forEach(b => b.onclick = async () => { const r = data.find(x => x.id === +b.dataset.note); const n = prompt("Note (where it's coming from, tracking…)", r.note || ""); if (n === null) return; await sb.from("otw").update({ note: n.trim().slice(0, 500) || null }).eq("id", r.id); drawOtw(); });
+  app.querySelectorAll("[data-edit]").forEach(t => t.onclick = () => { const r = data.find(x => x.id === +t.dataset.edit); otwSheet(r, async note => { await sb.from("otw").update({ note }).eq("id", r.id); drawOtw(); }); });
 }
 function draw() { if (tab === "otw") drawOtw(); else if (tab === "inbox") drawInbox(); else if (tab === "scans") drawScans(); else drawStats(); }
 async function start() { await refreshCounts(); draw(); }
