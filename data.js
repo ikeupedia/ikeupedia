@@ -340,6 +340,7 @@ const OTHERS = [
   { id: "season-greeting", name: "Season's Greeting", icon: "📅", color: "#d4e4ef" },
   { id: "cinema",          name: "Cinema",           icon: "🎬", color: "#dbe3fb", sections: [["Immersion", ["cinema-1", "cinema-2", "cinema-3"]], ["Destiny", ["cinema-4", "cinema-5", "cinema-6"]]] }, // sections: separators, each with its cards in order
   { id: "enniversary",     name: "Enniversary",      icon: "🎂", color: "#e4e4e4" },
+  { id: "lightstick",      name: "Lightstick",       icon: "🔦", color: "#dfe3f0" },
   { id: "house-of-vampire", name: "House of Vampire", icon: "🧛", color: "#e8cfd3", cover: "images/others/house-of-vampire.webp" },
   { id: "dicon",           name: "Dicon",            icon: "📖", color: "#e3d9ec", vcovers: {
     "D'festa · Mini photobook": "images/dicon/dfesta-mini.webp",
@@ -354,7 +355,7 @@ const OTHERS = [
 ];
 // Others tab first page: groups of tiles, in this order. "tour/<id>" = a tour from TOURS below
 const OTHER_GROUPS = [
-  ["Merch", ["ggu-ggu-package", "season-greeting", "dicon", "enniversary", "dvd"]],
+  ["Merch", ["ggu-ggu-package", "season-greeting", "dicon", "enniversary", "dvd", "lightstick"]],
   ["Tour", ["tour/manifesto", "tour/fate", "tour/walk-the-line", "tour/blood-saga", "engene-zone"]],
   ["Other", ["japanese-events", "jino", "cinema", "house-of-vampire"]],
 ];
