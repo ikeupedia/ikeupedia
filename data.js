@@ -407,5 +407,5 @@ window.TEMPLATES = [
 ];
 
 // ---- About page buttons: personal accounts (leave "" until set) ----
-window.PERSONAL_TWITTER = "";
-window.PERSONAL_INSTAGRAM = "";
+window.PERSONAL_TWITTER = "https://x.com/simyoiyun";
+window.PERSONAL_INSTAGRAM = "https://www.instagram.com/simyoiyun";
