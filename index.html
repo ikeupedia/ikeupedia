@@ -421,6 +421,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .aqa.anote2{background:light-dark(#eceef1,#232428);border-color:transparent;border-radius:10px;text-align:center;font-size:12.5px;font-weight:400;color:var(--mut);padding:10px 14px}
 .aqb{display:block;margin-top:10px}.aqb .rbtn{text-decoration:none}
 .alinks{display:grid;gap:8px;margin:2px 0 14px}.alinks .rbtn{width:100%;text-decoration:none;text-align:center}.alinks .arow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.alinks [aria-disabled]{cursor:default}@media(max-width:420px){.alinks .rbtn{font-size:13.5px;padding:0 10px}}
+.bar .fbtn span{display:none}.bar .fbtn svg{flex:none}
 </style>
 </head>
 <body>
@@ -458,7 +459,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=bo1"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=bo2"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
