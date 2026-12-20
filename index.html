@@ -450,7 +450,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=al1"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=ot1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -604,7 +604,7 @@ function vOthers() {
   const [oid, sub] = other.split("/");
   if (oid === "tour") return vTours(sub);
   const o = OTHERS.find(x => x.id === oid);
-  if (!o) return OTHER_GROUPS.map(([title, ids]) => `<h3 class="sub asub"><span>${esc(title)}</span></h3><div class="ecards">${ids.map(id => {
+  if (!o) return `<div class="eintro"><h2>Browse by category</h2><p>All the remaining photocards that aren't part of comebacks.</p></div>` + OTHER_GROUPS.map(([title, ids]) => `<h3 class="sub asub"><span>${esc(title)}</span></h3><div class="ecards">${ids.map(id => {
     const [a, b] = id.split("/");
     if (a === "tour") { const t = TOURS.find(x => x.id === b); return t ? tile(`#others-tour/${esc(t.id)}`, t, CARDS.filter(c => c.tour === t.id).length) : ""; }
     const x = OTHERS.find(y => y.id === a); return x ? tile(`#others-${esc(x.id)}`, x, CARDS.filter(c => inOther(c, x.id)).length) : "";
