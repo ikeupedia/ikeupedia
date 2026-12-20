@@ -13,6 +13,7 @@ const ERAS = [
   { id: "enniversary",       name: "Enniversary",                kind: "Enniversary", date: "2021-01", color: "#9a9a9a" }, // only shown in Others → Enniversary
   { id: "lightstick",        name: "Lightstick",                 kind: "Lightstick", date: "2021-01", color: "#5b5b60" }, // only shown in Others → Lightstick
   { id: "house-of-vampire",  name: "House of Vampire",           kind: "Museum",   date: "2021-01", color: "#3b6fd8" }, // only shown in Others → House of Vampire
+  { id: "enhypen-world",     name: "ENHYPEN World",              kind: "Game",     date: "2021-01", color: "#8b1a2b" }, // only shown in Others → ENHYPEN World
   { id: "cinema",            name: "Cinema",                     kind: "Cinema",   date: "2021-01", color: "#b9c8f5" }, // only shown in Others → Cinema
   { id: "dark-moon",         name: "Dark Moon",                  kind: "Webtoon",  date: "2023-01", color: "#a8323e" }, // webtoon cards: only shown in Others → Jino
   { id: "border-day-one",    name: "Border: Day One",            kind: "Korean",   date: "2020-11", color: "#3d5a80", cover: "images/albums/border-day-one-cover.webp", versions: { Dawn: "images/albums/border-day-one-dawn.webp", Dusk: "images/albums/border-day-one-dusk.webp" } },
@@ -217,9 +218,11 @@ CARDS.splice(CARDS.findIndex(c => c.id === "japanese-events-3"), 1);
 // Red titles: not mine yet
 for (const id of ["dimension-dilemma-6", "dimension-dilemma-11", "dimension-dilemma-12", "dimension-dilemma-14", "dimension-answer-4", "dimension-answer-7", "dimension-answer-8", "border-day-one-3", "border-day-one-6", "border-day-one-10"]) CARDS.find(c => c.id === id).scan = "other";
 
+// ENHYPEN World (mobile game): physical photocards, in template order
+[["Vampire", "Event", "Special/gift", ""], ["Vampire", "Event", "Basic", ""], ["Vampire", "Event", "Pop up benefit", ""], ["Pilot", "Event", "Gift", ""], ["Pilot", "Event", "Basic", ""], ["Pilot", "Event", "Pop up benefit", ""], ["Rock band", "Event", "Special/gift", ""], ["Rock band", "Event", "Basic", ""], ["Rock band", "Event", "Pop up benefit", ""], ["Holiday", "Event", "Special/gift", ""], ["Holiday", "Event", "Basic", ""], ["Holiday", "Event", "Pop up benefit", ""], ["Recipe", "Event", "Basic", ""], ["Scientist", "Event", "Special/gift", ""], ["Scientist", "Event", "Basic", ""], ["Pyjama", "Event", "Special/gift", ""], ["Pyjama", "Event", "Basic", ""], ["Sweet", "Event", "Special/gift", ""], ["Sweet", "Event", "Basic", ""], ["High school", "Event", "Special/gift", ""], ["High school", "Event", "Basic", ""], ["Club sports", "Event", "Special/gift", ""], ["Club sports", "Event", "Basic", ""], ["Campus life", "Event", "Basic", ""], ["Campus life", "Event", "Special", ""], ["Campus life", "Event", "Gift", ""], ["Racer", "Event", "Basic", ""], ["Racer", "Event", "Special", ""], ["Racer", "Event", "Gift", ""], ["Sailor", "Event", "Basic", ""], ["Sailor", "Event", "Special", ""], ["Sailor", "Event", "Gift", ""], ["Forensics", "Event", "Basic", ""], ["Forensics", "Event", "Game pack", ""], ["Forensics", "Event", "Game pack UR", ""], ["Summer", "Event", "Collector", ""], ["Summer", "Event", "Game pack", ""], ["Summer", "Event", "Game pack UR", ""], ["After class", "Event", "Special", ""], ["After class", "Event", "Game pack UR", ""], ["Weverse Global", "POB", "Engene", ""], ["Kpopnara", "POB", "Engene", "US"]].forEach(([v, t, d, r], p) => { add("enhypen-world", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/enhypen-world/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = p + 1; c.other = "enhypen-world"; });
 // ---- Other eras: SAMPLE placeholders, replace with real cards ----
 for (const e of ERAS) {
-  if (["dark-blood", "orange-blood", "memorabilia", "manifesto-day-1", "the-sin-vanish", "romance-daydream", "romance-untold", "the-sin-bliss", "parallel-world", "desire-unleash", "border-carnival", "border-day-one", "dimension-dilemma", "dimension-answer", "border-hakanai", "dimension-senkou", "sadame", "you", "yoi", "dark-moon", "walk-the-line", "blood-saga", "to-sort", "japanese-events", "season-greeting", "dicon", "cinema", "enniversary", "house-of-vampire", "lightstick"].includes(e.id)) continue;
+  if (["dark-blood", "orange-blood", "memorabilia", "manifesto-day-1", "the-sin-vanish", "romance-daydream", "romance-untold", "the-sin-bliss", "parallel-world", "desire-unleash", "border-carnival", "border-day-one", "dimension-dilemma", "dimension-answer", "border-hakanai", "dimension-senkou", "sadame", "you", "yoi", "dark-moon", "walk-the-line", "blood-saga", "to-sort", "japanese-events", "season-greeting", "dicon", "cinema", "enniversary", "house-of-vampire", "lightstick", "enhypen-world"].includes(e.id)) continue;
   if (e.kind === "Korean") {
     for (const v of ["Version A", "Version B", "Version C"]) add(e.id, v, "Album");
     add(e.id, "Weverse", "POB", "", "KR");
@@ -355,6 +358,7 @@ const OTHERS = [
   { id: "signed", name: "Signed", icon: "✍️", color: "#d6dde0", sections: [["", ["romance-untold-29", "romance-daydream-28", "desire-unleash-35", "the-sin-vanish-14", "yoi-11", "the-sin-bliss-25"]]] },
   { id: "japanese-events", name: "Events", icon: "🎟️", color: "#d6dde0", sections: [["", ["japanese-events-1", "border-hakanai-6", "japanese-events-5", "you-2", "romance-untold-61", "romance-untold-62"]]] },
   { id: "season-greeting", name: "Season's Greeting", icon: "🗓️", color: "#d4e4ef", compact: true, unit: "year", fit: "contain", vkey: "version", vcovers: { "2021": "images/others/v/sg-2021.webp", "2022": "images/others/v/sg-2022.webp", "2023": "images/others/v/sg-2023.webp", "2024": "images/others/v/sg-2024.webp" } },
+  { id: "enhypen-world", name: "ENHYPEN World", icon: "🎮", color: "#d6dde0" },
   { id: "cinema",          name: "Cinema",           icon: "🍿", color: "#dbe3fb", sections: [["Immersion", ["cinema-1", "cinema-2", "cinema-3"]], ["Destiny", ["cinema-4", "cinema-5", "cinema-6"]]] }, // sections: separators, each with its cards in order
   { id: "enniversary",     name: "Enniversary",      icon: "🎉", color: "#e4e4e4", compact: true, unit: "item", fit: "contain", vkey: "detail", vcovers: { "2021": "images/others/v/en-2021.webp", "2022": "images/others/v/en-2022.webp", "2023": "images/others/v/en-2023.webp", "2023 · Carabiner": "images/others/v/en-2023-carabiner.webp", "2024": "images/others/v/en-2024.webp" } },
   { id: "lightstick",      name: "Lightstick",       icon: "🔦", color: "#dfe3f0", compact: true, unit: "lightstick", fit: "contain", vcovers: {
@@ -377,7 +381,7 @@ const OTHERS = [
 const OTHER_GROUPS = [
   ["Merch", ["ggu-ggu-package", "season-greeting", "dicon", "enniversary", "dvd", "lightstick", "merch"]],
   ["Tour", ["tour/manifesto", "tour/fate", "tour/walk-the-line", "tour/blood-saga", "engene-zone"]],
-  ["Other", ["broadcast", "questionnaire", "signed", "japanese-events", "jino", "cinema", "house-of-vampire"]],
+  ["Other", ["broadcast", "questionnaire", "signed", "japanese-events", "jino", "cinema", "house-of-vampire", "enhypen-world"]],
 ];
 // Tours (inside Others → Tours), in this order. cover (optional): "images/others/<id>.webp"
 const TOURS = [
