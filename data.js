@@ -11,6 +11,7 @@ const ERAS = [
   { id: "season-greeting",   name: "Season's Greeting",          kind: "Season's Greeting", date: "2021-01", color: "#5a6a8a" }, // only shown in Others → Season's Greeting
   { id: "dicon",             name: "Dicon",                      kind: "Dicon",    date: "2021-01", color: "#b7a6c9" }, // only shown in Others → Dicon
   { id: "enniversary",       name: "Enniversary",                kind: "Enniversary", date: "2021-01", color: "#9a9a9a" }, // only shown in Others → Enniversary
+  { id: "lightstick",        name: "Lightstick",                 kind: "Lightstick", date: "2021-01", color: "#5b5b60" }, // only shown in Others → Lightstick
   { id: "house-of-vampire",  name: "House of Vampire",           kind: "Museum",   date: "2021-01", color: "#3b6fd8" }, // only shown in Others → House of Vampire
   { id: "cinema",            name: "Cinema",                     kind: "Cinema",   date: "2021-01", color: "#b9c8f5" }, // only shown in Others → Cinema
   { id: "dark-moon",         name: "Dark Moon",                  kind: "Webtoon",  date: "2023-01", color: "#a8323e" }, // webtoon cards: only shown in Others → Jino
@@ -192,6 +193,7 @@ for (const id of ["you-2", "romance-untold-29", "romance-daydream-28", "desire-u
 add("orange-blood", "Fate+", "Event", "Engene Zone", "JP", "images/orange-blood/fate-plus-japan.webp"); Object.assign(CARDS[CARDS.length - 1], { group: 99, other: "engene-zone", tour: "fate" });
 // ---- House of Vampire (Korea & Japan museum) template (template order) ----
 [["Benefit", "Event", "Spending"], ["Benefit", "Event", "Spending"], ["Ticket", "Event", "Regular · Week 1"], ["Ticket", "Event", "Regular · Week 2"], ["Ticket", "Event", "Regular · Week 3"], ["Ticket", "Event", "Regular · Week 4"], ["Room", "Event", "Jealousy"], ["Room", "Event", "Trust"], ["Ticket", "Event", "VIP · Week 1/2"], ["Ticket", "Event", "VIP · Week 3/4"]].forEach(([v, t, d], p) => { add("house-of-vampire", v, t, d); const c = CARDS[CARDS.length - 1]; c.sp = ["images/house-of-vampire/s1.webp", p]; c.group = p + 1; c.other = "house-of-vampire"; });
+[["Version 1", "Merch", "Lightstick"], ["Version 2", "Merch", "Lightstick"], ["Renewal", "Merch", "Lightstick"]].forEach(([v, t, d], p) => { add("lightstick", v, t, d, "KR"); const c = CARDS[CARDS.length - 1]; c.sp = ["images/lightstick/s1.webp", p]; c.group = p + 1; c.other = "lightstick"; });
 // ---- Enniversary template (template order) ----
 [["Frame", "Merch", "2021"], ["Frame", "Merch", "2022"], ["Frame", "Merch", "2023"], ["Carabiner", "Merch", "2023"], ["Photolamp", "Merch", "2024"], ["Numbering", "Event", "2025 · Spending benefit"], ["Numbering", "Event", "2025 · Spending benefit"], ["Numbering", "Event", "2025 · Spending benefit"], ["Weverse", "Lucky draw", "2025"]].forEach(([v, t, d], p) => { add("enniversary", v, t, d, "KR"); const c = CARDS[CARDS.length - 1]; c.sp = ["images/enniversary/s1.webp", p]; c.group = p + 1; c.other = "enniversary"; });
 for (const c of CARDS) if (c.era === "the-sin-bliss" && c.version === "Tour merch") c.merch = true; // Bliss tour knit, half zip up
@@ -204,7 +206,7 @@ CARDS.find(c => c.id === "parallel-world-55").scan = "other";
 
 // ---- Other eras: SAMPLE placeholders, replace with real cards ----
 for (const e of ERAS) {
-  if (["dark-blood", "orange-blood", "memorabilia", "manifesto-day-1", "the-sin-vanish", "romance-daydream", "romance-untold", "the-sin-bliss", "parallel-world", "desire-unleash", "border-carnival", "border-day-one", "sadame", "you", "yoi", "dark-moon", "walk-the-line", "blood-saga", "to-sort", "japanese-events", "season-greeting", "dicon", "cinema", "enniversary", "house-of-vampire"].includes(e.id)) continue;
+  if (["dark-blood", "orange-blood", "memorabilia", "manifesto-day-1", "the-sin-vanish", "romance-daydream", "romance-untold", "the-sin-bliss", "parallel-world", "desire-unleash", "border-carnival", "border-day-one", "sadame", "you", "yoi", "dark-moon", "walk-the-line", "blood-saga", "to-sort", "japanese-events", "season-greeting", "dicon", "cinema", "enniversary", "house-of-vampire", "lightstick"].includes(e.id)) continue;
   if (e.kind === "Korean") {
     for (const v of ["Version A", "Version B", "Version C"]) add(e.id, v, "Album");
     add(e.id, "Weverse", "POB", "", "KR");
@@ -340,7 +342,10 @@ const OTHERS = [
   { id: "season-greeting", name: "Season's Greeting", icon: "📅", color: "#d4e4ef" },
   { id: "cinema",          name: "Cinema",           icon: "🎬", color: "#dbe3fb", sections: [["Immersion", ["cinema-1", "cinema-2", "cinema-3"]], ["Destiny", ["cinema-4", "cinema-5", "cinema-6"]]] }, // sections: separators, each with its cards in order
   { id: "enniversary",     name: "Enniversary",      icon: "🎂", color: "#e4e4e4" },
-  { id: "lightstick",      name: "Lightstick",       icon: "🔦", color: "#dfe3f0" },
+  { id: "lightstick",      name: "Lightstick",       icon: "🔦", color: "#dfe3f0", unit: "lightstick", fit: "contain", vcovers: {
+    "Version 1 · Lightstick": "images/lightstick/v1.webp",
+    "Version 2 · Lightstick": "images/lightstick/v2.webp",
+    "Renewal · Lightstick": "images/lightstick/renewal.webp" } },
   { id: "house-of-vampire", name: "House of Vampire", icon: "🧛", color: "#e8cfd3", cover: "images/others/house-of-vampire.webp" },
   { id: "dicon",           name: "Dicon",            icon: "📖", color: "#e3d9ec", vcovers: {
     "D'festa · Mini photobook": "images/dicon/dfesta-mini.webp",
