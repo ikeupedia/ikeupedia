@@ -471,7 +471,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=ke9"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=kf1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -632,7 +632,7 @@ function vOthers() {
   }).join("")}</div>`).join("");
   // Dicon: one row per photobook, like the album versions (cover left, photocards right)
   if (o.vcovers) {
-    const cs = CARDS.filter(c => c.other === o.id || c.era === o.id), vk = o.vkey, rows = vk ? Object.keys(o.vcovers).sort().map(k => [k, null, []]) : [], rest = [];
+    const cs = CARDS.filter(c => c.other === o.id || c.era === o.id), vk = o.vkey, rows = vk ? (o.vkeep ? Object.keys(o.vcovers) : Object.keys(o.vcovers).sort()).map(k => [k, null, []]) : [], rest = [];
     // vkey: "version" or "detail" picks the card field that matches a cover; cards matching no cover go in a grid under the rows
     for (const c of cs) { const k = vk ? c.vrow || c[vk] : c.version + " · " + c.detail; let r = rows.find(x => x[0] === k); if (!r) { if (vk) { rest.push(c); continue; } rows.push(r = [k, c, []]); } r[1] = r[1] || c; r[2].push(c); }
     const ko = Object.keys(o.vcovers || {}); if (!vk) rows.sort((a, b) => ((ko.indexOf(a[0]) + 1) || 99) - ((ko.indexOf(b[0]) + 1) || 99));
