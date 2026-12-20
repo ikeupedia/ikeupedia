@@ -397,3 +397,9 @@ for (const c of CARDS) if (/\btour\b/i.test(c.version)) { const v = c.version.re
 // Which Others category a card goes in: set other: "<category id>" on a card.
 // Cards marked merch are sorted automatically: tour merch goes in Tour, the rest in Merch.
 for (const c of CARDS) if (!c.other && (c.type === "Merch" || c.merch)) c.other = c.type === "Tour" ? "tour" : "merch";
+
+// ---- Templates page (top menu → Templates) ----
+// TEMPLATES_DRIVE: the Google Drive link people open to download the templates.
+// TEMPLATES: { name, img, note } shown as previews, in order.
+window.TEMPLATES_DRIVE = "";
+window.TEMPLATES = [];

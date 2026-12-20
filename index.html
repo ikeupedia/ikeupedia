@@ -413,11 +413,14 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .dfit .vbody .vpcs .pc{flex:0 0 calc(19vw - 17.7px)}
 @media(min-width:601px){.dfit .vbody{grid-template-columns:240px minmax(0,1fr)!important}.dfit .vbody .vpcs .pc{flex-basis:100px}}
 .vbody .vimg:has(>.cov){display:flex!important;align-items:center;justify-content:center}.vbody .vimg>.cov{width:auto!important;height:135px!important;aspect-ratio:3/4!important}@media(min-width:601px){.vbody .vimg>.cov{height:190px!important}}
+.tdl{display:flex;justify-content:center;margin:4px 0 18px}.tdl .rbtn{text-decoration:none}.tdl [aria-disabled]{opacity:.55;cursor:default}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(min-width:601px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tcard{display:flex;flex-direction:column;background:var(--pan);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 1px 3px #0000000f}.tcard .timg{display:block;position:relative;overflow:hidden;aspect-ratio:4/3;background:light-dark(#f8f9fb,#202024)}.tcard .timg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}.tcard b{font-size:14px;padding:10px 12px 2px}.tcard>span:last-child:not(.timg){font-size:12px;color:var(--mut);padding:0 12px 10px}.tcard b:last-child{padding-bottom:10px}
 </style>
 </head>
 <body>
 <header class="hdr"><div class="wrap tbar"><a class="brand" href="#eras"><img class="logo" src="images/logo.svg?v=2" alt="" width="40" height="40">IKEUpedia</a>
-<nav class="mnav" aria-label="Menu"><a href="#about" data-m="about">About</a><a href="#update" data-m="update">Update</a><a href="#submit" data-m="submit">Submit</a></nav>
+<nav class="mnav" aria-label="Menu"><a href="#about" data-m="about">About</a><a href="#update" data-m="update">Update</a><a href="#submit" data-m="submit">Submit</a><a href="#templates" data-m="templates">Templates</a></nav>
 <button class="mbtn" id="mbtn" type="button" hidden></button><div id="menu" hidden></div></div></header>
 <div class="wrap top">
 
@@ -450,7 +453,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=jk1"></script>
+<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=tp1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -684,6 +687,11 @@ function vUpdate() {
   <h3 class="sub">Still undisclosed</h3>${und.length ? `<div class="grid">${und.map(cell).join("")}</div>` : `<p class="empty">No undisclosed photocards right now.</p>`}
   <h3 class="sub">Recently added</h3><div class="ulist">${rec || `<p class="empty">Nothing new yet.</p>`}</div>`;
 }
+function vTemplates() {
+  const T = window.TEMPLATES || [], link = window.TEMPLATES_DRIVE || "";
+  const btn = link ? `<a class="rbtn tdrive" href="${esc(link)}" target="_blank" rel="noopener">Download on Google Drive</a>` : `<span class="rbtn tdrive" aria-disabled="true">Google Drive link coming soon</span>`;
+  return `<div class="eintro"><h2>Templates</h2><p>My photocard templates, free to download. Please credit @IKEUpdate when you use them.</p></div><div class="tdl">${btn}</div>${T.length ? `<div class="tgrid">${T.map(t => `<a class="tcard" href="${esc(t.img)}" target="_blank" rel="noopener"><span class="timg"><img src="${esc(t.img)}" alt="${esc(t.name)}" loading="lazy" decoding="async"></span><b>${esc(t.name)}</b>${t.note ? `<span>${esc(t.note)}</span>` : ""}</a>`).join("")}</div>` : `<p class="empty">Templates coming soon.</p>`}`;
+}
 function vAbout() {
   const q = (t, b) => `<div class="aqa"><h3>${t}</h3><p>${b}</p></div>`;
   return `<h2 class="ptl">About</h2>
@@ -783,7 +791,7 @@ document.addEventListener("submit", async ev => {
   try { await navigator.clipboard.writeText(t); } catch { $("rtext").select(); }
   $("rdone").scrollIntoView({ block: "nearest", behavior: "smooth" });
 });
-const VIEWS = { eras: vEras, albums: vAlbums, others: vOthers, jakey: vJakey, about: vAbout, collection: () => (colView = "have", vCollection()), wishlist: () => (colView = "want", vCollection()), submit: vSubmit, feedback: vFeedback, update: vUpdate, help: vHelp, request: vRequest };
+const VIEWS = { eras: vEras, albums: vAlbums, others: vOthers, jakey: vJakey, about: vAbout, collection: () => (colView = "have", vCollection()), wishlist: () => (colView = "want", vCollection()), submit: vSubmit, feedback: vFeedback, update: vUpdate, help: vHelp, request: vRequest, templates: vTemplates };
 function render() {
   shown = [];
   $("bar").hidden = view !== "eras";
