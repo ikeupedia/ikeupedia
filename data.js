@@ -420,3 +420,7 @@ window.TEMPLATES = [
 // ---- About page buttons: personal accounts (leave "" until set) ----
 window.PERSONAL_TWITTER = "https://x.com/simyoiyun";
 window.PERSONAL_INSTAGRAM = "https://www.instagram.com/simyoiyun";
+
+// Pictures redone with the centered watermark: force browsers to load the new files
+const RENEW = new Set(["images/blood-saga/s1.webp", "images/cinema/s1.webp", "images/desire-unleash/s5.webp", "images/parallel-world/s3.webp", "images/parallel-world/s4.webp", "images/romance-untold/s2.webp", "images/romance-untold/s3.webp", "images/romance-untold/s4.webp", "images/sadame/s1.webp", "images/the-sin-bliss/s4.webp", "images/the-sin-bliss/s7.webp", "images/walk-the-line/s1.webp", "images/yoi/s2.webp", "images/manifesto-day-1/18.webp", "images/manifesto-day-1/19.webp", "images/manifesto-day-1/07.webp", "images/dark-blood/44.webp", "images/dark-blood/55.webp", "images/dark-blood/07.webp", "images/dark-blood/54.webp", "images/orange-blood/39.webp", "images/orange-blood/43.webp", "images/orange-blood/34.webp", "images/orange-blood/fate-plus-japan.webp", "images/orange-blood/03.webp"]);
+for (const c of CARDS) { if (c.sp && RENEW.has(c.sp[0].split("?")[0])) c.sp = [c.sp[0].split("?")[0] + "?r1", c.sp[1]]; if (c.img && RENEW.has(c.img.split("?")[0])) c.img = c.img.split("?")[0] + "?r1"; }
