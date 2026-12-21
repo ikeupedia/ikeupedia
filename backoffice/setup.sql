@@ -1,5 +1,3 @@
--- IKEUpedia back office: paste all of this in Supabase → SQL Editor → New query → Run
--- Visitors can only ADD rows (visits, requests, feedback, scans). Only you, logged in, can read them.
 
 create table if not exists public.events (
   id bigint generated always as identity primary key,
@@ -59,7 +57,6 @@ create policy "owner reads" on public.events for all to authenticated using (tru
 create policy "owner reads" on public.messages for all to authenticated using (true) with check (true);
 create policy "owner reads" on public.scans for all to authenticated using (true) with check (true);
 
--- Scan pictures: private folder, visitors can upload images (max 15 MB), only you can see them
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('scans', 'scans', false, 15728640, array['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'])
 on conflict (id) do nothing;
@@ -70,7 +67,6 @@ create policy "visitors upload scans" on storage.objects for insert to anon, aut
 create policy "owner reads scans" on storage.objects for select to authenticated using (bucket_id = 'scans');
 create policy "owner deletes scans" on storage.objects for delete to authenticated using (bucket_id = 'scans');
 
--- Stats for the back office (only works when logged in)
 create or replace function public.ikeu_stats(since timestamptz)
 returns json language sql stable security invoker as $$
   with e as (select * from public.events where created_at >= since),
@@ -92,7 +88,6 @@ revoke execute on function public.ikeu_stats(timestamptz) from public, anon;
 grant execute on function public.ikeu_stats(timestamptz) to authenticated;
 alter table public.messages add column if not exists file text check (char_length(file) <= 200);
 
--- OTW: photocards on the way (only you, logged in, can see or change them)
 create table if not exists public.otw (
   id bigint generated always as identity primary key,
   created_at timestamptz not null default now(),

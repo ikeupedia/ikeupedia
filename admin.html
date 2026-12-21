@@ -79,7 +79,7 @@ document.write('<script src="data.js?v=' + Date.now() + '"><\/script>');
 <script>
 const SB = "https://peesmzkbluaxcllwdxgs.supabase.co", SBK = "sb_publishable_YeY_cdg7PsbWJB5BQG-sdA_3W4VeoVB";
 const sb = supabase.createClient(SB, SBK);
-try { localStorage.setItem("ikeu-owner", "1"); } catch {} // don't count my own visits on the site
+try { localStorage.setItem("ikeu-owner", "1"); } catch {}
 const $ = id => document.getElementById(id), app = $("app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const cardOf = {}; for (const c of CARDS) cardOf[c.id] = c;
@@ -202,7 +202,6 @@ function otwSheet(r, save) {
   el.onclick = e => { if (e.target === el) el.remove(); }; el.querySelector("#scl").onclick = () => el.remove();
   el.querySelector("#sok").onclick = async e => { e.target.disabled = true; const txt = el.querySelector("#stx").value.trim(); const note = (src ? src + (txt ? "\n" + txt : "") : txt).slice(0, 500) || null; el.remove(); await save(note); };
 }
-// Cards seeded into OTW: each one is added once (on this device), then I manage it myself
 const OTW_SEED = ["parallel-world-37", "parallel-world-47"];
 async function seedOtw(have) {
   let done = []; try { done = JSON.parse(localStorage.getItem("otw-seeded") || "[]"); } catch {}

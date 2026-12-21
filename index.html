@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
-<style>/* plain "&" (Archivo's is curly): Inter's ampersand only */@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:400;font-display:swap}@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:500;font-display:swap}@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:600;font-display:swap}@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:800;font-display:swap}</style>
+<style>@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:400;font-display:swap}@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:500;font-display:swap}@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:600;font-display:swap}@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:800;font-display:swap}</style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#121214);--pan:light-dark(#fff,#1b1b1f);--tint:light-dark(#eef0f3,#2a2c31);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#6b6b70,#a2a2a8);--line:light-dark(#e6e6e8,#2a2a2e);--soft:light-dark(#f4f4f5,#1c1c20);--acc:light-dark(#2e3138,#e4e6eb);--accink:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -179,7 +179,6 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .jseg button{font:inherit;font-size:15px;border:0;background:none;color:var(--mut);padding:8px 18px;border-radius:8px;cursor:pointer}
 .jseg button small{font-size:12px;opacity:.75;margin-left:2px}
 .jseg button[aria-pressed=true]{background:var(--acc);color:var(--accink);font-weight:600}
-/* Jakey colours, matched to the banners */
 .jseg button[data-jc=original][aria-pressed=true]{background:#3a7bc2;color:#fff}.jseg button[data-jc=spooky][aria-pressed=true]{background:#e34b57;color:#fff}
 .jcats,.jgrid{--acc:#3a7bc2;--tint:light-dark(#e6effa,#1a2a40)}.jcats.spooky,.jgrid.spooky{--acc:#e34b57;--tint:light-dark(#fdeaec,#3a1a1e)}
 .jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px 14px;padding-top:12px}
@@ -196,7 +195,6 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .jtx span{color:var(--mut);font-size:14px;line-height:1.3}
 @media(max-width:600px){.jgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}.jit{border-width:2px;border-radius:8px}.jtx{padding:8px 9px 10px}.jtx b{font-size:13px}.jtx span{font-size:11.5px}.jw{font-size:10.5px;padding:1px 5px}.jhead img{width:72px}.jhead h2{font-size:26px}}
 
-/* Compact spacing */
 .top{padding-top:10px}main{padding-block:6px 30px}
 section{padding-top:14px}
 .sh{margin-bottom:8px}.sh.shi{padding:10px 12px}
@@ -207,7 +205,6 @@ section{padding-top:14px}
 .back{margin-top:2px;min-height:36px}.eback{margin-top:6px}
 .jseg{margin-top:8px}.jbanner{margin:8px 0}.jgrid{padding-top:4px}
 .dl dl{margin-bottom:0}.dl{padding-bottom:14px}
-/* Era cards (Eras tab overview) */
 .ecards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .ecard{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:12px;padding:12px;background:var(--pan);border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;min-width:0}
 .ecard:active{background:var(--tint)}.ecard:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -222,7 +219,6 @@ section{padding-top:14px}
 @media(max-width:600px){.ecards{grid-template-columns:1fr 1fr;gap:8px}.ecard{grid-template-columns:38% 1fr;gap:9px;padding:9px}.etx{gap:1px}.etx b{font-size:clamp(11.5px,3.45vw,14px);letter-spacing:-.01em}.etx span{font-size:clamp(10px,2.95vw,12px)}}
 .x{top:10px;right:10px;width:40px;height:40px;border:1px solid var(--line);background:var(--soft);border-radius:8px;font-size:22px;line-height:1;color:var(--ink);display:grid;place-items:center;padding:0;z-index:3}
 #dBody:focus{outline:none}
-/* Top menu */
 .tbar{position:relative;display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
 .tbar .brand{margin:0;color:inherit;text-decoration:none}
 .mbtn{width:40px;height:40px;border:1px solid var(--line);background:var(--pan);border-radius:8px;display:grid;place-items:center;padding:0;color:var(--ink)}
@@ -242,7 +238,6 @@ section{padding-top:14px}
 .prog span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prog i{height:8px;background:light-dark(#e9ebef,#2a2c31)}
 .box{margin-top:16px;max-width:none;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:14px}.box h3{margin-top:0}
-/* Banner header */
 .hdr{box-shadow:0 3px 10px #00000024;background:linear-gradient(90deg,#5c6069 0%,#8a8e96 30%,#c4c7cc 62%,#fff 100%);color:#fff;box-shadow:0 3px 10px #0000002e;position:relative;z-index:30}
 .hdr .tbar{margin:0;min-height:64px;position:static}
 .hdr .brand{display:flex;align-items:center;gap:10px;color:#fff;text-shadow:0 1px 3px #00000040;font-size:24px;font-weight:800;letter-spacing:-.01em}
@@ -253,16 +248,12 @@ section{padding-top:14px}
 .hdr .menu a{color:#fff;font-weight:500}
 .hdr .menu a:active,.hdr .menu a[aria-current=page]{background:#ffffff26;font-weight:600}
 .top{padding-top:12px}
-/* Footer */
 .ftr{border-top:1px solid light-dark(#d6d9e2,#33363d);margin-top:8px;padding:18px 0 14px;font:13.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:light-dark(#4a5466,#b4bac6)}
 .ftr p{margin:0 0 14px}.ftr p:last-child{margin:0;color:light-dark(#8a93a3,#8d939e)}.ftr b{color:light-dark(#3d4757,#d6dae2);font-weight:700}
 @media(max-width:600px){.ftr{font-size:clamp(10px,2.95vw,12px);padding-top:14px}.ftr p{margin-bottom:10px}}
 main.wrap{padding-top:12px;padding-bottom:22px}
-/* same gap under the top bar on every tab */
 #list>:first-child,#list>:first-child>:first-child{margin-top:0!important}.top:has(>#bar[hidden]){padding-top:0}
-/* every separator: same height, text centred (an emoji can't make one taller) */
 .sub,.sub.asub{display:flex;align-items:center;justify-content:space-between;gap:10px;height:35px;min-height:35px;box-sizing:border-box;padding-top:0;padding-bottom:0;line-height:1.2;font-size:14px;font-weight:600}.sub>span{display:inline-flex;align-items:center;gap:4px}
-/* Smaller text in the category / search bar */
 .cats{padding:10px 12px 8px;gap:4px}
 .cat,.bar .cat{height:36px;padding:0 12px;font-size:14px;border-radius:7px}
 .row{padding:9px 12px;gap:8px}
@@ -273,7 +264,6 @@ main.wrap{padding-top:12px;padding-bottom:22px}
 .shi h2{font-size:20px}
 @media(max-width:600px){.shi h2{font-size:18px}.shi .sht span{font-size:13px}}
 .eback,.back{height:34px;min-height:34px;padding:0 12px;font-size:13.5px;display:inline-flex;align-items:center}.eback{margin:0 0 -4px}.aall .lnk{height:36px;font-size:13.5px}
-/* Scan source + submit page */
 #sback{margin-bottom:8px}.dl .acts .tg{height:auto;padding:5px 10px;font-size:13px;border-radius:7px;line-height:1.5}.dl .acts{gap:6px}.dl dd.sbrow{grid-column:1/-1;margin-top:2px}.sbrow .sbtn{margin-top:0}
 .sbtn{display:block;width:max-content;margin-top:6px;padding:5px 10px;border:1px solid var(--line);border-radius:7px;background:var(--soft);color:var(--ink);font-size:13px;font-weight:600;text-decoration:none}
 .scard{display:flex;gap:12px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0 12px}
@@ -283,7 +273,6 @@ main.wrap{padding-top:12px;padding-bottom:22px}
 .sbox b{display:block;margin-bottom:4px}.sbox ul{margin:0;padding-left:18px;color:light-dark(#4a5466,#b4bac6);line-height:1.5}
 .sbox.good b{color:#2f8a57}.sbox.bad b{color:#c2414c}
 @media(max-width:600px){.sgrid{grid-template-columns:1fr}}
-/* About page */
 .aqa{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:13.5px;line-height:1.55;color:light-dark(#3f4552,#c4c8d0)}
 .aqa h3{margin:0 0 6px;font-size:15px;font-weight:800;color:var(--ink);text-transform:uppercase;letter-spacing:-.01em}
 .aqa p{margin:0 0 8px}.aqa p:last-child{margin:0}.aqa b{color:var(--ink)}
@@ -294,7 +283,6 @@ main.wrap{padding-top:12px;padding-bottom:22px}
 .alogo{display:block;width:min(150px,80%);height:auto;margin:10px auto 0}
 .jkp{display:grid;grid-template-columns:1fr 1fr;gap:6px}.jkp img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;display:block}
 @media(max-width:700px){.agrid2,.agrid3{grid-template-columns:1fr}.jknows{grid-template-columns:1fr}.alogo{width:120px}}
-/* Menu-bar header */
 .hdr{background:var(--pan)!important;box-shadow:none!important;border-bottom:1px solid var(--line);color:var(--ink)}
 .hdr .tbar{min-height:42px;justify-content:flex-start;gap:clamp(12px,4vw,34px);padding-inline:clamp(12px,4vw,20px)}
 .hdr .brand{gap:9px;color:light-dark(#111,#f2f2f2);text-shadow:none;font:700 clamp(11px,3.33vw,15px)/1 "Fira Sans","Segoe UI",system-ui,sans-serif;letter-spacing:.02em}
@@ -305,7 +293,6 @@ main.wrap{padding-top:12px;padding-bottom:22px}
 .mbtn[hidden]{display:none}
 .oico{display:grid!important;place-items:center;font-style:normal;font-size:clamp(20px,7vw,30px);background:linear-gradient(150deg,#fff6,#0000 60%),light-dark(#e8e9ed,#2a2b30)!important}
 .shc.oico{font-size:22px}.eback+.shi{margin-top:12px}
-/* Album versions: one per row, album on the left, info on the right */
 .vers{grid-template-columns:1fr!important;gap:10px}
 .vbody{grid-template-columns:36% minmax(0,1fr);grid-template-areas:"i t" "i p";align-content:stretch}
 .vbody .vimg{grid-area:i;height:auto!important;min-height:130px;padding:10px!important;box-sizing:border-box}
@@ -314,7 +301,6 @@ main.wrap{padding-top:12px;padding-bottom:22px}
 .vbody .vpcs{grid-area:p;justify-content:flex-start;flex-wrap:wrap;row-gap:8px;padding:0 12px 12px!important;gap:6px}
 .vbody .vpcs .pc{flex:0 0 calc((100% - 12px) / 3)}
 @media(min-width:601px){.vbody{grid-template-columns:260px minmax(0,1fr)}.vbody .vpcs .pc{flex-basis:110px}}
-/* Album versions, compact like the album header */
 .vers .vcard{border:1px solid var(--line);border-radius:10px}
 .vbody{grid-template-columns:30% minmax(0,1fr)!important}
 .vbody .vimg{min-height:96px;padding:8px!important}
@@ -324,7 +310,6 @@ main.wrap{padding-top:12px;padding-bottom:22px}
 .vbody .vpcs .pc{flex:0 0 calc((100% - 15px) / 4)}
 .vbody .vpcs .cap{font-size:10.5px;padding-top:3px}
 @media(min-width:601px){.vbody{grid-template-columns:200px minmax(0,1fr)!important}.vbody .vpcs .pc{flex-basis:90px}}
-/* Request a card */
 .rtop{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:4px 0 18px}
 .rbtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 18px;border-radius:999px;background:var(--acc);color:light-dark(#fff,#111);font-size:13.5px;font-weight:600;text-decoration:none}
 .rbtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -337,7 +322,6 @@ main.wrap{padding-top:12px;padding-bottom:22px}
 .rform .rbtn{justify-self:start}.rerr{color:#c62828;font-size:13px}
 .rnote{font-size:13px;line-height:1.45;padding:9px 11px;border-radius:7px;background:var(--soft);border:1px solid var(--line)}
 .rdone{display:grid;gap:8px;padding:12px;border-radius:8px;background:light-dark(#eef7ef,#1b2a1d);border:1px solid light-dark(#cfe6d2,#2c4a30);font-size:13px;line-height:1.45}.rdone .rbtn{justify-self:start}.rdone textarea{font-size:13px}
-/* Album versions: bigger album picture, 3 photocards fill the row */
 .vbody{grid-template-columns:38% minmax(0,1fr)!important}
 .vbody .vimg{min-height:120px}
 .vbody .vpcs .pc{flex:0 0 calc((100% - 10px) / 3)}
@@ -347,22 +331,18 @@ main.wrap{padding-top:12px;padding-bottom:22px}
 .anav{display:flex;justify-content:space-between;align-items:center;gap:10px}.anav .nxt{margin-left:auto}
 dialog{max-height:calc(100dvh - 16px)}
 @media(max-height:760px){.dl{gap:10px;padding:16px 16px 10px}.dl h3{font-size:22px;margin:2px 0 8px}.dl dl{gap:3px 14px;font-size:14px}.nav{padding:4px 16px}.nav button{height:38px}}
-/* Photocard pop-up on phones: picture on the left, name and buttons on the right, details underneath */
 @media(max-width:600px){.dlc{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:12px 14px;padding-top:16px}.dlc .art,.dlc .jd{max-width:none;width:100%}.dlc .dinfo{padding-top:0}.dlc dl{grid-template-columns:1fr;gap:0;margin-top:6px;font-size:12px;line-height:1.2}.dlc dt{font-size:12px;color:var(--ink)}.dlc dd{font-size:10.5px;color:var(--mut)}.dlc dd{margin-bottom:3px}.dlc dd:last-child{margin-bottom:0}.dlc .sbrow .sbtn{font-size:11px;padding:3px 8px;margin-top:2px}
 .dlc .dtop{text-align:left;margin:0}.dlc .dera{margin-bottom:0}.dlc .dtop h3{font-size:17px;line-height:1.15;margin:0;padding-right:30px}.dlc .dera{line-height:1.2;margin-top:1px}#dlg .x{width:28px;height:28px;font-size:16px;border-radius:7px;top:8px;right:8px}.dlc .dera{font-size:12px}.dlc .dera .pill{font-size:12px}.dlc .dera{margin-bottom:10px}.dlc .dtop .acts{flex-direction:column;align-items:stretch;justify-content:flex-start}.dlc .acts .tg{text-align:center}}
-/* Update page */
 .udate{font-size:12px;color:var(--mut);margin:2px 0 6px}
 .ucell{display:flex;flex-direction:column;min-width:0}.ucell .pc{flex:1}.uera{display:block;font-size:11px;font-weight:700;text-align:center;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ulist{display:grid;gap:6px;margin-bottom:18px}.urow{display:flex;align-items:center;gap:10px;padding:8px;background:var(--pan);border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none}
 .ucov{flex:none;width:40px;height:40px;border-radius:5px;overflow:hidden;box-shadow:0 2px 4px -2px #00000033}.ucov img,.ucov i{display:block;width:100%;height:100%;object-fit:cover;background:var(--c)}
 .utx{display:grid;gap:1px;min-width:0}.utx b{font-size:14px}.utx span{font-size:12px;color:var(--mut)}
-/* Discourage saving pictures: no long-press menu, no drag, no right-click, and a clear layer over each picture */
 img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none;user-select:none;-webkit-user-select:none;pointer-events:none}
 .art,.cov,.vimg,.jimg{position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .art::after,.cov::after,.vimg::after,.jimg::after{content:"";position:absolute;inset:0;z-index:2;background:transparent}
 .flinks a{color:inherit;font-weight:600}
 
-/* Top bar stays visible while scrolling (Safari and app); bigger bottom tabs when opened from the home screen */
 .hdr{position:sticky!important;top:0;padding-top:env(safe-area-inset-top)}
 .bar{top:calc(53px + env(safe-area-inset-top))}
 @media (display-mode: standalone){
@@ -373,7 +353,6 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none;user-select
 body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 }
 
-/* Search + categories, own look: search on top (rounded), category chips below */
 .bar{display:flex;flex-direction:column;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;overflow:visible;gap:8px;margin-bottom:6px}
 .bar .row{order:0;padding:0;border-top:0;gap:8px}
 .bar .cats{order:1;padding:0 2px 2px;gap:6px;scroll-padding-inline:2px}
@@ -385,18 +364,14 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .bar .cat{height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--pan);color:var(--mut);font-size:13.5px;font-weight:500}
 .bar .cat[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#111);font-weight:600}
 
-/* white rounded block around search + chips */
 .bar{background:var(--pan)!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 4px 16px #0000000a!important;padding:12px;gap:10px}
 .bar .srch input,.bar .fbtn{background:var(--soft);box-shadow:none}
 .bar .more{background:none;border:0;padding:0;grid-template-columns:1fr 1fr}
 
-/* separators: light gray */
 .sub,.sub.asub{background:light-dark(#e8e9ed,#26272c)!important;border-color:light-dark(#e8e9ed,#26272c)!important}
 
-/* single-word separators centered */
 .sub.one{justify-content:center!important;text-align:center}
 
-/* Dicon: smaller preview so 4 cards fit on one line */
 .dvers .vbody{grid-template-columns:24% minmax(0,1fr)!important}
 .dvers .vbody .vimg{min-height:90px}
 .dvers .vbody .vpcs{gap:5px}
@@ -404,7 +379,6 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .dvers .vft h3{font-size:13.5px!important}
 @media(min-width:601px){.dvers .vbody{grid-template-columns:170px minmax(0,1fr)!important}.dvers .vbody .vpcs .pc{flex-basis:100px}}
 
-/* Dicon previews fill the whole left side (cropped if needed) */
 .dvers .vbody .vimg{padding:0!important;background:none}
 .dvers .vbody .vimg img{inset:0!important;width:100%!important;height:100%!important;object-fit:cover;object-position:center;mix-blend-mode:normal}
 .dfit .vbody .vimg{background:light-dark(#f8f9fb,#202024)!important}
@@ -414,7 +388,6 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .dfit .vbody .vpcs .pc{flex:0 0 calc(19vw - 17.7px)}
 @media(min-width:601px){.dfit .vbody{grid-template-columns:240px minmax(0,1fr)!important}.dfit .vbody .vpcs .pc{flex-basis:100px}}
 .vbody .vimg:has(>.cov){display:flex!important;align-items:center;justify-content:center}.vbody .vimg>.cov{width:auto!important;height:135px!important;aspect-ratio:3/4!important}@media(min-width:601px){.vbody .vimg>.cov{height:190px!important}}
-/* compact rows (one photocard each): two per line, cover left, photocard right */
 .vers.dcomp{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
 .dcomp .vbody{grid-template-columns:48% minmax(0,1fr)!important}
 .dcomp .vbody .vimg{min-height:0!important}
@@ -472,7 +445,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<!-- change ?v= after every data.js update, so phones load the new cards instead of an old saved copy --><script src="data.js?v=kg7"></script>
+<script src="data.js?v=kg8"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -483,7 +456,6 @@ let mine = {}; try { mine = JSON.parse(localStorage.getItem("jakepc-mine") || "{
 const save = () => { try { localStorage.setItem("jakepc-mine", JSON.stringify(mine)); } catch {} };
 let view = "eras", era = "", colView = "have", shown = [], cur = -1;
 
-// Category buttons above the search bar. "Benefits" = every card that isn't an album card.
 const CATS = [["", "All"], ["Album", "Albums"], ["Benefits", "Benefits"], ["POB", "POB"], ["Lucky draw", "Lucky draws"], ["VCE", "VCE"], ["Broadcast", "Broadcast"], ["Event", "Events"], ["Tour", "Tour"], ["Merch", "Merch"]];
 let cat = "";
 const inCat = c => !cat || (cat === "Benefits" ? c.type !== "Album" : cat === "Merch" ? isMerch(c) : c.type === cat);
@@ -492,28 +464,25 @@ $("fReg").innerHTML += Object.entries(REGIONS).map(([k, [f, n]]) => `<option val
 const tOrd = c => { const i = TYPES.indexOf(c.type); return i < 0 ? 99 : i; };
 const oOrd = c => c.group ?? 9999;
 const sortCards = arr => arr.sort((a, b) => oOrd(a) - oOrd(b) || tOrd(a) - tOrd(b));
-// Album photocards follow the album's version order (as in ERAS versions), then Ver. A, B, C
 const albSort = (e, arr) => { const vo = Object.keys(e.versions || {}), vi = c => { const i = vo.indexOf(c.version); return i < 0 ? 99 : i; };
   return arr.sort((a, b) => vi(a) - vi(b) || (vi(a) === 99 && a.version.localeCompare(b.version)) || (a.detail || "").localeCompare(b.detail || "")); };
-const side = e => e.kind !== "Korean" && e.kind !== "Japanese"; // webtoon / tour pages: only shown in Others
+const side = e => e.kind !== "Korean" && e.kind !== "Japanese";
 const byDate = (dir = 1) => ERAS.filter(e => !side(e)).sort((a, b) => dir * a.date.localeCompare(b.date));
 const isMerch = c => c.type === "Merch" || c.merch;
 const TNAME = { POB: "Pre-order benefit", VCE: "Video call event" };
-// Short labels for the listing only; the card detail view shows the full type.
 const SHORT = { "Lucky draw": "LD" }, HIDE = ["Tour", "Broadcast", "Event"];
 const line = c => c.type === "Album" ? `<i class="pill">${esc(c.detail || "Album")}</i>`
   : esc([HIDE.includes(c.type) && c.detail ? "" : SHORT[c.type] || c.type, SHORT[c.detail] || c.detail].filter(Boolean).join(" · "));
 
 const art = (c, big) => {
   const e = eraOf[c.era], m = mine[c.id] || {};
-  const tags = ""; // "Own" / "Want" badges are off until the tracking feature comes back
+  const tags = "";
   return `<div class="art" style="--c:${esc(e.color)}">${c.sp ? `<i class="spr" role="img" aria-label="Jake, ${esc(e.name)}, ${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}" style="background-image:url('${esc(c.sp[0])}');background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%"></i>` : c.img ? `<img src="${esc(c.img)}" alt="Jake, ${esc(e.name)}, ${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}" loading="lazy">` : `<div class="ph"><b>JAKE</b><i>${esc(e.name)}</i></div>`}${tags}</div>`;
 };
 const card = (c, cap) => { shown.push(c); return `<button class="pc" data-i="${shown.length - 1}"><span class="pbox">${art(c)}</span><div class="cap"><b>${esc(cap ?? c.version)}</b><span>${line(c)}</span></div></button>`; };
 const grid = arr => `<div class="grid">${arr.map(c => card(c)).join("")}</div>`;
 const eraHead = (e, extra) => side(e) || e.tbd ? `<div class="sh shi"><span class="shc shp" style="--c:${esc(e.color)}"></span><div class="sht"><h2>${esc(e.name)}</h2><span>${esc(e.tbd ? "Era unknown" : e.kind)}${extra ? " · " + extra : ""}</span></div></div>` : `<div class="sh shi"><a class="shl" href="#album-${esc(e.id)}" aria-label="Open the ${esc(e.name)} album">${e.cover ? `<img class="shc" src="${esc(e.cover)}" alt="" loading="lazy">` : `<span class="shc shp" style="--c:${esc(e.color)}"></span>`}</a><div class="sht"><h2>${esc(e.name)}</h2><span>${esc(e.kind)} release · ${esc(e.date.slice(0, 4))}${extra ? " · " + extra : ""}</span></div></div>`;
 
-/* ---------- Eras ---------- */
 function filtered() {
   const q = $("q").value.trim().toLowerCase(), k = $("fKind").value, rg = $("fReg").value;
   return CARDS.filter(c => {
@@ -522,17 +491,14 @@ function filtered() {
     return !q || [e.name, c.who || "Jake", c.version, c.type, TNAME[c.type], c.detail, REGIONS[c.region]?.[1], e.kind].join(" ").toLowerCase().includes(q);
   });
 }
-// Every card that isn't from a comeback/album era (tours, webtoon, events, Dicon, cinema…)
 const otherCards = () => chrono(CARDS.filter(c => eraOf[c.era] && side(eraOf[c.era])));
-// Masterlist (Eras → Masterlist): every photocard on the site, by year, then by concept (era / category)
 const MASTER_TITLE = { "dark-moon": "Jino" };
-const SIDE_REAL_DATE = new Set(["walk-the-line", "blood-saga", "dark-moon"]); // side eras whose date is the real year
+const SIDE_REAL_DATE = new Set(["walk-the-line", "blood-saga", "dark-moon"]);
 const cardYear = c => { const e = eraOf[c.era]; if (c.year) return String(c.year); if (e.tbd) return ""; if (!side(e)) return e.date.slice(0, 4);
   const m = `${c.version} ${c.detail}`.match(/\b(20\d\d)\b/); return m ? m[1] : SIDE_REAL_DATE.has(e.id) ? e.date.slice(0, 4) : ""; };
 function vOtherCards() {
   const q = $("q").value.trim().toLowerCase(), dir = $("fSort").value === "new" ? -1 : 1;
   const cs = CARDS.filter(c => eraOf[c.era] && inCat(c) && (!q || [eraOf[c.era].name, c.who || "Jake", c.version, c.type, TNAME[c.type], c.detail, REGIONS[c.region]?.[1], cardYear(c)].join(" ").toLowerCase().includes(q)));
-  // order: year, then comeback (release date; other categories after the albums), then template order so same-outfit cards sit together
   const yk = c => cardYear(c) || "9999", eraRank = e => (e.tbd ? "2" : side(e) ? "1" : "0") + e.date, idx = new Map(CARDS.map((c, i) => [c, i]));
   const key = c => [yk(c), eraRank(eraOf[c.era]) + c.era, c.tpos ?? c.group ?? 0, idx.get(c)];
   const ord = cs.map(c => [key(c), c]).sort(([a], [b]) => (a[0] === "9999" ? 1 : 0) - (b[0] === "9999" ? 1 : 0) || dir * a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]) || a[2] - b[2] || a[3] - b[3]).map(([, c]) => c);
@@ -570,7 +536,6 @@ function vEras() {
   return back + (html || (era && !CARDS.some(c => c.era === era) ? `<p class="empty">Photocards for this era are coming soon.</p>` : `<p class="empty">No photocards match these filters.</p>`));
 }
 
-/* ---------- Albums ---------- */
 let album = "";
 const twoLine = n => esc(n).replace(/:\s+/, ":<br>");
 const cover = (e, big) => `<div class="cov${big ? " lg" : ""}" style="--c:${esc(e.color)}">${e.cover ? `<img src="${esc(e.cover)}" alt="${esc(e.name)} album cover"${big ? "" : ' loading="lazy"'}>` : `<span>${twoLine(e.name)}</span>`}</div>`;
@@ -597,27 +562,22 @@ function vAlbums() {
   <div class="aall"><a class="tg lnk" href="#${esc(e.id)}">See all ${esc(e.name)} cards</a></div>`;
 }
 
-/* ---------- Others ---------- */
 let other = "";
-// Cards from oldest to newest era, in each era's usual order (Others pages show one combined list, no album headings)
 const chrono = cs => [...ERAS].sort((a, b) => a.date.localeCompare(b.date)).flatMap(e => sortCards(cs.filter(c => c.era === e.id)));
-const inOther = (c, id) => { if (id === "tour") return !!c.tour; const o = OTHERS.find(o => o.id === id); return o?.sections && !o.vcovers ? o.sections.some(([, ids]) => ids.includes(c.id)) : c.other === id; }; // sections can also list cards from other places (Events → Broadcast)
+const inOther = (c, id) => { if (id === "tour") return !!c.tour; const o = OTHERS.find(o => o.id === id); return o?.sections && !o.vcovers ? o.sections.some(([, ids]) => ids.includes(c.id)) : c.other === id; };
 const tile = (href, x, n) => `<a class="ecard" href="${href}"><span class="eimg">${x.cover ? `<img src="${esc(x.cover)}" alt="" loading="lazy">` : `<i class="oico" style="--c:${esc(x.color)}">${x.icon}</i>`}</span><span class="etx"><b>${twoLine(x.name)}</b><span>${n ? `${n} photocard${n === 1 ? "" : "s"}` : "Coming soon"}</span></span></a>`;
-const ezld = c => /engene zone|lucky draw/i.test(c.detail) || c.type === "Lucky draw"; // tour cards for the "Engene Zone & Lucky draw" list
+const ezld = c => /engene zone|lucky draw/i.test(c.detail) || c.type === "Lucky draw";
 function vTours(sub) {
   const t = TOURS.find(x => x.id === sub), head = (x, n) => `<div class="sh shi"><span class="shc oico" style="--c:${esc(x.color)}${x.cover ? `;background:url(${esc(x.cover)}) center/cover!important` : ""}">${x.cover ? "" : x.icon}</span><div class="sht"><h2>${esc(x.name)}</h2><span>${n} photocard${n === 1 ? "" : "s"}</span></div></div>`;
   if (!t) {
     const o = OTHERS.find(x => x.id === "tour");
     return `<a class="tg lnk eback" href="#others">← Go back to all categories</a>${head(o, CARDS.filter(c => c.tour).length)}<div class="ecards">${TOURS.map(x => tile(`#others-tour/${esc(x.id)}`, x, CARDS.filter(c => c.tour === x.id).length)).join("")}</div>`;
   }
-  // Two lists, like the templates: the template's own order first, then any other card of the tour where it fits
   const secs = (t.sections || [["Engene Zone & Lucky draw", []], ["Merchandise", []]]).map(([title, ids]) => [title, ids.map(id => CARDS.find(c => c.id === id)).filter(Boolean)]);
   const listed = new Set(secs.flatMap(([, cs]) => cs.map(c => c.id)));
   for (const c of chrono(CARDS.filter(c => c.tour === t.id && !listed.has(c.id)))) secs[ezld(c) ? 0 : secs.length - 1][1].push(c);
-  // First list: Engene Zone cards, then lucky draws, then the rest (each kept in template order)
   const rank = c => /engene zone/i.test(c.detail) ? 0 : ezld(c) ? 1 : 2;
   secs[0][1] = secs[0][1].map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([c]) => c);
-  // Separate separators for Engene Zone and Lucky draw
   if (/engene zone/i.test(secs[0][0])) { const first = secs.shift()[1]; secs.unshift(["Engene Zone", first.filter(c => rank(c) === 0)], ["Lucky draw", first.filter(c => rank(c) > 0)]); }
   const body = secs.map(([title, cs]) => cs.length ? `<h3 class="sub">${esc(title)}</h3>${grid(cs)}` : "").join("");
   return `<a class="tg lnk eback" href="#others">← Go back to all categories</a>${head(t, CARDS.filter(c => c.tour === t.id).length)}${body || `<p class="empty">Photocards for this tour are coming soon.</p>`}`;
@@ -631,10 +591,8 @@ function vOthers() {
     if (a === "tour") { const t = TOURS.find(x => x.id === b); return t ? tile(`#others-tour/${esc(t.id)}`, t, CARDS.filter(c => c.tour === t.id).length) : ""; }
     const x = OTHERS.find(y => y.id === a); return x ? tile(`#others-${esc(x.id)}`, x, CARDS.filter(c => inOther(c, x.id)).length) : "";
   }).join("")}</div>`).join("");
-  // Dicon: one row per photobook, like the album versions (cover left, photocards right)
   if (o.vcovers) {
     const cs = CARDS.filter(c => c.other === o.id || c.era === o.id), vk = o.vkey, rows = vk ? (o.vkeep ? Object.keys(o.vcovers) : Object.keys(o.vcovers).sort()).map(k => [k, null, []]) : [], rest = [];
-    // vkey: "version" or "detail" picks the card field that matches a cover; cards matching no cover go in a grid under the rows
     for (const c of cs) { const k = vk ? c.vrow || c[vk] : c.version + " · " + c.detail; let r = rows.find(x => x[0] === k); if (!r) { if (vk) { rest.push(c); continue; } rows.push(r = [k, c, []]); } r[1] = r[1] || c; r[2].push(c); }
     const ko = Object.keys(o.vcovers || {}); if (!vk) rows.sort((a, b) => ((ko.indexOf(a[0]) + 1) || 99) - ((ko.indexOf(b[0]) + 1) || 99));
     const body = `<div class="vers dvers${o.fit === "contain" ? " dfit" : ""}${o.compact ? " dcomp" : ""}">${rows.map(([k, c0, vc]) => { const img = (o.vcovers || {})[k]; return `<div class="vcard"><div class="vbody"><div class="vimg">${img ? `<img src="${esc(img)}" alt="${esc(o.name)} ${esc(k)}" decoding="async">` : `<div class="cov" style="--c:${esc(o.color)}"><span>${esc(c0.version)}</span></div>`}</div><div class="vft"><h3>${vk ? esc(k.split(" · ")[0]) : `${esc(c0.version)}<span class="vsub"> · ${esc(c0.detail)}</span>`}</h3></div><div class="vpcs">${vc.length ? vc.map(c => { shown.push(c); return `<button class="pc" data-i="${shown.length - 1}">${art(c)}</button>`; }).join("") : `<span class="pc vph"><span>Coming soon</span></span>`}</div></div></div>`; }).join("")}</div>${rest.length ? `<h3 class="sub">Other</h3>${grid(rest)}` : ""}`;
@@ -644,7 +602,6 @@ function vOthers() {
   return `<a class="tg lnk eback" href="#others">← Go back to all categories</a><div class="sh shi"><span class="shc oico" style="--c:${esc(o.color)}${o.cover ? `;background:url(${esc(o.cover)}) center/cover!important` : ""}">${o.cover ? "" : o.icon}</span><div class="sht"><h2>${esc(o.name)}</h2><span>${CARDS.filter(c => inOther(c, o.id)).length} photocards</span></div></div>${body || `<p class="empty">No ${esc(o.name)} photocards added yet.</p>`}`;
 }
 
-/* ---------- Jakey ---------- */
 let jWhere = "", jCol = "original", jShown = [], jShownCol = null, dMode = "card";
 const JCOLS = [
   { id: "original", name: "Original", dir: "images/jakey/", items: () => JAKEY.items.map(([name, note, where], i) => ({ n: i + 1, name, note, where: where || "Weverse" })) },
@@ -667,7 +624,6 @@ function vJakey() {
     <span class="jtx"><b>${esc(it.name)}</b></span></button><span class="jw${it.where ? "" : " off"}">${it.where ? esc(it.where) : "&nbsp;"}</span></div>`).join("")}</div>`;
 }
 
-/* ---------- Collection ---------- */
 const code = () => { const h = [], w = []; for (const [id, m] of Object.entries(mine)) { if (m.have) h.push(id); if (m.want) w.push(id); } return btoa(JSON.stringify({ h, w })); };
 function vCollection() {
   const own = CARDS.filter(c => mine[c.id]?.have), want = CARDS.filter(c => mine[c.id]?.want);
@@ -688,9 +644,6 @@ function vCollection() {
   <div class="acts"><button class="tg" id="rst" type="button">Restore from code</button><span class="msg" id="imsg" role="status"></span></div></div>`;
 }
 
-/* ---------- Shell ---------- */
-// Collection tab is turned off for now (planned for when the site has real accounts). To turn it back on,
-// add "collection: vCollection" here and its button back to the tab bar.
 function vUpdate() {
   shown.length = 0;
   const M = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -698,7 +651,6 @@ function vUpdate() {
   const row = (id, title, sub) => { const e = eraOf[id];
     return `<${e ? `a href="#${esc(id)}"` : "div"} class="urow">${e ? `<span class="ucov">${e.cover ? `<img src="${esc(e.cover)}" alt="" loading="lazy">` : `<i style="--c:${esc(e.color)}"></i>`}</span>` : ""}<span class="utx"><b>${esc(title)}</b><span>${sub}</span></span></${e ? "a" : "div"}>`; };
   const cell = c => `<div class="ucell"><span class="uera">${esc(eraOf[c.era].name)}</span>${card(c)}</div>`;
-  // A recent entry is either [date, era id, text] (one line) or [date, [card ids]] (the photocards themselves)
   const rec = UPDATES.recent.map(([d, id, what]) => Array.isArray(id)
     ? `<div class="udate">${day(d)}</div><div class="grid">${id.map(x => CARDS.find(c => c.id === x)).filter(Boolean).map(cell).join("")}</div>`
     : row(id, eraOf[id]?.name || what, `${eraOf[id] ? esc(what) + " · " : ""}${day(d)}`)).join("");
@@ -737,7 +689,7 @@ function vHelp() {
 let subCard = "";
 function vSubmit() {
   const c = CARDS.find(x => x.id === subCard), e = c && eraOf[c.era];
-  if (!c) { // List of every card that isn't my scan yet
+  if (!c) {
     const list = sortCards(CARDS.filter(x => x.scan === "other"));
     const order = byDate(1).map(er => er.id); list.sort((a, b) => order.indexOf(a.era) - order.indexOf(b.era));
     return `<h2 class="ptl">Submit a scan</h2><p class="pmut">These photocards aren't scanned by me yet. Tap a card to send a better picture of it.</p>
@@ -820,7 +772,7 @@ function render() {
 }
 function menu(o) { $("menu").hidden = !o; $("mbtn").setAttribute("aria-expanded", o); }
 function go(v) {
-  if (v === "eras") { era = ""; cat = ""; $("q").value = ""; } // Eras tab always goes back to the start
+  if (v === "eras") { era = ""; cat = ""; $("q").value = ""; }
   const h = v;
   if (location.hash.slice(1) !== h) location.hash = h; else route();
   scrollTo(0, 0);
@@ -892,7 +844,6 @@ $("dBody").addEventListener("click", e => {
 });
 $("prev").onclick = () => cur > 0 && (dMode === "jakey" ? openJ(cur - 1) : open(cur - 1));
 $("next").onclick = () => dMode === "jakey" ? cur < jShown.length - 1 && openJ(cur + 1) : cur < shown.length - 1 && open(cur + 1);
-// Make the pop-up fit the screen without scrolling: shrink the picture until everything fits
 function fitDlg() {
   const d = $("dlg"), el = d.querySelector(".dl .art, .dl .jd"); if (!el) return;
   el.style.width = ""; el.style.maxWidth = ""; el.style.justifySelf = "";
@@ -905,7 +856,6 @@ $("x").onclick = () => $("dlg").close();
 $("dlg").addEventListener("click", e => { if (e.target === $("dlg")) $("dlg").close(); });
 document.addEventListener("keydown", e => { if (!$("dlg").open) return; if (e.key === "ArrowLeft") $("prev").click(); if (e.key === "ArrowRight") $("next").click(); });
 for (const id of ["q", "fKind", "fReg", "fSort"]) $(id).addEventListener("input", render);
-// logo / IKEUpedia: back to the home page with every filter cleared
 document.querySelector(".brand").addEventListener("click", e => { e.preventDefault(); for (const id of ["q", "fKind", "fReg"]) $(id).value = ""; cat = ""; $("fSort").value = "old"; era = ""; try { localStorage.setItem("jakepc-filters", JSON.stringify({ k: "", cat: "", rg: "", s: "old" })); } catch {} if ((location.hash.slice(1) || "eras") === "eras") { render(); scrollTo({ top: 0, behavior: "smooth" }); } else location.hash = "eras"; });
 $("reset").onclick = () => { for (const id of ["q", "fKind", "fReg"]) $(id).value = ""; cat = ""; $("fSort").value = "old"; era = ""; history.replaceState(null, "", "#eras"); render(); };
 
@@ -928,8 +878,6 @@ addEventListener("hashchange", () => {
   else if (pageKey() !== was) scrollTo(0, 0);
 });
 try { const f = JSON.parse(localStorage.getItem("jakepc-filters") || "{}"); $("fKind").value = f.k || ""; cat = CATS.some(([v]) => v === f.cat) ? f.cat : ""; $("fReg").value = f.rg || ""; $("fSort").value = f.s || "old"; } catch {}
-// Refreshing (pulling the page down) keeps the same page and spot. Opening the site any other way,
-// or coming back to it later, starts at the beginning (the eras list), even if the browser remembers an old page.
 let keepY = 0;
 const nav = performance.getEntriesByType?.("navigation")[0];
 let keep = false;
@@ -938,20 +886,17 @@ if (keep) { try { const st = JSON.parse(sessionStorage.getItem("ikeu-state") || 
 else { if (location.hash) history.replaceState(null, "", location.pathname + location.search); cat = ""; }
 route();
 if (keepY) { history.scrollRestoration = "manual"; scrollTo(0, keepY); requestAnimationFrame(() => scrollTo(0, keepY)); }
-let hidAt = 0; // when the person switched to another app or tab
+let hidAt = 0;
 document.addEventListener("visibilitychange", () => { hidAt = document.hidden ? Date.now() : 0; });
 addEventListener("pagehide", () => { try {
   if (!hidAt || Date.now() - hidAt < 1500) { sessionStorage.setItem("ikeu-left", Date.now()); sessionStorage.setItem("ikeu-state", JSON.stringify({ cat, q: $("q").value, y: scrollY })); }
-  else sessionStorage.removeItem("ikeu-left"); // the page was in the background: next time, start from the beginning
+  else sessionStorage.removeItem("ikeu-left");
 } catch {} });
 
 (window.requestIdleCallback||setTimeout)(() => ERAS.forEach(e => [e.cover, ...Object.values(e.versions || {})].forEach(u => { if (u) { const im = new Image(); im.decoding = "async"; im.src = u; } })));
-// Discourage saving pictures: block the right-click / long-press menu and dragging on pictures
 document.addEventListener("contextmenu", e => { if (e.target.closest("img, .art, .cov, .vimg, .jimg, .jd, .dl")) e.preventDefault(); });
 document.addEventListener("dragstart", e => { if (e.target.closest("img, .art, .cov, .vimg, .jimg")) e.preventDefault(); });
 
-// ---------- Back office (Supabase): anonymous visit stats, card requests, feedback and scan uploads ----------
-// Visitors can only send; only the owner, logged in at /admin.html, can read.
 const SB = "https://peesmzkbluaxcllwdxgs.supabase.co", SBK = "sb_publishable_YeY_cdg7PsbWJB5BQG-sdA_3W4VeoVB";
 function sbPost(table, row) { return fetch(`${SB}/rest/v1/${table}`, { method: "POST", headers: { apikey: SBK, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(row), keepalive: table === "events" }); }
 const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -995,7 +940,6 @@ document.addEventListener("submit", async ev => {
 </script>
 
 <script>
-// Center separators whose label is a single word (emoji/flags ignored)
 (()=>{const mark=()=>{for(const h of document.querySelectorAll('.sub:not([data-ck])')){h.dataset.ck=1;const t=h.textContent.replace(/[^\p{L}\p{N}()\s]/gu,'').trim();if(t&&!/\s/.test(t))h.classList.add('one')}};mark();new MutationObserver(mark).observe(document.body,{childList:true,subtree:true})})();
 </script>
 </body>
