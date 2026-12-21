@@ -347,8 +347,9 @@ const OTHERS = [
 const OTHER_GROUPS = [
   ["Merch", ["ggu-ggu-package", "season-greeting", "dicon", "enniversary", "dvd", "enconnect", "artist-made", "birthday", "little-wishes", "lightstick", "merch"]],
   ["Tour", ["tour/manifesto", "tour/fate", "tour/walk-the-line", "tour/blood-saga", "engene-zone"]],
-  ["Other", ["broadcast", "questionnaire", "signed", "japanese-events", "jino", "cinema", "house-of-vampire", "enhypen-world"]],
+  ["Other", ["broadcast", "questionnaire", "signed", "japanese-events", "jino", "cinema", "house-of-vampire", "enhypen-world", "link/cloud1115"]],
 ];
+const LINKS = [{ id: "cloud1115", name: "cloud1115", icon: "🐶", color: "#e8dccb", url: "https://www.cloud1115.com" }];
 const TOURS = [
   { id: "manifesto",     name: "Manifesto",     icon: "📢", color: "#e6dccb" },
   { id: "fate",          name: "Fate / Fate+",  icon: "⭐", color: "#e3cfe3" },
