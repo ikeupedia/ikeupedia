@@ -100,7 +100,7 @@ for (const n of [41, 42, 43, 45]) CARDS.find(c => c.id === "dark-blood-" + n).me
   ["Yizhiyu", "VCE", "R6", "CN"], ["Music Korea", "Lucky draw", "", "KR"], ["Sponge Music", "Lucky draw", "", "KR"], ["Sponge Music", "Lucky draw", "", "KR"],
   ["Yizhiyu", "Event", "Fansign", "CN"], ["Yizhiyu", "Event", "Fansign", "CN"],
   ["Yizhiyu", "VCE", "R5", "CN"], ["Fate+ tour", "Tour", "Hoodie", "JP"], ["Fate+ tour", "Tour", "Spending benefit", "JP"],
-].forEach(([v, t, d, r = ""], i) => add("orange-blood", v, t, d, r, `images/orange-blood/${String(i + 1).padStart(2, "0")}.webp`));
+].forEach(([v, t, d, r = ""], i) => add("orange-blood", v, t, d, r, `images/orange-blood/${String(i + 1).padStart(2, "0")}.webp?2`));
 [[1, 10], [11, 19], [20, 20], [21, 30], [31, 38], [39, 40], [41, 46], [47, 49], [50, 52], [53, 53], [54, 54], [55, 55], [56, 56], [57, 58], [59, 60], [61, 61], [62, 63]].forEach(([a, b], g) => { for (let n = a; n <= b; n++) CARDS.find(c => c.id === "orange-blood-" + n).group = g + 1; });
 for (const n of [40, 47, 48, 49, 62]) CARDS.find(c => c.id === "orange-blood-" + n).merch = true;
 [
@@ -373,5 +373,5 @@ window.PERSONAL_INSTAGRAM = "https://www.instagram.com/simyoiyun";
 
 for (const id of ["dimension-dilemma-8", "dimension-dilemma-16"]) CARDS.find(c => c.id === id).ao = -1;
 CARDS.find(c => c.id === "enniversary-4").vrow = "2023 · Carabiner";
-const RENEW = new Set(["images/border-day-one/s1.webp", "images/border-day-one/s2.webp", "images/blood-saga/s1.webp", "images/cinema/s1.webp?2", "images/desire-unleash/s5.webp", "images/parallel-world/s3.webp", "images/parallel-world/s4.webp", "images/romance-untold/s2.webp", "images/romance-untold/s3.webp", "images/romance-untold/s4.webp", "images/sadame/s1.webp", "images/the-sin-bliss/s4.webp", "images/the-sin-bliss/s7.webp", "images/walk-the-line/s1.webp", "images/yoi/s2.webp", "images/manifesto-day-1/18.webp", "images/manifesto-day-1/19.webp", "images/manifesto-day-1/07.webp", "images/dark-blood/44.webp", "images/dark-blood/55.webp", "images/dark-blood/07.webp", "images/dark-blood/54.webp", "images/orange-blood/39.webp", "images/orange-blood/43.webp", "images/orange-blood/34.webp", "images/orange-blood/fate-plus-japan.webp", "images/orange-blood/03.webp"]);
+const RENEW = new Set(["images/border-day-one/s1.webp", "images/border-day-one/s2.webp", "images/blood-saga/s1.webp", "images/desire-unleash/s5.webp", "images/parallel-world/s3.webp", "images/parallel-world/s4.webp", "images/romance-untold/s2.webp", "images/romance-untold/s3.webp", "images/romance-untold/s4.webp", "images/sadame/s1.webp", "images/the-sin-bliss/s4.webp", "images/the-sin-bliss/s7.webp", "images/walk-the-line/s1.webp", "images/yoi/s2.webp", "images/manifesto-day-1/18.webp", "images/manifesto-day-1/19.webp", "images/manifesto-day-1/07.webp", "images/dark-blood/44.webp", "images/dark-blood/55.webp", "images/dark-blood/07.webp", "images/dark-blood/54.webp", "images/orange-blood/fate-plus-japan.webp"]);
 for (const c of CARDS) { if (c.sp && RENEW.has(c.sp[0].split("?")[0])) c.sp = [c.sp[0].split("?")[0] + "?r1", c.sp[1]]; if (c.img && RENEW.has(c.img.split("?")[0])) c.img = c.img.split("?")[0] + "?r1"; }
