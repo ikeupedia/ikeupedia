@@ -398,5 +398,6 @@ for (const c of CARDS) if (!c.region && c.type !== "Album") { if (["enhypen-worl
 for (const n of [1, 2, 3, 4, 5]) CARDS.find(c => c.id === "enniversary-" + n).region = "WW";
 CARDS.find(c => c.id === "walk-the-line-15").region = "KR";
 for (const c of CARDS) if (c.era === "beside-enhypen") c.region = "JP";
+for (const c of CARDS) if (c.type === "Album" && !c.region) c.region = "WW";
 for (const c of CARDS) { if (c.sp && RENEW.has(c.sp[0].split("?")[0])) c.sp = [c.sp[0].split("?")[0] + "?r1", c.sp[1]]; if (c.img && RENEW.has(c.img.split("?")[0])) c.img = c.img.split("?")[0] + "?r1"; }
 for (const c of CARDS) { if (c.img) c.img += c.img.includes("?") ? "c1" : "?c1"; if (c.sp) c.sp = [c.sp[0] + (c.sp[0].includes("?") ? "c1" : "?c1"), c.sp[1]]; }
