@@ -81,7 +81,7 @@ const add = (era, version, type, detail = "", region = "", img = "") =>
   ["Broadcast", "Broadcast", "Sacrifice", "KR"], ["Yizhiyu", "VCE", "R5", "CN"],
   ["Yizhiyu", "VCE", "R3", "CN"], ["Yizhiyu", "VCE", "R6", "CN"], ["Yizhiyu", "VCE", "R4", "CN"], ["Fate tour", "Tour", "Lucky draw", "US"],
   ["Fate tour", "Tour", "Engene zone", "JP"],
-].forEach(([v, t, d, r = ""], i) => add("dark-blood", v, t, d, r, `images/dark-blood/${String(i + 1).padStart(2, "0")}.webp`));
+].forEach(([v, t, d, r = ""], i) => add("dark-blood", v, t, d, r, `images/dark-blood/${String(i + 1).padStart(2, "0")}.webp?2`));
 
 [[1, 10], [11, 13], [14, 14], [15, 19], [20, 20], [21, 31], [32, 34], [35, 36], [37, 38], [39, 39], [40, 40], [41, 41], [42, 42], [43, 43], [44, 44], [45, 45], [46, 46], [47, 47], [48, 48], [49, 49], [50, 50], [51, 51], [52, 52], [53, 53], [54, 54], [55, 55]].forEach(([a, b], g) => { for (let n = a; n <= b; n++) CARDS.find(c => c.id === "dark-blood-" + n).group = g + 1; });
 
@@ -107,7 +107,7 @@ for (const n of [41, 42, 43, 45]) CARDS.find(c => c.id === "dark-blood-" + n).me
   ["Yizhiyu", "VCE", "R6", "CN"], ["Music Korea", "Lucky draw", "", "KR"], ["Sponge Music", "Lucky draw", "", "KR"], ["Sponge Music", "Lucky draw", "", "KR"],
   ["Yizhiyu", "Event", "Fansign", "CN"], ["Yizhiyu", "Event", "Fansign", "CN"],
   ["Yizhiyu", "VCE", "R5", "CN"], ["Fate+ tour", "Tour", "Hoodie", "JP"], ["Fate+ tour", "Tour", "Spending benefit", "JP"],
-].forEach(([v, t, d, r = ""], i) => add("orange-blood", v, t, d, r, `images/orange-blood/${String(i + 1).padStart(2, "0")}.webp?${i === 42 || i === 43 ? 3 : 2}`));
+].forEach(([v, t, d, r = ""], i) => add("orange-blood", v, t, d, r, `images/orange-blood/${String(i + 1).padStart(2, "0")}.webp?4`));
 [[1, 10], [11, 19], [20, 20], [21, 30], [31, 38], [39, 40], [41, 46], [47, 49], [50, 52], [53, 53], [54, 54], [55, 55], [56, 56], [57, 58], [59, 60], [61, 61], [62, 63]].forEach(([a, b], g) => { for (let n = a; n <= b; n++) CARDS.find(c => c.id === "orange-blood-" + n).group = g + 1; });
 for (const n of [40, 47, 48, 49, 62]) CARDS.find(c => c.id === "orange-blood-" + n).merch = true;
 [
@@ -131,7 +131,7 @@ for (const n of [40, 47, 48, 49, 62]) CARDS.find(c => c.id === "orange-blood-" +
   ["Powerstation", "Lucky draw", "", "KR"], ["Weverse", "Album", "Ver. A"], ["Yizhiyu", "VCE", "", "CN"], ["Gayo", "Broadcast", "2022", "KR"],
   ["Weverse", "POB", "", "KR"], ["Lazada", "Lucky draw", "", "PH"], ["Manifesto tour", "Tour", "Hoodie", "KR"], ["Manifesto tour", "Tour", "Trading card", "KR"],
   ["M2U", "Lucky draw", "", "KR"], ["Soundwave", "Lucky draw", "", "KR"],
-].forEach(([v, t, d, r = ""], i) => { add("manifesto-day-1", v, t, d, r, `images/manifesto-day-1/${String(i + 1).padStart(2, "0")}.webp`); CARDS[CARDS.length - 1].group = i + 1; });
+].forEach(([v, t, d, r = ""], i) => { add("manifesto-day-1", v, t, d, r, `images/manifesto-day-1/${String(i + 1).padStart(2, "0")}.webp?2`); CARDS[CARDS.length - 1].group = i + 1; });
 for (const n of [39, 40]) CARDS.find(c => c.id === "manifesto-day-1-" + n).merch = true;
 for (const n of [7, 18, 19]) CARDS.find(c => c.id === "manifesto-day-1-" + n).other = "engene-zone";
 [["Forbidden", "Album", "Ver. A"], ["Forbidden", "Album", "Ver. B"], ["Afterlight", "Album", "Ver. A"], ["Afterlight", "Album", "Ver. B"], ["Storm", "Album", "Ver. A"], ["Storm", "Album", "Ver. B"], ["Engene", "Album", "Ver. A"], ["Engene", "Album", "Ver. B"], ["Weverse", "Album", "Ver. A"], ["Weverse", "Album", "Ver. B"], ["Weverse", "Album", "Ver. C"], ["Plush Keyring", "Album", ""], ["Jewel Case", "Album", ""]].forEach(([v, t, d], i) => { add("the-sin-vanish", v, t, d, "", `images/the-sin-vanish/${String(i + 1).padStart(2, "0")}.webp?2`); CARDS[CARDS.length - 1].group = i + 1; });
@@ -393,7 +393,7 @@ window.PERSONAL_INSTAGRAM = "https://www.instagram.com/simyoiyun";
 
 for (const id of ["dimension-dilemma-8", "dimension-dilemma-16"]) CARDS.find(c => c.id === id).ao = -1;
 CARDS.find(c => c.id === "enniversary-4").vrow = "2023 · Carabiner";
-const RENEW = new Set(["images/desire-unleash/s5.webp", "images/romance-untold/s2.webp", "images/romance-untold/s3.webp", "images/romance-untold/s4.webp", "images/sadame/s1.webp", "images/walk-the-line/s1.webp", "images/yoi/s2.webp", "images/manifesto-day-1/18.webp", "images/manifesto-day-1/19.webp", "images/manifesto-day-1/07.webp", "images/dark-blood/44.webp", "images/dark-blood/55.webp", "images/dark-blood/07.webp", "images/dark-blood/54.webp", "images/orange-blood/fate-plus-japan.webp"]);
+const RENEW = new Set(["images/desire-unleash/s5.webp", "images/romance-untold/s2.webp", "images/romance-untold/s3.webp", "images/romance-untold/s4.webp", "images/sadame/s1.webp", "images/walk-the-line/s1.webp", "images/yoi/s2.webp", "images/orange-blood/fate-plus-japan.webp"]);
 for (const c of CARDS) if (!c.region && c.type !== "Album") { if (["enhypen-world", "dicon", "media", "cinema", "season-greeting"].includes(c.era)) c.region = "WW"; else if (c.era === "house-of-vampire") c.region = "KRJP"; }
 for (const n of [1, 2, 3, 4, 5]) CARDS.find(c => c.id === "enniversary-" + n).region = "WW";
 CARDS.find(c => c.id === "walk-the-line-15").region = "KR";
