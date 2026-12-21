@@ -687,7 +687,7 @@ function vHelp() {
   ${q("Photocard details", "Tap any photocard to see its era, release year, card type, region and scan. Use Previous and Next to go through the cards.")}
   ${q("My collection and wishlist", "Open a photocard and tap <b>I own it</b> or <b>Add to wishlist</b>. Your cards then show up in <b>Collection</b> and <b>Wishlist</b> at the top.")}
   ${q("Moving your collection", "Your collection is saved on this device only, no account needed. In <b>Collection</b>, copy your collection code, then paste it on your other phone or computer and tap Restore.")}
-  ${q("Scans", "Scans marked <b>IKEUpdate</b> are mine. Scans marked <b>Other</b> aren't mine yet. You can help by tapping <b>Submit a scan</b> on that photocard.")}
+  ${q("Scans", "Scans marked <b>IKEUpdate</b> are mine. Scans marked <b>Other</b> aren't mine yet. You can help by tapping <b>Submit a scan</b> on that photocard, unless it is already on the way to me.")}
   ${q("Still need help?", "My DMs are open! Feel free to message me with any question.")}`;
 }
 let subCard = "";
@@ -816,7 +816,7 @@ function open(i) {
     </div><dl>
     <dt>${e.kind === "Tour" ? "Tour" : "Era"}</dt><dd>${esc(e.name)}</dd>${side(e) || e.tbd ? "" : `<dt>Released</dt><dd>${esc(e.date.slice(0, 4))}</dd>`}<dt>Card type</dt><dd>${esc(TNAME[c.type] || c.type)}</dd>
     ${c.detail && c.type !== "Album" ? `<dt>Detail</dt><dd>${esc(c.detail)}</dd>` : ""}${REGIONS[c.region] ? `<dt>Region</dt><dd>${REGIONS[c.region][0]} ${esc(REGIONS[c.region][1])}</dd>` : ""}
-    <dt>Scan</dt><dd>${c.scan === "other" ? "Other" : "IKEUpdate"}</dd>${c.scan === "other" ? `<dd class="sbrow"><a class="sbtn" href="#submit-${esc(c.id)}">Submit a scan</a></dd>` : ""}</dl></div></div>`;
+    <dt>Scan</dt><dd>${c.scan === "other" ? "Other" : "IKEUpdate"}</dd>${c.scan === "other" && !c.otw ? `<dd class="sbrow"><a class="sbtn" href="#submit-${esc(c.id)}">Submit a scan</a></dd>` : ""}</dl></div></div>`;
   $("prev").disabled = i === 0; $("next").disabled = i === shown.length - 1;
   if (!$("dlg").open) $("dlg").showModal(); fitDlg();
 }
