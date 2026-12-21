@@ -57,7 +57,7 @@ const ERAS = [
 
 const TYPES = ["Album", "POB", "Lucky draw", "VCE", "Broadcast", "Event", "Tour", "Merch", "Other"];
 
-const REGIONS = { KR: ["🇰🇷", "Korea"], JP: ["🇯🇵", "Japan"], US: ["🇺🇸", "USA"], CN: ["🇨🇳", "China"], MO: ["🇲🇴", "Macau"], PH: ["🇵🇭", "Philippines"], TH: ["🇹🇭", "Thailand"], TW: ["🇹🇼", "Taiwan"], GB: ["🇬🇧", "United Kingdom"], HK: ["🇭🇰", "Hong Kong"], SG: ["🇸🇬", "Singapore"], ID: ["🇮🇩", "Indonesia"], USEU: ["🇺🇸🇪🇺", "USA & Europe"] };
+const REGIONS = { KR: ["🇰🇷", "Korea"], JP: ["🇯🇵", "Japan"], US: ["🇺🇸", "USA"], CN: ["🇨🇳", "China"], MO: ["🇲🇴", "Macau"], PH: ["🇵🇭", "Philippines"], TH: ["🇹🇭", "Thailand"], TW: ["🇹🇼", "Taiwan"], GB: ["🇬🇧", "United Kingdom"], HK: ["🇭🇰", "Hong Kong"], SG: ["🇸🇬", "Singapore"], ID: ["🇮🇩", "Indonesia"], USEU: ["🇺🇸🇪🇺", "USA & Europe"], KRJP: ["🇰🇷🇯🇵", "Korea & Japan"], WW: ["🌍", "Worldwide"] };
 
 const CARDS = [];
 const add = (era, version, type, detail = "", region = "", img = "") =>
@@ -394,5 +394,6 @@ window.PERSONAL_INSTAGRAM = "https://www.instagram.com/simyoiyun";
 for (const id of ["dimension-dilemma-8", "dimension-dilemma-16"]) CARDS.find(c => c.id === id).ao = -1;
 CARDS.find(c => c.id === "enniversary-4").vrow = "2023 · Carabiner";
 const RENEW = new Set(["images/border-day-one/s1.webp", "images/border-day-one/s2.webp", "images/desire-unleash/s5.webp", "images/romance-untold/s2.webp", "images/romance-untold/s3.webp", "images/romance-untold/s4.webp", "images/sadame/s1.webp", "images/walk-the-line/s1.webp", "images/yoi/s2.webp", "images/manifesto-day-1/18.webp", "images/manifesto-day-1/19.webp", "images/manifesto-day-1/07.webp", "images/dark-blood/44.webp", "images/dark-blood/55.webp", "images/dark-blood/07.webp", "images/dark-blood/54.webp", "images/orange-blood/fate-plus-japan.webp"]);
+for (const c of CARDS) if (!c.region && c.type !== "Album") { if (["enhypen-world", "dicon", "media", "cinema", "season-greeting"].includes(c.era)) c.region = "WW"; else if (c.era === "house-of-vampire") c.region = "KRJP"; }
 for (const c of CARDS) { if (c.sp && RENEW.has(c.sp[0].split("?")[0])) c.sp = [c.sp[0].split("?")[0] + "?r1", c.sp[1]]; if (c.img && RENEW.has(c.img.split("?")[0])) c.img = c.img.split("?")[0] + "?r1"; }
 for (const c of CARDS) { if (c.img) c.img += c.img.includes("?") ? "c1" : "?c1"; if (c.sp) c.sp = [c.sp[0] + (c.sp[0].includes("?") ? "c1" : "?c1"), c.sp[1]]; }
