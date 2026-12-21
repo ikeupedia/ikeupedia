@@ -770,6 +770,7 @@ function render() {
   $("list").innerHTML = VIEWS[view]();
   for (const a of document.querySelectorAll("[data-m]")) a.dataset.m === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   menu(false);
+  curKey = pageKey();
 }
 function menu(o) { $("menu").hidden = !o; $("mbtn").setAttribute("aria-expanded", o); }
 const lastHash = {}, TABS = ["eras", "albums", "others", "jakey"];
@@ -875,16 +876,27 @@ addEventListener("hashchange", () => { inApp = true; });
 document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]:not([data-to])'), tb = e.target.closest(".tab"); const h = a ? a.getAttribute("href").slice(1) : tb ? tb.dataset.v : null; if (h !== null && (h || "eras") === (location.hash.slice(1) || "eras")) scrollTo({ top: 0, behavior: "smooth" }); });
 const ys = {};
 history.scrollRestoration = "manual";
+const pageKey = () => [view, album, view === "eras" ? era : "", view === "others" ? other : ""].join("|");
+let curKey = "", navAt = 0, saveT = 0, lastY = 0;
+addEventListener("scroll", () => { lastY = scrollY; clearTimeout(saveT); const key = curKey; saveT = setTimeout(() => { if (key === curKey && Date.now() - navAt > 400) ys[key] = scrollY; }, 100); }, { passive: true });
+document.addEventListener("click", e => { if (e.target.closest('a[href^="#"], .tab, .brand')) { ys[curKey] = scrollY; navAt = Date.now(); } }, true);
+addEventListener("popstate", () => { navAt = Date.now(); });
+function restoreY(y) {
+  navAt = Date.now();
+  document.body.style.minHeight = y ? y + innerHeight + "px" : "";
+  scrollTo(0, y);
+  if (y) { requestAnimationFrame(() => scrollTo(0, y)); setTimeout(() => scrollTo(0, y), 150); setTimeout(() => { document.body.style.minHeight = ""; }, 1500); }
+}
 addEventListener("hashchange", () => {
-  const pageKey = () => [view, album, view === "eras" ? era : "", view === "others" ? other : ""].join("|");
-  const was = pageKey(), wasSub = subCard, wasY = scrollY; ys[was] = wasY; route();
+  const was = curKey, wasSub = subCard, wasY = lastY; route();
   const back = history.state?.v === 1; if (!back) history.replaceState({ v: 1 }, "");
   const k = pageKey(), top = !album && !(view === "eras" && era) && !(view === "others" && other);
+  curKey = k;
   const rn = restoreNext; restoreNext = false;
   const t = scrollTarget && document.getElementById(scrollTarget); scrollTarget = "";
   if (t) t.scrollIntoView({ block: "start" });
-  else if (view === "submit" && subCard !== wasSub) { if (subCard) { if (!wasSub) window.subY = wasY; scrollTo(0, 0); } else scrollTo(0, window.subY || 0); }
-  else if (k !== was) { const y = back || top || rn ? ys[k] || 0 : 0; scrollTo(0, y); if (y) { requestAnimationFrame(() => scrollTo(0, y)); setTimeout(() => scrollTo(0, y), 120); } }
+  else if (view === "submit" && subCard !== wasSub) { if (subCard) { if (!wasSub) window.subY = wasY; restoreY(0); } else restoreY(window.subY || 0); }
+  else if (k !== was) restoreY(back || top || rn ? ys[k] || 0 : 0);
 });
 try { const f = JSON.parse(localStorage.getItem("jakepc-filters") || "{}"); $("fKind").value = f.k || ""; cat = CATS.some(([v]) => v === f.cat) ? f.cat : ""; $("fReg").value = f.rg || ""; $("fSort").value = f.s || "old"; } catch {}
 if (location.hash) history.replaceState(null, "", location.pathname + location.search);
