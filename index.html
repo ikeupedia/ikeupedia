@@ -772,10 +772,13 @@ function render() {
   menu(false);
 }
 function menu(o) { $("menu").hidden = !o; $("mbtn").setAttribute("aria-expanded", o); }
+const lastHash = {}, TABS = ["eras", "albums", "others", "jakey"];
+let restoreNext = false;
 function go(v) {
-  if (v === "eras") { era = ""; cat = ""; $("q").value = ""; }
-  const h = v;
-  if (location.hash.slice(1) !== h) location.hash = h; else { route(); scrollTo(0, 0); }
+  const same = view === v, h = same ? v : lastHash[v] || v;
+  if (same && v === "eras") { era = ""; cat = ""; $("q").value = ""; }
+  restoreNext = !same;
+  if ((location.hash.slice(1) || "eras") !== h) location.hash = h; else { restoreNext = false; route(); }
 }
 let prevH = "", curH = "";
 function route() {
@@ -787,6 +790,7 @@ function route() {
   if (h.startsWith("album-") && eraOf[h.slice(6)]) { view = "albums"; album = h.slice(6); }
   else if (h === "merch" || h === "others" || h.startsWith("others-")) { view = "others"; other = h.slice(7); }
   else if (eraOf[h] || h === "other-cards") { view = "eras"; era = h; } else { view = VIEWS[h] ? h : "eras"; if (view === "eras") era = ""; }
+  if (TABS.includes(view)) lastHash[view] = h || "eras";
   render();
 }
 
@@ -876,10 +880,11 @@ addEventListener("hashchange", () => {
   const was = pageKey(), wasSub = subCard, wasY = scrollY; ys[was] = wasY; route();
   const back = history.state?.v === 1; if (!back) history.replaceState({ v: 1 }, "");
   const k = pageKey(), top = !album && !(view === "eras" && era) && !(view === "others" && other);
+  const rn = restoreNext; restoreNext = false;
   const t = scrollTarget && document.getElementById(scrollTarget); scrollTarget = "";
   if (t) t.scrollIntoView({ block: "start" });
   else if (view === "submit" && subCard !== wasSub) { if (subCard) { if (!wasSub) window.subY = wasY; scrollTo(0, 0); } else scrollTo(0, window.subY || 0); }
-  else if (k !== was) { const y = back || top ? ys[k] || 0 : 0; scrollTo(0, y); if (y) { requestAnimationFrame(() => scrollTo(0, y)); setTimeout(() => scrollTo(0, y), 120); } }
+  else if (k !== was) { const y = back || top || rn ? ys[k] || 0 : 0; scrollTo(0, y); if (y) { requestAnimationFrame(() => scrollTo(0, y)); setTimeout(() => scrollTo(0, y), 120); } }
 });
 try { const f = JSON.parse(localStorage.getItem("jakepc-filters") || "{}"); $("fKind").value = f.k || ""; cat = CATS.some(([v]) => v === f.cat) ? f.cat : ""; $("fReg").value = f.rg || ""; $("fSort").value = f.s || "old"; } catch {}
 if (location.hash) history.replaceState(null, "", location.pathname + location.search);
