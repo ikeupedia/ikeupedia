@@ -395,7 +395,7 @@ window.TEMPLATES = [
   { name: "The Sin: Vanish", group: "Korean comebacks", img: "images/templates/the-sin-vanish-t.webp" },
   { name: "The Sin: Bliss", group: "Korean comebacks", img: "images/templates/the-sin-bliss-t.webp" },
   { name: "Parallel World", group: "Korean comebacks", img: "images/templates/parallel-world-t.webp" },
-  { name: "Engene Zone", group: "Tours", img: "images/templates/engene-zone-t.webp?3" },
+  { name: "Engene Zone", group: "Tours", img: "images/templates/engene-zone-t.webp?4" },
   { name: "Hakanai & Senkou", group: "Japanese comebacks", img: "images/templates/hakanai-senkou-t.webp?2" },
   { name: "Sadame", group: "Japanese comebacks", img: "images/templates/sadame-t.webp?2" },
   { name: "You", group: "Japanese comebacks", img: "images/templates/you-t.webp?2" },
