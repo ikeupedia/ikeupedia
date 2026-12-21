@@ -166,6 +166,7 @@ for (const c of CARDS) if (/^engene zone$/i.test(c.detail)) c.detail = "Engene Z
 for (const id of ["memorabilia-18", "memorabilia-19"]) CARDS.find(c => c.id === id).who = "Jino";
 CARDS.find(c => c.id === "yoi-11").scan = "other";
 for (const n of [1, 2, 3, 4, 7, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]) CARDS.find(c => c.id === "parallel-world-" + n).scan = "other";
+for (const n of [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]) CARDS.find(c => c.id === "parallel-world-" + n).otw = true;
 
 [[1, "Solo jacket", "Album", "", ""], [2, "Solo jacket", "Album", "", ""], [3, "Tower Record", "Lucky draw", "", "JP"], [4, "UMS", "Lucky draw", "", "JP"], [5, "UMS", "Lucky draw", "", "JP"], [6, "Line Music", "Event", "Lottery", "JP"]].forEach(([n, v, t, d, r], p) => { add("border-hakanai", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/border-hakanai/s1.webp?2`, p]; c.group = n; });
 Object.assign(CARDS.find(c => c.id === "border-hakanai-6"), { other: "japanese-events", scan: "other" });
