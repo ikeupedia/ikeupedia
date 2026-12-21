@@ -401,6 +401,6 @@ for (const c of CARDS) if (c.era === "beside-enhypen") c.region = "JP";
 for (const [n, r] of [[10, "KR"], [11, "KR"], [16, "JP"], [17, "JP"], [18, "KR"], [19, "KR"]]) CARDS.find(c => c.id === "walk-the-line-" + n).region = r;
 for (const c of CARDS) if (c.type === "Album" && !c.region) c.region = "WW";
 for (const c of CARDS) if (!c.year && c.vrow && / · 20\d\d$/.test(c.vrow)) c.year = c.vrow.slice(-4);
-for (const c of CARDS) { const y = { "weverse-con": 2024, "artist-made": 2025, "beside-enhypen": 2024, "enhypen-world": 2026 }[c.era] || (c.era === "lightstick" ? { "Version 1": 2020, "Version 2": 2024, Renewal: 2026 }[c.version] : 0); if (y && !c.year) c.year = y; }
+for (const c of CARDS) { const y = { "weverse-con": 2024, "artist-made": 2025, "beside-enhypen": 2024, "enhypen-world": 2026, "house-of-vampire": 2026 }[c.era] || (c.era === "cinema" ? (c.version === "Immersion VR" ? 2025 : 2026) : 0) || (c.era === "lightstick" ? { "Version 1": 2020, "Version 2": 2024, Renewal: 2026 }[c.version] : 0); if (y && !c.year) c.year = y; }
 for (const c of CARDS) { if (c.sp && RENEW.has(c.sp[0].split("?")[0])) c.sp = [c.sp[0].split("?")[0] + "?r1", c.sp[1]]; if (c.img && RENEW.has(c.img.split("?")[0])) c.img = c.img.split("?")[0] + "?r1"; }
 for (const c of CARDS) { if (c.img) c.img += c.img.includes("?") ? "c1" : "?c1"; if (c.sp) c.sp = [c.sp[0] + (c.sp[0].includes("?") ? "c1" : "?c1"), c.sp[1]]; }
