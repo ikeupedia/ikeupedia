@@ -245,8 +245,9 @@ async function moveToOtw() {
   return true;
 }
 const seedOtw = async have => (await seedList(OTW_SEED, "otw-seeded", null, have)) | (await seedList(WANT_SEED, "want-seeded", "want", have));
-async function drawOtw() {
-  shell(`<p class="empty">Loading…</p>`);
+async function drawOtw(keep) {
+  const y0 = keep ? scrollY : 0;
+  if (!keep) shell(`<p class="empty">Loading…</p>`);
   const { data, error } = await sb.from("otw").select("*").order("created_at", { ascending: false });
   if (error) return shell(`<div class="box err">Couldn't load OTW: ${esc(error.message)}${/otw/.test(error.message) ? "<br>The OTW table isn't set up yet: run the OTW part of backoffice/setup.sql in Supabase → SQL Editor." : ""}</div>`);
   if (await dropWant()) { await refreshCounts(); return drawOtw(); }
@@ -270,10 +271,11 @@ async function drawOtw() {
   };
   box.oninput = () => { otwQ = box.value; res.innerHTML = otwQ ? otwSearch(have, want) : ""; wire(); };
   wire();
-  app.querySelectorAll("[data-era]").forEach(b => b.onclick = () => { otwEra = b.dataset.era; drawOtw(); });
-  app.querySelectorAll("[data-got]").forEach(b => b.onclick = async () => { if (!confirm(`It's in your binder? This removes it from ${want ? "this list" : "OTW"}.`)) return; b.disabled = true; await sb.from("otw").delete().eq("id", +b.dataset.got); await refreshCounts(); drawOtw(); });
-  app.querySelectorAll("[data-ord]").forEach(b => b.onclick = async () => { b.disabled = true; await sb.from("otw").update({ label: null }).eq("id", +b.dataset.ord); await refreshCounts(); drawOtw(); });
-  app.querySelectorAll("[data-edit]").forEach(t => t.onclick = () => { const r = data.find(x => x.id === +t.dataset.edit); otwSheet(r, async note => { await sb.from("otw").update({ note }).eq("id", r.id); drawOtw(); }); });
+  app.querySelectorAll("[data-era]").forEach(b => b.onclick = () => { otwEra = b.dataset.era; drawOtw(true); });
+  app.querySelectorAll("[data-got]").forEach(b => b.onclick = async () => { if (!confirm(`It's in your binder? This removes it from ${want ? "this list" : "OTW"}.`)) return; b.disabled = true; await sb.from("otw").delete().eq("id", +b.dataset.got); await refreshCounts(); drawOtw(true); });
+  app.querySelectorAll("[data-ord]").forEach(b => b.onclick = async () => { b.disabled = true; await sb.from("otw").update({ label: null }).eq("id", +b.dataset.ord); await refreshCounts(); drawOtw(true); });
+  app.querySelectorAll("[data-edit]").forEach(t => t.onclick = () => { const r = data.find(x => x.id === +t.dataset.edit); otwSheet(r, async note => { await sb.from("otw").update({ note }).eq("id", r.id); drawOtw(true); }); });
+  if (keep) { scrollTo(0, y0); requestAnimationFrame(() => scrollTo(0, y0)); }
 }
 function draw() { if (tab === "otw" || tab === "want") drawOtw(); else if (tab === "inbox" || tab === "requests") drawInbox(); else if (tab === "scans") drawScans(); else drawStats(); }
 async function start() { await refreshCounts(); draw(); }
