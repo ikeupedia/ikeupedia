@@ -881,11 +881,15 @@ let curKey = "", navAt = 0, saveT = 0, lastY = 0;
 addEventListener("scroll", () => { lastY = scrollY; clearTimeout(saveT); const key = curKey; saveT = setTimeout(() => { if (key === curKey && Date.now() - navAt > 400) ys[key] = scrollY; }, 100); }, { passive: true });
 document.addEventListener("click", e => { if (e.target.closest('a[href^="#"], .tab, .brand')) { ys[curKey] = scrollY; navAt = Date.now(); } }, true);
 addEventListener("popstate", () => { navAt = Date.now(); });
+let userMoved = false, restoreId = 0;
+for (const ev of ["touchstart", "wheel", "keydown"]) addEventListener(ev, () => { userMoved = true; }, { passive: true });
 function restoreY(y) {
-  navAt = Date.now();
+  navAt = Date.now(); userMoved = false; const id = ++restoreId;
   document.body.style.minHeight = y ? y + innerHeight + "px" : "";
-  scrollTo(0, y);
-  if (y) { requestAnimationFrame(() => scrollTo(0, y)); setTimeout(() => scrollTo(0, y), 150); setTimeout(() => { document.body.style.minHeight = ""; }, 1500); }
+  const put = () => { if (id === restoreId && !userMoved && Math.abs(scrollY - y) > 2) { document.scrollingElement.scrollTop = y; scrollTo(0, y); } };
+  put();
+  requestAnimationFrame(put);
+  for (const ms of [60, 150, 300, 500, 800, 1200]) setTimeout(() => { put(); if (ms === 1200 && id === restoreId) document.body.style.minHeight = ""; }, ms);
 }
 addEventListener("hashchange", () => {
   const was = curKey, wasSub = subCard, wasY = lastY; route();
