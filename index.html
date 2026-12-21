@@ -30,6 +30,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:400;font-display:swap}@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:500;font-display:swap}@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:600;font-display:swap}@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:800;font-display:swap}</style>
 <style>
+.tnote{margin:-4px 0 14px;text-align:center;font-size:.8em;color:var(--mut)}
 :root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#121214);--pan:light-dark(#fff,#1b1b1f);--tint:light-dark(#eef0f3,#2a2c31);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#6b6b70,#a2a2a8);--line:light-dark(#e6e6e8,#2a2a2e);--soft:light-dark(#f4f4f5,#1c1c20);--acc:light-dark(#2e3138,#e4e6eb);--accink:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -664,7 +665,7 @@ function vUpdate() {
 function vTemplates() {
   const T = window.TEMPLATES || [], link = window.TEMPLATES_DRIVE || "";
   const btn = link ? `<a class="rbtn tdrive" href="${esc(link)}" target="_blank" rel="noopener">Download on Google Drive</a>` : `<span class="rbtn tdrive" aria-disabled="true">Google Drive link coming soon</span>`;
-  return `<h2 class="ptl">Templates</h2><p class="pmut">This page is just a preview to showcase everything I have created. To download them, please click on the link below.</p><div class="tdl">${btn}<a class="rbtn" href="#feedback">Request template</a></div>${T.length ? ["Korean comebacks", "Japanese comebacks", "Tours", "Others"].map(g => { const ts = T.filter(t => (t.group || "Others") === g); return ts.length ? `<h3 class="sub one">${g}</h3><div class="tgrid">${ts.map(t => `<div class="tcard"><span class="timg"><img src="${esc(t.thumb || t.img)}" alt="${esc(t.name)}" loading="lazy" decoding="async"></span><b>${esc(t.name)}</b>${t.note ? `<span>${esc(t.note)}</span>` : ""}</div>`).join("")}</div>` : ""; }).join("") : `<p class="empty">Templates coming soon.</p>`}`;
+  return `<h2 class="ptl">Templates</h2><p class="pmut">This page is just a preview to showcase everything I have created. To download them, please click on the link below.</p><div class="tdl">${btn}<a class="rbtn" href="#feedback">Request template</a></div><p class="tnote">(Sorry I have yet to update this page)</p>${T.length ? ["Korean comebacks", "Japanese comebacks", "Tours", "Others"].map(g => { const ts = T.filter(t => (t.group || "Others") === g); return ts.length ? `<h3 class="sub one">${g}</h3><div class="tgrid">${ts.map(t => `<div class="tcard"><span class="timg"><img src="${esc(t.thumb || t.img)}" alt="${esc(t.name)}" loading="lazy" decoding="async"></span><b>${esc(t.name)}</b>${t.note ? `<span>${esc(t.note)}</span>` : ""}</div>`).join("")}</div>` : ""; }).join("") : `<p class="empty">Templates coming soon.</p>`}`;
 }
 function vAbout() {
   const q = (t, b) => `<div class="aqa"><h3>${t}</h3><p>${b}</p></div>`;
