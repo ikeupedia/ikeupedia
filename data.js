@@ -172,7 +172,7 @@ add("orange-blood", "Fate+", "Event", "Engene Zone", "JP", "images/orange-blood/
 Object.assign(CARDS.find(c => c.id === "media-1"), { vrow: "DVD · 2021", other: "enconnect" });
 [["Kit", "Kit · 2021"], ["Hoodie", "Hoodie · 2021"]].forEach(([v, k], p) => { add("little-wishes", v, "Merch", "Photocard", "KR", `images/little-wishes/0${p + 1}.webp`); const c = CARDS[CARDS.length - 1]; c.group = p + 1; c.vrow = k; c.other = "little-wishes"; });
 [["Kit (2024)", "Kit · 2024"], ["Kit (2024)", "Kit · 2024"], ["Kit (2024)", "Kit · 2024"], ["Kit (2024)", "Kit · 2024"], ["Kit (2024)", "Kit · 2024"], ["Kit (2023)", "Kit · 2023"], ["Carpet (2023)", "Carpet · 2023"]].forEach(([v, k], p) => { add("birthday", v, "Merch", "Photocard", "KR", `images/birthday/0${p + 1}.webp`); const c = CARDS[CARDS.length - 1]; c.group = p + 1; c.vrow = k; c.other = "birthday"; });
-["Necklace", "Coco Shell"].forEach((v, p) => { add("artist-made", v, "Merch", "Photocard", "KR", `images/artist-made/0${p + 1}.webp`); const c = CARDS[CARDS.length - 1]; c.group = p + 1; c.other = "artist-made"; });
+["Necklace", "Coco Shell"].forEach((v, p) => { add("artist-made", v, "Merch", "Photocard", "WW", `images/artist-made/0${p + 1}.webp`); const c = CARDS[CARDS.length - 1]; c.group = p + 1; c.other = "artist-made"; });
 for (const c of CARDS) if (c.era === "the-sin-bliss" && c.version === "Tour merch") c.merch = true;
 for (const c of CARDS) if (/^engene zone$/i.test(c.detail)) c.detail = "Engene Zone";
 for (const id of ["memorabilia-18", "memorabilia-19"]) CARDS.find(c => c.id === id).who = "Jino";
