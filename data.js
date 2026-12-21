@@ -176,7 +176,7 @@ Object.assign(CARDS.find(c => c.id === "media-1"), { vrow: "DVD · 2021", other:
 for (const c of CARDS) if (c.era === "the-sin-bliss" && c.version === "Tour merch") c.merch = true;
 for (const c of CARDS) if (/^engene zone$/i.test(c.detail)) c.detail = "Engene Zone";
 for (const id of ["memorabilia-18", "memorabilia-19"]) CARDS.find(c => c.id === id).who = "Jino";
-for (const id of ["yoi-11", "manifesto-day-1-36", "memorabilia-17"]) CARDS.find(c => c.id === id).scan = "other";
+for (const id of ["yoi-11", "manifesto-day-1-36", "memorabilia-17", "the-sin-bliss-25"]) CARDS.find(c => c.id === id).scan = "other";
 for (const id of ["orange-blood-38", "romance-untold-29", "romance-daydream-38", "romance-daydream-28", "romance-daydream-14", "desire-unleash-27", "desire-unleash-60", "the-sin-vanish-14", "orange-blood-46"]) CARDS.find(c => c.id === id).scan = "other";
 for (const id of ["orange-blood-38", "romance-daydream-38", "romance-daydream-14", "desire-unleash-27", "desire-unleash-60"]) CARDS.find(c => c.id === id).otw = true;
 for (const id of ["dicon-20", "dicon-21", "dicon-22"]) Object.assign(CARDS.find(c => c.id === id), { scan: "other", otw: true });
