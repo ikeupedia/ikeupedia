@@ -628,7 +628,7 @@ function vJakey() {
   return `<div class="eintro"><h2>Browse by collection</h2><p>Dedicated page to Jakey and all his merch.</p></div><div class="jseg" role="group" aria-label="Collection">${JCOLS.map(c => `<button type="button" data-jc="${c.id}" aria-pressed="${c.id === col.id}">${esc(c.name)} <small>${c.items().length}</small></button>`).join("")}</div>
   <div class="jbanner${spooky ? " spooky" : ""}"><img src="images/jakey/${spooky ? "banner-spooky" : "banner"}.webp?2" alt="${spooky ? "Spooky Jakey" : "Jakey, inside your pocket, enchin"}" width="1600" height="495"></div>
   <div class="cats jcats${spooky ? " spooky" : ""}">${[["", "All"], ...places.map(p => [p, p.split(" / ")[0].replace(" pop-up", "")])].map(([v, l]) => `<button class="cat" type="button" data-jw="${esc(v)}" aria-pressed="${jWhere === v}">${esc(l)}</button>`).join("")}</div>
-  <div class="jgrid${spooky ? " spooky" : ""}">${list.map((it, k) => `<div class="jcell"><button class="jit" type="button" data-ji="${k}"><span class="jimg"><img src="${col.dir}${pad(it.n)}.webp?t3" alt="" loading="lazy"></span>
+  <div class="jgrid${spooky ? " spooky" : ""}">${list.map((it, k) => `<div class="jcell"><button class="jit" type="button" data-ji="${k}"><span class="jimg"><img src="${col.dir}${pad(it.n)}.webp?t4" alt="" loading="lazy"></span>
     <span class="jtx"><b>${esc(it.name)}</b></span></button><span class="jw${it.where ? "" : " off"}">${it.where ? esc(it.where) : "&nbsp;"}</span></div>`).join("")}</div>`;
 }
 
@@ -807,7 +807,7 @@ function route() {
 function openJ(i) {
   dMode = "jakey"; cur = i; const it = jShown[i], col = jShownCol, cat = JAKEY.category[it.name] || "";
   $("dlg").setAttribute("aria-label", "Jakey item details");
-  $("dBody").innerHTML = `<div class="dl dlc"><div class="jd"><img src="${col.dir}${String(it.n).padStart(2, "0")}.webp?t3" alt="${esc(col.name)} Jakey ${esc(it.name)}"></div><div class="dinfo">
+  $("dBody").innerHTML = `<div class="dl dlc"><div class="jd"><img src="${col.dir}${String(it.n).padStart(2, "0")}.webp?t4" alt="${esc(col.name)} Jakey ${esc(it.name)}"></div><div class="dinfo">
     <div class="dtop"><h3>${esc(it.name)}</h3><span class="dera">${esc(col.name)} collection</span></div>
 <dl>
     <dt>Collection</dt><dd>${esc(col.name)}</dd>${cat ? `<dt>Category</dt><dd>${esc(cat)}</dd>` : ""}
