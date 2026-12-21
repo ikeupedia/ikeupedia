@@ -307,7 +307,7 @@ const JAKEY = {
 };
 
 const UPDATES = {
-  recent: [["2026-12-21", ["goods-1", "goods-2", "goods-3", "media-13", "media-14", "weverse-con-1", "beside-enhypen-1", "beside-enhypen-2", "beside-enhypen-3", "little-wishes-1", "little-wishes-2", "birthday-1", "birthday-2", "birthday-3", "birthday-4", "birthday-5", "birthday-6", "birthday-7", "artist-made-1", "artist-made-2", "ggu-ggu-package-1", "ggu-ggu-package-2", "ggu-ggu-package-3", "ggu-ggu-package-4", "media-1", "media-2", "media-3", "media-4", "media-5", "media-6", "media-7", "media-8", "media-9", "media-10", "media-11", "media-12", "season-greeting-8"]]],
+  recent: [],
   undisclosed: ["parallel-world-14", "parallel-world-45", "parallel-world-46", "parallel-world-49", "dicon-20", "dicon-21", "dicon-22"],
 };
 
