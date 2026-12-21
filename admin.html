@@ -189,7 +189,7 @@ function otwSearch(have, want) {
   return (found.length ? found.map(c => `<div class="otw">${thumb(c)}<div class="tx"><p>${cardName(c.id)}</p></div><div class="acts">${have.has(c.id) ? `<span class="note">Already listed</span>` : `<button type="button" data-add="${esc(c.id)}">+ Add</button>`}</div></div>`).join("") : `<p class="empty">No card found.</p>`) + (want ? "" : free);
 }
 const cardLines = id => { const c = cardOf[id]; if (!c) return `<p><b>${esc(id)}</b></p>`; const e = eraOf[c.era]; return `<p><b>${esc(c.version)}</b></p>${c.detail ? `<p>${esc(c.detail)}</p>` : ""}<p class="note">${esc(e ? e.name : c.era)}</p>`; };
-const SOURCES = ["Kelsey", "Blanca", "Elena", "Xianyu", "Bunjang", "Mercari", "Other"];
+const SOURCES = ["Kelsey", "Blanca", "Elena", "Xianyu", "Bunjang", "Mercari", "Weverse", "Other"];
 const parseNote = n => { n = n || ""; const i = n.indexOf("\n"), first = i < 0 ? n : n.slice(0, i); return SOURCES.includes(first) ? { src: first, txt: i < 0 ? "" : n.slice(i + 1) } : { src: "", txt: n }; };
 function otwSheet(r, save) {
   const cur = parseNote(r.note); let src = cur.src;
