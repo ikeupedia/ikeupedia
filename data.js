@@ -346,6 +346,7 @@ const OTHERS = [
     "D'festa The Origin · Photobook": "images/dicon/dfesta-origin.webp" } },
   { id: "jino",            name: "Jino",             icon: "🧛", color: "#ecc8cc", order: ["dark-moon-1", "dark-moon-2", "memorabilia-18", "memorabilia-19", "dark-moon-3", "dark-moon-4", "dark-moon-5", "dark-moon-6", "dark-moon-7", "dark-moon-8"] },
 ];
+for (const o of OTHERS) if (o.vcovers) for (const k in o.vcovers) if (o.vcovers[k].includes("/others/v/")) o.vcovers[k] += "?t1";
 const OTHER_GROUPS = [
   ["Merch", ["ggu-ggu-package", "season-greeting", "dicon", "enniversary", "dvd", "enconnect", "artist-made", "birthday", "little-wishes", "lightstick", "merch"]],
   ["Tour", ["tour/manifesto", "tour/fate", "tour/walk-the-line", "tour/blood-saga", "engene-zone"]],
