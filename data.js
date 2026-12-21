@@ -165,6 +165,8 @@ for (const c of CARDS) if (c.era === "the-sin-bliss" && c.version === "Tour merc
 for (const c of CARDS) if (/^engene zone$/i.test(c.detail)) c.detail = "Engene Zone";
 for (const id of ["memorabilia-18", "memorabilia-19"]) CARDS.find(c => c.id === id).who = "Jino";
 CARDS.find(c => c.id === "yoi-11").scan = "other";
+for (const id of ["orange-blood-38", "romance-untold-29", "romance-daydream-38", "romance-daydream-28", "romance-daydream-14", "desire-unleash-27", "desire-unleash-60", "the-sin-vanish-14", "orange-blood-46"]) CARDS.find(c => c.id === id).scan = "other";
+for (const id of ["romance-daydream-38", "romance-daydream-14", "desire-unleash-27", "desire-unleash-60"]) CARDS.find(c => c.id === id).otw = true;
 for (const n of [1, 2, 3, 4, 7, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]) CARDS.find(c => c.id === "parallel-world-" + n).scan = "other";
 for (const n of [1, 2, 3, 4, 7, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]) CARDS.find(c => c.id === "parallel-world-" + n).otw = true;
 
