@@ -58,6 +58,7 @@ h2{font-size:15px;font-weight:800;margin:0 0 8px}
 .sheet{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;justify-content:center;z-index:20}
 .sheet>div{background:var(--pan);width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));display:grid;gap:12px}
 .sheet .hd{display:flex;align-items:center;gap:10px}.sheet .hd .thumb{width:40px;height:60px}
+.ebub{margin:0 0 8px}.ebub button{border-radius:20px;font-size:12.5px;padding:5px 11px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}.chips button{font-size:14px;padding:8px 13px;border-radius:20px}
 .sheet textarea{font:inherit;font-size:15px;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:70px;resize:vertical}
 .sheet .row2{display:flex;gap:8px;justify-content:flex-end}
@@ -101,7 +102,7 @@ function pageName(p) {
 const when = t => new Date(t).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const rows = (arr, label, max) => arr.length ? `<div class="rows">${arr.map(x => `<div class="row"><span class="bar" style="width:${Math.round(100 * x.n / max)}%"></span>${label(x)}<span class="n">${x.n}</span></div>`).join("")}</div>` : `<p class="empty">Nothing yet.</p>`;
 
-let tab = "otw", range = 7, inboxShow = "new", scanShow = "new", counts = { msg: 0, req: 0, scan: 0, otw: 0, want: 0 }, otwQ = "";
+let tab = "otw", range = 7, inboxShow = "new", scanShow = "new", counts = { msg: 0, req: 0, scan: 0, otw: 0, want: 0 }, otwQ = "", otwEra = "";
 
 async function login(ev) {
   ev.preventDefault();
@@ -242,9 +243,15 @@ async function drawOtw() {
   if (await moveToOtw()) { await refreshCounts(); return drawOtw(); }
   const have = new Set(data.map(r => r.card).filter(Boolean));
   if (await seedOtw(have)) { await refreshCounts(); return drawOtw(); }
-  const want = tab === "want", rows = data.filter(r => (r.label === "want") === want);
+  const want = tab === "want", eraIdx = Object.fromEntries(ERAS.map((e, i) => [e.id, i])), ek = r => cardOf[r.card]?.era || "-", pos = r => r.card ? (CARDS.indexOf(cardOf[r.card]) + 1) : 1e9;
+  const sk = r => { const e = eraOf[ek(r)]; return !e ? "3" : (e.kind === "Korean" || e.kind === "Japanese" ? "1" : "2") + e.date; };
+  const all = data.filter(r => (r.label === "want") === want).sort((a, b) => sk(a).localeCompare(sk(b)) || (eraIdx[ek(a)] ?? 1e6) - (eraIdx[ek(b)] ?? 1e6) || pos(a) - pos(b));
+  const eras = [...new Set(all.map(ek))]; if (otwEra && !eras.includes(otwEra)) otwEra = "";
+  const rows = otwEra === "" ? all : all.filter(r => ek(r) === otwEra);
+  const bub = (v, l, n) => `<button type="button" data-era="${esc(v)}" aria-pressed="${otwEra === v}">${esc(l)} (${n})</button>`;
+  const bubbles = eras.length > 1 ? `<div class="rng ebub">${bub("", "All", all.length)}${eras.map(v => bub(v, v === "-" ? "Other" : eraOf[v]?.name || v, all.filter(r => ek(r) === v).length)).join("")}</div>` : "";
   shell(`<div class="box"><h2>Add a photocard</h2><input class="srch" id="oq" type="search" placeholder="Search a card (era, store, version…)" value="${esc(otwQ)}" autocomplete="off"><div class="res" id="ores">${otwQ ? otwSearch(have, want) : ""}</div></div>
-  <div class="box"><h2>${want ? "Don't own yet" : "On the way"} (${rows.length})</h2>${rows.length ? rows.map(r => `<div class="otw">${thumb(cardOf[r.card])}<div class="tx" data-edit="${r.id}">${r.card ? cardLines(r.card) : `<p><b>${esc(r.label)}</b></p>`}${parseNote(r.note).txt ? `<p class="note">${esc(parseNote(r.note).txt)}</p>` : ""}</div><div class="acts side">${want ? `<button type="button" class="pri" data-ord="${r.id}">📦 Ordered</button>` : ""}<button type="button"${want ? "" : ' class="pri"'} data-got="${r.id}">✓ In my binder</button>${parseNote(r.note).src ? `<span class="src">${esc(parseNote(r.note).src)}</span>` : ""}</div></div>`).join("") : `<p class="empty">${want ? "Nothing here." : "Nothing on the way."}</p>`}</div>`);
+  <div class="box"><h2>${want ? "Don't own yet" : "On the way"} (${all.length})</h2>${bubbles}${rows.length ? rows.map(r => `<div class="otw">${thumb(cardOf[r.card])}<div class="tx" data-edit="${r.id}">${r.card ? cardLines(r.card) : `<p><b>${esc(r.label)}</b></p>`}${parseNote(r.note).txt ? `<p class="note">${esc(parseNote(r.note).txt)}</p>` : ""}</div><div class="acts side">${want ? `<button type="button" class="pri" data-ord="${r.id}">📦 Ordered</button>` : ""}<button type="button"${want ? "" : ' class="pri"'} data-got="${r.id}">✓ In my binder</button>${parseNote(r.note).src ? `<span class="src">${esc(parseNote(r.note).src)}</span>` : ""}</div></div>`).join("") : `<p class="empty">${want ? "Nothing here." : "Nothing on the way."}</p>`}</div>`);
   const box = $("oq"), res = $("ores");
   const wire = () => {
     res.querySelectorAll("[data-add]").forEach(b => b.onclick = () => otwSheet({ card: b.dataset.add }, async note => { const { error } = await sb.from("otw").insert(want ? { card: b.dataset.add, note, label: "want" } : { card: b.dataset.add, note }); if (error) return alert(error.message); otwQ = ""; await refreshCounts(); drawOtw(); }));
@@ -252,6 +259,7 @@ async function drawOtw() {
   };
   box.oninput = () => { otwQ = box.value; res.innerHTML = otwQ ? otwSearch(have, want) : ""; wire(); };
   wire();
+  app.querySelectorAll("[data-era]").forEach(b => b.onclick = () => { otwEra = b.dataset.era; drawOtw(); });
   app.querySelectorAll("[data-got]").forEach(b => b.onclick = async () => { if (!confirm(`It's in your binder? This removes it from ${want ? "this list" : "OTW"}.`)) return; b.disabled = true; await sb.from("otw").delete().eq("id", +b.dataset.got); await refreshCounts(); drawOtw(); });
   app.querySelectorAll("[data-ord]").forEach(b => b.onclick = async () => { b.disabled = true; await sb.from("otw").update({ label: null }).eq("id", +b.dataset.ord); await refreshCounts(); drawOtw(); });
   app.querySelectorAll("[data-edit]").forEach(t => t.onclick = () => { const r = data.find(x => x.id === +t.dataset.edit); otwSheet(r, async note => { await sb.from("otw").update({ note }).eq("id", r.id); drawOtw(); }); });
