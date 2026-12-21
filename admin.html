@@ -183,7 +183,7 @@ async function drawScans() {
 const cardText = c => { const e = eraOf[c.era]; return [c.version, c.detail, c.type, c.region, e && e.name, c.id].join(" ").toLowerCase(); };
 function otwSearch(have, want) {
   const q = otwQ.trim().toLowerCase(); if (q.length < 2) return `<p class="note">Type at least 2 letters, for example "yoi ums" or "sadame hmv".</p>`;
-  const words = q.split(/\s+/), found = CARDS.filter(c => !c.preview && words.every(w => cardText(c).includes(w))).slice(0, 25);
+  const words = q.split(/\s+/), found = CARDS.filter(c => words.every(w => cardText(c).includes(w))).slice(0, 25);
   const free = `<div class="otw"><span class="thumb"></span><div class="tx"><p>Not on the site yet: <b>${esc(otwQ.trim())}</b></p></div><div class="acts"><button type="button" data-addfree="1">+ Add</button></div></div>`;
   return (found.length ? found.map(c => `<div class="otw">${thumb(c)}<div class="tx"><p>${cardName(c.id)}</p></div><div class="acts">${have.has(c.id) ? `<span class="note">Already listed</span>` : `<button type="button" data-add="${esc(c.id)}">+ Add</button>`}</div></div>`).join("") : `<p class="empty">No card found.</p>`) + (want ? "" : free);
 }
