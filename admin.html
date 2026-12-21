@@ -202,7 +202,7 @@ function otwSheet(r, save) {
   el.onclick = e => { if (e.target === el) el.remove(); }; el.querySelector("#scl").onclick = () => el.remove();
   el.querySelector("#sok").onclick = async e => { e.target.disabled = true; const txt = el.querySelector("#stx").value.trim(); const note = (src ? src + (txt ? "\n" + txt : "") : txt).slice(0, 500) || null; el.remove(); await save(note); };
 }
-const OTW_SEED = ["dicon-20", "dicon-21", "dicon-22", "parallel-world-1", "parallel-world-2", "parallel-world-3", "parallel-world-4", "parallel-world-7", "parallel-world-11", "parallel-world-12", "parallel-world-13", "parallel-world-14", "parallel-world-15", "parallel-world-16", "parallel-world-17", "parallel-world-18", "parallel-world-19", "parallel-world-20", "parallel-world-21", "parallel-world-22", "parallel-world-23", "parallel-world-25", "parallel-world-26", "parallel-world-27", "parallel-world-28", "parallel-world-29", "parallel-world-32", "parallel-world-33", "parallel-world-34", "parallel-world-35", "parallel-world-36", "parallel-world-37", "parallel-world-38", "parallel-world-39", "parallel-world-40", "parallel-world-41", "parallel-world-42", "parallel-world-43", "parallel-world-44", "parallel-world-45", "parallel-world-46", "parallel-world-47", "parallel-world-48", "parallel-world-49", "parallel-world-50", "parallel-world-51", "parallel-world-52", "parallel-world-53", "parallel-world-54", "parallel-world-55", "parallel-world-56", "romance-daydream-38", "romance-daydream-14", "desire-unleash-27", "desire-unleash-60", "orange-blood-38", "the-sin-bliss-17", "the-sin-bliss-26", "the-sin-bliss-28", "the-sin-bliss-35", "the-sin-bliss-51", "the-sin-bliss-53", "the-sin-bliss-61", "the-sin-bliss-64", "the-sin-bliss-66", "the-sin-bliss-67", "the-sin-bliss-68", "the-sin-bliss-69", "the-sin-bliss-70", "the-sin-bliss-72", "the-sin-bliss-74", "the-sin-bliss-75", "the-sin-bliss-77", "the-sin-bliss-78", "the-sin-bliss-79", "the-sin-bliss-80", "the-sin-bliss-81", "the-sin-bliss-82", "the-sin-bliss-84", "the-sin-bliss-85", "the-sin-bliss-86", "the-sin-bliss-87", "the-sin-bliss-88", "the-sin-bliss-89", "the-sin-bliss-90", "the-sin-bliss-91", "the-sin-bliss-92", "the-sin-bliss-95", "the-sin-bliss-97", "the-sin-bliss-98", "the-sin-bliss-101", "the-sin-bliss-102", "the-sin-bliss-103", "the-sin-bliss-104", "the-sin-bliss-105", "the-sin-bliss-106"];
+const OTW_SEED = ["dicon-20", "dicon-21", "dicon-22", "parallel-world-1", "parallel-world-2", "parallel-world-3", "parallel-world-4", "parallel-world-7", "parallel-world-11", "parallel-world-12", "parallel-world-13", "parallel-world-14", "parallel-world-15", "parallel-world-16", "parallel-world-17", "parallel-world-18", "parallel-world-19", "parallel-world-20", "parallel-world-21", "parallel-world-22", "parallel-world-23", "parallel-world-25", "parallel-world-26", "parallel-world-27", "parallel-world-28", "parallel-world-29", "parallel-world-32", "parallel-world-33", "parallel-world-34", "parallel-world-35", "parallel-world-36", "parallel-world-37", "parallel-world-38", "parallel-world-39", "parallel-world-40", "parallel-world-41", "parallel-world-42", "parallel-world-43", "parallel-world-44", "parallel-world-45", "parallel-world-46", "parallel-world-47", "parallel-world-48", "parallel-world-49", "parallel-world-50", "parallel-world-51", "parallel-world-52", "parallel-world-53", "parallel-world-54", "parallel-world-55", "parallel-world-56", "romance-daydream-38", "romance-daydream-14", "desire-unleash-27", "desire-unleash-60", "orange-blood-38", "the-sin-bliss-17", "the-sin-bliss-26", "the-sin-bliss-28", "the-sin-bliss-35", "the-sin-bliss-51", "the-sin-bliss-53", "the-sin-bliss-61", "the-sin-bliss-64", "the-sin-bliss-66", "the-sin-bliss-67", "the-sin-bliss-68", "the-sin-bliss-69", "the-sin-bliss-70", "the-sin-bliss-72", "the-sin-bliss-74", "the-sin-bliss-75", "the-sin-bliss-77", "the-sin-bliss-78", "the-sin-bliss-79", "the-sin-bliss-80", "the-sin-bliss-81", "the-sin-bliss-82", "the-sin-bliss-84", "the-sin-bliss-85", "the-sin-bliss-87", "the-sin-bliss-88", "the-sin-bliss-89", "the-sin-bliss-90", "the-sin-bliss-91", "the-sin-bliss-92", "the-sin-bliss-95", "the-sin-bliss-97", "the-sin-bliss-98", "the-sin-bliss-101", "the-sin-bliss-102", "the-sin-bliss-103", "the-sin-bliss-104", "the-sin-bliss-105", "the-sin-bliss-106"];
 const WANT_SEED = ["manifesto-day-1-36", "memorabilia-17", "the-sin-bliss-25"];
 const TO_OTW = ["parallel-world-1", "parallel-world-2", "parallel-world-3", "parallel-world-4", "parallel-world-7", "parallel-world-11", "parallel-world-12", "parallel-world-13", "orange-blood-38"];
 async function seedList(list, key, label, have) {
@@ -213,6 +213,16 @@ async function seedList(list, key, label, have) {
   if (add.length) { const { error } = await sb.from("otw").insert(add.map(card => (label ? { card, label } : { card }))); if (error) return false; }
   try { localStorage.setItem(key, JSON.stringify(done.concat(todo))); } catch {}
   return add.length > 0;
+}
+const ARRIVED = ["the-sin-bliss-86"];
+async function clearArrived() {
+  let done = []; try { done = JSON.parse(localStorage.getItem("otw-arrived") || "[]"); } catch {}
+  const todo = ARRIVED.filter(id => !done.includes(id));
+  if (!todo.length) return false;
+  const { error } = await sb.from("otw").delete().is("label", null).in("card", todo);
+  if (error) return false;
+  try { localStorage.setItem("otw-arrived", JSON.stringify(done.concat(todo))); } catch {}
+  return true;
 }
 async function moveToOtw() {
   let done = []; try { done = JSON.parse(localStorage.getItem("otw-moved") || "[]"); } catch {}
@@ -228,6 +238,7 @@ async function drawOtw() {
   shell(`<p class="empty">Loading…</p>`);
   const { data, error } = await sb.from("otw").select("*").order("created_at", { ascending: false });
   if (error) return shell(`<div class="box err">Couldn't load OTW: ${esc(error.message)}${/otw/.test(error.message) ? "<br>The OTW table isn't set up yet: run the OTW part of backoffice/setup.sql in Supabase → SQL Editor." : ""}</div>`);
+  if (await clearArrived()) { await refreshCounts(); return drawOtw(); }
   if (await moveToOtw()) { await refreshCounts(); return drawOtw(); }
   const have = new Set(data.map(r => r.card).filter(Boolean));
   if (await seedOtw(have)) { await refreshCounts(); return drawOtw(); }

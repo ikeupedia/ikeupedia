@@ -183,7 +183,7 @@ for (const id of ["dicon-20", "dicon-21", "dicon-22"]) Object.assign(CARDS.find(
 for (const n of [1, 2, 3, 4, 7, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]) CARDS.find(c => c.id === "parallel-world-" + n).scan = "other";
 for (const n of [1, 2, 3, 4, 7, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]) CARDS.find(c => c.id === "parallel-world-" + n).otw = true;
 for (const n of [17, 26, 28, 51, 53, 64, 66, 70, 72, 75, 78, 80, 84, 85, 88, 89, 90, 91, 92, 95, 98, 102, 103]) CARDS.find(c => c.id === "the-sin-bliss-" + n).scan = "other";
-for (const n of [17, 26, 28, 35, 51, 53, 61, 64, 66, 67, 68, 69, 70, 72, 74, 75, 77, 78, 79, 80, 81, 82, 84, 85, 86, 87, 88, 89, 90, 91, 92, 95, 97, 98, 101, 102, 103, 104, 105, 106]) CARDS.find(c => c.id === "the-sin-bliss-" + n).otw = true;
+for (const n of [17, 26, 28, 35, 51, 53, 61, 64, 66, 67, 68, 69, 70, 72, 74, 75, 77, 78, 79, 80, 81, 82, 84, 85, 87, 88, 89, 90, 91, 92, 95, 97, 98, 101, 102, 103, 104, 105, 106]) CARDS.find(c => c.id === "the-sin-bliss-" + n).otw = true;
 for (const c of CARDS) if (c.otw) c.scan = "other";
 
 [[1, "Solo jacket", "Album", "", ""], [2, "Solo jacket", "Album", "", ""], [3, "Tower Record", "Lucky draw", "", "JP"], [4, "UMS", "Lucky draw", "", "JP"], [5, "UMS", "Lucky draw", "", "JP"], [6, "Line Music", "Event", "Lottery", "JP"]].forEach(([n, v, t, d, r], p) => { add("border-hakanai", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/border-hakanai/s1.webp?2`, p]; c.group = n; });
