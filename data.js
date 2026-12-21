@@ -8,6 +8,7 @@ const ERAS = [
   { id: "ggu-ggu-package",   name: "Ggu Ggu Package",            kind: "Ggu Ggu Package", date: "2021-01", color: "#c9a96e" },
   { id: "media",             name: "Media",                      kind: "Media",    date: "2021-01", color: "#5b6f95" },
   { id: "artist-made",       name: "Artist Made",                kind: "Artist Made", date: "2025-01", color: "#ad2a4b" },
+  { id: "birthday",          name: "Birthday",                   kind: "Birthday", date: "2023-11", color: "#ad2a4b" },
   { id: "lightstick",        name: "Lightstick",                 kind: "Lightstick", date: "2021-01", color: "#5b5b60" },
   { id: "house-of-vampire",  name: "House of Vampire",           kind: "Museum",   date: "2021-01", color: "#3b6fd8" },
   { id: "enhypen-world",     name: "ENHYPEN World",              kind: "Game",     date: "2021-01", color: "#8b1a2b" },
@@ -166,6 +167,7 @@ add("orange-blood", "Fate+", "Event", "Engene Zone", "JP", "images/orange-blood/
 [["Frame", "Merch", "2021"], ["Frame", "Merch", "2022"], ["Frame", "Merch", "2023"], ["Carabiner", "Merch", "2023"], ["Photolamp", "Merch", "2024"], ["Numbering", "Event", "2025 · Spending benefit"], ["Numbering", "Event", "2025 · Spending benefit"], ["Numbering", "Event", "2025 · Spending benefit"], ["Weverse", "Lucky draw", "2025"]].forEach(([v, t, d], p) => { add("enniversary", v, t, d, "KR"); const c = CARDS[CARDS.length - 1]; c.sp = ["images/enniversary/s1.webp?2", p]; c.group = p + 1; c.other = "enniversary"; });
 ["2021", "2022", "2023", "2024"].forEach((v, p) => { add("ggu-ggu-package", v, "Merch", "Photocard", "KR", `images/ggu-ggu-package/0${p + 1}.webp`); const c = CARDS[CARDS.length - 1]; c.group = p + 1; c.other = "ggu-ggu-package"; });
 [[1, "ENconnect · 2021"], [2, "Memories DVD · 2022"], [3, "Memories Digital · 2022"], [4, "Pieces of Memories · 2022"], [5, "Manifesto DVD · 2023"], [6, "Manifesto Digital · 2023"], [7, "Memories DVD · 2023"], [8, "Memories Digital · 2023"], [9, "Pieces of Memories · 2023"], [10, "Fate Digital · 2024"], [11, "Fate Other Stories · 2024"], [13, "ENdive Digital · 2026"]].forEach(([n, k]) => { add("media", k.split(" · ")[0], "Merch", "Photocard", "", `images/media/${String(n).padStart(2, "0")}.webp`); const c = CARDS[CARDS.length - 1]; c.group = n; c.vrow = k; c.other = "dvd"; });
+[["Kit (2024)", "Kit · 2024"], ["Kit (2024)", "Kit · 2024"], ["Kit (2024)", "Kit · 2024"], ["Kit (2024)", "Kit · 2024"], ["Kit (2024)", "Kit · 2024"], ["Kit (2023)", "Kit · 2023"], ["Carpet (2023)", "Carpet · 2023"]].forEach(([v, k], p) => { add("birthday", v, "Merch", "Photocard", "KR", `images/birthday/0${p + 1}.webp`); const c = CARDS[CARDS.length - 1]; c.group = p + 1; c.vrow = k; c.other = "birthday"; });
 ["Necklace", "Coco Shell"].forEach((v, p) => { add("artist-made", v, "Merch", "Photocard", "KR", `images/artist-made/0${p + 1}.webp`); const c = CARDS[CARDS.length - 1]; c.group = p + 1; c.other = "artist-made"; });
 for (const c of CARDS) if (c.era === "the-sin-bliss" && c.version === "Tour merch") c.merch = true;
 for (const c of CARDS) if (/^engene zone$/i.test(c.detail)) c.detail = "Engene Zone";
@@ -190,7 +192,7 @@ for (const id of ["dimension-dilemma-6", "dimension-dilemma-11", "dimension-dile
 
 [["Vampire", "Event", "Special/gift", ""], ["Vampire", "Event", "Basic", ""], ["Vampire", "Event", "Pop up benefit", ""], ["Pilot", "Event", "Gift", ""], ["Pilot", "Event", "Basic", ""], ["Pilot", "Event", "Pop up benefit", ""], ["Rock band", "Event", "Special/gift", ""], ["Rock band", "Event", "Basic", ""], ["Rock band", "Event", "Pop up benefit", ""], ["Holiday", "Event", "Special/gift", ""], ["Holiday", "Event", "Basic", ""], ["Holiday", "Event", "Pop up benefit", ""], ["Recipe", "Event", "Basic", ""], ["Scientist", "Event", "Special/gift", ""], ["Scientist", "Event", "Basic", ""], ["Pyjama", "Event", "Special/gift", ""], ["Pyjama", "Event", "Basic", ""], ["Sweet", "Event", "Special/gift", ""], ["Sweet", "Event", "Basic", ""], ["High school", "Event", "Special/gift", ""], ["High school", "Event", "Basic", ""], ["Club sports", "Event", "Special/gift", ""], ["Club sports", "Event", "Basic", ""], ["Campus life", "Event", "Basic", ""], ["Campus life", "Event", "Special", ""], ["Campus life", "Event", "Gift", ""], ["Racer", "Event", "Basic", ""], ["Racer", "Event", "Special", ""], ["Racer", "Event", "Gift", ""], ["Sailor", "Event", "Basic", ""], ["Sailor", "Event", "Special", ""], ["Sailor", "Event", "Gift", ""], ["Forensics", "Event", "Basic", ""], ["Forensics", "Event", "Game pack", ""], ["Forensics", "Event", "Game pack UR", ""], ["Summer", "Event", "Collector", ""], ["Summer", "Event", "Game pack", ""], ["Summer", "Event", "Game pack UR", ""], ["After class", "Event", "Special", ""], ["After class", "Event", "Game pack UR", ""], ["Information", "Event", "Later", ""], ["Information", "Event", "Later", ""]].forEach(([v, t, d, r], p) => { add("enhypen-world", v, t, d, r); const c = CARDS[CARDS.length - 1]; c.sp = [`images/enhypen-world/s${(p / 10 | 0) + 1}.webp`, p % 10]; c.group = p + 1; c.other = "enhypen-world"; });
 for (const e of ERAS) {
-  if (["dark-blood", "orange-blood", "memorabilia", "manifesto-day-1", "the-sin-vanish", "romance-daydream", "romance-untold", "the-sin-bliss", "parallel-world", "desire-unleash", "border-carnival", "border-day-one", "dimension-dilemma", "dimension-answer", "border-hakanai", "dimension-senkou", "sadame", "you", "yoi", "dark-moon", "walk-the-line", "blood-saga", "to-sort", "japanese-events", "season-greeting", "dicon", "cinema", "enniversary", "ggu-ggu-package", "media", "artist-made", "house-of-vampire", "lightstick", "enhypen-world"].includes(e.id)) continue;
+  if (["dark-blood", "orange-blood", "memorabilia", "manifesto-day-1", "the-sin-vanish", "romance-daydream", "romance-untold", "the-sin-bliss", "parallel-world", "desire-unleash", "border-carnival", "border-day-one", "dimension-dilemma", "dimension-answer", "border-hakanai", "dimension-senkou", "sadame", "you", "yoi", "dark-moon", "walk-the-line", "blood-saga", "to-sort", "japanese-events", "season-greeting", "dicon", "cinema", "enniversary", "ggu-ggu-package", "media", "artist-made", "birthday", "house-of-vampire", "lightstick", "enhypen-world"].includes(e.id)) continue;
   if (e.kind === "Korean") {
     for (const v of ["Version A", "Version B", "Version C"]) add(e.id, v, "Album");
     add(e.id, "Weverse", "POB", "", "KR");
@@ -301,7 +303,7 @@ const JAKEY = {
 };
 
 const UPDATES = {
-  recent: [["2026-12-21", ["artist-made-1", "artist-made-2", "ggu-ggu-package-1", "ggu-ggu-package-2", "ggu-ggu-package-3", "ggu-ggu-package-4", "media-1", "media-2", "media-3", "media-4", "media-5", "media-6", "media-7", "media-8", "media-9", "media-10", "media-11", "media-12", "season-greeting-8"]]],
+  recent: [["2026-12-21", ["birthday-1", "birthday-2", "birthday-3", "birthday-4", "birthday-5", "birthday-6", "birthday-7", "artist-made-1", "artist-made-2", "ggu-ggu-package-1", "ggu-ggu-package-2", "ggu-ggu-package-3", "ggu-ggu-package-4", "media-1", "media-2", "media-3", "media-4", "media-5", "media-6", "media-7", "media-8", "media-9", "media-10", "media-11", "media-12", "season-greeting-8"]]],
   undisclosed: ["parallel-world-14", "parallel-world-45", "parallel-world-46", "parallel-world-49", "dicon-20", "dicon-21", "dicon-22"],
 };
 
@@ -311,6 +313,7 @@ const OTHERS = [
   { id: "engene-zone",     name: "Engene Zones",     icon: "💌", color: "#cde6dc" },
   { id: "ggu-ggu-package", name: "Ggu Ggu Package",  icon: "🎁", color: "#f0e2bf", compact: true, unit: "package", fit: "contain", vkey: "version", vcovers: { "2021": "images/others/v/gg-2021.webp", "2022": "images/others/v/gg-2022.webp", "2023": "images/others/v/gg-2023.webp", "2024": "images/others/v/gg-2024.webp" } },
   { id: "artist-made",     name: "Artist Made",      icon: "💍", color: "#ecd3da", compact: true, unit: "item", fit: "contain", vkey: "version", vkeep: true, vcovers: { "Necklace": "images/others/v/am-necklace.webp", "Coco Shell": "images/others/v/am-cocoshell.webp" } },
+  { id: "birthday",        name: "Birthday",         icon: "🎂", color: "#f3dfe3", vyear: true, unit: "item", fit: "contain", vkey: "version", vkeep: true, vcovers: { "Kit · 2024": "images/others/v/bd-2024-kit.webp", "Kit · 2023": "images/others/v/bd-2023-kit.webp", "Carpet · 2023": "images/others/v/bd-2023-carpet.webp" } },
   { id: "merch", name: "Merch", icon: "🛍️", color: "#d6dde0" },
   { id: "broadcast", name: "Broadcast", icon: "📺", color: "#d6dde0", sections: [["", ["border-day-one-5", "border-carnival-15", "dimension-dilemma-19", "dimension-answer-14", "manifesto-day-1-13", "dark-blood-25", "dark-blood-49", "orange-blood-15", "memorabilia-17", "romance-untold-15", "romance-untold-59", "romance-daydream-23", "romance-daydream-18", "desire-unleash-52", "desire-unleash-62", "the-sin-vanish-66", "the-sin-vanish-26", "the-sin-bliss-20", "the-sin-bliss-76", "parallel-world-32", "manifesto-day-1-36", "orange-blood-20", "romance-daydream-50"]]] },
   { id: "questionnaire", name: "Membership", icon: "📝", color: "#d6dde0", sections: [["", ["japanese-events-2", "japanese-events-4", "japanese-events-6", "japanese-events-7", "japanese-events-8", "japanese-events-9"]]] },
@@ -336,7 +339,7 @@ const OTHERS = [
   { id: "jino",            name: "Jino",             icon: "🧛", color: "#ecc8cc", order: ["dark-moon-1", "dark-moon-2", "memorabilia-18", "memorabilia-19", "dark-moon-3", "dark-moon-4", "dark-moon-5", "dark-moon-6", "dark-moon-7", "dark-moon-8"] },
 ];
 const OTHER_GROUPS = [
-  ["Merch", ["ggu-ggu-package", "season-greeting", "dicon", "enniversary", "dvd", "artist-made", "lightstick", "merch"]],
+  ["Merch", ["ggu-ggu-package", "season-greeting", "dicon", "enniversary", "dvd", "artist-made", "birthday", "lightstick", "merch"]],
   ["Tour", ["tour/manifesto", "tour/fate", "tour/walk-the-line", "tour/blood-saga", "engene-zone"]],
   ["Other", ["broadcast", "questionnaire", "signed", "japanese-events", "jino", "cinema", "house-of-vampire", "enhypen-world"]],
 ];
