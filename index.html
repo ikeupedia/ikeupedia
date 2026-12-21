@@ -449,6 +449,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <script>
 {
 const $ = id => document.getElementById(id);
+const centerChip = box => { const b = box?.querySelector("[aria-pressed=true]"); if (!b) return; const r = b.getBoundingClientRect(), br = box.getBoundingClientRect(); box.scrollLeft += r.left - br.left - (br.width - r.width) / 2; };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const eraOf = Object.fromEntries(ERAS.map(e => [e.id, e]));
 const cardOf = Object.fromEntries(CARDS.map(c => [c.id, c]));
@@ -528,9 +529,9 @@ function vEras() {
     if (!cs.length) return "";
     const n = CARDS.filter(c => c.era === e.id), h = n.filter(c => mine[c.id]?.have).length;
     const grp = (title, arr) => arr.length ? `<h3 class="sub">${title} (${arr.length})</h3>${grid(arr)}` : "";
-    return `<section id="${esc(e.id)}">${eraHead(e, `${n.length} cards`)}${grp("Album photocards", albSort(e, cs.filter(c => c.type === "Album")))}${grp("Benefits", cs.filter(c => c.type !== "Album"))}</section>`;
+    return `<section>${eraHead(e, `${n.length} cards`)}${grp("Album photocards", albSort(e, cs.filter(c => c.type === "Album")))}${grp("Benefits", cs.filter(c => c.type !== "Album"))}</section>`;
   }).join("");
-  $("cats").querySelector("[aria-pressed=true]")?.scrollIntoView({ block: "nearest", inline: "center" });
+  centerChip($("cats"));
   try { localStorage.setItem("jakepc-filters", JSON.stringify({ k, cat, rg: $("fReg").value, s: $("fSort").value })); } catch {}
   const back = era ? `<a class="tg lnk eback" href="#eras">← Go back to all eras</a>` : "";
   return back + (html || (era && !CARDS.some(c => c.era === era) ? `<p class="empty">Photocards for this era are coming soon.</p>` : `<p class="empty">No photocards match these filters.</p>`));
@@ -817,7 +818,7 @@ $("list").addEventListener("click", e => {
   const b = e.target.closest(".pc"); if (b && b.dataset.i) return open(+b.dataset.i);
   const ji = e.target.closest("[data-ji]"); if (ji) return openJ(+ji.dataset.ji);
   const jc = e.target.closest("[data-jc]"); if (jc) { jCol = jc.dataset.jc; jWhere = ""; return render(); }
-  const jw = e.target.closest("[data-jw]"); if (jw) { jWhere = jw.dataset.jw; render(); return document.querySelector(".jcats [aria-pressed=true]")?.scrollIntoView({ block: "nearest", inline: "center" }); }
+  const jw = e.target.closest("[data-jw]"); if (jw) { jWhere = jw.dataset.jw; render(); return centerChip(document.querySelector(".jcats")); }
   const s = e.target.closest("[data-cv]"); if (s) { colView = s.dataset.cv; return render(); }
   if (e.target.id === "cpy") {
     const c = code();
