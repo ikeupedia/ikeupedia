@@ -697,11 +697,12 @@ let subCard = "";
 function vSubmit() {
   const c = CARDS.find(x => x.id === subCard && !x.otw), e = c && eraOf[c.era];
   if (!c) {
+    shown.length = 0;
     const list = sortCards(CARDS.filter(x => x.scan === "other"));
     const yr = x => x.year || +(`${x.version} ${x.vrow || ""} ${x.detail}`.match(/\b20\d\d\b/) || [])[0] || (side(eraOf[x.era]) ? 9999 : +eraOf[x.era].date.slice(0, 4));
     list.sort((a, b) => yr(a) - yr(b) || eraOf[a.era].date.localeCompare(eraOf[b.era].date));
     return `<h2 class="ptl">Submit a scan</h2><p class="pmut">These photocards aren't scanned by me yet. Tap a card to send a better picture of it.</p>
-    ${list.length ? [["Don't own yet", list.filter(x => !x.otw)], ["On the way to me (will have a better scan soon)", list.filter(x => x.otw)]].filter(([, a]) => a.length).map(([t, a]) => `<h3 class="sub">${t}</h3><div class="grid">${a.map(x => `<${x.otw ? "div" : `a href="#submit-${esc(x.id)}"`} class="pc"><span class="pbox">${art(x)}</span><div class="cap"><b>${esc(x.version)}</b><span>${esc(eraOf[x.era].name)}</span><span>${line(x)}</span></div></${x.otw ? "div" : "a"}>`).join("")}</div>`).join("") : `<p class="empty">Every card is scanned, thank you!</p>`}`;
+    ${list.length ? [["Don't own yet", list.filter(x => !x.otw)], ["On the way to me (will have a better scan soon)", list.filter(x => x.otw)]].filter(([, a]) => a.length).map(([t, a]) => `<h3 class="sub">${t}</h3><div class="grid">${a.map(x => `<${x.otw ? `button type="button" data-i="${shown.push(x) - 1}"` : `a href="#submit-${esc(x.id)}"`} class="pc"><span class="pbox">${art(x)}</span><div class="cap"><b>${esc(x.version)}</b><span>${esc(eraOf[x.era].name)}</span><span>${line(x)}</span></div></${x.otw ? "button" : "a"}>`).join("")}</div>`).join("") : `<p class="empty">Every card is scanned, thank you!</p>`}`;
   }
   const back = prevH && prevH !== "submit-" + subCard ? prevH : c.era;
   return `<a class="tg lnk eback" id="sback" href="#${esc(back)}">← Go back</a><h2 class="ptl">Submit a scan</h2><p class="pmut">Some photocards aren't scanned by me yet. Until I get them, you can help by sending a better picture.</p>
