@@ -774,8 +774,7 @@ function menu(o) { $("menu").hidden = !o; $("mbtn").setAttribute("aria-expanded"
 function go(v) {
   if (v === "eras") { era = ""; cat = ""; $("q").value = ""; }
   const h = v;
-  if (location.hash.slice(1) !== h) location.hash = h; else route();
-  scrollTo(0, 0);
+  if (location.hash.slice(1) !== h) location.hash = h; else { route(); scrollTo(0, 0); }
 }
 let prevH = "", curH = "";
 function route() {
@@ -869,29 +868,23 @@ let inApp = false;
 document.addEventListener("click", e => { if (e.target.closest("#sback") && inApp) { e.preventDefault(); history.back(); } });
 addEventListener("hashchange", () => { inApp = true; });
 document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]:not([data-to])'), tb = e.target.closest(".tab"); const h = a ? a.getAttribute("href").slice(1) : tb ? tb.dataset.v : null; if (h !== null && (h || "eras") === (location.hash.slice(1) || "eras")) scrollTo({ top: 0, behavior: "smooth" }); });
+const ys = {};
+history.scrollRestoration = "manual";
 addEventListener("hashchange", () => {
   const pageKey = () => [view, album, view === "eras" ? era : "", view === "others" ? other : ""].join("|");
-  const was = pageKey(), wasSub = subCard, wasY = scrollY; route();
+  const was = pageKey(), wasSub = subCard, wasY = scrollY; ys[was] = wasY; route();
+  const back = history.state?.v === 1; if (!back) history.replaceState({ v: 1 }, "");
+  const k = pageKey(), top = !album && !(view === "eras" && era) && !(view === "others" && other);
   const t = scrollTarget && document.getElementById(scrollTarget); scrollTarget = "";
   if (t) t.scrollIntoView({ block: "start" });
   else if (view === "submit" && subCard !== wasSub) { if (subCard) { if (!wasSub) window.subY = wasY; scrollTo(0, 0); } else scrollTo(0, window.subY || 0); }
-  else if (pageKey() !== was) scrollTo(0, 0);
+  else if (k !== was) { const y = back || top ? ys[k] || 0 : 0; scrollTo(0, y); if (y) { requestAnimationFrame(() => scrollTo(0, y)); setTimeout(() => scrollTo(0, y), 120); } }
 });
 try { const f = JSON.parse(localStorage.getItem("jakepc-filters") || "{}"); $("fKind").value = f.k || ""; cat = CATS.some(([v]) => v === f.cat) ? f.cat : ""; $("fReg").value = f.rg || ""; $("fSort").value = f.s || "old"; } catch {}
-let keepY = 0;
-const nav = performance.getEntriesByType?.("navigation")[0];
-let keep = false;
-try { keep = nav?.type === "reload" && Date.now() - (+sessionStorage.getItem("ikeu-left") || 0) < 60000; } catch {}
-if (keep) { try { const st = JSON.parse(sessionStorage.getItem("ikeu-state") || "{}"); cat = CATS.some(([v]) => v === st.cat) ? st.cat : ""; $("q").value = st.q || ""; keepY = st.y || 0; } catch {} }
-else { if (location.hash) history.replaceState(null, "", location.pathname + location.search); cat = ""; }
+if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+cat = ""; $("q").value = "";
 route();
-if (keepY) { history.scrollRestoration = "manual"; scrollTo(0, keepY); requestAnimationFrame(() => scrollTo(0, keepY)); }
-let hidAt = 0;
-document.addEventListener("visibilitychange", () => { hidAt = document.hidden ? Date.now() : 0; });
-addEventListener("pagehide", () => { try {
-  if (!hidAt || Date.now() - hidAt < 1500) { sessionStorage.setItem("ikeu-left", Date.now()); sessionStorage.setItem("ikeu-state", JSON.stringify({ cat, q: $("q").value, y: scrollY })); }
-  else sessionStorage.removeItem("ikeu-left");
-} catch {} });
+scrollTo(0, 0);
 
 (window.requestIdleCallback||setTimeout)(() => ERAS.forEach(e => [e.cover, ...Object.values(e.versions || {})].forEach(u => { if (u) { const im = new Image(); im.decoding = "async"; im.src = u; } })));
 document.addEventListener("contextmenu", e => { if (e.target.closest("img, .art, .cov, .vimg, .jimg, .jd, .dl")) e.preventDefault(); });
