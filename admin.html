@@ -101,7 +101,7 @@ function pageName(p) {
 const when = t => new Date(t).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const rows = (arr, label, max) => arr.length ? `<div class="rows">${arr.map(x => `<div class="row"><span class="bar" style="width:${Math.round(100 * x.n / max)}%"></span>${label(x)}<span class="n">${x.n}</span></div>`).join("")}</div>` : `<p class="empty">Nothing yet.</p>`;
 
-let tab = "otw", range = 7, inboxShow = "new", scanShow = "new", counts = { msg: 0, scan: 0, otw: 0 }, otwQ = "";
+let tab = "otw", range = 7, inboxShow = "new", scanShow = "new", counts = { msg: 0, scan: 0, otw: 0, want: 0 }, otwQ = "";
 
 async function login(ev) {
   ev.preventDefault();
@@ -117,13 +117,13 @@ function showLogin() {
   $("lf").onsubmit = login;
 }
 async function refreshCounts() {
-  const [a, b, c] = await Promise.all([sb.from("messages").select("id", { count: "exact", head: true }).eq("status", "new"), sb.from("scans").select("id", { count: "exact", head: true }).eq("status", "new"), sb.from("otw").select("id", { count: "exact", head: true })]);
-  counts = { msg: a.count || 0, scan: b.count || 0, otw: c.count || 0 };
+  const [a, b, c, d] = await Promise.all([sb.from("messages").select("id", { count: "exact", head: true }).eq("status", "new"), sb.from("scans").select("id", { count: "exact", head: true }).eq("status", "new"), sb.from("otw").select("id", { count: "exact", head: true }), sb.from("otw").select("id", { count: "exact", head: true }).eq("label", "want")]);
+  counts = { msg: a.count || 0, scan: b.count || 0, otw: (c.count || 0) - (d.count || 0), want: d.count || 0 };
 }
 function shell(body) {
   $("hr").innerHTML = `<button id="out" type="button">Log out</button>`; $("out").onclick = async () => { await sb.auth.signOut(); showLogin(); };
   const t = (id, l) => `<button type="button" data-tab="${id}" aria-pressed="${tab === id}">${l}</button>`;
-  app.innerHTML = `<div class="tabs">${t("otw", `📦 OTW${counts.otw ? ` (${counts.otw})` : ""}`)}${t("stats", "📊 Stats")}${t("inbox", `💌 Inbox${counts.msg ? ` (${counts.msg})` : ""}`)}${t("scans", `🖼️ Scans${counts.scan ? ` (${counts.scan})` : ""}`)}</div>${body}`;
+  app.innerHTML = `<div class="tabs">${t("otw", `📦 OTW${counts.otw ? ` (${counts.otw})` : ""}`)}${t("want", `🔎 Don't own yet${counts.want ? ` (${counts.want})` : ""}`)}${t("stats", "📊 Stats")}${t("inbox", `💌 Inbox${counts.msg ? ` (${counts.msg})` : ""}`)}${t("scans", `🖼️ Scans${counts.scan ? ` (${counts.scan})` : ""}`)}</div>${body}`;
   app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); });
 }
 const dlab = d => { const [y, m, dd] = d.split("-"); return `${+dd} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m - 1]}`; };
@@ -181,11 +181,11 @@ async function drawScans() {
   act("[data-del]", async b => { if (!confirm("Delete this scan and its picture?")) return; await sb.storage.from("scans").remove([b.dataset.file]); await sb.from("scans").delete().eq("id", +b.dataset.del); });
 }
 const cardText = c => { const e = eraOf[c.era]; return [c.version, c.detail, c.type, c.region, e && e.name, c.id].join(" ").toLowerCase(); };
-function otwSearch(have) {
+function otwSearch(have, want) {
   const q = otwQ.trim().toLowerCase(); if (q.length < 2) return `<p class="note">Type at least 2 letters, for example "yoi ums" or "sadame hmv".</p>`;
   const words = q.split(/\s+/), found = CARDS.filter(c => !c.preview && words.every(w => cardText(c).includes(w))).slice(0, 25);
   const free = `<div class="otw"><span class="thumb"></span><div class="tx"><p>Not on the site yet: <b>${esc(otwQ.trim())}</b></p></div><div class="acts"><button type="button" data-addfree="1">+ Add</button></div></div>`;
-  return (found.length ? found.map(c => `<div class="otw">${thumb(c)}<div class="tx"><p>${cardName(c.id)}</p></div><div class="acts">${have.has(c.id) ? `<span class="note">Already OTW</span>` : `<button type="button" data-add="${esc(c.id)}">+ Add</button>`}</div></div>`).join("") : `<p class="empty">No card found.</p>`) + free;
+  return (found.length ? found.map(c => `<div class="otw">${thumb(c)}<div class="tx"><p>${cardName(c.id)}</p></div><div class="acts">${have.has(c.id) ? `<span class="note">Already listed</span>` : `<button type="button" data-add="${esc(c.id)}">+ Add</button>`}</div></div>`).join("") : `<p class="empty">No card found.</p>`) + (want ? "" : free);
 }
 const cardLines = id => { const c = cardOf[id]; if (!c) return `<p><b>${esc(id)}</b></p>`; const e = eraOf[c.era]; return `<p><b>${esc(c.version)}</b></p>${c.detail ? `<p>${esc(c.detail)}</p>` : ""}<p class="note">${esc(e ? e.name : c.era)}</p>`; };
 const SOURCES = ["Kelsey", "Blanca", "Elena", "Xianyu", "Bunjang", "Mercari", "Other"];
@@ -202,35 +202,39 @@ function otwSheet(r, save) {
   el.onclick = e => { if (e.target === el) el.remove(); }; el.querySelector("#scl").onclick = () => el.remove();
   el.querySelector("#sok").onclick = async e => { e.target.disabled = true; const txt = el.querySelector("#stx").value.trim(); const note = (src ? src + (txt ? "\n" + txt : "") : txt).slice(0, 500) || null; el.remove(); await save(note); };
 }
-const OTW_SEED = ["parallel-world-37", "parallel-world-47"];
-async function seedOtw(have) {
-  let done = []; try { done = JSON.parse(localStorage.getItem("otw-seeded") || "[]"); } catch {}
-  const todo = OTW_SEED.filter(id => !done.includes(id) && cardOf[id]);
+const OTW_SEED = ["parallel-world-14", "parallel-world-15", "parallel-world-16", "parallel-world-17", "parallel-world-18", "parallel-world-19", "parallel-world-20", "parallel-world-21", "parallel-world-22", "parallel-world-23", "parallel-world-25", "parallel-world-26", "parallel-world-27", "parallel-world-28", "parallel-world-29", "parallel-world-32", "parallel-world-33", "parallel-world-34", "parallel-world-35", "parallel-world-36", "parallel-world-37", "parallel-world-38", "parallel-world-39", "parallel-world-40", "parallel-world-41", "parallel-world-42", "parallel-world-43", "parallel-world-44", "parallel-world-45", "parallel-world-46", "parallel-world-47", "parallel-world-48", "parallel-world-49", "parallel-world-50", "parallel-world-51", "parallel-world-52", "parallel-world-53", "parallel-world-54", "parallel-world-55", "parallel-world-56"];
+const WANT_SEED = ["parallel-world-1", "parallel-world-2", "parallel-world-3", "parallel-world-4", "parallel-world-7", "parallel-world-11", "parallel-world-12", "parallel-world-13"];
+async function seedList(list, key, label, have) {
+  let done = []; try { done = JSON.parse(localStorage.getItem(key) || "[]"); } catch {}
+  const todo = list.filter(id => !done.includes(id) && cardOf[id]);
   if (!todo.length) return false;
   const add = todo.filter(id => !have.has(id));
-  if (add.length) { const { error } = await sb.from("otw").insert(add.map(card => ({ card }))); if (error) return false; }
-  try { localStorage.setItem("otw-seeded", JSON.stringify(done.concat(todo))); } catch {}
+  if (add.length) { const { error } = await sb.from("otw").insert(add.map(card => (label ? { card, label } : { card }))); if (error) return false; }
+  try { localStorage.setItem(key, JSON.stringify(done.concat(todo))); } catch {}
   return add.length > 0;
 }
+const seedOtw = async have => (await seedList(OTW_SEED, "otw-seeded", null, have)) | (await seedList(WANT_SEED, "want-seeded", "want", have));
 async function drawOtw() {
   shell(`<p class="empty">Loading…</p>`);
   const { data, error } = await sb.from("otw").select("*").order("created_at", { ascending: false });
   if (error) return shell(`<div class="box err">Couldn't load OTW: ${esc(error.message)}${/otw/.test(error.message) ? "<br>The OTW table isn't set up yet: run the OTW part of backoffice/setup.sql in Supabase → SQL Editor." : ""}</div>`);
   const have = new Set(data.map(r => r.card).filter(Boolean));
   if (await seedOtw(have)) { await refreshCounts(); return drawOtw(); }
-  shell(`<div class="box"><h2>Add a photocard</h2><input class="srch" id="oq" type="search" placeholder="Search a card (era, store, version…)" value="${esc(otwQ)}" autocomplete="off"><div class="res" id="ores">${otwQ ? otwSearch(have) : ""}</div></div>
-  <div class="box"><h2>On the way (${data.length})</h2>${data.length ? data.map(r => `<div class="otw">${thumb(cardOf[r.card])}<div class="tx" data-edit="${r.id}">${r.card ? cardLines(r.card) : `<p><b>${esc(r.label)}</b></p>`}${parseNote(r.note).txt ? `<p class="note">${esc(parseNote(r.note).txt)}</p>` : ""}</div><div class="acts side"><button type="button" class="pri" data-got="${r.id}">✓ In my binder</button>${parseNote(r.note).src ? `<span class="src">${esc(parseNote(r.note).src)}</span>` : ""}</div></div>`).join("") : `<p class="empty">Nothing on the way.</p>`}</div>`);
+  const want = tab === "want", rows = data.filter(r => (r.label === "want") === want);
+  shell(`<div class="box"><h2>Add a photocard</h2><input class="srch" id="oq" type="search" placeholder="Search a card (era, store, version…)" value="${esc(otwQ)}" autocomplete="off"><div class="res" id="ores">${otwQ ? otwSearch(have, want) : ""}</div></div>
+  <div class="box"><h2>${want ? "Don't own yet" : "On the way"} (${rows.length})</h2>${rows.length ? rows.map(r => `<div class="otw">${thumb(cardOf[r.card])}<div class="tx" data-edit="${r.id}">${r.card ? cardLines(r.card) : `<p><b>${esc(r.label)}</b></p>`}${parseNote(r.note).txt ? `<p class="note">${esc(parseNote(r.note).txt)}</p>` : ""}</div><div class="acts side">${want ? `<button type="button" class="pri" data-ord="${r.id}">📦 Ordered</button>` : ""}<button type="button"${want ? "" : ' class="pri"'} data-got="${r.id}">✓ In my binder</button>${parseNote(r.note).src ? `<span class="src">${esc(parseNote(r.note).src)}</span>` : ""}</div></div>`).join("") : `<p class="empty">${want ? "Nothing here." : "Nothing on the way."}</p>`}</div>`);
   const box = $("oq"), res = $("ores");
   const wire = () => {
-    res.querySelectorAll("[data-add]").forEach(b => b.onclick = () => otwSheet({ card: b.dataset.add }, async note => { const { error } = await sb.from("otw").insert({ card: b.dataset.add, note }); if (error) return alert(error.message); otwQ = ""; await refreshCounts(); drawOtw(); }));
+    res.querySelectorAll("[data-add]").forEach(b => b.onclick = () => otwSheet({ card: b.dataset.add }, async note => { const { error } = await sb.from("otw").insert(want ? { card: b.dataset.add, note, label: "want" } : { card: b.dataset.add, note }); if (error) return alert(error.message); otwQ = ""; await refreshCounts(); drawOtw(); }));
     res.querySelectorAll("[data-addfree]").forEach(b => b.onclick = () => { const label = otwQ.trim().slice(0, 200); otwSheet({ label }, async note => { const { error } = await sb.from("otw").insert({ label, note }); if (error) return alert(error.message); otwQ = ""; await refreshCounts(); drawOtw(); }); });
   };
-  box.oninput = () => { otwQ = box.value; res.innerHTML = otwQ ? otwSearch(have) : ""; wire(); };
+  box.oninput = () => { otwQ = box.value; res.innerHTML = otwQ ? otwSearch(have, want) : ""; wire(); };
   wire();
-  app.querySelectorAll("[data-got]").forEach(b => b.onclick = async () => { if (!confirm("It's in your binder? This removes it from OTW.")) return; b.disabled = true; await sb.from("otw").delete().eq("id", +b.dataset.got); await refreshCounts(); drawOtw(); });
+  app.querySelectorAll("[data-got]").forEach(b => b.onclick = async () => { if (!confirm(`It's in your binder? This removes it from ${want ? "this list" : "OTW"}.`)) return; b.disabled = true; await sb.from("otw").delete().eq("id", +b.dataset.got); await refreshCounts(); drawOtw(); });
+  app.querySelectorAll("[data-ord]").forEach(b => b.onclick = async () => { b.disabled = true; await sb.from("otw").update({ label: null }).eq("id", +b.dataset.ord); await refreshCounts(); drawOtw(); });
   app.querySelectorAll("[data-edit]").forEach(t => t.onclick = () => { const r = data.find(x => x.id === +t.dataset.edit); otwSheet(r, async note => { await sb.from("otw").update({ note }).eq("id", r.id); drawOtw(); }); });
 }
-function draw() { if (tab === "otw") drawOtw(); else if (tab === "inbox") drawInbox(); else if (tab === "scans") drawScans(); else drawStats(); }
+function draw() { if (tab === "otw" || tab === "want") drawOtw(); else if (tab === "inbox") drawInbox(); else if (tab === "scans") drawScans(); else drawStats(); }
 async function start() { await refreshCounts(); draw(); }
 sb.auth.getSession().then(({ data }) => data.session ? start() : showLogin());
 </script>
