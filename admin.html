@@ -101,7 +101,7 @@ function pageName(p) {
 const when = t => new Date(t).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const rows = (arr, label, max) => arr.length ? `<div class="rows">${arr.map(x => `<div class="row"><span class="bar" style="width:${Math.round(100 * x.n / max)}%"></span>${label(x)}<span class="n">${x.n}</span></div>`).join("")}</div>` : `<p class="empty">Nothing yet.</p>`;
 
-let tab = "otw", range = 7, inboxShow = "new", scanShow = "new", counts = { msg: 0, scan: 0, otw: 0, want: 0 }, otwQ = "";
+let tab = "otw", range = 7, inboxShow = "new", scanShow = "new", counts = { msg: 0, req: 0, scan: 0, otw: 0, want: 0 }, otwQ = "";
 
 async function login(ev) {
   ev.preventDefault();
@@ -117,13 +117,13 @@ function showLogin() {
   $("lf").onsubmit = login;
 }
 async function refreshCounts() {
-  const [a, b, c, d] = await Promise.all([sb.from("messages").select("id", { count: "exact", head: true }).eq("status", "new"), sb.from("scans").select("id", { count: "exact", head: true }).eq("status", "new"), sb.from("otw").select("id", { count: "exact", head: true }), sb.from("otw").select("id", { count: "exact", head: true }).eq("label", "want")]);
-  counts = { msg: a.count || 0, scan: b.count || 0, otw: (c.count || 0) - (d.count || 0), want: d.count || 0 };
+  const [a, b, c, d, e] = await Promise.all([sb.from("messages").select("id", { count: "exact", head: true }).eq("status", "new").eq("kind", "feedback"), sb.from("scans").select("id", { count: "exact", head: true }).eq("status", "new"), sb.from("otw").select("id", { count: "exact", head: true }), sb.from("otw").select("id", { count: "exact", head: true }).eq("label", "want"), sb.from("messages").select("id", { count: "exact", head: true }).eq("status", "new").eq("kind", "request")]);
+  counts = { msg: a.count || 0, req: e.count || 0, scan: b.count || 0, otw: (c.count || 0) - (d.count || 0), want: d.count || 0 };
 }
 function shell(body) {
   $("hr").innerHTML = `<button id="out" type="button">Log out</button>`; $("out").onclick = async () => { await sb.auth.signOut(); showLogin(); };
   const t = (id, l) => `<button type="button" data-tab="${id}" aria-pressed="${tab === id}">${l}</button>`;
-  app.innerHTML = `<div class="tabs">${t("otw", `📦 OTW${counts.otw ? ` (${counts.otw})` : ""}`)}${t("want", `🔎 Don't own yet${counts.want ? ` (${counts.want})` : ""}`)}${t("stats", "📊 Stats")}${t("inbox", `💌 Inbox${counts.msg ? ` (${counts.msg})` : ""}`)}${t("scans", `🖼️ Scans${counts.scan ? ` (${counts.scan})` : ""}`)}</div>${body}`;
+  app.innerHTML = `<div class="tabs">${t("otw", `📦 OTW${counts.otw ? ` (${counts.otw})` : ""}`)}${t("want", `🔎 Don't own yet${counts.want ? ` (${counts.want})` : ""}`)}${t("stats", "📊 Stats")}${t("inbox", `💌 Feedback${counts.msg ? ` (${counts.msg})` : ""}`)}${t("requests", `🙋 Card requests${counts.req ? ` (${counts.req})` : ""}`)}${t("scans", `🖼️ Scans${counts.scan ? ` (${counts.scan})` : ""}`)}</div>${body}`;
   app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); });
 }
 const dlab = d => { const [y, m, dd] = d.split("-"); return `${+dd} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m - 1]}`; };
@@ -141,7 +141,7 @@ async function drawStats() {
 }
 async function drawInbox() {
   shell(`<p class="empty">Loading…</p>`);
-  let q = sb.from("messages").select("*").order("created_at", { ascending: false }).limit(200);
+  let q = sb.from("messages").select("*").eq("kind", tab === "requests" ? "request" : "feedback").order("created_at", { ascending: false }).limit(200);
   if (inboxShow !== "all") q = q.eq("status", inboxShow);
   const { data, error } = await q;
   if (error) return shell(`<div class="box err">Couldn't load the inbox: ${esc(error.message)}</div>`);
@@ -245,7 +245,7 @@ async function drawOtw() {
   app.querySelectorAll("[data-ord]").forEach(b => b.onclick = async () => { b.disabled = true; await sb.from("otw").update({ label: null }).eq("id", +b.dataset.ord); await refreshCounts(); drawOtw(); });
   app.querySelectorAll("[data-edit]").forEach(t => t.onclick = () => { const r = data.find(x => x.id === +t.dataset.edit); otwSheet(r, async note => { await sb.from("otw").update({ note }).eq("id", r.id); drawOtw(); }); });
 }
-function draw() { if (tab === "otw" || tab === "want") drawOtw(); else if (tab === "inbox") drawInbox(); else if (tab === "scans") drawScans(); else drawStats(); }
+function draw() { if (tab === "otw" || tab === "want") drawOtw(); else if (tab === "inbox" || tab === "requests") drawInbox(); else if (tab === "scans") drawScans(); else drawStats(); }
 async function start() { await refreshCounts(); draw(); }
 sb.auth.getSession().then(({ data }) => data.session ? start() : showLogin());
 </script>
