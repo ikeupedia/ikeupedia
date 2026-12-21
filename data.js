@@ -118,7 +118,7 @@ for (const n of [40, 47, 48, 49, 62]) CARDS.find(c => c.id === "orange-blood-" +
   ["Musicart", "Lucky draw", "", "KR"], ["Powerstation", "Lucky draw", "", "KR"], ["Powerstation", "Lucky draw", "", "KR"],
   ["Yizhiyu", "Lucky draw", "", "CN"], ["Broadcast", "Broadcast", "Fatal Trouble", "KR"],
   ["Moon", "Album", "Ver. C"], ["Vargr", "Album", ""],
-].forEach(([v, t, d, r = ""], i) => add("memorabilia", v, t, d, r, `images/memorabilia/${String(i + 1).padStart(2, "0")}.webp${i === 17 || i === 18 ? "?2" : ""}`));
+].forEach(([v, t, d, r = ""], i) => add("memorabilia", v, t, d, r, `images/memorabilia/${String(i + 1).padStart(2, "0")}.webp?2`));
 [[1, 15], [16, 16], [17, 17], [18, 19]].forEach(([a, b], g) => { for (let n = a; n <= b; n++) CARDS.find(c => c.id === "memorabilia-" + n).group = g + 1; });
 [
   ["J", "Album", "Ver. A"], ["Hybe Insight", "Lucky draw", "", "KR"], ["Weverse", "POB", "", "KR"], ["Engene J", "Album", "Ver. A"], ["Lazada", "Lucky draw", "", "KR"],
