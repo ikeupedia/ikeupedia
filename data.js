@@ -380,6 +380,21 @@ for (const c of CARDS) if (!c.other && (c.type === "Merch" || c.merch)) c.other 
 
 window.TEMPLATES_DRIVE = "https://drive.google.com/drive/folders/1lPhhM29XTkqyorWVj8pnHM5aZZnzrkfZ";
 window.TEMPLATES = [
+  { name: "Border: Day One", group: "Korean comebacks", img: "images/templates/border-day-one-t.webp" },
+  { name: "Border: Carnival", group: "Korean comebacks", img: "images/templates/border-carnival-t.webp" },
+  { name: "Dimension: Dilemma", group: "Korean comebacks", img: "images/templates/dimension-dilemma-t.webp" },
+  { name: "Dimension: Answer", group: "Korean comebacks", img: "images/templates/dimension-answer-t.webp" },
+  { name: "Border & Dimension", group: "Korean comebacks", img: "images/templates/border-dimension-t.webp" },
+  { name: "Manifesto: Day 1", group: "Korean comebacks", img: "images/templates/manifesto-t.webp" },
+  { name: "Dark Blood", group: "Korean comebacks", img: "images/templates/dark-blood-t.webp" },
+  { name: "Orange Blood", group: "Korean comebacks", img: "images/templates/orange-blood-t.webp" },
+  { name: "Memorabilia", group: "Korean comebacks", img: "images/templates/memorabilia-t.webp" },
+  { name: "Romance: Untold", group: "Korean comebacks", img: "images/templates/romance-untold-t.webp" },
+  { name: "Desire: Unleash", group: "Korean comebacks", img: "images/templates/desire-unleash-t.webp" },
+  { name: "Daydream", group: "Korean comebacks", img: "images/templates/daydream-t.webp" },
+  { name: "The Sin: Vanish", group: "Korean comebacks", img: "images/templates/the-sin-vanish-t.webp" },
+  { name: "The Sin: Bliss", group: "Korean comebacks", img: "images/templates/the-sin-bliss-t.webp" },
+  { name: "Parallel World", group: "Korean comebacks", img: "images/templates/parallel-world-t.webp" },
   { name: "Engene Zone", group: "Tours", img: "images/templates/engene-zone-t.webp?3" },
   { name: "Hakanai & Senkou", group: "Japanese comebacks", img: "images/templates/hakanai-senkou-t.webp?2" },
   { name: "Sadame", group: "Japanese comebacks", img: "images/templates/sadame-t.webp?2" },
