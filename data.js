@@ -400,7 +400,13 @@ window.TEMPLATES = [
   { name: "Sadame", group: "Japanese comebacks", img: "images/templates/sadame-t.webp?2" },
   { name: "You", group: "Japanese comebacks", img: "images/templates/you-t.webp?2" },
   { name: "Yoi", group: "Japanese comebacks", img: "images/templates/yoi-t.webp?2" },
-  { name: "VR Concert", group: "Others", img: "images/templates/vr-concert-t.webp" },
+  { name: "Dicon", group: "Others", img: "images/templates/dicon-t.webp" },
+  { name: "VR Concert", group: "Others", img: "images/templates/vr-concert-t.webp?2" },
+  { name: "Dark Moon", group: "Others", img: "images/templates/dark-moon-t.webp" },
+  { name: "Enniversary", group: "Others", img: "images/templates/enniversary-t.webp" },
+  { name: "Japanese Events", group: "Others", img: "images/templates/japanese-events-t.webp" },
+  { name: "House of Vampire", group: "Others", img: "images/templates/house-of-vampire-t.webp" },
+  { name: "Season Greeting", group: "Others", img: "images/templates/season-greeting-t.webp" },
 ];
 
 window.PERSONAL_TWITTER = "https://x.com/simyoiyun";
