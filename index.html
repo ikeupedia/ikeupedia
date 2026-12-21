@@ -817,7 +817,7 @@ function open(i) {
     </div><dl>
     <dt>${e.kind === "Tour" ? "Tour" : "Era"}</dt><dd>${esc(e.name)}</dd>${side(e) || e.tbd ? "" : `<dt>Released</dt><dd>${esc(e.date.slice(0, 4))}</dd>`}<dt>Card type</dt><dd>${esc(TNAME[c.type] || c.type)}</dd>
     ${c.detail && c.type !== "Album" ? `<dt>Detail</dt><dd>${esc(c.detail)}</dd>` : ""}${REGIONS[c.region] ? `<dt>Region</dt><dd>${REGIONS[c.region][0]} ${esc(REGIONS[c.region][1])}</dd>` : ""}
-    <dt>Scan</dt><dd>${c.scan === "other" ? "Other" : "IKEUpdate"}</dd>${c.scan === "other" && !c.otw ? `<dd class="sbrow"><a class="sbtn" href="#submit-${esc(c.id)}">Submit a scan</a></dd>` : ""}</dl></div></div>`;
+    <dt>Scan</dt><dd>${c.scan === "other" ? (c.otw ? "Other (otw better scan soon)" : "Other") : "IKEUpdate"}</dd>${c.scan === "other" && !c.otw ? `<dd class="sbrow"><a class="sbtn" href="#submit-${esc(c.id)}">Submit a scan</a></dd>` : ""}</dl></div></div>`;
   $("prev").disabled = i === 0; $("next").disabled = i === shown.length - 1;
   if (!$("dlg").open) $("dlg").showModal(); fitDlg();
 }
