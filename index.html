@@ -109,6 +109,7 @@ dialog::backdrop{background:#000a}
 
 body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--pan);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{transform:translateZ(0);will-change:transform}.tabs::after{content:"";position:absolute;left:0;right:0;top:100%;height:240px;background:var(--pan);pointer-events:none}
 .tabs div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .tab{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 8px;color:var(--mut);font-size:13px;font-weight:500;min-height:44px}
 .tab svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
