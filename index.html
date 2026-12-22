@@ -699,7 +699,7 @@ function vSubmit() {
   const c = CARDS.find(x => x.id === subCard && !x.otw), e = c && eraOf[c.era];
   if (!c) {
     shown.length = 0;
-    const list = sortCards(CARDS.filter(x => x.scan === "other"));
+    const list = sortCards(CARDS.filter(x => x.scan === "other" && !x.credit));
     const yr = x => x.year || +(`${x.version} ${x.vrow || ""} ${x.detail}`.match(/\b20\d\d\b/) || [])[0] || (side(eraOf[x.era]) ? 9999 : +eraOf[x.era].date.slice(0, 4));
     list.sort((a, b) => yr(a) - yr(b) || eraOf[a.era].date.localeCompare(eraOf[b.era].date));
     return `<h2 class="ptl">Submit a scan</h2><p class="pmut">These photocards aren't scanned by me yet. Tap a card to send a better picture of it.</p>
@@ -707,7 +707,7 @@ function vSubmit() {
   }
   const back = prevH && prevH !== "submit-" + subCard ? prevH : c.era;
   return `<a class="tg lnk eback" id="sback" href="#${esc(back)}">← Go back</a><h2 class="ptl">Submit a scan</h2><p class="pmut">Some photocards aren't scanned by me yet. Until I get them, you can help by sending a better picture.</p>
-  ${c ? `<div class="scard"><span class="scimg">${art(c)}</span><div><b>${esc(c.version)}</b><span>${esc(e.name)} · ${line(c)}</span><span>Current scan: Other</span></div></div>` : ""}
+  ${c ? `<div class="scard"><span class="scimg">${art(c)}</span><div><b>${esc(c.version)}</b><span>${esc(e.name)} · ${line(c)}</span><span>Current scan: ${c.credit ? esc(c.credit) : "Other"}</span></div></div>` : ""}
   <h3 class="sub">What makes a good scan</h3>
   <div class="sgrid"><div class="sbox good"><b>✓ Good scan</b><ul><li>Flat and straight, scanned or taken from right above</li><li>The whole card is visible, corners included</li><li>Out of its sleeve or toploader</li><li>No glare, shadows or fingers</li><li>No filters or edits</li><li>Sharp and in high quality</li></ul></div>
   <div class="sbox bad"><b>✕ Not a good scan</b><ul><li>Blurry, tilted or cropped</li><li>Glare from the sleeve or a light</li><li>Screenshots or small pictures from social media</li></ul></div></div>
