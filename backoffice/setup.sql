@@ -100,3 +100,7 @@ revoke all on public.otw from anon;
 grant select, insert, update, delete on public.otw to authenticated;
 drop policy if exists "owner only" on public.otw;
 create policy "owner only" on public.otw for all to authenticated using (true) with check (true);
+
+alter table public.messages drop constraint if exists messages_status_check;
+alter table public.messages add constraint messages_status_check check (status in ('new', 'done', 'message', 'idea'));
+update public.messages set status = 'message' where kind = 'feedback' and status = 'done';
