@@ -448,7 +448,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<script src="data.js?v=kg85"></script>
+<script src="data.js?v=kg86"></script>
 <script>
 const APP = !document.documentElement.classList.contains("shell");
 const SC = APP ? document.scrollingElement : document.getElementById("sc");
@@ -822,7 +822,7 @@ function open(i) {
     </div><dl>
     <dt>${e.kind === "Tour" ? "Tour" : "Era"}</dt><dd>${esc(e.name)}</dd>${(y => y ? `<dt>Released</dt><dd>${esc(y)}</dd>` : "")(e.tbd ? "" : !side(e) ? e.date.slice(0, 4) : (y => y && ![e.name, c.version, c.detail, line(c)].join(" ").includes(y) ? y : "")(cardYear(c)))}<dt>Card type</dt><dd>${esc(TNAME[c.type] || c.type)}</dd>
     ${c.detail && c.type !== "Album" ? `<dt>Detail</dt><dd>${esc(c.detail)}</dd>` : ""}${REGIONS[c.region] ? `<dt>Region</dt><dd>${REGIONS[c.region][0]} ${esc(REGIONS[c.region][1])}</dd>` : ""}
-    <dt>Scan</dt><dd>${c.scan === "other" ? (c.otw ? "Other (otw better scan soon)" : "Other") : "IKEUpdate"}</dd>${c.scan === "other" && !c.otw ? `<dd class="sbrow"><a class="sbtn" href="#submit-${esc(c.id)}">Submit a scan</a></dd>` : ""}</dl></div></div>`;
+    <dt>Scan</dt><dd>${c.credit ? esc(c.credit) : c.scan === "other" ? (c.otw ? "Other (otw better scan soon)" : "Other") : "IKEUpdate"}</dd>${c.scan === "other" && !c.otw && !c.credit ? `<dd class="sbrow"><a class="sbtn" href="#submit-${esc(c.id)}">Submit a scan</a></dd>` : ""}</dl></div></div>`;
   $("prev").disabled = i === 0; $("next").disabled = i === shown.length - 1;
   if (!$("dlg").open) $("dlg").showModal(); fitDlg();
 }
