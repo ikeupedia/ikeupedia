@@ -77,10 +77,10 @@
 .mrx .ultra i{background:linear-gradient(135deg,#fff0a8,#d9a520 45%,#fff3b8 60%,#c48f14)}.mrx .ultra small{color:#c48f14}
 .mrx .leg i{background:conic-gradient(from 200deg,#ff6b8b,#ffb35c,#ffe45c,#6be07a,#5cc8ff,#7a6bff,#d66bff,#ff6b8b)}.mrx .leg small{background:linear-gradient(90deg,#ff5a7e,#ff9f3d,#f2c200,#3fcf5a,#2fb4ff,#6a5cff,#c24dff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .mpks{display:flex;justify-content:center;gap:10px}
-.mpack{position:relative;flex:1;max-width:160px;aspect-ratio:5/8.4;border-radius:5px;overflow:hidden;background:#1d1e23;box-shadow:0 8px 16px #0000003a;display:flex;flex-direction:column}
+.mpack{position:relative;flex:1;max-width:160px;aspect-ratio:5/8.4;border-radius:5px;overflow:hidden;background:#d6d8dd;box-shadow:0 8px 16px #0000003a;display:flex;flex-direction:column}
 .mpack::before,.mpack::after{content:"";position:absolute;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,#ffffff2e 0 2px,#0000 2px 5px);z-index:3}
 .mpack::before{top:0}.mpack::after{bottom:0}
-.mpt,.mpb{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cg fill='%23fff' fill-opacity='.09'%3E%3Cellipse cx='9' cy='11' rx='4' ry='3.4'/%3E%3Ccircle cx='4.2' cy='6.6' r='1.5'/%3E%3Ccircle cx='7.6' cy='4.6' r='1.5'/%3E%3Ccircle cx='11.4' cy='4.8' r='1.5'/%3E%3Ccircle cx='14.2' cy='7.2' r='1.5'/%3E%3Cg transform='translate(17 17) rotate(-18 9 11)'%3E%3Cellipse cx='9' cy='11' rx='4' ry='3.4'/%3E%3Ccircle cx='4.2' cy='6.6' r='1.5'/%3E%3Ccircle cx='7.6' cy='4.6' r='1.5'/%3E%3Ccircle cx='11.4' cy='4.8' r='1.5'/%3E%3Ccircle cx='14.2' cy='7.2' r='1.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/26px 26px,linear-gradient(160deg,#2c2d33,#16171b)}
+.mpt,.mpb{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cg fill='%23000' fill-opacity='.06'%3E%3Cellipse cx='9' cy='11' rx='4' ry='3.4'/%3E%3Ccircle cx='4.2' cy='6.6' r='1.5'/%3E%3Ccircle cx='7.6' cy='4.6' r='1.5'/%3E%3Ccircle cx='11.4' cy='4.8' r='1.5'/%3E%3Ccircle cx='14.2' cy='7.2' r='1.5'/%3E%3Cg transform='translate(17 17) rotate(-18 9 11)'%3E%3Cellipse cx='9' cy='11' rx='4' ry='3.4'/%3E%3Ccircle cx='4.2' cy='6.6' r='1.5'/%3E%3Ccircle cx='7.6' cy='4.6' r='1.5'/%3E%3Ccircle cx='11.4' cy='4.8' r='1.5'/%3E%3Ccircle cx='14.2' cy='7.2' r='1.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/26px 26px,linear-gradient(160deg,#e4e5e9,#c9cbd1)}
 .mpt{position:relative;height:25%;display:grid;place-items:center;flex:none}
 .mpt img{width:52%;display:block;margin-top:4px}
 .mpb{height:7%;flex:none}
@@ -900,7 +900,7 @@ function mTick() { const el = document.querySelector(".mcd"); if (!el) return; c
 setInterval(mTick, 2e4);
 function mPacks(sets) {
   requestAnimationFrame(mTick);
-  return `<div class="mpk"><div class="mrx">${MTN.map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}</div><div class="mpks"><div class="mpack"><div class="mpt"><img src="images/ikeumeong-logo-w.webp" alt="IKEUMEONG"></div><div class="mph"><b class="mpn">Adopt<br>them all</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">One pack a day · every card can drop</p><div class="mcd"><i class="mcb"><s></s></i><span></span></div></div>`;
+  return `<div class="mpk"><div class="mrx">${MTN.map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}</div><div class="mpks"><div class="mpack"><div class="mpt"><img src="images/ikeumeong-logo.webp" alt="IKEUMEONG"></div><div class="mph"><b class="mpn">Adopt<br>them all</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">One pack a day · every card can drop</p><div class="mcd"><i class="mcb"><s></s></i><span></span></div></div>`;
 }
 function vPacks() {
   requestAnimationFrame(mMini);
