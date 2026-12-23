@@ -144,6 +144,8 @@
 @keyframes mlglow{0%{opacity:0;transform:scaleY(.2)}25%{opacity:1;transform:scaleY(1.4)}100%{opacity:0;transform:scaleY(2.2)}}
 .mlegb i{position:absolute;top:0;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);background:var(--c);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 2px #fff);opacity:0;animation:mlspk 1.3s var(--d) cubic-bezier(.15,.7,.3,1) forwards}
 @keyframes mlspk{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:1}75%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1) rotate(160deg);opacity:0}}
+.mf .mund{position:absolute;left:12%;right:12%;top:50%;transform:translateY(-50%);z-index:4;text-align:center;font-size:calc(11.5*var(--u));font-weight:800;line-height:1.25;color:#2b2b2e;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(calc(4*var(--u)));backdrop-filter:blur(calc(4*var(--u)));border-radius:calc(10*var(--u));padding:calc(8*var(--u)) calc(6*var(--u));box-shadow:0 calc(2*var(--u)) calc(6*var(--u)) #0002}
+.mc:not(.own) .mund{display:none}
 .mocount{font-size:13px;font-weight:700;color:var(--mut)}
 .mores{width:min(380px,92vw);display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px}
 .mores .mc{width:calc((100% - 20px) / 3)}
@@ -1048,7 +1050,7 @@ let mvSet = [], mvI = 0, mvEra = "";
 function mCard(c) {
   const t = mTier(c), e = eraOf[c.era], name = c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version;
   const img = c.sp ? `<i class="mimg" style="background-image:url('${esc(c.sp[0])}');background-size:500% 200%;background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%"></i>` : `<i class="mimg" style="background-image:url('${esc(c.img)}')"></i>`;
-  return `<div class="mf ${MTN[t]}">${img}<div class="grp"><div class="alb">${(cv => cv.img ? `<i style="background-image:url('${esc(cv.img)}')"></i>` : `<i class="aico" style="background:${esc(cv.color)}">${cv.icon}</i>`)(mCov(c))}</div><div class="meta"><div class="hd"><span class="ty">${esc(c.type)}</span><b>${esc(name)}</b></div><div class="ev">From ${esc(e.name)}${c.region ? ` · ${esc(c.region)}` : ""}</div></div></div><span class="st"><span>${"★".repeat(t + 1)}</span></span></div>`;
+  return `<div class="mf ${MTN[t]}">${img}<div class="grp"><div class="alb">${(cv => cv.img ? `<i style="background-image:url('${esc(cv.img)}')"></i>` : `<i class="aico" style="background:${esc(cv.color)}">${cv.icon}</i>`)(mCov(c))}</div><div class="meta"><div class="hd"><span class="ty">${esc(c.type)}</span><b>${esc(name)}</b></div><div class="ev">From ${esc(e.name)}${c.region ? ` · ${esc(c.region)}` : ""}</div></div></div>${UPDATES.undisclosed.includes(c.id) ? `<span class="mund">Preview will be<br>updated later</span>` : ""}<span class="st"><span>${"★".repeat(t + 1)}</span></span></div>`;
 }
 function mLayout(f) {
   const m = f.querySelector(".meta"), a = f.querySelector(".alb"), hb = f.querySelector(".hd b"), ev = f.querySelector(".ev");
