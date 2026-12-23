@@ -848,6 +848,7 @@ else { delete VIEWS.collection; delete VIEWS.wishlist; }
 let mOwn = {}; try { mOwn = JSON.parse(localStorage.getItem("ikeumeong-owned") || "{}"); } catch {}
 const mOpen = new Set();
 const mTier = c => c.type === "Album" ? 0 : c.type === "POB" ? 1 : c.type === "Lucky draw" || c.type === "VCE" ? 2 : c.type === "Broadcast" ? 4 : 3;
+const mNo = id => { if (!mNo.m) { mNo.m = {}; let n = 0; for (const { cs } of mSets()) for (const c of cs) mNo.m[c.id] = ++n; } return mNo.m[id]; };
 const mSets = () => byDate().filter(e => e.kind === "Korean" || e.kind === "Japanese").map(e => ({ e, cs: sortCards(CARDS.filter(c => c.era === e.id)) })).filter(x => x.cs.length);
 function mPic(c) { return c.sp ? `<i class="mpic" style="background-image:url('${esc(c.sp[0])}');background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%"></i>` : `<i class="mpic" style="background-image:url('${esc(c.img)}');background-size:cover"></i>`; }
 function mMini() { for (const b of document.querySelectorAll(".mc")) { const f = b.querySelector(".mf"); if (!f || f.dataset.l) continue; f.dataset.l = 1; f.style.transform = `scale(${b.clientWidth / 214})`; mLayout(f); } }
@@ -858,7 +859,7 @@ function vPacks() {
   <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button></div>
   ${sets.map(({ e, cs }) => { const h = cs.filter(c => mOwn[c.id]).length, op = mOpen.has(e.id), sr = cs.filter(c => mOwn[c.id] && mTier(c) >= 2 && mTier(c) <= 3).length, lg = cs.filter(c => mOwn[c.id] && mTier(c) === 4).length;
     return `<section class="mset${op ? " open" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}"><img src="${esc(e.cover)}" alt=""><span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em></span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
-    ${op ? `<div class="mgrid" data-mg="${esc(e.id)}">${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-mi="${i}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mCard(c)}${mOwn[c.id] ? "" : `<b>${String(i + 1).padStart(3, "0")}</b>`}</button>`).join("")}</div>` : ""}</section>`; }).join("")}`;
+    ${op ? `<div class="mgrid" data-mg="${esc(e.id)}">${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-mi="${i}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mCard(c)}${mOwn[c.id] ? "" : `<b>${String(mNo(c.id)).padStart(3, "0")}</b>`}</button>`).join("")}</div>` : ""}</section>`; }).join("")}`;
 }
 const MTN = ["common", "rare", "srare", "ultra", "leg"], MTL = ["Common", "Rare", "Super rare", "Ultra rare", "Legendary"];
 let mvSet = [], mvI = 0, mvEra = "";
@@ -907,7 +908,7 @@ function mvShow() {
   const k = Math.min((Math.min(290, innerWidth * .86) - 90) / 214, (innerHeight - 220) / 310.4, .9);
   sc.firstChild.style.setProperty("--u", k + "px");
   v.querySelector(".mvtilt").className = `mvtilt ${MTN[t]}`;
-  v.querySelector(".mvcap").innerHTML = `<h3>${esc(c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version)}</h3><small>No. ${String(mvI + 1).padStart(3, "0")} · ${MTL[t]}</small><span>${mOwn[c.id] ? "Adopted 💙" : "Not adopted yet"}</span>`;
+  v.querySelector(".mvcap").innerHTML = `<h3>${esc(c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version)}</h3><small>No. ${String(mNo(c.id)).padStart(3, "0")} · ${MTL[t]}</small><span>${mOwn[c.id] ? "Adopted 💙" : "Not adopted yet"}</span>`;
   requestAnimationFrame(() => mLayout(sc.querySelector(".mf")));
 }
 if (OWNER) { VIEWS.packs = vPacks; $("list").addEventListener("click", e => {
