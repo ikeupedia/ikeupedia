@@ -72,12 +72,19 @@ h2{font-size:15px;font-weight:800;margin:0 0 8px}
 .otw .tx{cursor:pointer}
 .otw .acts.side{flex-direction:column;align-items:stretch;gap:6px}.otw .acts.side .src{margin:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;padding:6px 11px;border-radius:8px;border:1px solid var(--tint);background:var(--tint);color:var(--ink)}
 .res{margin-top:8px}.res .otw button{white-space:nowrap}
+#bnav[hidden]{display:none!important}
+#bnav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:space-around;background:var(--pan);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px #0000000d}
+#bnav button,#bnav a{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;box-shadow:none;color:var(--mut);font-size:11.5px;font-weight:600;padding:6px 4px;border-radius:14px;position:relative;text-decoration:none}
+#bnav [aria-current=true]{color:var(--ink);background:var(--tint)}#bnav [aria-current=true] svg{stroke-width:2.3}
+#bnav i{position:absolute;top:2px;left:calc(50% + 6px);font-style:normal;font-size:10px;font-weight:800;background:var(--logo);color:#fff;border-radius:999px;padding:1px 5px;border:1.5px solid var(--pan)}
+.wrap{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 a{color:inherit}
 </style>
 </head>
 <body>
 <header><div><img src="images/logo.svg?v=2" alt=""><b>IKEUpedia</b> <span>· Back office</span></div><div id="hr"></div></header>
 <div class="wrap" id="app"><p class="empty">Loading…</p></div>
+<nav id="bnav" hidden></nav>
 
 <script src="backoffice/supabase.js"></script>
 <script>
@@ -119,7 +126,7 @@ async function login(ev) {
   start();
 }
 function showLogin() {
-  $("hr").innerHTML = "";
+  $("hr").innerHTML = ""; $("bnav").hidden = true;
   app.innerHTML = `<form class="login" id="lf"><h2>Log in</h2><input name="email" type="email" placeholder="Email" autocomplete="username" required><input name="password" type="password" placeholder="Password" autocomplete="current-password" required><button class="pri" type="submit">Log in</button><span class="err" id="lerr" hidden></span><span class="note">Only the owner of IKEUpedia can log in here.</span></form>`;
   $("lf").onsubmit = login;
 }
@@ -130,7 +137,12 @@ async function refreshCounts() {
 function shell(body) {
   $("hr").innerHTML = `<button id="out" type="button">Log out</button>`; $("out").onclick = async () => { await sb.auth.signOut(); showLogin(); };
   const t = (id, l) => `<button type="button" data-tab="${id}" aria-pressed="${tab === id}">${l}</button>`;
-  app.innerHTML = `<div class="tabs">${t("otw", `📦 OTW${counts.otw ? ` (${counts.otw})` : ""}`)}${t("want", `🔎 Don't own yet${counts.want ? ` (${counts.want})` : ""}`)}${t("stats", "📊 Stats")}${t("inbox", `💌 Feedback${counts.msg ? ` (${counts.msg})` : ""}`)}${t("requests", `🙋 Card requests${counts.req ? ` (${counts.req})` : ""}`)}${t("scans", `🖼️ Scans${counts.scan ? ` (${counts.scan})` : ""}`)}</div>${body}`;
+  const bt = (id, l, ic, n) => `<button type="button" data-tab="${id}" aria-current="${tab === id}">${ic}<span>${l}</span>${n ? `<i>${n}</i>` : ""}</button>`;
+  const sv = p => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  $("bnav").innerHTML = bt("otw", "OTW", sv('<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>'), counts.otw) + bt("want", "Missing", sv('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>'), counts.want) + `<a href="https://www.notion.so/" target="_blank" rel="noopener">${sv('<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M9 16.5v-9l6 9v-9"/>')}<span>Notion</span></a>`;
+  $("bnav").hidden = false;
+  $("bnav").querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); scrollTo(0, 0); });
+  app.innerHTML = `<div class="tabs">${t("stats", "📊 Stats")}${t("inbox", `💌 Feedback${counts.msg ? ` (${counts.msg})` : ""}`)}${t("requests", `🙋 Card requests${counts.req ? ` (${counts.req})` : ""}`)}${t("scans", `🖼️ Scans${counts.scan ? ` (${counts.scan})` : ""}`)}</div>${body}`;
   app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); });
 }
 const dlab = d => { const [y, m, dd] = d.split("-"); return `${+dd} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m - 1]}`; };
