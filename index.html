@@ -1054,7 +1054,7 @@ function mLayout(f) {
   const m = f.querySelector(".meta"), a = f.querySelector(".alb"), hb = f.querySelector(".hd b"), ev = f.querySelector(".ev");
   const u = f.offsetWidth / 214 * .78, h = m.offsetHeight; a.style.top = m.offsetTop + "px"; a.style.width = a.style.height = (h - 6 * u) + "px"; m.style.left = (a.offsetLeft + a.offsetWidth - 9 * u) + "px";
   let z = 10; while (hb.scrollWidth > hb.clientWidth + .5 && z > 7) { z -= .25; hb.style.fontSize = z * u + "px"; }
-  const AL = a.offsetLeft, AT = a.offsetTop, w = a.offsetWidth, H = w, e = m.offsetTop + ev.offsetTop - AT, W = m.offsetLeft + ev.offsetLeft + ev.offsetWidth - AL, r = 6 * u;
+  const acs = getComputedStyle(a), AL = parseFloat(acs.left), AT = parseFloat(acs.top), w = parseFloat(acs.width) + 2 * parseFloat(acs.paddingLeft), H = w, e = m.offsetTop + ev.offsetTop - AT, W = m.offsetLeft + ev.offsetLeft + ev.offsetWidth - AL, r = 6 * u;
   const pw = document.createElement("div"), pl = document.createElement("div"); pw.className = "pw"; pl.className = "plate"; pw.append(pl); f.querySelector(".grp").prepend(pw);
   Object.assign(pl.style, { left: AL + "px", top: AT + "px", width: W + "px", height: H + "px", clipPath: `path("M${r},0 H${w - r} Q${w},0 ${w},${r} V${e} H${W} L${W - 9 * u},${H} H${r} Q0,${H} 0,${H - r} V${r} Q0,0 ${r},0 Z")` });
   if (f.classList.contains("leg")) {
