@@ -81,9 +81,9 @@
 .mpack::before,.mpack::after{content:"";position:absolute;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,#ffffff2e 0 2px,#0000 2px 5px);z-index:3}
 .mpack::before{top:0}.mpack::after{bottom:0}
 .mpt,.mpb{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cg fill='%23fff' fill-opacity='.09'%3E%3Cellipse cx='9' cy='11' rx='4' ry='3.4'/%3E%3Ccircle cx='4.2' cy='6.6' r='1.5'/%3E%3Ccircle cx='7.6' cy='4.6' r='1.5'/%3E%3Ccircle cx='11.4' cy='4.8' r='1.5'/%3E%3Ccircle cx='14.2' cy='7.2' r='1.5'/%3E%3Cg transform='translate(17 17) rotate(-18 9 11)'%3E%3Cellipse cx='9' cy='11' rx='4' ry='3.4'/%3E%3Ccircle cx='4.2' cy='6.6' r='1.5'/%3E%3Ccircle cx='7.6' cy='4.6' r='1.5'/%3E%3Ccircle cx='11.4' cy='4.8' r='1.5'/%3E%3Ccircle cx='14.2' cy='7.2' r='1.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/26px 26px,linear-gradient(160deg,#2c2d33,#16171b)}
-.mpt{position:relative;height:25%;display:grid;place-items:center;flex:none;border-bottom:3px solid #8fc4ff;box-shadow:0 1.5px 0 #fff,0 3px 0 #8fc4ff}
+.mpt{position:relative;height:25%;display:grid;place-items:center;flex:none}
 .mpt img{width:52%;display:block;margin-top:4px}
-.mpb{height:7%;flex:none;border-top:2px solid #8fc4ff}
+.mpb{height:7%;flex:none}
 .mph{position:relative;flex:1;background:url("images/orange-blood/15.webp") center 22%/cover}
 .mph::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 55%,#0008)}
 .mpack .mps{position:absolute;inset:0;background:linear-gradient(115deg,#0000 30%,#ffffff33 42%,#0000 55%);pointer-events:none;z-index:2}
@@ -900,7 +900,7 @@ function mTick() { const el = document.querySelector(".mcd"); if (!el) return; c
 setInterval(mTick, 2e4);
 function mPacks(sets) {
   requestAnimationFrame(mTick);
-  return `<div class="mpk"><div class="mrx">${MTN.map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}</div><div class="mpks"><div class="mpack"><div class="mpt"><img src="images/ikeumeong-logo.webp" alt="IKEUMEONG"></div><div class="mph"><b class="mpn">Adopt<br>them all</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">One pack a day · every card can drop</p><div class="mcd"><i class="mcb"><s></s></i><span></span></div></div>`;
+  return `<div class="mpk"><div class="mrx">${MTN.map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}</div><div class="mpks"><div class="mpack"><div class="mpt"><img src="images/ikeumeong-logo-w.webp" alt="IKEUMEONG"></div><div class="mph"><b class="mpn">Adopt<br>them all</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">One pack a day · every card can drop</p><div class="mcd"><i class="mcb"><s></s></i><span></span></div></div>`;
 }
 function vPacks() {
   requestAnimationFrame(mMini);
