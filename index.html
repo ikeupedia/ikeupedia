@@ -89,10 +89,10 @@
 .mpack .mps{position:absolute;inset:0;background:linear-gradient(115deg,#0000 30%,#ffffff33 42%,#0000 55%);pointer-events:none;z-index:2}
 .mpack .mpn{position:absolute;left:4px;right:4px;bottom:9px;z-index:1;text-align:center;font-family:Archivo,sans-serif;font-weight:900;font-size:18px;line-height:1;color:#fff;text-transform:uppercase;text-shadow:0 2px 0 #1d1e23,0 0 8px #000c;-webkit-text-stroke:.4px #1d1e23}
 .mpack{cursor:pointer}
-.mop{position:fixed;inset:0;z-index:90;background:radial-gradient(120% 80% at 50% 35%,#fff 0%,#e8eefb 55%,#d5dff4 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.mop{position:fixed;inset:0;height:100dvh;z-index:90;background:radial-gradient(120% 80% at 50% 35%,#fff 0%,#e8eefb 55%,#d5dff4 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
 .mop[hidden]{display:none}
 .mopx{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:18px;cursor:pointer;z-index:5}
-.mostage{position:relative;width:100%;flex:1;display:flex;align-items:center;justify-content:center}
+.mostage{position:relative;width:100%;display:flex;align-items:center;justify-content:center}
 .mopk{position:relative;width:min(230px,62vw);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .mopk .mpack{max-width:none;width:100%;cursor:default}
 .mopk.float{animation:mfl 3.2s ease-in-out infinite}
@@ -112,11 +112,11 @@
 .mopk.torn .mcut{display:none}
 @keyframes mtear{to{transform:translate(70%,-120%) rotate(28deg);opacity:0}}
 @keyframes mdrop{to{transform:translateY(130%);opacity:0}}
-.mofoot{min-height:150px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 20px calc(28px + env(safe-area-inset-bottom));text-align:center}
+.mofoot{min-height:96px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 20px 0;text-align:center}
 .mohint{margin:0;font-size:14px;font-weight:600;color:var(--mut)}
 .mobtn{font:inherit;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,#7fb2ff,#5a8dee);border:0;border-radius:99px;padding:13px 34px;cursor:pointer;box-shadow:0 6px 16px #5a8dee55}
 .mobtn:disabled{background:#c5cad6;box-shadow:none;cursor:default}
-.mocards{position:relative;width:calc(214*var(--u));height:calc(284.44*var(--u))}
+.mocards{position:relative;width:calc(214*var(--u));height:calc(300*var(--u))}
 .mocard{position:absolute;inset:0;transition:transform .45s cubic-bezier(.3,.7,.3,1),opacity .45s}
 .mocard.in{animation:mcin .5s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes mcin{from{transform:translateY(40px) scale(.85);opacity:0}}
