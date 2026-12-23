@@ -65,7 +65,7 @@
 .mf.leg{background:conic-gradient(from 200deg,#ff6b8b,#ffb35c,#ffe45c,#6be07a,#5cc8ff,#7a6bff,#d66bff,#ff6b8b)}
 .mf.leg::after{content:"";position:absolute;inset:0;border-radius:calc(16*var(--u));background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);pointer-events:none;mix-blend-mode:soft-light}
 .mpk{position:relative;margin:14px 0 18px;padding:18px 14px 14px;border-radius:22px;background:linear-gradient(160deg,#cfe0ff 0%,#e3ecff 55%,#f4f7ff 56%,#fbfcff 100%);box-shadow:0 4px 14px #0000000f,inset 0 0 0 1px #fff}
-.mrx{display:flex;justify-content:center;gap:6px;margin:0 0 14px}
+.mrx{display:flex;justify-content:center;gap:6px;margin:-4px 0 30px}
 .mrx div{flex:1;max-width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .mrx i{width:34px;aspect-ratio:5/7;border-radius:6px;padding:3px;box-shadow:0 2px 5px #0002}
 .mrx i::before{content:"";display:block;height:100%;border-radius:3px;background:#fffc}
@@ -1024,7 +1024,7 @@ function mResults() {
 function mClosePack() { $("mop").hidden = true; document.documentElement.classList.remove("mvopen"); if (mo) { mo = null; render(); } }
 function mPacks(sets) {
   requestAnimationFrame(mTick);
-  return `<div class="mpk"><div class="mrx">${MTN.map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}</div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"><img src="images/ikeumeong-logo.webp" alt="IKEUMEONG"></div><div class="mph"><b class="mpn">Adopt<br>them all</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">Two packs a day · every card can drop</p><div class="mcd"><i class="mcb"><s></s></i><span></span></div></div>`;
+  return `<div class="mpk"><div class="mrx">${MTN.map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}</div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"><img src="images/ikeumeong-logo.webp" alt="IKEUMEONG"></div><div class="mph"><b class="mpn">Adopt<br>them all</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">Two packs a day · Click to open</p><div class="mcd"><i class="mcb"><s></s></i><span></span></div></div>`;
 }
 function vPacks() {
   requestAnimationFrame(mMini);
