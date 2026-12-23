@@ -88,6 +88,49 @@
 .mph::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 55%,#0008)}
 .mpack .mps{position:absolute;inset:0;background:linear-gradient(115deg,#0000 30%,#ffffff33 42%,#0000 55%);pointer-events:none;z-index:2}
 .mpack .mpn{position:absolute;left:4px;right:4px;bottom:9px;z-index:1;text-align:center;font-family:Archivo,sans-serif;font-weight:900;font-size:18px;line-height:1;color:#fff;text-transform:uppercase;text-shadow:0 2px 0 #1d1e23,0 0 8px #000c;-webkit-text-stroke:.4px #1d1e23}
+.mpack{cursor:pointer}
+.mop{position:fixed;inset:0;z-index:90;background:radial-gradient(120% 80% at 50% 35%,#fff 0%,#e8eefb 55%,#d5dff4 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.mop[hidden]{display:none}
+.mopx{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:18px;cursor:pointer;z-index:5}
+.mostage{position:relative;width:100%;flex:1;display:flex;align-items:center;justify-content:center}
+.mopk{position:relative;width:min(230px,62vw);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.mopk .mpack{max-width:none;width:100%;cursor:default}
+.mopk.float{animation:mfl 3.2s ease-in-out infinite}
+@keyframes mfl{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.mopk.ready{transform:scale(1.12)}
+.mopk .ptop,.mopk .pbody{position:absolute;inset:0}
+.mopk .ptop{clip-path:inset(0 0 81% 0);z-index:2}
+.mopk .pbody{clip-path:inset(19% 0 0 0)}
+.mopk .pghost{visibility:hidden}
+.mcut{position:absolute;left:4%;right:4%;top:19%;height:0;border-top:2px dashed #ffffffd0;z-index:3;filter:drop-shadow(0 0 2px #0006);opacity:0;transition:opacity .3s}
+.mopk.ready .mcut{opacity:1}
+.mcut i{position:absolute;left:var(--cx,0%);top:-9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;box-shadow:0 0 10px #8fb3ff,0 0 0 4px #ffffff70;animation:mswp 1.6s ease-in-out infinite}
+.mcut.drag i{animation:none}
+@keyframes mswp{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:100%;opacity:0}}
+.mopk.torn .ptop{animation:mtear .7s cubic-bezier(.3,.6,.4,1) forwards}
+.mopk.torn .pbody{animation:mdrop .7s .35s cubic-bezier(.5,0,.8,.4) forwards}
+.mopk.torn .mcut{display:none}
+@keyframes mtear{to{transform:translate(70%,-120%) rotate(28deg);opacity:0}}
+@keyframes mdrop{to{transform:translateY(130%);opacity:0}}
+.mofoot{min-height:150px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 20px calc(28px + env(safe-area-inset-bottom));text-align:center}
+.mohint{margin:0;font-size:14px;font-weight:600;color:var(--mut)}
+.mobtn{font:inherit;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,#7fb2ff,#5a8dee);border:0;border-radius:99px;padding:13px 34px;cursor:pointer;box-shadow:0 6px 16px #5a8dee55}
+.mobtn:disabled{background:#c5cad6;box-shadow:none;cursor:default}
+.mocards{position:relative;width:calc(214*var(--u));height:calc(284.44*var(--u))}
+.mocard{position:absolute;inset:0;transition:transform .45s cubic-bezier(.3,.7,.3,1),opacity .45s}
+.mocard.in{animation:mcin .5s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes mcin{from{transform:translateY(40px) scale(.85);opacity:0}}
+.mocard.out{transform:translateX(-130vw) rotate(-18deg)}
+.mocard .mnew{position:absolute;top:calc(-10*var(--u));right:calc(-8*var(--u));z-index:6;font-size:calc(11*var(--u));font-weight:900;color:#fff;background:#ff5a7e;border-radius:99px;padding:calc(3*var(--u)) calc(9*var(--u));box-shadow:0 2px 6px #0003;letter-spacing:.04em}
+.mocard.t3::before,.mocard.t4::before{content:"";position:absolute;inset:-30%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,var(--gl) 0%,#0000 70%);animation:mglow 1.6s ease-out both}
+.mocard.t3{--gl:#ffd76a}.mocard.t4{--gl:#d7b3ff}
+@keyframes mglow{0%{transform:scale(.3);opacity:0}30%{opacity:1}100%{transform:scale(1);opacity:.75}}
+.mocount{font-size:13px;font-weight:700;color:var(--mut)}
+.mores{width:min(380px,92vw);display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px}
+.mores .mc{animation:mcin .45s cubic-bezier(.2,.9,.3,1.2) both}
+.mores h3{grid-column:1/-1;margin:0 0 4px;text-align:center;font-size:20px;font-weight:800}
+.mores .mc .mnew{position:absolute;top:-6px;right:-6px;z-index:6;font-size:9px;font-weight:900;color:#fff;background:#ff5a7e;border-radius:99px;padding:2px 6px}
+.mdup{position:absolute;right:3px;bottom:3px;z-index:6;font-style:normal;font-size:10px;font-weight:800;color:#fff;background:#000a;border-radius:99px;padding:1px 6px}
 .mpi{margin:12px 0 0;text-align:center;font-size:12.5px;font-weight:600;color:var(--mut)}
 .mcd{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:10px auto 0;padding:7px 12px;border-radius:99px;background:#fff;box-shadow:0 2px 8px #0000001a}
 .mcd .mcb{width:110px;height:9px;border-radius:9px;background:#eef0f4;overflow:hidden;flex:none}
@@ -896,21 +939,78 @@ const mCov = c => { const e = eraOf[c.era]; if (e.cover) return { img: e.cover }
 function mPic(c) { return c.sp ? `<i class="mpic" style="background-image:url('${esc(c.sp[0])}');background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%"></i>` : `<i class="mpic" style="background-image:url('${esc(c.img)}');background-size:cover"></i>`; }
 function mMini() { for (const b of document.querySelectorAll(".mc")) { const f = b.querySelector(".mf"); if (!f || f.dataset.l) continue; f.dataset.l = 1; f.style.transform = `scale(${b.clientWidth / 214})`; mLayout(f); } }
 function mLeft() { const d = 864e5, r = d - (Date.now() + 9 * 36e5) % d; return { r, p: 1 - r / d }; }
-function mTick() { const el = document.querySelector(".mcd"); if (!el) return; const { r, p } = mLeft(), h = Math.floor(r / 36e5), m = Math.floor(r % 36e5 / 6e4); el.querySelector("s").style.width = (p * 100).toFixed(1) + "%"; el.querySelector("span").innerHTML = `Next pack in <b>${String(h).padStart(2, "0")} hr ${String(m).padStart(2, "0")} min</b>`; }
+const mDay = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+const mCan = () => { try { return localStorage.getItem("ikeumeong-day") !== mDay(); } catch { return true; } };
+const mWait = () => { const { r } = mLeft(); return `${String(Math.floor(r / 36e5)).padStart(2, "0")} hr ${String(Math.floor(r % 36e5 / 6e4)).padStart(2, "0")} min`; };
+function mTick() { const el = document.querySelector(".mcd"); if (!el) return; const { p } = mLeft(), ok = mCan(); el.querySelector("s").style.width = (ok ? 100 : p * 100).toFixed(1) + "%"; el.querySelector("span").innerHTML = ok ? `<b>Your pack is ready!</b>` : `Next pack in <b>${mWait()}</b>`; }
 setInterval(mTick, 2e4);
+const MRATE = [60, 25, 10, 4, 1], MPACK = 5;
+function mDraw() {
+  const pool = [[], [], [], [], []]; for (const { cs } of mSets()) for (const c of cs) pool[mTier(c)].push(c);
+  const out = [];
+  for (let n = 0; n < MPACK; n++) { let r = Math.random() * 100, t = 0; while (t < 4 && r >= MRATE[t]) { r -= MRATE[t]; t++; } while (!pool[t].length) t--; out.push(pool[t][Math.random() * pool[t].length | 0]); }
+  return out.sort((a, b) => mTier(a) - mTier(b));
+}
+let mo = null;
+function mPackHTML() { return document.querySelector(".mpk .mpack").outerHTML.replace(/ data-mpack role="button" tabindex="0" aria-label="Open the pack"/, ""); }
+function mOpenPack() {
+  let v = $("mop");
+  if (!v) { document.body.insertAdjacentHTML("beforeend", `<div class="mop" id="mop" role="dialog" aria-modal="true" aria-label="Open a pack"><button type="button" class="mopx" aria-label="Close">✕</button><div class="mostage"></div><div class="mofoot"></div></div>`); v = $("mop"); v.querySelector(".mopx").onclick = mClosePack; }
+  const p = mPackHTML();
+  v.querySelector(".mostage").innerHTML = `<div class="mopk float"><div class="pghost">${p}</div><div class="pbody">${p}</div><div class="ptop">${p}</div><div class="mcut"><i></i></div></div>`;
+  const ok = mCan();
+  v.querySelector(".mofoot").innerHTML = ok ? `<p class="mohint">${MPACK} photocards inside</p><button type="button" class="mobtn">Open a pack</button>` : `<p class="mohint">You already opened today's pack 💙</p><button type="button" class="mobtn" disabled>Next pack in ${mWait()}</button>`;
+  if (ok) v.querySelector(".mobtn").onclick = mReady;
+  v.hidden = false; document.documentElement.classList.add("mvopen");
+}
+function mReady() {
+  const v = $("mop"), k = v.querySelector(".mopk"), cut = k.querySelector(".mcut");
+  k.classList.remove("float"); k.classList.add("ready");
+  v.querySelector(".mofoot").innerHTML = `<p class="mohint">Swipe across the top of the pack to open it</p>`;
+  let d = null;
+  const x = ev => { const r = k.getBoundingClientRect(); return (ev.clientX - r.left) / r.width; };
+  k.onpointerdown = ev => { const r = k.getBoundingClientRect(), y = (ev.clientY - r.top) / r.height; if (y > .42) return; d = { a: x(ev), lo: x(ev), hi: x(ev) }; k.setPointerCapture(ev.pointerId); cut.classList.add("drag"); };
+  k.onpointermove = ev => { if (!d) return; const p = x(ev); d.lo = Math.min(d.lo, p); d.hi = Math.max(d.hi, p); cut.style.setProperty("--cx", Math.max(0, Math.min(100, p * 100)) + "%"); if (d.hi - d.lo > .6) { d = null; k.onpointerdown = k.onpointermove = k.onpointerup = null; mTear(); } };
+  k.onpointerup = k.onpointercancel = () => { d = null; cut.classList.remove("drag"); cut.style.removeProperty("--cx"); };
+}
+function mTear() {
+  const v = $("mop"), k = v.querySelector(".mopk"), cs = mDraw(), was = Object.assign({}, mOwn);
+  for (const c of cs) mOwn[c.id] = (mOwn[c.id] || 0) + 1;
+  try { localStorage.setItem("ikeumeong-owned", JSON.stringify(mOwn)); localStorage.setItem("ikeumeong-day", mDay()); } catch {}
+  mo = { cs, was, i: 0 };
+  k.classList.add("torn"); v.querySelector(".mofoot").innerHTML = "";
+  setTimeout(mDeal, 1050);
+}
+function mDeal() {
+  const v = $("mop"), u = Math.min(250, innerWidth * .68, (innerHeight - 240) * .75) / 214;
+  v.querySelector(".mostage").innerHTML = `<div class="mocards" style="--u:${u}px">${mo.cs.map((c, i) => `<div class="mocard t${mTier(c)}" style="z-index:${20 - i}" data-oi="${i}">${mCard(c).replace('class="mf ', `style="--u:${u}px" class="mf `)}${mo.was[c.id] ? "" : `<span class="mnew">NEW</span>`}</div>`).join("")}</div>`;
+  for (const f of v.querySelectorAll(".mocard .mf")) mLayout(f);
+  for (const el of v.querySelectorAll(".mocard")) el.style.visibility = "hidden";
+  v.querySelector(".mofoot").innerHTML = `<p class="mohint">Tap the card to see the next one</p><span class="mocount"></span>`;
+  mShowCard();
+  v.querySelector(".mocards").onclick = () => { const el = v.querySelector(`.mocard[data-oi="${mo.i}"]`); el.classList.add("out"); mo.i++; mo.i < mo.cs.length ? mShowCard() : setTimeout(mResults, 350); };
+}
+function mShowCard() { const v = $("mop"), el = v.querySelector(`.mocard[data-oi="${mo.i}"]`); el.style.visibility = ""; el.classList.add("in"); v.querySelector(".mocount").textContent = `${mo.i + 1} / ${mo.cs.length}`; }
+function mResults() {
+  const v = $("mop");
+  v.querySelector(".mostage").innerHTML = `<div class="mores"><h3>Your new photocards</h3>${mo.cs.map((c, i) => `<div class="mc own t${mTier(c)}" style="animation-delay:${i * 90}ms">${mCard(c)}${mo.was[c.id] ? "" : `<span class="mnew">NEW</span>`}</div>`).join("")}</div>`;
+  v.querySelector(".mofoot").innerHTML = `<button type="button" class="mobtn">Done</button>`; v.querySelector(".mobtn").onclick = mClosePack;
+  requestAnimationFrame(mMini);
+}
+function mClosePack() { $("mop").hidden = true; document.documentElement.classList.remove("mvopen"); if (mo) { mo = null; render(); } }
 function mPacks(sets) {
   requestAnimationFrame(mTick);
-  return `<div class="mpk"><div class="mrx">${MTN.map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}</div><div class="mpks"><div class="mpack"><div class="mpt"><img src="images/ikeumeong-logo.webp" alt="IKEUMEONG"></div><div class="mph"><b class="mpn">Adopt<br>them all</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">One pack a day · every card can drop</p><div class="mcd"><i class="mcb"><s></s></i><span></span></div></div>`;
+  return `<div class="mpk"><div class="mrx">${MTN.map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}</div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"><img src="images/ikeumeong-logo.webp" alt="IKEUMEONG"></div><div class="mph"><b class="mpn">Adopt<br>them all</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">One pack a day · every card can drop</p><div class="mcd"><i class="mcb"><s></s></i><span></span></div></div>`;
 }
 function vPacks() {
   requestAnimationFrame(mMini);
   const sets = mSets(), all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
   return `<a class="tg lnk eback" href="#lab">← Go back</a><h2 class="ptl">🃏 Sets</h2><p class="pmut">Each album and category is a set to complete. ${got}/${all} photocards adopted.</p>
   ${mPacks(sets)}
-  <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button></div>
+  <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button><button type="button" class="mdb" data-mdemo="pack">New pack now</button></div>
   ${sets.map(({ e, cs, g, y }, k) => { const hd = (k === 0 || sets[k - 1].g !== g ? `<h3 class="mgh">${g}</h3>` : ""); const h = cs.filter(c => mOwn[c.id]).length, op = mOpen.has(e.id), sr = cs.filter(c => mOwn[c.id] && mTier(c) >= 2 && mTier(c) <= 3).length, lg = cs.filter(c => mOwn[c.id] && mTier(c) === 4).length;
     return `${hd}<section class="mset${op ? " open" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}">${e.cover ? `<img src="${esc(e.cover)}" alt="">` : `<i class="mico" style="background:${esc(e.color)}">${e.icon}</i>`}<span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em></span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
-    ${op ? `<div class="mgrid" data-mg="${esc(e.id)}">${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-mi="${i}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mCard(c)}${mOwn[c.id] ? "" : `<b>${String(mNo(c.id)).padStart(3, "0")}</b>`}</button>`).join("")}</div>` : ""}</section>`; }).join("")}`;
+    ${op ? `<div class="mgrid" data-mg="${esc(e.id)}">${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-mi="${i}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mCard(c)}${mOwn[c.id] > 1 ? `<em class="mdup">×${mOwn[c.id]}</em>` : ""}${mOwn[c.id] ? "" : `<b>${String(mNo(c.id)).padStart(3, "0")}</b>`}</button>`).join("")}</div>` : ""}</section>`; }).join("")}`;
 }
 const MTN = ["common", "rare", "srare", "ultra", "leg"], MTL = ["Common", "Rare", "Super rare", "Ultra rare", "Legendary"];
 let mvSet = [], mvI = 0, mvEra = "";
@@ -959,13 +1059,15 @@ function mvShow() {
   const k = Math.min((Math.min(290, innerWidth * .86) - 90) / 214, (innerHeight - 220) / 310.4, .9);
   sc.firstChild.style.setProperty("--u", k + "px");
   v.querySelector(".mvtilt").className = `mvtilt ${MTN[t]}`;
-  v.querySelector(".mvcap").innerHTML = `<h3>${esc(c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version)}</h3><small>No. ${String(mNo(c.id)).padStart(3, "0")} · ${MTL[t]}</small><span>${mOwn[c.id] ? "Adopted 💙" : "Not adopted yet"}</span>`;
+  v.querySelector(".mvcap").innerHTML = `<h3>${esc(c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version)}</h3><small>No. ${String(mNo(c.id)).padStart(3, "0")} · ${MTL[t]}</small><span>${mOwn[c.id] > 1 ? `Adopted 💙 · You have ${mOwn[c.id]}` : mOwn[c.id] ? "Adopted 💙" : "Not adopted yet"}</span>`;
   requestAnimationFrame(() => mLayout(sc.querySelector(".mf")));
 }
 if (OWNER) { VIEWS.packs = vPacks; $("list").addEventListener("click", e => {
+  if (e.target.closest("[data-mpack]")) return mOpenPack();
   const mc = e.target.closest(".mc[data-mi]"); if (mc) return mView(mc.closest("[data-mg]").dataset.mg, +mc.dataset.mi);
   const h = e.target.closest("[data-mset]"); if (h) { const id = h.dataset.mset; mOpen.has(id) ? mOpen.delete(id) : mOpen.add(id); render(); return; }
   const d = e.target.closest("[data-mdemo]"); if (!d) return;
+  if (d.dataset.mdemo === "pack") { try { localStorage.removeItem("ikeumeong-day"); } catch {} mTick(); return; }
   mOwn = {}; if (d.dataset.mdemo === "fill") for (const { cs } of mSets()) { for (const c of cs) if (Math.random() < .2) mOwn[c.id] = 1; for (let t = 0; t < 5; t++) { const o = cs.filter(c => mTier(c) === t); if (o.length) mOwn[o[Math.random() * o.length | 0].id] = 1; } }
   try { localStorage.setItem("ikeumeong-owned", JSON.stringify(mOwn)); } catch {} render();
 }); }
