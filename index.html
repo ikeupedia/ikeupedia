@@ -716,8 +716,12 @@ function vSubmit() {
   <div class="sgrid"><div class="sbox good"><b>✓ Good scan</b><ul><li>Flat and straight, scanned or taken from right above</li><li>The whole card is visible, corners included</li><li>Out of its sleeve or toploader</li><li>No glare, shadows or fingers</li><li>No filters or edits</li><li>Sharp and in high quality</li></ul></div>
   <div class="sbox bad"><b>✕ Not a good scan</b><ul><li>Blurry, tilted or cropped</li><li>Glare from the sleeve or a light</li><li>Screenshots or small pictures from social media</li><li>Pictures of Jake instead of the photocard</li></ul></div></div>
   <h3 class="sub">How to send it</h3>
-  <div class="about"><p>Upload your scan below. If I use it, it stays on the site until I get the photocard myself, and you'll be credited.</p><p><b>Only send a scan of the photocard. Please don't send me pictures of Jake.</b></p><p><b>Your Twitter @ is required. If I can't find your account, I won't use the scan.</b></p></div>
+  <div class="about"><p>Upload your scan below. If I use it, it stays on the site until I get the photocard myself, and you'll be credited.</p></div>
   ${c ? `<form class="rform" id="sform" novalidate>
+    <div class="rchk"><b>Before you send a scan</b>
+      <ol><li><span style="font-weight:400">Send <b>only</b> a scan of the photocard</span><small><b>Please don't send me pictures of Jake</b>, even if he looks great in them 💙</small></li>
+      <li><span style="font-weight:400">Your Twitter @ is <b>required</b></span><small>It's how I credit you. If I can't find your account, <b>I won't use the scan</b>.</small></li></ol>
+    </div>
     <label><span>Your scan <i>*</i></span><input name="file" type="file" accept="image/*" required></label>
     <label><span>Your Twitter @ <i>*</i> <em class="pmut" style="font-style:normal;font-weight:400">(To credit you)</em></span><input name="who" placeholder="@yourname" autocomplete="off" autocapitalize="off" required></label>
     <label>Anything else<textarea name="note" rows="2" placeholder="Optional"></textarea></label>
