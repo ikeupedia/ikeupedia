@@ -78,6 +78,13 @@ h2{font-size:15px;font-weight:800;margin:0 0 8px}
 #bnav [aria-current=true]{color:var(--ink);background:var(--tint)}#bnav [aria-current=true] svg{stroke-width:2.3}
 #bnav i{position:absolute;top:2px;left:calc(50% + 6px);font-style:normal;font-size:10px;font-weight:800;background:var(--logo);color:#fff;border-radius:999px;padding:1px 5px;border:1.5px solid var(--pan)}
 .wrap{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.hello{margin:6px 2px 14px}.hello h1{font-size:24px;font-weight:800;margin:0;letter-spacing:-.3px}.hello p{margin:2px 0 0;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border-radius:16px;background:var(--pan);border:1px solid var(--line);text-align:left;box-shadow:0 1px 2px #0000000d}
+.tile .ic{font-size:22px;margin-bottom:4px}.tile b{font-size:13.5px;font-weight:800;line-height:1.2}.tile small{font-size:12px;color:var(--mut);font-weight:500}
+.tile.on{border:2px solid light-dark(var(--char),var(--logo));box-shadow:0 3px 0 light-dark(var(--char),var(--logo))}.tile.on small{color:var(--ink);font-weight:700}
+.sec{font-size:17px;margin:0 2px 10px}
+.phd{display:flex;align-items:center;gap:10px;margin:2px 0 12px}.phd h1{font-size:20px;font-weight:800;margin:0}.phd button{border-radius:999px}
 a{color:inherit}
 </style>
 </head>
@@ -115,7 +122,7 @@ function pageName(p) {
 const when = t => new Date(t).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const rows = (arr, label, max) => arr.length ? `<div class="rows">${arr.map(x => `<div class="row"><span class="bar" style="width:${Math.round(100 * x.n / max)}%"></span>${label(x)}<span class="n">${x.n}</span></div>`).join("")}</div>` : `<p class="empty">Nothing yet.</p>`;
 
-let tab = "otw", range = 7, inboxShow = "new", scanShow = "new", counts = { msg: 0, req: 0, scan: 0, otw: 0, want: 0 }, otwQ = "", otwEra = "";
+let tab = "home", range = 7, inboxShow = "new", scanShow = "new", counts = { msg: 0, req: 0, scan: 0, otw: 0, want: 0 }, otwQ = "", otwEra = "";
 
 async function login(ev) {
   ev.preventDefault();
@@ -139,21 +146,29 @@ function shell(body) {
   const t = (id, l) => `<button type="button" data-tab="${id}" aria-pressed="${tab === id}">${l}</button>`;
   const bt = (id, l, ic, n) => `<button type="button" data-tab="${id}" aria-current="${tab === id}">${ic}<span>${l}</span>${n ? `<i>${n}</i>` : ""}</button>`;
   const sv = p => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-  $("bnav").innerHTML = bt("otw", "OTW", sv('<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>'), counts.otw) + bt("want", "Missing", sv('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>'), counts.want) + `<a href="https://www.notion.so/" target="_blank" rel="noopener">${sv('<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M9 16.5v-9l6 9v-9"/>')}<span>Notion</span></a>`;
+  $("bnav").innerHTML = bt("home", "Home", sv('<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/>')) + bt("otw", "OTW", sv('<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>'), counts.otw) + bt("want", "Missing", sv('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>'), counts.want) + `<a href="https://www.notion.so/" target="_blank" rel="noopener">${sv('<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M9 16.5v-9l6 9v-9"/>')}<span>Notion</span></a>`;
   $("bnav").hidden = false;
   $("bnav").querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); scrollTo(0, 0); });
-  app.innerHTML = `<div class="tabs">${t("stats", "📊 Stats")}${t("inbox", `💌 Feedback${counts.msg ? ` (${counts.msg})` : ""}`)}${t("requests", `🙋 Card requests${counts.req ? ` (${counts.req})` : ""}`)}${t("scans", `🖼️ Scans${counts.scan ? ` (${counts.scan})` : ""}`)}</div>${body}`;
+  const names = { inbox: "💌 Feedback", requests: "🙋 Card requests", scans: "🖼️ Scans" };
+  app.innerHTML = `${names[tab] ? `<div class="phd"><button type="button" data-tab="home">← Home</button><h1>${names[tab]}</h1></div>` : ""}${body}`;
   app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); });
 }
 const dlab = d => { const [y, m, dd] = d.split("-"); return `${+dd} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m - 1]}`; };
+function homeTop() {
+  const h = new Date().getHours(), hi = h < 12 ? "Good morning" : h < 18 ? "Hi" : "Good evening";
+  const tile = (id, ic, l, n) => `<button type="button" class="tile${n ? " on" : ""}" data-tab="${id}"><span class="ic">${ic}</span><b>${l}</b><small>${n ? `${n} new` : "Nothing new"}</small></button>`;
+  return `<div class="hello"><h1>${hi} Mae! 💙</h1><p>Here's what's happening on IKEUpedia.</p></div>
+  <div class="tiles">${tile("requests", "🙋", "Card requests", counts.req)}${tile("inbox", "💌", "Feedback", counts.msg)}${tile("scans", "🖼️", "Scans", counts.scan)}</div>
+  <h2 class="sec">📊 Stats</h2>`;
+}
 async function drawStats() {
-  shell(`<p class="empty">Loading stats…</p>`);
+  shell(homeTop() + `<p class="empty">Loading stats…</p>`);
   const since = range === 1 ? (d => (d.setHours(0, 0, 0, 0), d.toISOString()))(new Date()) : range ? new Date(Date.now() - range * 864e5).toISOString() : "2000-01-01T00:00:00Z";
   const { data: s, error } = await sb.rpc("ikeu_stats", { since });
-  if (error) return shell(`<div class="box err">Couldn't load the stats: ${esc(error.message)}</div>`);
+  if (error) return shell(homeTop() + `<div class="box err">Couldn't load the stats: ${esc(error.message)}</div>`);
   const r = (d, l) => `<button type="button" data-r="${d}" aria-pressed="${range === d}">${l}</button>`;
   const days = s.days || [], mx = Math.max(1, ...days.map(d => d.visits));
-  shell(`<div class="rng">${r(1, "Today")}${r(7, "7 days")}${r(30, "30 days")}${r(0, "All time")}</div>
+  shell(homeTop() + `<div class="rng">${r(1, "Today")}${r(7, "7 days")}${r(30, "30 days")}${r(0, "All time")}</div>
   <div class="kpis"><div class="kpi"><b>${s.visits}</b><span>Visits</span></div></div>
   <div class="box"><h2>Visits per day</h2>${days.length ? `<div class="chart${days.length > 10 ? " many" : ""}">${days.map(d => `<div class="col" title="${esc(d.day)}: ${d.visits} visits"><b>${d.visits}</b><i style="height:${Math.max(2, Math.round(90 * d.visits / mx))}px"></i>${days.length <= 10 ? `<small>${esc(dlab(d.day))}</small>` : ""}</div>`).join("")}</div>${days.length > 10 ? `<div class="axis"><span>${esc(dlab(days[0].day))}</span><span>${esc(dlab(days[days.length - 1].day))}</span></div>` : ""}` : `<p class="empty">No visits yet.</p>`}</div>`);
   app.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { range = +b.dataset.r; drawStats(); });
