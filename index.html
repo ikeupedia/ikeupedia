@@ -934,7 +934,7 @@ if (OWNER) VIEWS.lab = () => `<h2 class="ptl">🧪 Work in progress</h2><p class
 else { delete VIEWS.collection; delete VIEWS.wishlist; }
 let mOwn = {}; try { mOwn = JSON.parse(localStorage.getItem("ikeumeong-owned") || "{}"); } catch {}
 const mOpen = new Set();
-const mTier = c => c.type === "Album" ? 0 : c.type === "POB" ? 1 : c.type === "Lucky draw" || c.type === "VCE" ? 2 : c.type === "Broadcast" ? 4 : 3;
+const mTier = c => c.detail === "Engene Zone" ? 4 : c.type === "Album" ? 0 : c.type === "POB" ? 1 : c.type === "Lucky draw" || c.type === "VCE" ? 2 : c.type === "Broadcast" ? 4 : 3;
 const mNo = id => { if (!mNo.m) { mNo.m = {}; let n = 0; for (const { cs } of mSets()) for (const c of cs) mNo.m[c.id] = ++n; } return mNo.m[id]; };
 const mSets = () => mSets.v || (mSets.v = (() => {
   const al = byDate().filter(e => !side(e)).map(e => ({ e, g: "Albums", y: e.date.slice(0, 4), cs: sortCards(CARDS.filter(c => c.era === e.id)) })).filter(x => x.cs.length);
@@ -951,9 +951,10 @@ function mPic(c) { return c.sp ? `<i class="mpic" style="background-image:url('$
 function mMini() { for (const b of document.querySelectorAll(".mc")) { const f = b.querySelector(".mf"); if (!f || f.dataset.l) continue; f.dataset.l = 1; f.style.transform = `scale(${b.clientWidth / 214})`; mLayout(f); } }
 function mLeft() { const d = 864e5, r = d - (Date.now() + 9 * 36e5) % d; return { r, p: 1 - r / d }; }
 const mDay = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
-const mCan = () => { try { return localStorage.getItem("ikeumeong-day") !== mDay(); } catch { return true; } };
+const MDAY = 2, mUsed = () => { try { const o = JSON.parse(localStorage.getItem("ikeumeong-day") || "{}"); return o.d === mDay() ? o.n || 0 : 0; } catch { return 0; } };
+const mCan = () => mUsed() < MDAY;
 const mWait = () => { const { r } = mLeft(); return `${String(Math.floor(r / 36e5)).padStart(2, "0")} hr ${String(Math.floor(r % 36e5 / 6e4)).padStart(2, "0")} min`; };
-function mTick() { const el = document.querySelector(".mcd"); if (!el) return; const { p } = mLeft(), ok = mCan(); el.querySelector("s").style.width = (ok ? 100 : p * 100).toFixed(1) + "%"; el.querySelector("span").innerHTML = ok ? `<b>Your pack is ready!</b>` : `Next pack in <b>${mWait()}</b>`; }
+function mTick() { const el = document.querySelector(".mcd"); if (!el) return; const { p } = mLeft(), ok = mCan(); el.querySelector("s").style.width = (ok ? 100 : p * 100).toFixed(1) + "%"; el.querySelector("span").innerHTML = ok ? `<b>${MDAY - mUsed() > 1 ? `${MDAY - mUsed()} packs ready!` : "1 pack left today!"}</b>` : `Next packs in <b>${mWait()}</b>`; }
 setInterval(mTick, 2e4);
 const MRATE = [60, 25, 10, 4, 1], MPACK = 5;
 function mDraw() {
@@ -970,7 +971,7 @@ function mOpenPack() {
   const p = mPackHTML();
   v.querySelector(".mostage").innerHTML = `<div class="mopk float"><div class="pghost">${p}</div><div class="pbody">${p}</div><div class="ptop">${p}</div><div class="mcut"><i></i></div></div>`;
   const ok = mCan();
-  v.querySelector(".mofoot").innerHTML = ok ? `<p class="mohint">${MPACK} photocards inside</p><button type="button" class="mobtn">Open a pack</button>` : `<p class="mohint">You already opened today's pack 💙</p><button type="button" class="mobtn" disabled>Next pack in ${mWait()}</button>`;
+  v.querySelector(".mofoot").innerHTML = ok ? `<p class="mohint">${MPACK} photocards inside</p><button type="button" class="mobtn">Open a pack</button>` : `<p class="mohint">You opened both of today's packs 💙</p><button type="button" class="mobtn" disabled>Next packs in ${mWait()}</button>`;
   if (ok) v.querySelector(".mobtn").onclick = mReady;
   v.hidden = false; document.documentElement.classList.add("mvopen");
 }
@@ -987,7 +988,7 @@ function mReady() {
 function mTear() {
   const v = $("mop"), k = v.querySelector(".mopk"), cs = mDraw(), was = Object.assign({}, mOwn);
   for (const c of cs) mOwn[c.id] = (mOwn[c.id] || 0) + 1;
-  try { localStorage.setItem("ikeumeong-owned", JSON.stringify(mOwn)); localStorage.setItem("ikeumeong-day", mDay()); } catch {}
+  try { localStorage.setItem("ikeumeong-owned", JSON.stringify(mOwn)); localStorage.setItem("ikeumeong-day", JSON.stringify({ d: mDay(), n: mUsed() + 1 })); } catch {}
   mo = { cs, was, i: 0 };
   k.classList.add("torn"); v.querySelector(".mofoot").innerHTML = "";
   setTimeout(mDeal, 1050);
@@ -1018,7 +1019,7 @@ function mResults() {
 function mClosePack() { $("mop").hidden = true; document.documentElement.classList.remove("mvopen"); if (mo) { mo = null; render(); } }
 function mPacks(sets) {
   requestAnimationFrame(mTick);
-  return `<div class="mpk"><div class="mrx">${MTN.map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}</div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"><img src="images/ikeumeong-logo.webp" alt="IKEUMEONG"></div><div class="mph"><b class="mpn">Adopt<br>them all</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">One pack a day · every card can drop</p><div class="mcd"><i class="mcb"><s></s></i><span></span></div></div>`;
+  return `<div class="mpk"><div class="mrx">${MTN.map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}</div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"><img src="images/ikeumeong-logo.webp" alt="IKEUMEONG"></div><div class="mph"><b class="mpn">Adopt<br>them all</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">Two packs a day · every card can drop</p><div class="mcd"><i class="mcb"><s></s></i><span></span></div></div>`;
 }
 function vPacks() {
   requestAnimationFrame(mMini);
