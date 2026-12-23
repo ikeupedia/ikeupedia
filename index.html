@@ -855,7 +855,7 @@ function mPic(c) { return c.sp ? `<i class="mpic" style="background-image:url('$
 function vPacks() {
   const sets = mSets(), all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
   return `<a class="tg lnk eback" href="#lab">← Go back</a><h2 class="ptl">🃏 Sets</h2><p class="pmut">Each comeback is a set to complete. ${got}/${all} photocards adopted.</p>
-  <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Fill with sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button></div>
+  <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button></div>
   ${sets.map(({ e, cs }) => { const h = cs.filter(c => mOwn[c.id]).length, op = mOpen.has(e.id), sr = cs.filter(c => mOwn[c.id] && mTier(c) >= 2 && mTier(c) <= 3).length, lg = cs.filter(c => mOwn[c.id] && mTier(c) === 4).length;
     return `<section class="mset${op ? " open" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}"><img src="${esc(e.cover)}" alt=""><span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em></span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
     ${op ? `<div class="mgrid" data-mg="${esc(e.id)}">${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-mi="${i}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mPic(c)}${mOwn[c.id] ? "" : `<b>${String(i + 1).padStart(3, "0")}</b>`}</button>`).join("")}</div>` : ""}</section>`; }).join("")}`;
@@ -914,7 +914,7 @@ if (OWNER) { VIEWS.packs = vPacks; $("list").addEventListener("click", e => {
   const mc = e.target.closest(".mc[data-mi]"); if (mc) return mView(mc.closest("[data-mg]").dataset.mg, +mc.dataset.mi);
   const h = e.target.closest("[data-mset]"); if (h) { const id = h.dataset.mset; mOpen.has(id) ? mOpen.delete(id) : mOpen.add(id); render(); return; }
   const d = e.target.closest("[data-mdemo]"); if (!d) return;
-  mOwn = {}; if (d.dataset.mdemo === "fill") for (const c of CARDS) if (Math.random() < .45) mOwn[c.id] = 1;
+  mOwn = {}; if (d.dataset.mdemo === "fill") for (const { cs } of mSets()) { for (const c of cs) if (Math.random() < .2) mOwn[c.id] = 1; for (let t = 0; t < 5; t++) { const o = cs.filter(c => mTier(c) === t); if (o.length) mOwn[o[Math.random() * o.length | 0].id] = 1; } }
   try { localStorage.setItem("ikeumeong-owned", JSON.stringify(mOwn)); } catch {} render();
 }); }
 function render() {
