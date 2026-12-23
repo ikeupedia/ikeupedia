@@ -34,7 +34,7 @@
 .mview[hidden]{display:none}
 .mvbox{position:relative;width:min(440px,94vw);max-height:calc(100dvh - 16px);overflow:auto;background:var(--pan);color:var(--ink);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.3);display:flex;flex-direction:column}
 .mvx{position:absolute;top:12px;right:12px;z-index:5;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--soft);font-size:14px;cursor:pointer;color:var(--ink)}
-.mvbody{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 18px 18px}
+.mvbody{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 18px 24px}
 .mvstage{perspective:900px;touch-action:none}
 .mvtilt{position:relative;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;cursor:grab}
 .mvtilt.on{transition:none;cursor:grabbing}
@@ -886,7 +886,7 @@ function mView(era, i) {
   mvEra = era; mvSet = sortCards(CARDS.filter(c => c.era === era)); mvI = i;
   let v = $("mview");
   if (!v) {
-    document.body.insertAdjacentHTML("beforeend", `<div class="mview" id="mview" role="dialog" aria-modal="true" aria-label="Photocard"><div class="mvbox"><button type="button" class="mvx" aria-label="Close">✕</button><div class="mvbody"><div class="mvstage"><div class="mvtilt"><div class="mvsc"></div><i class="mvshine"></i></div></div><div class="mvcap"></div></div><div class="mvnav"><button type="button" data-mv="-1">← Previous</button><button type="button" data-mv="1">Next →</button></div></div></div>`);
+    document.body.insertAdjacentHTML("beforeend", `<div class="mview" id="mview" role="dialog" aria-modal="true" aria-label="Photocard"><div class="mvbox"><button type="button" class="mvx" aria-label="Close">✕</button><div class="mvbody"><div class="mvstage"><div class="mvtilt"><div class="mvsc"></div><i class="mvshine"></i></div></div><div class="mvcap"></div></div></div></div>`);
     v = $("mview");
     v.addEventListener("click", ev => { const n = ev.target.closest("[data-mv]"); if (n) return mvGo(+n.dataset.mv); if (ev.target === v || ev.target.closest(".mvx")) mvClose(); });
     const tilt = v.querySelector(".mvtilt"); let drag = null;
