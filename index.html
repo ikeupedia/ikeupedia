@@ -77,13 +77,11 @@
 .mset.open .mchev{transform:rotate(-135deg);margin-bottom:-4px}
 .mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:2px 12px 14px}
 @media(min-width:700px){.mgrid{grid-template-columns:repeat(8,1fr)}}
-.mc{position:relative;aspect-ratio:308/466;border-radius:6px;overflow:hidden;background:var(--soft);border:0;padding:0;font:inherit;cursor:pointer;display:block;width:100%}
-.mpic{position:absolute;inset:0;background-size:500% 200%;background-repeat:no-repeat;opacity:.22;filter:grayscale(.6)}
-.mc.own .mpic{opacity:1;filter:none}
-.mc.own{box-shadow:0 0 0 2px var(--mt),0 2px 4px #0003}
-.mc b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(12px,3.4vw,18px);font-weight:800;color:#8a8d96;letter-spacing:.02em}
-.mc.t0{--mt:#2b2b2e}.mc.t1{--mt:#a3a6ad}.mc.t2{--mt:#3a7bc2}.mc.t3{--mt:#d4a72c}.mc.t4{--mt:#e34b57}
-.mc.own.t4{box-shadow:0 0 0 2px transparent,0 2px 4px #0003;border:2px solid transparent;background:linear-gradient(var(--soft),var(--soft)) padding-box,linear-gradient(135deg,#ff6b8b,#ffd36b,#6be3a0,#6bb8ff,#b46bff) border-box}
+.mc{position:relative;aspect-ratio:214/310.4;border:0;padding:0;margin:0;background:none;font:inherit;cursor:pointer;display:block;width:100%}
+.mc .mf{position:absolute;left:0;top:0;opacity:.28;filter:grayscale(.7)}
+.mc.own .mf{opacity:1;filter:none}
+.mc .mf{box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.mc>b{position:absolute;inset:0;z-index:5;display:grid;place-items:center;font-size:clamp(12px,3.4vw,18px);font-weight:800;color:#6e7179;letter-spacing:.02em}
 .labl{display:grid;gap:10px;margin-top:14px}.labl a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--pan);text-decoration:none;color:inherit}.labl span{color:var(--mut);font-size:13px}
 </style>
 <style>
@@ -852,13 +850,15 @@ const mOpen = new Set();
 const mTier = c => c.type === "Album" ? 0 : c.type === "POB" ? 1 : c.type === "Lucky draw" || c.type === "VCE" ? 2 : c.type === "Broadcast" ? 4 : 3;
 const mSets = () => byDate().filter(e => e.kind === "Korean" || e.kind === "Japanese").map(e => ({ e, cs: sortCards(CARDS.filter(c => c.era === e.id)) })).filter(x => x.cs.length);
 function mPic(c) { return c.sp ? `<i class="mpic" style="background-image:url('${esc(c.sp[0])}');background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%"></i>` : `<i class="mpic" style="background-image:url('${esc(c.img)}');background-size:cover"></i>`; }
+function mMini() { for (const b of document.querySelectorAll(".mc")) { const f = b.querySelector(".mf"); if (!f || f.dataset.l) continue; f.dataset.l = 1; f.style.setProperty("--u", b.clientWidth / 214 + "px"); mLayout(f); } }
 function vPacks() {
+  requestAnimationFrame(mMini);
   const sets = mSets(), all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
   return `<a class="tg lnk eback" href="#lab">← Go back</a><h2 class="ptl">🃏 Sets</h2><p class="pmut">Each comeback is a set to complete. ${got}/${all} photocards adopted.</p>
   <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button></div>
   ${sets.map(({ e, cs }) => { const h = cs.filter(c => mOwn[c.id]).length, op = mOpen.has(e.id), sr = cs.filter(c => mOwn[c.id] && mTier(c) >= 2 && mTier(c) <= 3).length, lg = cs.filter(c => mOwn[c.id] && mTier(c) === 4).length;
     return `<section class="mset${op ? " open" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}"><img src="${esc(e.cover)}" alt=""><span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em></span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
-    ${op ? `<div class="mgrid" data-mg="${esc(e.id)}">${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-mi="${i}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mPic(c)}${mOwn[c.id] ? "" : `<b>${String(i + 1).padStart(3, "0")}</b>`}</button>`).join("")}</div>` : ""}</section>`; }).join("")}`;
+    ${op ? `<div class="mgrid" data-mg="${esc(e.id)}">${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-mi="${i}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mCard(c)}${mOwn[c.id] ? "" : `<b>${String(i + 1).padStart(3, "0")}</b>`}</button>`).join("")}</div>` : ""}</section>`; }).join("")}`;
 }
 const MTN = ["common", "rare", "srare", "ultra", "leg"], MTL = ["Common", "Rare", "Super rare", "Ultra rare", "Legendary"];
 let mvSet = [], mvI = 0, mvEra = "";
