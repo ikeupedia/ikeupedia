@@ -42,7 +42,7 @@
 .mset.open .mchev{transform:rotate(-135deg);margin-bottom:-4px}
 .mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:2px 12px 14px}
 @media(min-width:700px){.mgrid{grid-template-columns:repeat(8,1fr)}}
-.mc{position:relative;aspect-ratio:308/466;border-radius:6px;overflow:hidden;background:var(--soft)}
+.mc{position:relative;aspect-ratio:308/466;border-radius:6px;overflow:hidden;background:var(--soft);border:0;padding:0;font:inherit;cursor:pointer;display:block;width:100%}
 .mpic{position:absolute;inset:0;background-size:500% 200%;background-repeat:no-repeat;opacity:.22;filter:grayscale(.6)}
 .mc.own .mpic{opacity:1;filter:none}
 .mc.own{box-shadow:0 0 0 2px var(--mt),0 2px 4px #0003}
@@ -823,9 +823,10 @@ function vPacks() {
   <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Fill with sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button></div>
   ${sets.map(({ e, cs }) => { const h = cs.filter(c => mOwn[c.id]).length, op = mOpen.has(e.id), sr = cs.filter(c => mOwn[c.id] && mTier(c) >= 2 && mTier(c) <= 3).length, lg = cs.filter(c => mOwn[c.id] && mTier(c) === 4).length;
     return `<section class="mset${op ? " open" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}"><img src="${esc(e.cover)}" alt=""><span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em></span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
-    ${op ? `<div class="mgrid">${cs.map((c, i) => `<div class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" title="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mPic(c)}${mOwn[c.id] ? "" : `<b>${String(i + 1).padStart(3, "0")}</b>`}</div>`).join("")}</div>` : ""}</section>`; }).join("")}`;
+    ${op ? `<div class="mgrid">${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-i="${shown.push(c) - 1}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mPic(c)}${mOwn[c.id] ? "" : `<b>${String(i + 1).padStart(3, "0")}</b>`}</button>`).join("")}</div>` : ""}</section>`; }).join("")}`;
 }
 if (OWNER) { VIEWS.packs = vPacks; $("list").addEventListener("click", e => {
+  const mc = e.target.closest(".mc[data-i]"); if (mc) return open(+mc.dataset.i);
   const h = e.target.closest("[data-mset]"); if (h) { const id = h.dataset.mset; mOpen.has(id) ? mOpen.delete(id) : mOpen.add(id); render(); return; }
   const d = e.target.closest("[data-mdemo]"); if (!d) return;
   mOwn = {}; if (d.dataset.mdemo === "fill") for (const c of CARDS) if (Math.random() < .45) mOwn[c.id] = 1;
