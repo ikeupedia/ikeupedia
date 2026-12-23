@@ -938,7 +938,8 @@ if (OWNER) VIEWS.lab = () => `<h2 class="ptl">🧪 Work in progress</h2><p class
 else { delete VIEWS.collection; delete VIEWS.wishlist; }
 let mOwn = {}; try { mOwn = JSON.parse(localStorage.getItem("ikeumeong-owned") || "{}"); } catch {}
 const mOpen = new Set();
-const mTier = c => c.detail === "Engene Zone" ? 4 : c.type === "Album" ? 0 : c.type === "POB" ? 1 : c.type === "Lucky draw" || c.type === "VCE" ? 2 : c.type === "Broadcast" ? 4 : 3;
+const MLEG = new Set(["border-hakanai-6", "dark-blood-8", "orange-blood-46", "romance-untold-48", "romance-daydream-35", "desire-unleash-70", "desire-unleash-81", "the-sin-bliss-2", "the-sin-bliss-62", "the-sin-bliss-83", "japanese-events-6", "japanese-events-8"]);
+const mTier = c => c.detail === "Engene Zone" || MLEG.has(c.id) ? 4 : c.type === "Album" ? 0 : c.type === "POB" ? 1 : c.type === "Lucky draw" || c.type === "VCE" ? 2 : c.type === "Broadcast" ? 4 : 3;
 const mNo = id => { if (!mNo.m) { mNo.m = {}; let n = 0; for (const { cs } of mSets()) for (const c of cs) mNo.m[c.id] = ++n; } return mNo.m[id]; };
 const mSets = () => mSets.v || (mSets.v = (() => {
   const al = byDate().filter(e => !side(e)).map(e => ({ e, g: "Albums", y: e.date.slice(0, 4), cs: sortCards(CARDS.filter(c => c.era === e.id)) })).filter(x => x.cs.length);
