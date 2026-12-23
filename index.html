@@ -139,6 +139,11 @@
 @keyframes mshine{to{background-position:250% 0}}
 .mocard.t4.in{animation:mcin .5s cubic-bezier(.2,.9,.3,1.2) both,mshake .5s .5s}
 @keyframes mshake{30%{transform:scale(1.04)}60%{transform:scale(.99)}}
+.mlegb{position:absolute;left:0;right:0;top:19%;height:0;z-index:6;pointer-events:none}
+.mlegb::before{content:"";position:absolute;left:-10%;right:-10%;top:-60px;height:120px;background:radial-gradient(closest-side,#fff 0%,#ffe9a8b0 35%,#d7b3ff60 60%,#0000 75%);opacity:0;animation:mlglow 1.5s ease-out forwards}
+@keyframes mlglow{0%{opacity:0;transform:scaleY(.2)}25%{opacity:1;transform:scaleY(1.4)}100%{opacity:0;transform:scaleY(2.2)}}
+.mlegb i{position:absolute;top:0;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);background:var(--c);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 2px #fff);opacity:0;animation:mlspk 1.3s var(--d) cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes mlspk{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:1}75%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1) rotate(160deg);opacity:0}}
 .mocount{font-size:13px;font-weight:700;color:var(--mut)}
 .mores{width:min(380px,92vw);display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px}
 .mores .mc{width:calc((100% - 20px) / 3)}
@@ -996,7 +1001,9 @@ function mTear() {
   try { localStorage.setItem("ikeumeong-owned", JSON.stringify(mOwn)); localStorage.setItem("ikeumeong-day", JSON.stringify({ d: mDay(), n: mUsed() + 1 })); } catch {}
   mo = { cs, was, i: 0 };
   k.classList.add("torn"); v.querySelector(".mofoot").innerHTML = "";
-  setTimeout(mDeal, 1050);
+  const leg = cs.some(c => mTier(c) === 4);
+  if (leg) { const C = ["#fff", "#ffe45c", "#ff9fc0", "#9fdcff", "#c9a8ff", "#9ff0b0"], r = Math.random; let h = ""; for (let n = 0; n < 34; n++) { const a = -Math.PI * (.08 + r() * .84); h += `<i style="left:${(10 + r() * 80).toFixed(1)}%;--s:${12 + r() * 18}px;--c:${C[n % 6]};--d:${(r() * .45).toFixed(2)}s;--x:${(Math.cos(a) * (60 + r() * 150)).toFixed(0)}px;--y:${(Math.sin(a) * (120 + r() * 220)).toFixed(0)}px"></i>`; } k.insertAdjacentHTML("beforeend", `<div class="mlegb">${h}</div>`); }
+  setTimeout(mDeal, leg ? 1800 : 1050);
 }
 function mDeal() {
   const v = $("mop"), u = Math.min(250, innerWidth * .68, (innerHeight - 240) * .75) / 214;
