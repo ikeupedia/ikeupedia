@@ -29,6 +29,41 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:400;font-display:swap}@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:500;font-display:swap}@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:600;font-display:swap}@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:800;font-display:swap}.mdemo{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px;font-size:12.5px;color:var(--mut)}
+.mvopen,.mvopen body{overflow:hidden}
+.mview{position:fixed;inset:0;z-index:200;background:rgba(236,238,244,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;touch-action:none}
+.mview[hidden]{display:none}
+.mvx{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--pan);font-size:16px;cursor:pointer;color:var(--ink)}
+.mvstage{perspective:900px}
+.mvtilt{position:relative;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;cursor:grab;border-radius:calc(16px * 1)}
+.mvtilt.on{transition:none;cursor:grabbing}
+.mvsc{transform-origin:0 0;width:214px;height:310.4px}
+.mvshine{position:absolute;inset:0;border-radius:4%/3%;pointer-events:none;background:radial-gradient(circle at var(--sx,50%) var(--sy,50%),rgba(255,255,255,.45),rgba(255,255,255,0) 55%);mix-blend-mode:soft-light;opacity:0;transition:opacity .3s}
+.mvtilt.on .mvshine{opacity:1}
+.mvtilt.leg .mvshine{background:radial-gradient(circle at var(--sx,50%) var(--sy,50%),rgba(255,255,255,.5),rgba(255,255,255,0) 50%),linear-gradient(115deg,transparent 20%,rgba(255,120,200,.25) 35%,rgba(120,220,255,.25) 50%,rgba(255,240,120,.25) 65%,transparent 80%);background-size:100% 100%,250% 250%;background-position:0 0,var(--sx,50%) var(--sy,50%);mix-blend-mode:overlay}
+.mvcap{text-align:center;display:flex;flex-direction:column;gap:3px}.mvcap b{font-size:15px;font-weight:800}.mvcap span{color:var(--mut);font-size:13px}
+.mvnav{display:flex;gap:12px}.mvnav button{width:52px;height:40px;border-radius:99px;border:1px solid var(--line);background:var(--pan);font-size:17px;font-weight:700;cursor:pointer;color:var(--ink)}
+.mf{width:188px;aspect-ratio:308/466;box-sizing:content-box;padding:13px;border-radius:16px;position:relative;box-shadow:0 10px 22px rgba(0,0,0,.18);font-family:Archivo,sans-serif;user-select:none;-webkit-user-select:none}
+.mf::before{content:"";position:absolute;inset:4px;border-radius:12px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 0 0 5px rgba(0,0,0,.10),inset 0 0 0 7px rgba(255,255,255,.35)}
+.mf .mimg{display:block;width:100%;height:100%;background-size:cover;background-position:center;background-repeat:no-repeat;border-radius:6px;position:relative;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.mf .st{position:absolute;left:50%;transform:translateX(-50%);bottom:33px;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border-radius:99px;padding:2px 8px;font-size:13px;letter-spacing:1px;color:#1b1b1b;box-shadow:0 2px 6px rgba(0,0,0,.2);white-space:nowrap;line-height:1.3}
+.mf .grp{position:absolute;inset:0;pointer-events:none;z-index:2}
+.mf .pw{position:absolute;inset:0;z-index:2;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.3))}.mf .plate{position:absolute;background:linear-gradient(180deg,#f7f7f9,#c9cbd0)}
+.mf .alb{position:absolute;left:16px;top:15px;width:31px;height:31px;padding:3px;z-index:3}
+.mf .alb i{display:block;width:100%;height:100%;background-size:cover;background-position:center;border-radius:3px}
+.mf .meta{position:absolute;left:44px;max-width:calc(100% - 64px);top:19px;display:flex;flex-direction:column;align-items:flex-start}
+.mf .hd{position:relative;align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;gap:3px;max-width:100%}
+.mf .hd .ty{margin-left:12px;font:800 6px/1.2 Archivo,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#fff;background:#2b2b2e;border-radius:3px;padding:2.5px 5px;white-space:nowrap}
+.mf .hd b{position:relative;z-index:1;align-self:stretch;min-width:0;max-width:100%;box-sizing:border-box;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border-radius:0 6px 2px 0;padding:3.5px 22px 3.5px 12px;box-shadow:0 1px 4px rgba(0,0,0,.18);font:800 10px/1 Archivo,sans-serif;letter-spacing:-.4px;color:#141414;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mf .ev{position:relative;z-index:3;align-self:flex-start;font:600 6px/1.3 Archivo,sans-serif;color:#3a3a3e;padding:2px 16px 2px 12px;white-space:nowrap}
+.mf .glit{position:absolute;inset:0;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9))}
+.mf.common .st{color:#161618}.mf.rare .st{color:#6f7077}.mf.srare .st{color:#2f6fc9}.mf.ultra .st{color:#c48f14}
+.mf.leg .st span{background:linear-gradient(90deg,#ff5a7e,#ff9f3d,#f2c200,#3fcf5a,#2fb4ff,#6a5cff,#c24dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mf.common{background:linear-gradient(135deg,#3d3e43,#222326 50%,#36373c)}
+.mf.rare{background:linear-gradient(135deg,#d0d1d5,#999aa1 50%,#c6c7cc)}
+.mf.srare{background:linear-gradient(135deg,#9fd0ff,#3b7fd9 50%,#8cc4ff)}
+.mf.ultra{background:linear-gradient(135deg,#fff0a8,#d9a520 45%,#fff3b8 60%,#c48f14)}
+.mf.leg{background:conic-gradient(from 200deg,#ff6b8b,#ffb35c,#ffe45c,#6be07a,#5cc8ff,#7a6bff,#d66bff,#ff6b8b)}
+.mf.leg::after{content:"";position:absolute;inset:0;border-radius:16px;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);pointer-events:none;mix-blend-mode:soft-light}
 .mdb{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer}
 .mset{background:var(--pan);border:1px solid var(--line);border-radius:16px;margin-top:12px;overflow:hidden}
 .mhead{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
@@ -823,10 +858,60 @@ function vPacks() {
   <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Fill with sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button></div>
   ${sets.map(({ e, cs }) => { const h = cs.filter(c => mOwn[c.id]).length, op = mOpen.has(e.id), sr = cs.filter(c => mOwn[c.id] && mTier(c) >= 2 && mTier(c) <= 3).length, lg = cs.filter(c => mOwn[c.id] && mTier(c) === 4).length;
     return `<section class="mset${op ? " open" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}"><img src="${esc(e.cover)}" alt=""><span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em></span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
-    ${op ? `<div class="mgrid">${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-i="${shown.push(c) - 1}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mPic(c)}${mOwn[c.id] ? "" : `<b>${String(i + 1).padStart(3, "0")}</b>`}</button>`).join("")}</div>` : ""}</section>`; }).join("")}`;
+    ${op ? `<div class="mgrid" data-mg="${esc(e.id)}">${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-mi="${i}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mPic(c)}${mOwn[c.id] ? "" : `<b>${String(i + 1).padStart(3, "0")}</b>`}</button>`).join("")}</div>` : ""}</section>`; }).join("")}`;
+}
+const MTN = ["common", "rare", "srare", "ultra", "leg"], MTL = ["Common", "Rare", "Super rare", "Ultra rare", "Legendary"];
+let mvSet = [], mvI = 0, mvEra = "";
+function mCard(c) {
+  const t = mTier(c), e = eraOf[c.era], name = c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version;
+  const img = c.sp ? `<i class="mimg" style="background-image:url('${esc(c.sp[0])}');background-size:500% 200%;background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%"></i>` : `<i class="mimg" style="background-image:url('${esc(c.img)}')"></i>`;
+  return `<div class="mf ${MTN[t]}">${img}<div class="grp"><div class="alb"><i style="background-image:url('${esc(e.cover)}')"></i></div><div class="meta"><div class="hd"><span class="ty">${esc(c.type)}</span><b>${esc(name)}</b></div><div class="ev">From ${esc(e.name)}${c.region ? ` · ${esc(c.region)}` : ""}</div></div></div><span class="st"><span>${"★".repeat(t + 1)}</span></span></div>`;
+}
+function mLayout(f) {
+  const m = f.querySelector(".meta"), a = f.querySelector(".alb"), hb = f.querySelector(".hd b"), ev = f.querySelector(".ev");
+  const h = m.offsetHeight; a.style.top = m.offsetTop + "px"; a.style.width = a.style.height = (h - 6) + "px"; m.style.left = (a.offsetLeft + a.offsetWidth - 9) + "px";
+  let z = 10; while (hb.scrollWidth > hb.clientWidth + .5 && z > 7) { z -= .25; hb.style.fontSize = z + "px"; }
+  const AL = a.offsetLeft, AT = a.offsetTop, w = a.offsetWidth, H = w, e = m.offsetTop + ev.offsetTop - AT, W = m.offsetLeft + ev.offsetLeft + ev.offsetWidth - AL, r = 6;
+  const pw = document.createElement("div"), pl = document.createElement("div"); pw.className = "pw"; pl.className = "plate"; pw.append(pl); f.querySelector(".grp").prepend(pw);
+  Object.assign(pl.style, { left: AL + "px", top: AT + "px", width: W + "px", height: H + "px", clipPath: `path("M${r},0 H${w - r} Q${w},0 ${w},${r} V${e} H${W} L${W - 9},${H} H${r} Q0,${H} 0,${H - r} V${r} Q0,0 ${r},0 Z")` });
+  if (f.classList.contains("leg")) {
+    const FW = f.offsetWidth, FH = f.offsetHeight, p = 13; let g = "", seed = 7; const rn = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    for (let k = 0; k < 260; k++) { const x = rn() * FW, y = rn() * FH; if (x > p + 1 && x < FW - p - 1 && y > p + 1 && y < FH - p - 1) continue; g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.5 + rn() * 1.3).toFixed(2)}" fill="#fff" opacity="${(.45 + rn() * .55).toFixed(2)}"/>`; }
+    const sp = (x, y, s) => `<path transform="translate(${x},${y}) scale(${s})" d="M0 -10 C1 -2 2 -1 10 0 C2 1 1 2 0 10 C-1 2 -2 1 -10 0 C-2 -1 -1 -2 0 -10Z" fill="#fff"/>`;
+    g += sp(8, 10, 1.1) + sp(FW - 10, FH * .32, .8) + sp(10, FH * .7, .7) + sp(FW - 14, FH - 12, 1.2) + sp(FW * .55, 6, .6) + sp(FW * .3, FH - 6, .65);
+    f.insertAdjacentHTML("beforeend", `<svg class="glit" width="${FW}" height="${FH}">${g}</svg>`);
+  }
+}
+function mView(era, i) {
+  mvEra = era; mvSet = sortCards(CARDS.filter(c => c.era === era)); mvI = i;
+  let v = $("mview");
+  if (!v) {
+    document.body.insertAdjacentHTML("beforeend", `<div class="mview" id="mview" role="dialog" aria-modal="true" aria-label="Photocard"><button type="button" class="mvx" aria-label="Close">✕</button><div class="mvstage"><div class="mvtilt"><div class="mvsc"></div><i class="mvshine"></i></div></div><div class="mvcap"></div><div class="mvnav"><button type="button" data-mv="-1" aria-label="Previous">←</button><button type="button" data-mv="1" aria-label="Next">→</button></div></div>`);
+    v = $("mview");
+    v.addEventListener("click", ev => { const n = ev.target.closest("[data-mv]"); if (n) return mvGo(+n.dataset.mv); if (ev.target === v || ev.target.closest(".mvx")) mvClose(); });
+    const tilt = v.querySelector(".mvtilt"); let drag = null;
+    const set = (x, y) => { tilt.style.transform = `rotateX(${y}deg) rotateY(${x}deg)`; tilt.style.setProperty("--sx", 50 + x * 2.5 + "%"); tilt.style.setProperty("--sy", 50 - y * 2.5 + "%"); };
+    tilt.addEventListener("pointerdown", ev => { drag = { x: ev.clientX, y: ev.clientY }; tilt.setPointerCapture(ev.pointerId); tilt.classList.add("on"); });
+    tilt.addEventListener("pointermove", ev => { if (!drag) return; const r = tilt.getBoundingClientRect(); set(Math.max(-22, Math.min(22, (ev.clientX - drag.x) / r.width * 60)), Math.max(-22, Math.min(22, -(ev.clientY - drag.y) / r.height * 60))); });
+    const end = () => { if (!drag) return; drag = null; tilt.classList.remove("on"); set(0, 0); };
+    tilt.addEventListener("pointerup", end); tilt.addEventListener("pointercancel", end);
+    document.addEventListener("keydown", ev => { if (!$("mview") || $("mview").hidden) return; if (ev.key === "Escape") mvClose(); if (ev.key === "ArrowLeft") mvGo(-1); if (ev.key === "ArrowRight") mvGo(1); });
+  }
+  v.hidden = false; document.documentElement.classList.add("mvopen"); mvShow();
+}
+function mvGo(d) { mvI = (mvI + d + mvSet.length) % mvSet.length; mvShow(); }
+function mvClose() { $("mview").hidden = true; document.documentElement.classList.remove("mvopen"); }
+function mvShow() {
+  const v = $("mview"), c = mvSet[mvI], sc = v.querySelector(".mvsc"), t = mTier(c);
+  sc.innerHTML = mCard(c);
+  const k = Math.min(innerWidth * .78 / 214, (innerHeight - 230) / 310.4, 1.9);
+  v.querySelector(".mvtilt").style.cssText = `width:${214 * k}px;height:${310.4 * k}px`; sc.style.zoom = k;
+  v.querySelector(".mvtilt").className = `mvtilt ${MTN[t]}`;
+  v.querySelector(".mvcap").innerHTML = `<b>No. ${String(mvI + 1).padStart(3, "0")} · ${MTL[t]}</b><span>${mOwn[c.id] ? "Adopted 💙" : "Not adopted yet"}</span>`;
+  requestAnimationFrame(() => mLayout(sc.querySelector(".mf")));
 }
 if (OWNER) { VIEWS.packs = vPacks; $("list").addEventListener("click", e => {
-  const mc = e.target.closest(".mc[data-i]"); if (mc) return open(+mc.dataset.i);
+  const mc = e.target.closest(".mc[data-mi]"); if (mc) return mView(mc.closest("[data-mg]").dataset.mg, +mc.dataset.mi);
   const h = e.target.closest("[data-mset]"); if (h) { const id = h.dataset.mset; mOpen.has(id) ? mOpen.delete(id) : mOpen.add(id); render(); return; }
   const d = e.target.closest("[data-mdemo]"); if (!d) return;
   mOwn = {}; if (d.dataset.mdemo === "fill") for (const c of CARDS) if (Math.random() < .45) mOwn[c.id] = 1;
