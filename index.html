@@ -1024,7 +1024,7 @@ function mPacks(sets) {
 function vPacks() {
   requestAnimationFrame(mMini);
   const sets = mSets(), all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
-  return `<a class="tg lnk eback" href="#lab">← Go back</a><h2 class="ptl">🃏 Sets</h2><p class="pmut">Each album and category is a set to complete. ${got}/${all} photocards adopted.</p>
+  return `<a class="tg lnk eback" href="#lab">← Go back</a><h2 class="ptl">🃏 Sets</h2><p class="pmut">Each album and category is a set to complete. ${got}/${all} photocards collected.</p>
   ${mPacks(sets)}
   <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button><button type="button" class="mdb" data-mdemo="pack">New pack now</button></div>
   ${sets.map(({ e, cs, g, y }, k) => { const hd = (k === 0 || sets[k - 1].g !== g ? `<h3 class="mgh">${g}</h3>` : ""); const h = cs.filter(c => mOwn[c.id]).length, op = mOpen.has(e.id), sr = cs.filter(c => mOwn[c.id] && mTier(c) >= 2 && mTier(c) <= 3).length, lg = cs.filter(c => mOwn[c.id] && mTier(c) === 4).length;
@@ -1078,7 +1078,7 @@ function mvShow() {
   const k = Math.min((Math.min(290, innerWidth * .86) - 90) / 214, (innerHeight - 220) / 310.4, .9);
   sc.firstChild.style.setProperty("--u", k + "px");
   v.querySelector(".mvtilt").className = `mvtilt ${MTN[t]}`;
-  v.querySelector(".mvcap").innerHTML = `<h3>${esc(c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version)}</h3><small>No. ${String(mNo(c.id)).padStart(3, "0")} · ${MTL[t]}</small><span>${mOwn[c.id] > 1 ? `Adopted 💙 · You have ${mOwn[c.id]}` : mOwn[c.id] ? "Adopted 💙" : "Not adopted yet"}</span>`;
+  v.querySelector(".mvcap").innerHTML = `<h3>${esc(c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version)}</h3><small>No. ${String(mNo(c.id)).padStart(3, "0")} · ${MTL[t]}</small><span>${mOwn[c.id] > 1 ? `Collected · You have ${mOwn[c.id]}` : mOwn[c.id] ? "Collected" : "Not collected yet"}</span>`;
   requestAnimationFrame(() => mLayout(sc.querySelector(".mf")));
 }
 if (OWNER) { VIEWS.packs = vPacks; $("list").addEventListener("click", e => {
