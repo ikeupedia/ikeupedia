@@ -28,7 +28,8 @@
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
-<style>@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:400;font-display:swap}@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:500;font-display:swap}@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:600;font-display:swap}@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:800;font-display:swap}</style>
+<style>@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:400;font-display:swap}@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:500;font-display:swap}@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:600;font-display:swap}@font-face{font-family:Archivo;src:url(fonts/amp.woff2) format("woff2");unicode-range:U+26;font-weight:800;font-display:swap}.labl{display:grid;gap:10px;margin-top:14px}.labl a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--pan);text-decoration:none;color:inherit}.labl span{color:var(--mut);font-size:13px}
+</style>
 <style>
 .otwn{margin:-4px 0 10px;text-align:left;font-size:12px;color:var(--mut)}.tnote{margin:-4px 0 14px;text-align:center;font-size:.8em;color:var(--mut)}
 :root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#121214);--pan:light-dark(#fff,#1b1b1f);--tint:light-dark(#eef0f3,#2a2c31);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#6b6b70,#a2a2a8);--line:light-dark(#e6e6e8,#2a2a2e);--soft:light-dark(#f4f4f5,#1c1c20);--acc:light-dark(#2e3138,#e4e6eb);--accink:#fff}
@@ -416,6 +417,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <body>
 <header class="hdr"><div class="wrap tbar"><a class="brand" href="#eras"><img class="logo" src="images/logo.svg?v=2" alt="" width="40" height="40">IKEUpedia</a>
 <nav class="mnav" aria-label="Menu"><a href="#about" data-m="about">About</a><a href="#update" data-m="update">Update</a><a href="#submit" data-m="submit">Submit</a><a href="#templates" data-m="templates">Templates</a></nav>
+<script>try { if (localStorage.getItem("ikeu-owner") === "1") document.querySelector(".mnav").insertAdjacentHTML("beforeend", '<a href="#lab" data-m="lab" aria-label="Work in progress">🧪</a>'); } catch {}</script>
 <button class="mbtn" id="mbtn" type="button" hidden></button><div id="menu" hidden></div></div></header><div id="sc">
 <div class="wrap top">
 
@@ -689,8 +691,7 @@ function vHelp() {
   return `<h2 class="ptl">Help</h2>
   ${q("Finding photocards", "Use the <b>Eras</b> tab to see every era, then tap one to see all of its photocards. The categories (Albums, Benefits, POB…), the search and the filter button help you find a specific card. The <b>Albums</b> tab shows each album's versions and their photocards, <b>Others</b> shows photocards from merch, tours, events, DVDs and more, and <b>Jakey</b> shows the Jakey collections.")}
   ${q("Photocard details", "Tap any photocard to see its era, release year, card type, region and scan. Use Previous and Next to go through the cards.")}
-  ${q("My collection and wishlist", "Open a photocard and tap <b>I own it</b> or <b>Add to wishlist</b>. Your cards then show up in <b>Collection</b> and <b>Wishlist</b> at the top.")}
-  ${q("Moving your collection", "Your collection is saved on this device only, no account needed. In <b>Collection</b>, copy your collection code, then paste it on your other phone or computer and tap Restore.")}
+  ${OWNER ? q("My collection and wishlist", "Open a photocard and tap <b>I own it</b> or <b>Add to wishlist</b>. Your cards then show up in <b>Collection</b> and <b>Wishlist</b> at the top.") + q("Moving your collection", "Your collection is saved on this device only, no account needed. In <b>Collection</b>, copy your collection code, then paste it on your other phone or computer and tap Restore.") : ""}
   ${q("Scans", "Scans marked <b>IKEUpdate</b> are mine. Scans marked <b>Other</b> aren't mine yet. You can help by tapping <b>Submit a scan</b> on that photocard, unless it is already on the way to me.")}
   ${q("Still need help?", "My DMs are open! Feel free to message me with any question.")}`;
 }
@@ -771,7 +772,10 @@ document.addEventListener("submit", async ev => {
   try { await navigator.clipboard.writeText(t); } catch { $("rtext").select(); }
   $("rdone").scrollIntoView({ block: "nearest", behavior: "smooth" });
 });
+const OWNER = (() => { try { return localStorage.getItem("ikeu-owner") === "1"; } catch { return false; } })();
 const VIEWS = { eras: vEras, albums: vAlbums, others: vOthers, jakey: vJakey, about: vAbout, collection: () => (colView = "have", vCollection()), wishlist: () => (colView = "want", vCollection()), submit: vSubmit, feedback: vFeedback, update: vUpdate, help: vHelp, request: vRequest, templates: vTemplates };
+if (OWNER) VIEWS.lab = () => `<h2 class="ptl">🧪 Work in progress</h2><p class="pmut">Only you can see this page. Visitors can't open it.</p><div class="labl"><a href="#collection"><b>📚 Collection</b><span>Cards people own</span></a><a href="#wishlist"><b>⭐ Wishlist</b><span>Cards people want</span></a><a><b>🃏 Daily packs</b><span>Coming soon</span></a></div>`;
+else { delete VIEWS.collection; delete VIEWS.wishlist; }
 function render() {
   shown = [];
   $("bar").hidden = view !== "eras";
