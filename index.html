@@ -65,6 +65,17 @@
 .mf.leg{background:conic-gradient(from 200deg,#ff6b8b,#ffb35c,#ffe45c,#6be07a,#5cc8ff,#7a6bff,#d66bff,#ff6b8b)}
 .mf.leg::after{content:"";position:absolute;inset:0;border-radius:calc(16*var(--u));background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);pointer-events:none;mix-blend-mode:soft-light}
 .mpk{position:relative;margin:14px 0 18px;padding:18px 14px 14px;border-radius:22px;background:linear-gradient(160deg,#cfe0ff 0%,#e3ecff 55%,#f4f7ff 56%,#fbfcff 100%);box-shadow:0 4px 14px #0000000f,inset 0 0 0 1px #fff}
+.mrx{display:flex;justify-content:center;gap:6px;margin:0 0 14px}
+.mrx div{flex:1;max-width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.mrx i{width:34px;aspect-ratio:5/7;border-radius:6px;padding:3px;box-shadow:0 2px 5px #0002}
+.mrx i::before{content:"";display:block;height:100%;border-radius:3px;background:#fffc}
+.mrx b{font-size:10.5px;font-weight:800;line-height:1.1}
+.mrx small{font-size:8.5px;letter-spacing:-.5px;line-height:1;white-space:nowrap}
+.mrx .common i{background:linear-gradient(135deg,#3d3e43,#222326 50%,#36373c)}.mrx .common small{color:#161618}
+.mrx .rare i{background:linear-gradient(135deg,#d0d1d5,#999aa1 50%,#c6c7cc)}.mrx .rare small{color:#6f7077}
+.mrx .srare i{background:linear-gradient(135deg,#9fd0ff,#3b7fd9 50%,#8cc4ff)}.mrx .srare small{color:#2f6fc9}
+.mrx .ultra i{background:linear-gradient(135deg,#fff0a8,#d9a520 45%,#fff3b8 60%,#c48f14)}.mrx .ultra small{color:#c48f14}
+.mrx .leg i{background:conic-gradient(from 200deg,#ff6b8b,#ffb35c,#ffe45c,#6be07a,#5cc8ff,#7a6bff,#d66bff,#ff6b8b)}.mrx .leg small{background:linear-gradient(90deg,#ff5a7e,#ff9f3d,#f2c200,#3fcf5a,#2fb4ff,#6a5cff,#c24dff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .mpks{display:flex;justify-content:center;gap:10px}
 .mpack{position:relative;flex:1;max-width:120px;aspect-ratio:5/8;border-radius:6px;overflow:hidden;background:#222 center/cover;box-shadow:0 6px 12px #0000002e;display:flex;flex-direction:column;align-items:center}
 .mpack{max-width:150px}
@@ -888,7 +899,7 @@ setInterval(mTick, 2e4);
 function mPacks(sets) {
   requestAnimationFrame(mTick);
   const cv = sets.filter(x => x.g === "Albums").slice(-9).reverse().map(({ e }) => `<i style="background-image:url('${esc(e.cover)}')"></i>`).join("");
-  return `<div class="mpk"><div class="mpks"><div class="mpack"><div class="mpt"><img src="images/ikeumeong-logo.webp" alt="IKEUMEONG"></div><div class="mpc">${cv}</div><i class="mps"></i><b class="mpn">Adopt<br>them all</b></div></div><p class="mpi">One pack a day · every card can drop</p><div class="mcd"><i class="mcb"><s></s></i><span></span></div></div>`;
+  return `<div class="mpk"><div class="mrx">${MTN.map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}</div><div class="mpks"><div class="mpack"><div class="mpt"><img src="images/ikeumeong-logo.webp" alt="IKEUMEONG"></div><div class="mpc">${cv}</div><i class="mps"></i><b class="mpn">Adopt<br>them all</b></div></div><p class="mpi">One pack a day · every card can drop</p><div class="mcd"><i class="mcb"><s></s></i><span></span></div></div>`;
 }
 function vPacks() {
   requestAnimationFrame(mMini);
