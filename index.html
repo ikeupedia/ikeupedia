@@ -64,6 +64,21 @@
 .mf.ultra{background:linear-gradient(135deg,#fff0a8,#d9a520 45%,#fff3b8 60%,#c48f14)}
 .mf.leg{background:conic-gradient(from 200deg,#ff6b8b,#ffb35c,#ffe45c,#6be07a,#5cc8ff,#7a6bff,#d66bff,#ff6b8b)}
 .mf.leg::after{content:"";position:absolute;inset:0;border-radius:calc(16*var(--u));background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);pointer-events:none;mix-blend-mode:soft-light}
+.mpk{position:relative;margin:14px 0 18px;padding:18px 14px 14px;border-radius:22px;background:linear-gradient(160deg,#cfe0ff 0%,#e3ecff 55%,#f4f7ff 56%,#fbfcff 100%);box-shadow:0 4px 14px #0000000f,inset 0 0 0 1px #fff}
+.mpks{display:flex;justify-content:center;gap:10px}
+.mpack{position:relative;flex:1;max-width:120px;aspect-ratio:5/8;border-radius:6px;overflow:hidden;background:#222 center/cover;box-shadow:0 6px 12px #0000002e;display:flex;flex-direction:column;align-items:center}
+.mpack:nth-child(2){transform:translateY(-6px)}
+.mpack::before,.mpack::after{content:"";position:absolute;left:0;right:0;height:7px;background:repeating-linear-gradient(90deg,#ffffff59 0 2px,#0000 2px 5px),#ffffff38;z-index:2}
+.mpack::before{top:0}.mpack::after{bottom:0}
+.mpack .mpt{position:relative;z-index:1;width:100%;padding:10px 8px 5px;background:linear-gradient(#fffffff2,#ffffffd0);display:grid;place-items:center;box-shadow:0 2px 0 var(--pc,#8fb3ff)}
+.mpack .mpt img{width:62%;display:block}
+.mpack .mps{position:absolute;inset:0;background:linear-gradient(115deg,#0000 30%,#ffffff40 45%,#0000 60%);pointer-events:none}
+.mpack .mpn{position:absolute;left:4px;right:4px;bottom:13px;z-index:1;text-align:center;font-family:Archivo,sans-serif;font-weight:900;font-size:12.5px;line-height:1.05;color:#fff;text-transform:uppercase;letter-spacing:.01em;text-shadow:0 1px 0 #0009,0 0 6px #000a;-webkit-text-stroke:.3px #0006}
+.mcd{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:16px auto 0;padding:7px 12px;border-radius:99px;background:#fff;box-shadow:0 2px 8px #0000001a}
+.mcd .mcb{width:110px;height:9px;border-radius:9px;background:#eef0f4;overflow:hidden;flex:none}
+.mcd .mcb s{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffc3dd,#d8c8ff,#b9e6ff)}
+.mcd span{font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mcd span b{color:var(--ink)}
 .mdb{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer}
 .mset{background:var(--pan);border:1px solid var(--line);border-radius:16px;margin-top:12px;overflow:hidden}
 .mhead{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
@@ -852,10 +867,19 @@ const mNo = id => { if (!mNo.m) { mNo.m = {}; let n = 0; for (const { cs } of mS
 const mSets = () => byDate().filter(e => e.kind === "Korean" || e.kind === "Japanese").map(e => ({ e, cs: sortCards(CARDS.filter(c => c.era === e.id)) })).filter(x => x.cs.length);
 function mPic(c) { return c.sp ? `<i class="mpic" style="background-image:url('${esc(c.sp[0])}');background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%"></i>` : `<i class="mpic" style="background-image:url('${esc(c.img)}');background-size:cover"></i>`; }
 function mMini() { for (const b of document.querySelectorAll(".mc")) { const f = b.querySelector(".mf"); if (!f || f.dataset.l) continue; f.dataset.l = 1; f.style.transform = `scale(${b.clientWidth / 214})`; mLayout(f); } }
+function mLeft() { const d = 864e5, r = d - (Date.now() + 9 * 36e5) % d; return { r, p: 1 - r / d }; }
+function mTick() { const el = document.querySelector(".mcd"); if (!el) return; const { r, p } = mLeft(), h = Math.floor(r / 36e5), m = Math.floor(r % 36e5 / 6e4); el.querySelector("s").style.width = (p * 100).toFixed(1) + "%"; el.querySelector("span").innerHTML = `Next pack in <b>${String(h).padStart(2, "0")} hr ${String(m).padStart(2, "0")} min</b>`; }
+setInterval(mTick, 2e4);
+function mPacks(sets) {
+  requestAnimationFrame(mTick);
+  const ps = sets.slice(-3).reverse(), o = [ps[1], ps[0], ps[2]].filter(Boolean);
+  return `<div class="mpk"><div class="mpks">${o.map(({ e }) => `<div class="mpack" style="background-image:url('${esc(e.cover)}')"><div class="mpt"><img src="images/ikeumeong-logo.webp" alt="IKEUMEONG"></div><i class="mps"></i><b class="mpn">${esc(e.name)}</b></div>`).join("")}</div><div class="mcd"><i class="mcb"><s></s></i><span></span></div></div>`;
+}
 function vPacks() {
   requestAnimationFrame(mMini);
   const sets = mSets(), all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
   return `<a class="tg lnk eback" href="#lab">← Go back</a><h2 class="ptl">🃏 Sets</h2><p class="pmut">Each comeback is a set to complete. ${got}/${all} photocards adopted.</p>
+  ${mPacks(sets)}
   <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button></div>
   ${sets.map(({ e, cs }) => { const h = cs.filter(c => mOwn[c.id]).length, op = mOpen.has(e.id), sr = cs.filter(c => mOwn[c.id] && mTier(c) >= 2 && mTier(c) <= 3).length, lg = cs.filter(c => mOwn[c.id] && mTier(c) === 4).length;
     return `<section class="mset${op ? " open" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}"><img src="${esc(e.cover)}" alt=""><span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em></span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
