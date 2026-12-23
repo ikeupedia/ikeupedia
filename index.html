@@ -125,6 +125,15 @@
 .mocard.t3::before,.mocard.t4::before{content:"";position:absolute;inset:-30%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,var(--gl) 0%,#0000 70%);animation:mglow 1.6s ease-out both}
 .mocard.t3{--gl:#ffd76a}.mocard.t4{--gl:#d7b3ff}
 @keyframes mglow{0%{transform:scale(.3);opacity:0}30%{opacity:1}100%{transform:scale(1);opacity:.75}}
+.mspk{position:absolute;inset:0;pointer-events:none;z-index:30}
+.mspk i{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);background:var(--c);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 2px #fff);opacity:0;animation:mtw 1.4s var(--d) ease-in-out infinite}
+.mspk i.b{animation:mburst .9s var(--d) cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes mtw{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1) rotate(45deg);opacity:1}}
+@keyframes mburst{0%{transform:translate(0,0) scale(.2);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1) rotate(90deg);opacity:0}}
+.mocard.t4 .mf::before{content:"";position:absolute;inset:0;z-index:8;border-radius:calc(16*var(--u));background:linear-gradient(115deg,#0000 35%,#ffffffb0 48%,#0000 60%) -150% 0/250% 100% no-repeat;animation:mshine 1.3s .25s ease-out;pointer-events:none}
+@keyframes mshine{to{background-position:250% 0}}
+.mocard.t4.in{animation:mcin .5s cubic-bezier(.2,.9,.3,1.2) both,mshake .5s .5s}
+@keyframes mshake{30%{transform:scale(1.04)}60%{transform:scale(.99)}}
 .mocount{font-size:13px;font-weight:700;color:var(--mut)}
 .mores{width:min(380px,92vw);display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px}
 .mores .mc{width:calc((100% - 20px) / 3)}
@@ -989,9 +998,16 @@ function mDeal() {
   for (const el of v.querySelectorAll(".mocard")) el.style.visibility = "hidden";
   v.querySelector(".mofoot").innerHTML = `<p class="mohint">Tap the card to see the next one</p><span class="mocount"></span>`;
   mShowCard();
-  v.querySelector(".mocards").onclick = () => { const el = v.querySelector(`.mocard[data-oi="${mo.i}"]`); el.classList.add("out"); mo.i++; mo.i < mo.cs.length ? mShowCard() : setTimeout(mResults, 350); };
+  v.querySelector(".mocards").onclick = () => { const el = v.querySelector(`.mocard[data-oi="${mo.i}"]`); el.classList.add("out"); mo.i++; mo.i < mo.cs.length ? mShowCard() : (mSparkle(false), setTimeout(mResults, 350)); };
 }
-function mShowCard() { const v = $("mop"), el = v.querySelector(`.mocard[data-oi="${mo.i}"]`); el.style.visibility = ""; el.classList.add("in"); v.querySelector(".mocount").textContent = `${mo.i + 1} / ${mo.cs.length}`; }
+function mSparkle(on) {
+  const st = $("mop").querySelector(".mostage"); st.querySelector(".mspk")?.remove(); if (!on) return;
+  const C = ["#fff", "#ffe45c", "#ff9fc0", "#9fdcff", "#c9a8ff", "#9ff0b0"], r = () => Math.random(); let h = "";
+  for (let k = 0; k < 24; k++) { const a = r() * 6.283; h += `<i class="b" style="left:50%;top:50%;--s:${14 + r() * 18}px;--c:${C[k % 6]};--d:${(r() * .15).toFixed(2)}s;--x:${(Math.cos(a) * (130 + r() * 90)).toFixed(0)}px;--y:${(Math.sin(a) * (170 + r() * 110)).toFixed(0)}px"></i>`; }
+  for (let k = 0; k < 36; k++) { const sx = r() < .5 ? 10 + r() * 15 : 75 + r() * 15; h += `<i style="left:${(k % 2 ? sx : 8 + r() * 84).toFixed(1)}%;top:${(k % 2 ? 15 + r() * 70 : r() < .5 ? 10 + r() * 10 : 80 + r() * 10).toFixed(1)}%;--s:${12 + r() * 20}px;--c:${C[k % 6]};--d:${(.3 + r() * 1.2).toFixed(2)}s"></i>`; }
+  st.insertAdjacentHTML("beforeend", `<div class="mspk">${h}</div>`);
+}
+function mShowCard() { const v = $("mop"), el = v.querySelector(`.mocard[data-oi="${mo.i}"]`); el.style.visibility = ""; el.classList.add("in"); mSparkle(mTier(mo.cs[mo.i]) === 4); v.querySelector(".mocount").textContent = `${mo.i + 1} / ${mo.cs.length}`; }
 function mResults() {
   const v = $("mop");
   v.querySelector(".mostage").innerHTML = `<div class="mores"><h3>Your new photocards</h3>${mo.cs.map((c, i) => `<div class="mc own t${mTier(c)}" style="animation-delay:${i * 90}ms">${mCard(c)}${mo.was[c.id] ? "" : `<span class="mnew">NEW</span>`}</div>`).join("")}</div>`;
