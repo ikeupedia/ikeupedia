@@ -32,15 +32,15 @@
 .mvopen,.mvopen body{overflow:hidden}
 .mview{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:8px}
 .mview[hidden]{display:none}
-.mvbox{position:relative;width:min(440px,94vw);max-height:calc(100dvh - 16px);overflow:auto;background:var(--pan);color:var(--ink);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.3);display:flex;flex-direction:column}
+.mvbox{position:relative;width:min(560px,94vw);max-height:calc(100dvh - 16px);overflow:auto;background:var(--pan);color:var(--ink);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.3);display:flex;flex-direction:column}
 .mvx{position:absolute;top:12px;right:12px;z-index:5;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--soft);font-size:14px;cursor:pointer;color:var(--ink)}
-.mvbody{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 18px 24px}
+.mvbody{display:flex;align-items:center;gap:16px;padding:18px 56px 18px 16px}
 .mvstage{perspective:900px;touch-action:none}
 .mvtilt{position:relative;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;cursor:grab}
 .mvtilt.on{transition:none;cursor:grabbing}
 .mvshine{position:absolute;inset:0;border-radius:7%/5%;pointer-events:none;background:radial-gradient(circle at var(--sx,50%) var(--sy,50%),rgba(255,255,255,.45),rgba(255,255,255,0) 55%);mix-blend-mode:soft-light;opacity:0;transition:opacity .3s}
 .mvtilt.on .mvshine{opacity:1}
-.mvcap{text-align:center;display:flex;flex-direction:column;gap:3px}.mvcap h3{margin:0;font-size:20px;font-weight:800}.mvcap small{color:var(--mut);font-size:13px;font-weight:600}.mvcap span{color:var(--mut);font-size:14px;margin-top:2px}
+.mvcap{text-align:left;display:flex;flex-direction:column;gap:3px;min-width:0}.mvcap h3{margin:0;font-size:18px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}.mvcap small{color:var(--mut);font-size:13px;font-weight:600}.mvcap span{color:var(--mut);font-size:14px;margin-top:2px}
 .mvnav{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:12px 18px}.mvnav button{background:none;border:0;font:inherit;font-size:17px;font-weight:700;cursor:pointer;color:var(--ink);padding:6px 4px}
 .mf{--u:1px;width:calc(188*var(--u));height:calc(284.44*var(--u));box-sizing:content-box;padding:calc(13*var(--u));border-radius:calc(16*var(--u));position:relative;box-shadow:0 calc(10*var(--u)) calc(22*var(--u)) rgba(0,0,0,.18);font-family:Archivo,sans-serif;user-select:none;-webkit-user-select:none}
 .mf::before{content:"";position:absolute;inset:calc(4*var(--u));border-radius:calc(12*var(--u));box-shadow:inset 0 0 0 calc(2*var(--u)) rgba(255,255,255,.55),inset 0 0 0 calc(5*var(--u)) rgba(0,0,0,.10),inset 0 0 0 calc(7*var(--u)) rgba(255,255,255,.35)}
@@ -904,7 +904,7 @@ function mvClose() { $("mview").hidden = true; document.documentElement.classLis
 function mvShow() {
   const v = $("mview"), c = mvSet[mvI], sc = v.querySelector(".mvsc"), t = mTier(c);
   sc.innerHTML = mCard(c);
-  const k = Math.min((Math.min(440, innerWidth * .94) - 110) / 214, (innerHeight - 250) / 310.4, 1.6);
+  const k = Math.min((Math.min(560, innerWidth * .94) - 72) * .55 / 214, (innerHeight - 80) / 310.4, 1.1);
   sc.firstChild.style.setProperty("--u", k + "px");
   v.querySelector(".mvtilt").className = `mvtilt ${MTN[t]}`;
   v.querySelector(".mvcap").innerHTML = `<h3>${esc(c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version)}</h3><small>No. ${String(mvI + 1).padStart(3, "0")} · ${MTL[t]}</small><span>${mOwn[c.id] ? "Adopted 💙" : "Not adopted yet"}</span>`;
