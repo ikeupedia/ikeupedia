@@ -5,29 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>IKEUpedia · Back office</title>
+<meta name="theme-color" content="#58585c">
 <link rel="icon" href="images/about/logo.webp">
 <link rel="apple-touch-icon" href="images/bo-apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#121214);--pan:light-dark(#fff,#1b1b1f);--tint:light-dark(#eef0f3,#2a2c31);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#6b6b70,#a2a2a8);--line:light-dark(#e6e6e8,#2a2a2e);--acc:light-dark(#2e3138,#e4e6eb);--accink:light-dark(#fff,#141414);--new:#2f7d4f;--bad:#c62828}
+:root{color-scheme:light dark;--logo:#58585c;--char:light-dark(#2b2b2b,#0a0a0a);--bg:light-dark(#ececee,#161617);--pan:light-dark(#fff,#222224);--tint:light-dark(#f0f0f2,#2e2e31);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#6e6e73,#a4a4aa);--line:light-dark(#dcdce0,#333336);--acc:light-dark(#2b2b2b,#f2f2f2);--accink:light-dark(#fff,#111);--new:light-dark(#58585c,#9a9aa0);--bad:#c62828}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Archivo,system-ui,sans-serif}
 .wrap{max-width:900px;margin:0 auto;padding:12px 14px 40px}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--pan);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-header b{font-size:16px;font-weight:800}header span{color:var(--mut);font-weight:500}
-button,.btn{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--pan);color:var(--ink);border-radius:8px;padding:6px 11px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--logo);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 0 var(--char)}
+header>div:first-child{display:flex;align-items:center;gap:9px}header img{width:34px;height:34px;filter:drop-shadow(0 1px 0 #0003)}
+header b{font-size:17px;font-weight:800;letter-spacing:-.2px}header span{color:#d8d8dc;font-weight:500}
+header button{background:#fff;color:#111;border:2px solid var(--char);box-shadow:0 2px 0 var(--char)}
+button,.btn{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--pan);color:var(--ink);border-radius:10px;padding:6px 11px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
 button.pri{background:var(--acc);color:var(--accink);border-color:var(--acc)}
 button[aria-pressed=true]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
 button:disabled{opacity:.5}
 .tabs,.rng{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-.box{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.tabs button{border-radius:999px;padding:7px 13px;border:2px solid transparent;background:var(--pan);box-shadow:0 1px 0 var(--line)}
+.tabs button[aria-pressed=true]{background:var(--logo);color:#fff;border-color:var(--char);box-shadow:0 2px 0 var(--char)}
+.rng button{border-radius:999px}
+.box{background:var(--pan);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px #0000000d;padding:12px;margin-bottom:12px}
 h2{font-size:15px;font-weight:800;margin:0 0 8px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.kpi{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px}.kpi b{display:block;font-size:22px;font-weight:800;line-height:1.1}.kpi span{color:var(--mut);font-size:12px}
+.kpi{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:10px}.kpi b{display:block;font-size:22px;font-weight:800;line-height:1.1}.kpi span{color:var(--mut);font-size:12px}
 @media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
 .chart{display:flex;align-items:flex-end;gap:4px;padding-top:6px}.chart .col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px}.chart .col b{font-size:10.5px;font-weight:500;color:#a8abb2}.chart .col small{font-size:10.5px;color:var(--mut);white-space:nowrap}.chart.many{gap:2px}.chart.many .col b{font-size:8px}
-.chart i{display:block;width:100%;background:var(--acc);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.chart i{display:block;width:100%;background:var(--logo);border-radius:3px 3px 0 0;min-height:2px;position:relative}
 .chart i:hover::after{display:none;content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:11px;font-style:normal;padding:2px 5px;border-radius:4px;white-space:nowrap}
 .axis{display:flex;justify-content:space-between;color:var(--mut);font-size:11px;margin-top:4px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.two{grid-template-columns:1fr}}
@@ -37,15 +43,15 @@ h2{font-size:15px;font-weight:800;margin:0 0 8px}
 .row>*:not(.bar){position:relative;z-index:1}.row .n{margin-left:auto;font-weight:700}
 .thumb{width:28px;height:42px;border-radius:4px;flex:none;background:var(--tint) no-repeat;background-size:500% 200%}
 .empty{color:var(--mut);font-size:13px;margin:4px 0}
-.msg{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
-.msg.new{border-left:4px solid var(--new)}
+.msg{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 2px #0000000d}
+.msg.new{border:2px solid light-dark(var(--char),var(--logo));box-shadow:0 3px 0 light-dark(var(--char),var(--logo))}
 .msg .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-bottom:4px}
 .tag{font-size:11px;font-weight:700;padding:1px 7px;border-radius:20px;background:var(--tint);color:var(--ink)}
-.tag.new{background:var(--new);color:#fff}
+.tag.new{background:var(--logo);color:#fff}
 .msg p{margin:2px 0;white-space:pre-wrap;word-break:break-word}.msg p b{font-weight:600}
 .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .scan{display:grid;grid-template-columns:auto auto 1fr;gap:12px;align-items:start}
-.scan img.up{width:150px;border-radius:6px;background:var(--tint);display:block}
+.scan img.up{width:150px;border-radius:10px;background:var(--tint);display:block}
 .scan .cur{width:100px}.scan .cur .thumb{width:100px;height:151px}
 @media(max-width:560px){.scan{grid-template-columns:1fr 1fr}.scan .info{grid-column:1/-1}.scan img.up{width:100%}.scan .cur{width:auto}.scan .cur .thumb{width:100%;height:auto;aspect-ratio:308/466}}
 .login{max-width:340px;margin:60px auto;display:grid;gap:10px}
@@ -70,7 +76,7 @@ a{color:inherit}
 </style>
 </head>
 <body>
-<header><div><b>IKEUpedia</b> <span>· Back office</span></div><div id="hr"></div></header>
+<header><div><img src="images/logo.svg?v=2" alt=""><b>IKEUpedia</b> <span>· Back office</span></div><div id="hr"></div></header>
 <div class="wrap" id="app"><p class="empty">Loading…</p></div>
 
 <script src="backoffice/supabase.js"></script>
