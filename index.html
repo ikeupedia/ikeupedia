@@ -1009,7 +1009,9 @@ function mTear() {
   k.classList.add("torn"); v.querySelector(".mofoot").innerHTML = "";
   const leg = cs.some(c => mTier(c) === 4);
   if (leg) { const C = ["#fff", "#ffe45c", "#ff9fc0", "#9fdcff", "#c9a8ff", "#9ff0b0"], r = Math.random; let h = ""; for (let n = 0; n < 34; n++) { const a = -Math.PI * (.08 + r() * .84); h += `<i style="left:${(10 + r() * 80).toFixed(1)}%;--s:${12 + r() * 18}px;--c:${C[n % 6]};--d:${(r() * .45).toFixed(2)}s;--x:${(Math.cos(a) * (60 + r() * 150)).toFixed(0)}px;--y:${(Math.sin(a) * (120 + r() * 220)).toFixed(0)}px"></i>`; } k.insertAdjacentHTML("beforeend", `<div class="mlegb">${h}</div>`); }
-  setTimeout(mDeal, leg ? 1800 : 1050);
+  const pre = Promise.all(cs.flatMap(c => [c.sp ? c.sp[0] : c.img, mCov(c).img]).filter(Boolean).map(u => { const im = new Image(); im.src = u; return im.decode().catch(() => {}); }));
+  const wait = new Promise(r => setTimeout(r, leg ? 1800 : 1050));
+  Promise.all([wait, Promise.race([pre, new Promise(r => setTimeout(r, 6000))])]).then(mDeal);
 }
 function mDeal() {
   const v = $("mop"), u = Math.min(250, innerWidth * .68, (innerHeight - 240) * .75) / 214;
