@@ -947,7 +947,7 @@ document.addEventListener("submit", async ev => {
 const OWNER = (() => { try { return localStorage.getItem("ikeu-owner") === "1"; } catch { return false; } })();
 const VIEWS = { eras: vEras, albums: vAlbums, others: vOthers, jakey: vJakey, about: vAbout, collection: () => (colView = "have", vCollection()), wishlist: () => (colView = "want", vCollection()), submit: vSubmit, feedback: vFeedback, update: vUpdate, help: vHelp, request: vRequest, templates: vTemplates };
 if (OWNER) VIEWS.lab = () => `<h2 class="ptl">🧪 Work in progress</h2><p class="pmut">Only you can see this page. Visitors can't open it.</p><div class="labl"><a href="#collection"><b>📚 Collection</b><span>Cards people own</span></a><a href="#wishlist"><b>⭐ Wishlist</b><span>Cards people want</span></a><a href="#packs"><b>🃏 Daily packs</b><span>Sets to complete</span></a><a href="#profile"><b>👤 Profile page</b><span>Where people land after logging in</span></a></div>`;
-let pTab = "have", pEra = "", pDemo = { have: [], want: [], soon: [] };
+let pTab = "eras", pEra = "", pDemo = { have: [], want: [], soon: [] };
 try { pDemo = Object.assign(pDemo, JSON.parse(localStorage.getItem("ikeu-profile-demo") || "{}")); } catch {}
 function vProfile() {
   const by = new Map(CARDS.map(c => [c.id, c])), L = k => pDemo[k].map(id => by.get(id)).filter(Boolean);
@@ -970,11 +970,11 @@ function vProfile() {
   <a class="pfik" href="#packs"><img src="images/ikeumeong-logo.webp" alt="IKEUMEONG"><span><b>Play IKEUMEONG</b>${left > 0 ? `${left} pack${left > 1 ? "s" : ""} ready today` : `Next packs in ${mWait()}`}</span><em>Open →</em></a></div>
   <h3 class="pfhd">⭐ Showcase</h3><div class="pfsw">${ord}</div>
   <div class="pfpg"><div><b>Overall progress · ${pct}%</b><span><b>${have.length}</b> / ${CARDS.length}</span></div><i><s style="width:${(have.length / CARDS.length * 100).toFixed(1)}%"></s></i></div>
-  <div class="pftabs">${tabs}</div>${body}`;
+  <h3 class="sub one pfsep">Eras</h3>${body}`;
 }
 if (OWNER) { VIEWS.profile = vProfile; $("list").addEventListener("click", e => {
   const t = e.target.closest("[data-pt]"); if (t) { pTab = t.dataset.pt; pEra = ""; return render(); }
-  const pe = e.target.closest("[data-pe]"); if (pe) { pEra = pe.dataset.pe; render(); return document.querySelector(".pftabs")?.scrollIntoView({ block: "start" }); }
+  const pe = e.target.closest("[data-pe]"); if (pe) { pEra = pe.dataset.pe; render(); return document.querySelector(".pfsep")?.scrollIntoView({ block: "start" }); }
   const d = e.target.closest("[data-pdemo]"); if (!d) return;
   if (d.dataset.pdemo === "clear") pDemo = { have: [], want: [], soon: [] };
   else { const ids = CARDS.filter(c => !UPDATES.undisclosed.includes(c.id)).map(c => c.id).sort(() => Math.random() - .5); pDemo = { have: ids.slice(0, 306), want: ids.slice(306, 348), soon: ids.slice(348, 360) }; }
