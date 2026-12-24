@@ -416,7 +416,7 @@ window.PERSONAL_INSTAGRAM = "https://www.instagram.com/simyoiyun";
 
 for (const id of ["dimension-dilemma-8", "dimension-dilemma-16"]) CARDS.find(c => c.id === id).ao = -1;
 CARDS.find(c => c.id === "enniversary-4").vrow = "2023 · Carabiner";
-const RENEW = new Set([]);
+const RENEW = new Set(["images/border-carnival/s1.webp", "images/enhypen-world/s5.webp", "images/manifesto-day-1/01.webp", "images/orange-blood/53.webp", "images/romance-daydream/s3.webp", "images/romance-untold/03.webp", "images/romance-untold/04.webp", "images/romance-untold/05.webp", "images/romance-untold/06.webp", "images/romance-untold/07.webp", "images/romance-untold/08.webp", "images/romance-untold/09.webp", "images/romance-untold/10.webp", "images/romance-untold/11.webp", "images/romance-untold/s1.webp", "images/romance-untold/s2.webp", "images/romance-untold/s3.webp", "images/romance-untold/s4.webp", "images/romance-untold/s5.webp", "images/romance-untold/s6.webp", "images/the-sin-bliss/s5.webp", "images/walk-the-line/s2.webp"]);
 for (const c of CARDS) if (!c.region && c.type !== "Album") { if (["enhypen-world", "dicon", "media", "cinema", "season-greeting"].includes(c.era)) c.region = "WW"; else if (c.era === "house-of-vampire") c.region = "KRJP"; }
 for (const n of [1, 2, 3, 4, 5]) CARDS.find(c => c.id === "enniversary-" + n).region = "WW";
 CARDS.find(c => c.id === "walk-the-line-15").region = "KR";
