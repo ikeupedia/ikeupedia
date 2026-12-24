@@ -153,7 +153,7 @@
 .mores .mc{width:calc((100% - 20px) / 3)}
 .mores .mc{animation:mcin .45s cubic-bezier(.2,.9,.3,1.2) both}
 .mores h3{width:100%;margin:0 0 4px;text-align:center;font-size:20px;font-weight:800}
-.mnew.mdupn{background:#5b6474!important}.mores .mc .mnew{position:absolute;top:-6px;right:-6px;z-index:40;font-size:9px;font-weight:900;color:#fff;background:#ff5a7e;border-radius:99px;padding:2px 6px}
+.mores .mc .mnew{position:absolute;top:-6px;right:-6px;z-index:40;font-size:9px;font-weight:900;color:#fff;background:#ff5a7e;border-radius:99px;padding:2px 6px}
 .mdup{position:absolute;right:3px;bottom:3px;z-index:6;font-style:normal;font-size:10px;font-weight:800;color:#fff;background:#000a;border-radius:99px;padding:1px 6px}
 .mpi{margin:12px 0 0;text-align:center;font-size:12.5px;font-weight:600;color:var(--mut)}
 .mcd{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:10px auto 0;padding:7px 12px;border-radius:99px;background:#fff;box-shadow:0 2px 8px #0000001a}
@@ -1013,7 +1013,7 @@ function mTear() {
 }
 function mDeal() {
   const v = $("mop"), u = Math.min(250, innerWidth * .68, (innerHeight - 240) * .75) / 214;
-  v.querySelector(".mostage").innerHTML = `<div class="mocards" style="--u:${u}px">${mo.cs.map((c, i) => `<div class="mocard t${mTier(c)}" style="z-index:${20 - i}" data-oi="${i}">${mCard(c).replace('class="mf ', `style="--u:${u}px" class="mf `)}${mo.n[i] > 1 ? `<span class="mnew mdupn">×${mo.n[i]}</span>` : `<span class="mnew">NEW</span>`}</div>`).join("")}</div>`;
+  v.querySelector(".mostage").innerHTML = `<div class="mocards" style="--u:${u}px">${mo.cs.map((c, i) => `<div class="mocard t${mTier(c)}" style="z-index:${20 - i}" data-oi="${i}">${mCard(c).replace('class="mf ', `style="--u:${u}px" class="mf `)}${mo.n[i] > 1 ? "" : `<span class="mnew">NEW</span>`}</div>`).join("")}</div>`;
   for (const f of v.querySelectorAll(".mocard .mf")) mLayout(f);
   for (const el of v.querySelectorAll(".mocard")) el.style.visibility = "hidden";
   v.querySelector(".mofoot").innerHTML = `<p class="mohint">Tap the card to see the next one</p><span class="mocount"></span>`;
@@ -1030,7 +1030,7 @@ function mSparkle(on) {
 function mShowCard() { const v = $("mop"), el = v.querySelector(`.mocard[data-oi="${mo.i}"]`); el.style.visibility = ""; el.classList.add("in"); mSparkle(mTier(mo.cs[mo.i]) === 4); v.querySelector(".mocount").textContent = `${mo.i + 1} / ${mo.cs.length}`; }
 function mResults() {
   const v = $("mop");
-  v.querySelector(".mostage").innerHTML = `<div class="mores"><h3>Your new photocards</h3>${mo.cs.map((c, i) => `<div class="mc own t${mTier(c)}" style="animation-delay:${i * 90}ms">${mCard(c)}${mo.n[i] > 1 ? `<span class="mnew mdupn">×${mo.n[i]}</span>` : `<span class="mnew">NEW</span>`}</div>`).join("")}</div>`;
+  v.querySelector(".mostage").innerHTML = `<div class="mores"><h3>Your new photocards</h3>${mo.cs.map((c, i) => `<div class="mc own t${mTier(c)}" style="animation-delay:${i * 90}ms">${mCard(c)}${mo.n[i] > 1 ? "" : `<span class="mnew">NEW</span>`}</div>`).join("")}</div>`;
   v.querySelector(".mofoot").innerHTML = `<button type="button" class="mobtn">Done</button>`; v.querySelector(".mobtn").onclick = mClosePack;
   requestAnimationFrame(mMini);
 }
