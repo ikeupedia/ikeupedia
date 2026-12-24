@@ -234,6 +234,7 @@ h2{font-size:26px;line-height:1.1;margin:0;font-weight:800}
 .tags .h{background:var(--acc);color:#fff}
 .cap{padding-top:8px;font-size:14px;line-height:1.35}
 .grid .pc{align-self:stretch;display:flex;flex-direction:column;background:var(--pan);border:3px solid light-dark(#eceef2,#26262b);border-radius:10px;overflow:hidden}
+.nstrip{display:flex;align-items:center;gap:10px;margin:4px 0 14px;padding:10px 0 10px 10px;background:var(--pan);border:3px solid light-dark(#eceef2,#26262b);border-radius:14px;overflow:hidden}.nstrip>b{flex:none;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:800;letter-spacing:.08em;color:#ff4d7d}.nsv{flex:1;min-width:0;overflow:hidden;mask:linear-gradient(90deg,#000 88%,#0000)}.nst{display:flex;gap:10px;width:max-content;padding:8px 0 2px 6px;animation:nsl var(--d,40s) linear infinite}.nstrip:hover .nst,.nstrip:active .nst{animation-play-state:paused}@keyframes nsl{to{transform:translateX(-50%)}}.nsc{all:unset;cursor:pointer;position:relative;width:74px;flex:none}.nsc .art{box-shadow:0 3px 8px #0003}.nsc em{position:absolute;top:-6px;right:-5px;z-index:2;background:#ff4d7d;color:#fff;font-size:9px;font-weight:800;line-height:1;font-style:normal;padding:3px 6px;border-radius:8px}@media(prefers-reduced-motion:reduce){.nst{animation:none}.nsv{overflow-x:auto}}@media(min-width:601px){.nsc{width:92px}}
 .pbox{display:block;padding:0}.pbox .art{box-shadow:0 2px 4px -1px #00000033;z-index:1;border-radius:0 0 7px 7px}
 .grid .pc .cap{padding:10px 12px 12px;flex:1;text-align:center}
 .grid .pc .cap span{font-size:12px}
@@ -578,6 +579,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <button class="mbtn" id="mbtn" type="button" hidden></button><div id="menu" hidden></div></div></header><div id="sc">
 <div class="wrap top">
 
+<div class="nstrip" id="nstrip" hidden></div>
 <div class="bar" id="bar">
   <div class="cats" id="cats" role="group" aria-label="Photocard categories"></div>
   <div class="row">
@@ -1108,8 +1110,19 @@ if (OWNER) { VIEWS.packs = vPacks; $("list").addEventListener("click", e => {
   mOwn = {}; if (d.dataset.mdemo === "fill") for (const { cs } of mSets()) { for (const c of cs) if (Math.random() < .2) mOwn[c.id] = 1; for (let t = 0; t < 5; t++) { const o = cs.filter(c => mTier(c) === t); if (o.length) mOwn[o[Math.random() * o.length | 0].id] = 1; } }
   try { localStorage.setItem("ikeumeong-owned", JSON.stringify(mOwn)); } catch {} render();
 }); }
+let nsL = [], nsSaved = null;
+function nstrip() {
+  const ids = UPDATES.recent.flatMap(([, id]) => Array.isArray(id) ? id : []), isNew = new Set(ids);
+  const L = ids.map(x => CARDS.find(c => c.id === x)).filter(Boolean);
+  const und = new Set(UPDATES.undisclosed), last = [...ERAS].sort((a, b) => b.date.localeCompare(a.date));
+  for (const e of last) { if (L.length >= 10) break; for (const c of CARDS.filter(c => c.era === e.id && c.type !== "Album").reverse()) { if (L.length >= 10) break; if (!isNew.has(c.id) && !und.has(c.id)) L.push(c); } }
+  nsL = L;
+  const one = L.map((c, i) => `<button class="nsc" type="button" data-ns="${i}" aria-label="${esc(c.version)} ${esc(c.type)}">${art(c)}${isNew.has(c.id) ? "<em>NEW</em>" : ""}</button>`).join("");
+  $("nstrip").innerHTML = `<b>NEW</b><div class="nsv"><div class="nst" style="--d:${L.length * 4}s">${one}${one.replace(/<button /g, '<button tabindex="-1" aria-hidden="true" ')}</div></div>`;
+}
 function render() {
-  shown = [];
+  shown = []; nsSaved = null;
+  $("nstrip").hidden = view !== "eras"; if (view === "eras" && !$("nstrip").innerHTML) nstrip();
   $("bar").hidden = view !== "eras";
   for (const t of document.querySelectorAll(".tab")) t.dataset.v === view ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current");
   $("list").innerHTML = VIEWS[view]();
@@ -1203,6 +1216,8 @@ function fitDlg() {
 }
 addEventListener("resize", () => { if ($("dlg").open) fitDlg(); });
 $("x").onclick = () => $("dlg").close();
+$("nstrip").addEventListener("click", e => { const b = e.target.closest("[data-ns]"); if (!b) return; if (!nsSaved) nsSaved = shown; shown = nsL.slice(); open(+b.dataset.ns); });
+$("dlg").addEventListener("close", () => { if (nsSaved) { shown = nsSaved; nsSaved = null; } });
 $("dlg").addEventListener("click", e => { if (e.target === $("dlg")) $("dlg").close(); });
 document.addEventListener("keydown", e => { if (!$("dlg").open) return; if (e.key === "ArrowLeft") $("prev").click(); if (e.key === "ArrowRight") $("next").click(); });
 for (const id of ["q", "fKind", "fReg", "fSort"]) $(id).addEventListener("input", render);
