@@ -147,6 +147,7 @@
 .mf .mund{position:absolute;left:12%;right:12%;top:50%;transform:translateY(-50%);z-index:4;text-align:center;font-size:calc(11.5*var(--u));font-weight:800;line-height:1.25;color:#2b2b2e;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(calc(4*var(--u)));backdrop-filter:blur(calc(4*var(--u)));border-radius:calc(10*var(--u));padding:calc(8*var(--u)) calc(6*var(--u));box-shadow:0 calc(2*var(--u)) calc(6*var(--u)) #0002}
 .mc:not(.own) .mund{display:none}
 .mvcap .mvst{display:inline-block;margin-top:8px;padding:5px 14px;border-radius:999px;font-weight:700;font-size:14px}.mvcap .mvst.yes{background:#22c55e2e;color:#15803d}.mvcap .mvst.no{background:#ef44442b;color:#c42727}
+.mvsc.miss .mf{opacity:.28;filter:grayscale(.7);box-shadow:none}
 .mocount{font-size:13px;font-weight:700;color:var(--mut)}
 .mores{width:min(380px,92vw);display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px}
 .mores .mc{width:calc((100% - 20px) / 3)}
@@ -1091,6 +1092,7 @@ function mvClose() { $("mview").hidden = true; document.documentElement.classLis
 function mvShow() {
   const v = $("mview"), c = mvSet[mvI], sc = v.querySelector(".mvsc"), t = mTier(c);
   sc.innerHTML = mCard(c);
+  sc.classList.toggle("miss", !mOwn[c.id]);
   const k = Math.min((Math.min(290, innerWidth * .86) - 90) / 214, (innerHeight - 220) / 310.4, .9);
   sc.firstChild.style.setProperty("--u", k + "px");
   v.querySelector(".mvtilt").className = `mvtilt ${MTN[t]}`;
