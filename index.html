@@ -1116,7 +1116,7 @@ function nstrip() {
   const L = ids.map(x => CARDS.find(c => c.id === x)).filter(Boolean);
   nsL = L;
   const one = L.map((c, i) => `<button class="nsc" type="button" data-ns="${i}" aria-label="${esc(c.version)} ${esc(c.type)}">${art(c)}${isNew.has(c.id) ? "<em>NEW</em>" : ""}</button>`).join("");
-  $("nstrip").innerHTML = `<b>Newly dropped board</b><div class="nsv"><div class="nst">${one}</div></div>`;
+  $("nstrip").innerHTML = `<div class="nsv"><div class="nst">${one}</div></div>`;
 }
 function render() {
   shown = []; nsSaved = null;
