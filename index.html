@@ -234,7 +234,7 @@ h2{font-size:26px;line-height:1.1;margin:0;font-weight:800}
 .tags .h{background:var(--acc);color:#fff}
 .cap{padding-top:8px;font-size:14px;line-height:1.35}
 .grid .pc{align-self:stretch;display:flex;flex-direction:column;background:var(--pan);border:3px solid light-dark(#eceef2,#26262b);border-radius:10px;overflow:hidden}
-.nstrip{display:flex;align-items:center;gap:10px;margin:4px 0 14px;padding:10px 0 10px 10px;background:var(--pan);border:3px solid light-dark(#eceef2,#26262b);border-radius:14px;overflow:hidden}.nstrip>b{flex:none;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:800;letter-spacing:.08em;color:#ff4d7d}.nsv{flex:1;min-width:0;overflow:hidden;mask:linear-gradient(90deg,#000 88%,#0000)}.nst{display:flex;gap:10px;width:max-content;padding:8px 0 2px 6px;animation:nsl var(--d,40s) linear infinite}.nstrip:hover .nst,.nstrip:active .nst{animation-play-state:paused}@keyframes nsl{to{transform:translateX(-50%)}}.nsc{all:unset;cursor:pointer;position:relative;width:74px;flex:none}.nsc .art{box-shadow:0 3px 8px #0003}.nsc em{position:absolute;top:-6px;right:-5px;z-index:2;background:#ff4d7d;color:#fff;font-size:9px;font-weight:800;line-height:1;font-style:normal;padding:3px 6px;border-radius:8px}@media(prefers-reduced-motion:reduce){.nst{animation:none}.nsv{overflow-x:auto}}@media(min-width:601px){.nsc{width:92px}}
+.nstrip{display:flex;align-items:center;gap:10px;margin:2px 0 12px;padding:6px 0 6px 8px;background:var(--pan);border:3px solid light-dark(#eceef2,#26262b);border-radius:14px;overflow:hidden}.nstrip>b{flex:none;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:800;letter-spacing:.08em;color:#ff4d7d}.nsv{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.nst{display:flex;gap:10px;width:max-content;padding:8px 0 2px 6px;}.nsc{all:unset;cursor:pointer;position:relative;width:50px;flex:none}.nsc .art{box-shadow:0 3px 8px #0003}.nsc em{position:absolute;top:-6px;right:-5px;z-index:2;background:#ff4d7d;color:#fff;font-size:9px;font-weight:800;line-height:1;font-style:normal;padding:3px 6px;border-radius:8px}@media(min-width:601px){.nsc{width:64px}}
 .pbox{display:block;padding:0}.pbox .art{box-shadow:0 2px 4px -1px #00000033;z-index:1;border-radius:0 0 7px 7px}
 .grid .pc .cap{padding:10px 12px 12px;flex:1;text-align:center}
 .grid .pc .cap span{font-size:12px}
@@ -1114,15 +1114,13 @@ let nsL = [], nsSaved = null;
 function nstrip() {
   const ids = UPDATES.recent.flatMap(([, id]) => Array.isArray(id) ? id : []), isNew = new Set(ids);
   const L = ids.map(x => CARDS.find(c => c.id === x)).filter(Boolean);
-  const und = new Set(UPDATES.undisclosed), last = [...ERAS].sort((a, b) => b.date.localeCompare(a.date));
-  for (const e of last) { if (L.length >= 10) break; for (const c of CARDS.filter(c => c.era === e.id && c.type !== "Album").reverse()) { if (L.length >= 10) break; if (!isNew.has(c.id) && !und.has(c.id)) L.push(c); } }
   nsL = L;
   const one = L.map((c, i) => `<button class="nsc" type="button" data-ns="${i}" aria-label="${esc(c.version)} ${esc(c.type)}">${art(c)}${isNew.has(c.id) ? "<em>NEW</em>" : ""}</button>`).join("");
-  $("nstrip").innerHTML = `<b>NEW</b><div class="nsv"><div class="nst" style="--d:${L.length * 4}s">${one}${one.replace(/<button /g, '<button tabindex="-1" aria-hidden="true" ')}</div></div>`;
+  $("nstrip").innerHTML = `<b>NEW</b><div class="nsv"><div class="nst">${one}</div></div>`;
 }
 function render() {
   shown = []; nsSaved = null;
-  $("nstrip").hidden = view !== "eras"; if (view === "eras" && !$("nstrip").innerHTML) nstrip();
+  if (view === "eras" && !$("nstrip").innerHTML) nstrip(); $("nstrip").hidden = view !== "eras" || !nsL.length;
   $("bar").hidden = view !== "eras";
   for (const t of document.querySelectorAll(".tab")) t.dataset.v === view ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current");
   $("list").innerHTML = VIEWS[view]();
