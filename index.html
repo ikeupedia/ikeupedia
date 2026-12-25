@@ -497,7 +497,7 @@ dialog{max-height:calc(100dvh - 16px)}
 @media(max-width:600px){.dlc{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:12px 14px;padding-top:16px}.dlc .art,.dlc .jd{max-width:none;width:100%}.dlc .dinfo{padding-top:0}.dlc dl{grid-template-columns:1fr;gap:0;margin-top:6px;font-size:12px;line-height:1.2}.dlc dt{font-size:12px;color:var(--ink)}.dlc dd{font-size:10.5px;color:var(--mut)}.dlc dd{margin-bottom:3px}.dlc dd:last-child{margin-bottom:0}.dlc .sbrow .sbtn{font-size:11px;padding:3px 8px;margin-top:2px}
 .dlc .dtop{text-align:left;margin:0}.dlc .dera{margin-bottom:0}.dlc .dtop h3{font-size:17px;line-height:1.15;margin:0;padding-right:30px}.dlc .dera{line-height:1.2;margin-top:1px}#dlg .x{width:28px;height:28px;font-size:16px;border-radius:7px;top:8px;right:8px}.dlc .dera{font-size:12px}.dlc .dera .pill{font-size:12px}.dlc .dera{margin-bottom:10px}.dlc .dtop .acts{flex-direction:column;align-items:stretch;justify-content:flex-start}.dlc .acts .tg{text-align:center}}
 .udate{font-size:12px;color:var(--mut);margin:2px 0 6px}
-.ucell{display:flex;flex-direction:column;min-width:0}.ucell .pc{flex:1}.uera{display:block;font-size:11px;font-weight:700;text-align:center;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ucell{display:flex;flex-direction:column;min-width:0}.ucell .pc{flex:1}.udt{display:block;font-size:10.5px;color:var(--mut);text-align:center;margin:-2px 0 4px}.uera{display:block;font-size:11px;font-weight:700;text-align:center;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ulist{display:grid;gap:6px;margin-bottom:18px}.urow{display:flex;align-items:center;gap:10px;padding:8px;background:var(--pan);border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none}
 .ucov{flex:none;width:40px;height:40px;border-radius:5px;overflow:hidden;box-shadow:0 2px 4px -2px #00000033}.ucov img,.ucov i{display:block;width:100%;height:100%;object-fit:cover;background:var(--c)}
 .utx{display:grid;gap:1px;min-width:0}.utx b{font-size:14px}.utx span{font-size:12px;color:var(--mut)}
@@ -822,9 +822,9 @@ function vUpdate() {
   const row = (id, title, sub) => { const e = eraOf[id];
     return `<${e ? `a href="#${esc(id)}"` : "div"} class="urow">${e ? `<span class="ucov">${e.cover ? `<img src="${esc(e.cover)}" alt="" loading="lazy">` : `<i style="--c:${esc(e.color)}"></i>`}</span>` : ""}<span class="utx"><b>${esc(title)}</b><span>${sub}</span></span></${e ? "a" : "div"}>`; };
   const cell = c => `<div class="ucell"><span class="uera">${esc(eraOf[c.era].name)}</span>${card(c)}</div>`;
-  const rec = UPDATES.recent.map(([d, id, what]) => Array.isArray(id)
-    ? `<div class="udate">${day(d)}</div><div class="grid">${id.map(x => CARDS.find(c => c.id === x)).filter(Boolean).map(cell).join("")}</div>`
-    : row(id, eraOf[id]?.name || what, `${eraOf[id] ? esc(what) + " · " : ""}${day(d)}`)).join("");
+  const sd = d => `${+d.slice(8, 10)} ${M[+d.slice(5, 7) - 1].slice(0, 3)}`;
+  const rc = UPDATES.recent.filter(([, id]) => Array.isArray(id)).flatMap(([d, ids]) => ids.map(x => [d, CARDS.find(c => c.id === x)])).filter(([, c]) => c);
+  const rec = (rc.length ? `<div class="grid">${rc.map(([d, c]) => `<div class="ucell"><span class="uera">${esc(eraOf[c.era].name)}</span><span class="udt">${sd(d)}</span>${card(c)}</div>`).join("")}</div>` : "") + UPDATES.recent.filter(([, id]) => !Array.isArray(id)).map(([d, id, what]) => row(id, eraOf[id]?.name || what, `${eraOf[id] ? esc(what) + " · " : ""}${day(d)}`)).join("");
   const und = UPDATES.undisclosed.map(id => CARDS.find(c => c.id === id)).filter(Boolean);
   return `<h2 class="ptl">Update</h2><p class="pmut">What got added recently, and the photocards that aren't revealed yet.</p>
   <h3 class="sub">Still undisclosed</h3>${und.length ? `<div class="grid">${und.map(cell).join("")}</div>` : `<p class="empty">No undisclosed photocards right now.</p>`}
