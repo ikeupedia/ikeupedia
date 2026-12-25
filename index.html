@@ -1111,7 +1111,7 @@ function vPacks() {
     return `${hd}<section class="mset${op ? " open" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}">${e.cover ? `<img src="${esc(e.cover)}" alt="">` : `<i class="mico" style="background:${esc(e.color)}">${e.icon}</i>`}<span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em></span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
     ${op ? `<div class="mgrid" data-mg="${esc(e.id)}">${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-mi="${i}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mCard(c)}${mOwn[c.id] > 1 ? `<em class="mdup">×${mOwn[c.id]}</em>` : ""}${mOwn[c.id] ? "" : `<b>${String(mNo(c.id)).padStart(3, "0")}</b>`}</button>`).join("")}</div>` : ""}</section>`; }).join("")}`;
 }
-const MTN = ["common", "rare", "srare", "ultra", "leg"], MTL = ["Common", "Rare", "Super rare", "Ultra rare", "Legendary"];
+const MTN = ["common", "rare", "srare", "ultra", "leg"], MTL = ["Basic", "Silver", "Sapphire", "Gold", "Prism"];
 let mvSet = [], mvI = 0, mvEra = "";
 function mCard(c) {
   const t = mTier(c), e = eraOf[c.era], name = c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version;
