@@ -1021,10 +1021,11 @@ const mCan = () => mUsed() < MDAY;
 const mWait = () => { const { r } = mLeft(); return `${String(Math.floor(r / 36e5)).padStart(2, "0")} hr ${String(Math.floor(r % 36e5 / 6e4)).padStart(2, "0")} min`; };
 function mTick() { const el = document.querySelector(".mcd"); if (!el) return; const { p } = mLeft(), ok = mCan(); el.querySelector("s").style.width = (ok ? 100 : p * 100).toFixed(1) + "%"; el.querySelector("span").innerHTML = ok ? `<b>${MDAY - mUsed() > 1 ? `${MDAY - mUsed()} packs ready!` : "1 pack left today!"}</b>` : `Next packs in <b>${mWait()}</b>`; }
 setInterval(mTick, 2e4);
-const MRATE = [60, 25, 10, 4, 1], MPACK = 5;
+const MRATE = [60, 25, 10, 4, 1], MPACK = 5, MGOD = 1; let mGodNext = false;
 function mDraw() {
   const pool = [[], [], [], [], []]; for (const { cs } of mSets()) for (const c of cs) pool[mTier(c)].push(c);
-  const out = [];
+  const out = [], god = mGodNext || Math.random() * 100 < MGOD; mGodNext = false;
+  if (god && (pool[3].length || pool[4].length)) { for (let n = 0; n < MPACK; n++) { const t = !pool[4].length || (pool[3].length && Math.random() < .6) ? 3 : 4; out.push(pool[t][Math.random() * pool[t].length | 0]); } return out.sort((a, b) => mTier(a) - mTier(b)); }
   for (let n = 0; n < MPACK; n++) { let r = Math.random() * 100, t = 0; while (t < 4 && r >= MRATE[t]) { r -= MRATE[t]; t++; } while (!pool[t].length) t--; out.push(pool[t][Math.random() * pool[t].length | 0]); }
   return out.sort((a, b) => mTier(a) - mTier(b));
 }
@@ -1096,7 +1097,7 @@ function vPacks() {
   const sets = mSets(), all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
   return `<a class="tg lnk eback" href="#lab">← Go back</a><h2 class="ptl">🃏 Sets</h2><p class="pmut">Each album and category is a set to complete. ${got}/${all} photocards collected.</p>
   ${mPacks(sets)}
-  <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button><button type="button" class="mdb" data-mdemo="pack">New pack now</button></div>
+  <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button><button type="button" class="mdb" data-mdemo="pack">New pack now</button><button type="button" class="mdb" data-mdemo="god">Next pack is a god pack</button></div>
   ${sets.map(({ e, cs, g, y }, k) => { const hd = (k === 0 || sets[k - 1].g !== g ? `<h3 class="mgh">${g}</h3>` : ""); const h = cs.filter(c => mOwn[c.id]).length, op = mOpen.has(e.id), sr = cs.filter(c => mOwn[c.id] && mTier(c) >= 2 && mTier(c) <= 3).length, lg = cs.filter(c => mOwn[c.id] && mTier(c) === 4).length;
     return `${hd}<section class="mset${op ? " open" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}">${e.cover ? `<img src="${esc(e.cover)}" alt="">` : `<i class="mico" style="background:${esc(e.color)}">${e.icon}</i>`}<span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em></span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
     ${op ? `<div class="mgrid" data-mg="${esc(e.id)}">${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-mi="${i}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mCard(c)}${mOwn[c.id] > 1 ? `<em class="mdup">×${mOwn[c.id]}</em>` : ""}${mOwn[c.id] ? "" : `<b>${String(mNo(c.id)).padStart(3, "0")}</b>`}</button>`).join("")}</div>` : ""}</section>`; }).join("")}`;
@@ -1158,6 +1159,7 @@ if (OWNER) { for (const u of ["images/ikeumeong-pack.webp?v=3", "images/ikeumeon
   const mc = e.target.closest(".mc[data-mi]"); if (mc) return mView(mc.closest("[data-mg]").dataset.mg, +mc.dataset.mi);
   const h = e.target.closest("[data-mset]"); if (h) { const id = h.dataset.mset; mOpen.has(id) ? mOpen.delete(id) : mOpen.add(id); render(); return; }
   const d = e.target.closest("[data-mdemo]"); if (!d) return;
+  if (d.dataset.mdemo === "god") { mGodNext = true; d.textContent = "God pack ready ✓"; return; }
   if (d.dataset.mdemo === "pack") { try { localStorage.removeItem("ikeumeong-day"); } catch {} mTick(); return; }
   mOwn = {}; if (d.dataset.mdemo === "fill") for (const { cs } of mSets()) { for (const c of cs) if (Math.random() < .2) mOwn[c.id] = 1; for (let t = 0; t < 5; t++) { const o = cs.filter(c => mTier(c) === t); if (o.length) mOwn[o[Math.random() * o.length | 0].id] = 1; } }
   try { localStorage.setItem("ikeumeong-owned", JSON.stringify(mOwn)); } catch {} render();
