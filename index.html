@@ -1089,7 +1089,7 @@ function mResults() {
 function mClosePack() { $("mop").hidden = true; document.documentElement.classList.remove("mvopen"); if (mo) { mo = null; render(); } }
 function mPacks(sets) {
   requestAnimationFrame(mTick);
-  return `<div class="mpk"><div class="mrx">${MTN.map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}</div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"></div><div class="mph"><img class="mpj" src="images/ikeumeong-pack.webp?v=2" alt=""><img class="mpl" src="images/ikeumeong-logo.webp" alt="IKEUMEONG"><i class="mpw"></i><b class="mpn">Adopt them all</b><b class="mpx">5<br>cards</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">Two packs a day · Click to open</p>${(() => { const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0); return `<div class="mprg"><i><s style="width:${(got / all * 100).toFixed(1)}%"></s></i><span><b>${got}</b> / ${all} collected</span></div>`; })()}<div class="mcd"><i class="mcb"><s></s></i><span></span></div></div>`;
+  return `<div class="mpk"><div class="mrx">${MTN.map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}</div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"></div><div class="mph"><img class="mpj" src="images/ikeumeong-pack.webp?v=3" alt="" fetchpriority="high" decoding="async"><img class="mpl" src="images/ikeumeong-logo.webp" alt="IKEUMEONG"><i class="mpw"></i><b class="mpn">Adopt them all</b><b class="mpx">5<br>cards</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">Two packs a day · Click to open</p>${(() => { const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0); return `<div class="mprg"><i><s style="width:${(got / all * 100).toFixed(1)}%"></s></i><span><b>${got}</b> / ${all} collected</span></div>`; })()}<div class="mcd"><i class="mcb"><s></s></i><span></span></div></div>`;
 }
 function vPacks() {
   requestAnimationFrame(mMini);
@@ -1153,7 +1153,7 @@ function mvShow() {
   v.querySelector(".mvcap").innerHTML = `<h3>${esc(c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version)}</h3><small>No. ${String(mNo(c.id)).padStart(3, "0")} · ${MTL[t]}</small><span class="mvst ${mOwn[c.id] ? "yes" : "no"}">${mOwn[c.id] > 1 ? `Collected · You have ${mOwn[c.id]}` : mOwn[c.id] ? "Collected" : "Not collected yet"}</span>`;
   requestAnimationFrame(() => mLayout(sc.querySelector(".mf")));
 }
-if (OWNER) { VIEWS.packs = vPacks; $("list").addEventListener("click", e => {
+if (OWNER) { for (const u of ["images/ikeumeong-pack.webp?v=3", "images/ikeumeong-logo.webp"]) { const im = new Image(); im.src = u; } VIEWS.packs = vPacks; $("list").addEventListener("click", e => {
   if (e.target.closest("[data-mpack]")) return mOpenPack();
   const mc = e.target.closest(".mc[data-mi]"); if (mc) return mView(mc.closest("[data-mg]").dataset.mg, +mc.dataset.mi);
   const h = e.target.closest("[data-mset]"); if (h) { const id = h.dataset.mset; mOpen.has(id) ? mOpen.delete(id) : mOpen.add(id); render(); return; }
