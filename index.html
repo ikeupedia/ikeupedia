@@ -606,6 +606,23 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .pfbd .lk i span{filter:grayscale(1);opacity:.35}
 .pfbd .lk{color:var(--mut);font-weight:500}
 .pfbd small{display:block;font-size:10px;color:var(--mut);font-weight:500;margin-top:2px}
+.pfsw{align-items:flex-end}
+.pfsl{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;width:78px;aspect-ratio:214/310.4;border-radius:7px}
+.pfsl.pfmid{width:102px}
+.pfsl:first-child{transform:rotate(-6deg)}.pfsl:last-child{transform:rotate(6deg)}
+.pfsl.pfe{background:#ffffff80;border:1.5px dashed #b8c2d6;display:grid;place-items:center}
+.pfadd{font-size:26px;font-weight:300;color:#8a96ad;line-height:1}
+.pfsm{position:absolute;inset:0;display:block}
+.pfsm .mf,.pfpg2 .mf{position:absolute;left:0;top:0;transform-origin:0 0;text-align:left;line-height:normal}
+.pfpk{position:fixed;inset:0;z-index:300;background:#0007;display:flex;align-items:flex-end;justify-content:center}
+.pfpkb{background:var(--pan);width:100%;max-width:560px;max-height:82vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.pfpkh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.pfpkh b{flex:1;font-size:17px}
+.pfpkh button{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;background:light-dark(#f1f2f4,#2a2c31);display:grid;place-items:center;font-size:14px}
+.pfpkl{overflow-y:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:4px 2px 8px}
+.pfpg2{all:unset;cursor:pointer;position:relative;display:block;aspect-ratio:214/310.4;border-radius:6px}
+.pfpg2.on{outline:3px solid #2e3138;outline-offset:2px}
+.pfpkr{all:unset;cursor:pointer;text-align:center;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:14px}
+.pfpke{text-align:center;color:var(--mut);padding:30px 10px;font-size:14px}.pfpke a{display:inline-block;margin-top:12px;padding:11px 18px;border-radius:12px;background:#2e3138;color:#fff;text-decoration:none;font-weight:700}
 </style>
 <script>if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true))document.documentElement.classList.add("shell")</script><style>html:not(.shell),html:not(.shell) body{overscroll-behavior-y:none}html:not(.shell) .hdr::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--pan);pointer-events:none}.shell #sc{scroll-padding-top:150px}@media(max-width:600px){.shell #sc{scroll-padding-top:0}}html.shell,html.shell body{height:100%;overflow:hidden}html.shell body{height:100dvh;min-height:0!important;display:flex;flex-direction:column;padding-bottom:0!important}html.shell #sc{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch}html.shell .tabs{position:relative!important;flex:none;transform:none!important;will-change:auto!important}html.shell .tabs::after{display:none!important}html.shell .hdr{position:relative!important;top:0;flex:none}</style>
 <script>if(/Windows/.test(navigator.userAgent)){const r='src:url(fonts/flags.woff2) format("woff2");unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;font-display:swap';document.head.insertAdjacentHTML("beforeend",`<style>@font-face{font-family:Archivo;${r}}@font-face{font-family:"Fira Sans";${r}}@font-face{font-family:FlagsW;${r}}body,button,input,select{font-family:FlagsW,Archivo,system-ui,sans-serif}</style>`)}</script>
@@ -983,7 +1000,9 @@ document.addEventListener("submit", async ev => {
 const OWNER = (() => { try { return localStorage.getItem("ikeu-owner") === "1"; } catch { return false; } })();
 const VIEWS = { eras: vEras, albums: vAlbums, others: vOthers, jakey: vJakey, about: vAbout, collection: () => (colView = "have", vCollection()), wishlist: () => (colView = "want", vCollection()), submit: vSubmit, feedback: vFeedback, update: vUpdate, help: vHelp, request: vRequest, templates: vTemplates };
 if (OWNER) VIEWS.lab = () => `<h2 class="ptl">🧪 Work in progress</h2><p class="pmut">Only you can see this page. Visitors can't open it.</p><div class="labl"><a href="#collection"><b>📚 Collection</b><span>Cards people own</span></a><a href="#wishlist"><b>⭐ Wishlist</b><span>Cards people want</span></a><a href="#packs"><b>🃏 Daily packs</b><span>Sets to complete</span></a><a href="#profile"><b>👤 Profile page</b><span>Where people land after logging in</span></a><a href="#live"><b>🎬 Live card test</b><span>Special day bonus card that moves</span></a></div>`;
-let pTab = "eras", pEra = "", pY = 0, pDemo = { have: [], want: [], soon: [] }, pPic = {};
+let pTab = "eras", pEra = "", pY = 0, pDemo = { have: [], want: [], soon: [] }, pPic = {}, pShow = [null, null, null];
+try { pShow = Object.assign([null, null, null], JSON.parse(localStorage.getItem("ikeu-showcase") || "[]")).slice(0, 3); } catch {}
+const pCardById = id => id ? CARDS.find(c => c.id === id) || MLIVE.find(c => c.id === id) || null : null;
 try { pPic = JSON.parse(localStorage.getItem("ikeu-profile-pics") || "{}"); } catch {}
 try { pDemo = Object.assign(pDemo, JSON.parse(localStorage.getItem("ikeu-profile-demo") || "{}")); } catch {}
 function pBadges(have, want, soon) {
@@ -998,8 +1017,7 @@ function vProfile() {
   const pct = CARDS.length ? Math.round(have.length / CARDS.length * 100) : 0, left = MDAY - mUsed();
   const sc = have.slice(-3), av = sc[1] || sc[0];
   const pic = c => c.sp ? `background-image:url('${esc(c.sp[0])}');background-size:500% 200%;background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%` : `background-image:url('${esc(c.img)}')`;
-  const stand = sc.length ? [sc[0], sc[1], sc[2]].map((c, i) => c ? `<i class="pfs${i === 1 ? " big" : ""}" style="${pic(c)}"></i>` : `<i class="pfs pfe${i === 1 ? " big" : ""}"></i>`) : [0, 1, 2].map(i => `<i class="pfs pfe${i === 1 ? " big" : ""}"></i>`);
-  const ord = [stand[0], stand[1], stand[2]].join("");
+  const ord = [0, 1, 2].map(i => { const c = pCardById(pShow[i]); return `<button type="button" class="pfsl${i === 1 ? " pfmid" : ""}${c ? "" : " pfe"}" data-psl="${i}" aria-label="${c ? "Change showcase card" : "Add a card to the showcase"}">${c ? `<span class="pfsm">${mCard(c)}</span>` : `<span class="pfadd">+</span>`}</button>`; }).join("");
   const tabs = [["have", "Have", have.length], ["want", "Want", want.length], ["soon", "Soon", soon.length], ["eras", "Eras", ""]].map(([k, t, n]) => `<button type="button" class="pft${pTab === k ? " on" : ""}" data-pt="${k}">${t}${n !== "" ? ` ${n}` : ""}</button>`).join("");
   let body;
   const PCAT = { "@have": ["Owned", "💿", have], "@soon": ["OTW", "✈️", soon], "@want": ["Wishlist", "⭐", want] };
@@ -1027,6 +1045,24 @@ if (OWNER) {
       cv.getContext("2d").drawImage(im, (W - im.width * r) / 2, (H - im.height * r) / 2, im.width * r, im.height * r); URL.revokeObjectURL(u);
       pPic[ppk] = cv.toDataURL("image/jpeg", .85); try { localStorage.setItem("ikeu-profile-pics", JSON.stringify(pPic)); } catch {} const y = SC.scrollTop; render(); SC.scrollTop = y; };
     im.src = u; });
+}
+if (OWNER) {
+  const pFit = r => { for (const b of r.querySelectorAll(".pfsm,.pfpg2")) { const f = b.querySelector(".mf"); if (!f || !b.clientWidth) continue; f.style.transform = `scale(${b.clientWidth / 214})`; mLayout(f); } };
+  new MutationObserver(() => { const w = document.querySelector(".pfsw"); if (w && !w.dataset.f) { w.dataset.f = 1; requestAnimationFrame(() => pFit(w)); } }).observe(document.body, { childList: true, subtree: true });
+  const pClose = () => { const k = $("pfpk"); if (k) k.remove(); };
+  document.addEventListener("click", e => {
+    const sl = e.target.closest("[data-psl]");
+    if (sl) { const i = +sl.dataset.psl, ids = Object.keys(mOwn).filter(id => mOwn[id]), cs = ids.map(pCardById).filter(Boolean).sort((a, b) => mTier(b) - mTier(a));
+      document.body.insertAdjacentHTML("beforeend", `<div class="pfpk" id="pfpk"><div class="pfpkb"><div class="pfpkh"><b>Pick a card for your showcase</b><button type="button" data-pkx aria-label="Close">✕</button></div>${cs.length ? `<div class="pfpkl">${cs.map(c => `<button type="button" class="pfpg2${pShow[i] === c.id ? " on" : ""}" data-pkc="${esc(c.id)}">${mCard(c)}</button>`).join("")}</div>${pShow[i] ? `<button type="button" class="pfpkr" data-pkc="">Remove from showcase</button>` : ""}` : `<div class="pfpke">You haven't pulled any cards yet.<br>Open packs in IKEUMEONG to collect cards you can show here.<br><a href="#packs" data-pkx>Open IKEUMEONG</a></div>`}</div></div>`);
+      $("pfpk").dataset.slot = i; requestAnimationFrame(() => pFit($("pfpk"))); return; }
+    const k = $("pfpk"); if (!k) return;
+    if (e.target === k || e.target.closest("[data-pkx]")) return pClose();
+    const pc = e.target.closest("[data-pkc]"); if (!pc) return;
+    const i = +k.dataset.slot, id = pc.dataset.pkc || null;
+    if (id) pShow = pShow.map(x => x === id ? null : x);
+    pShow[i] = id; try { localStorage.setItem("ikeu-showcase", JSON.stringify(pShow)); } catch {}
+    pClose(); const y = SC.scrollTop; render(); SC.scrollTop = y;
+  });
 }
 let pDirty = false;
 const pState = id => pDemo.have.includes(id) ? "have" : pDemo.soon.includes(id) ? "soon" : pDemo.want.includes(id) ? "want" : "none";
