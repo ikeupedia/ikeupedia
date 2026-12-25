@@ -619,11 +619,8 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .pfpkh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.pfpkh b{flex:1;font-size:17px}
 .pfpkh button{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;background:light-dark(#f1f2f4,#2a2c31);display:grid;place-items:center;font-size:14px}
 .pfpkl{overflow-y:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:4px 2px 8px}
-.pfpg2{all:unset;cursor:pointer;position:relative;display:block;text-align:center;border-radius:8px}
-.pfth{display:block;aspect-ratio:214/310.4;border-radius:7px;padding:4px;box-sizing:border-box;background:#2b2d33}
-.pfth>img{display:block;width:100%;height:100%;border-radius:4px;object-fit:cover;background:#ddd}.pfth>i{display:block;width:100%;height:100%;border-radius:4px;background:#ddd center/cover}
-.pfth.t1{background:linear-gradient(135deg,#d9dce2,#9aa0aa,#e8eaee)}.pfth.t2{background:linear-gradient(135deg,#8fb4ff,#3b6fe0,#a9c6ff)}.pfth.t3{background:linear-gradient(135deg,#ffe28a,#c8962a,#fff0b8)}.pfth.t4{background:conic-gradient(from 200deg,#ff6b8b,#ffb35c,#ffe45c,#6be07a,#5cc8ff,#7a6bff,#d66bff,#ff6b8b)}.pfth.lv{background:conic-gradient(from 200deg,#ff8fb1,#e0243b,#fff,#ff5a7a,#ffc2d4,#d91f36,#fff,#ff8fb1)}
-.pfpg2 small{display:block;font-size:8.5px;letter-spacing:.5px;color:#c8962a;margin-top:3px;line-height:1}.pfpg2:has(.t0) small{color:#333}.pfpg2:has(.t1) small{color:#8a909a}.pfpg2:has(.t2) small{color:#3b6fe0}.pfpg2:has(.t4) small{color:#b05cff}.pfpg2:has(.lv) small{color:#e0243b}
+.pfpg2{all:unset;cursor:pointer;position:relative;display:block;aspect-ratio:214/310.4;border-radius:7px;background:light-dark(#eceef1,#2a2c31)}
+.pfpg2 .mf{position:absolute;left:0;top:0;transform-origin:0 0;text-align:left;line-height:normal}
 .pfpg2.on{outline:3px solid #2e3138;outline-offset:2px}
 .pfpkr{all:unset;cursor:pointer;text-align:center;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:14px}
 .pfpke{text-align:center;color:var(--mut);padding:30px 10px;font-size:14px}.pfpke a{display:inline-block;margin-top:12px;padding:11px 18px;border-radius:12px;background:#2e3138;color:#fff;text-decoration:none;font-weight:700}
@@ -1010,7 +1007,6 @@ const pCardById = id => id ? CARDS.find(c => c.id === id) || MLIVE.find(c => c.i
 try { pPic = JSON.parse(localStorage.getItem("ikeu-profile-pics") || "{}"); } catch {}
 try { pDemo = Object.assign(pDemo, JSON.parse(localStorage.getItem("ikeu-profile-demo") || "{}")); } catch {}
 function pFit(r) { if (r) for (const b of r.querySelectorAll(".pfsm")) { const f = b.querySelector(".mf"); if (!f || !b.clientWidth) continue; f.style.transform = `scale(${b.clientWidth / 214})`; mLayout(f); } }
-function pThumb(c) { const t = mTier(c), bg = c.sp ? `background-image:url('${esc(c.sp[0])}');background-size:500% 200%;background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%` : `background-image:url('${esc(c.img)}')`; return `<i class="pfth t${t}${c.live ? " lv" : ""}">${c.sp ? `<i style="${bg}"></i>` : `<img src="${esc(c.img)}" alt="" loading="lazy" decoding="async">`}</i><small>${"★".repeat(t + 1)}</small>`; }
 function pBadges(have, want, soon) {
   const n = have.length, hs = new Set(have.map(c => c.id)), eras = byDate().filter(e => { const cs = CARDS.filter(c => c.era === e.id); return cs.length && cs.every(c => hs.has(c.id)); }).length;
   const pulls = t => CARDS.filter(c => mOwn[c.id] && mTier(c) === t).length;
@@ -1053,12 +1049,16 @@ if (OWNER) {
     im.src = u; });
 }
 if (OWNER) {
-  const pClose = () => { const k = $("pfpk"); if (k) k.remove(); };
+  const pClose = () => { const k = $("pfpk"); if (k) { if (k.io) k.io.disconnect(); k.remove(); } };
   document.addEventListener("click", e => {
     const sl = e.target.closest("[data-psl]");
     if (sl) { const i = +sl.dataset.psl, ids = Object.keys(mOwn).filter(id => mOwn[id]), cs = ids.map(pCardById).filter(Boolean).sort((a, b) => mTier(b) - mTier(a));
-      document.body.insertAdjacentHTML("beforeend", `<div class="pfpk" id="pfpk"><div class="pfpkb"><div class="pfpkh"><b>Pick a card for your showcase</b><button type="button" data-pkx aria-label="Close">✕</button></div>${cs.length ? `<div class="pfpkl">${cs.map(c => `<button type="button" class="pfpg2${pShow[i] === c.id ? " on" : ""}" data-pkc="${esc(c.id)}">${pThumb(c)}</button>`).join("")}</div>${pShow[i] ? `<button type="button" class="pfpkr" data-pkc="">Remove from showcase</button>` : ""}` : `<div class="pfpke">You haven't pulled any cards yet.<br>Open packs in IKEUMEONG to collect cards you can show here.<br><a href="#packs" data-pkx>Open IKEUMEONG</a></div>`}</div></div>`);
-      $("pfpk").dataset.slot = i; return; }
+      document.body.insertAdjacentHTML("beforeend", `<div class="pfpk" id="pfpk"><div class="pfpkb"><div class="pfpkh"><b>Pick a card for your showcase</b><button type="button" data-pkx aria-label="Close">✕</button></div>${cs.length ? `<div class="pfpkl">${cs.map(c => `<button type="button" class="pfpg2${pShow[i] === c.id ? " on" : ""}" data-pkc="${esc(c.id)}"></button>`).join("")}</div>${pShow[i] ? `<button type="button" class="pfpkr" data-pkc="">Remove from showcase</button>` : ""}` : `<div class="pfpke">You haven't pulled any cards yet.<br>Open packs in IKEUMEONG to collect cards you can show here.<br><a href="#packs" data-pkx>Open IKEUMEONG</a></div>`}</div></div>`);
+      $("pfpk").dataset.slot = i; const pk = $("pfpk"), by = new Map(cs.map(c => [c.id, c]));
+      const io = new IntersectionObserver(es => { for (const en of es) { const el = en.target;
+        if (en.isIntersecting) { if (!el.firstChild) { el.innerHTML = mCard(by.get(el.dataset.pkc)); const f = el.firstChild; f.style.transform = `scale(${el.clientWidth / 214})`; mLayout(f); } }
+        else if (el.firstChild) el.innerHTML = ""; } }, { root: pk.querySelector(".pfpkl"), rootMargin: "400px 0px" });
+      pk.querySelectorAll(".pfpg2[data-pkc]").forEach(el => io.observe(el)); pk.io = io; return; }
     const k = $("pfpk"); if (!k) return;
     if (e.target === k || e.target.closest("[data-pkx]")) return pClose();
     const pc = e.target.closest("[data-pkc]"); if (!pc) return;
