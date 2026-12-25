@@ -637,6 +637,27 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .pfdm[hidden]{display:none}
 .pfdm button{all:unset;cursor:pointer;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:600;color:var(--ink)}
 .pfdm button:active,.pfdm button:hover{background:light-dark(#f2f3f5,#25272b)}
+.lbtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px}.lbtabs .pft{flex:none}
+.lba{display:block;flex:none;width:38px;height:38px;border-radius:50%;background:light-dark(#e4e6ea,#33363c) center 25%/cover}
+.lbpod{display:flex;align-items:flex-end;justify-content:center;gap:10px;background:radial-gradient(120% 90% at 50% 20%,#fff,#e8eefb 60%,#d5dff4);border:1px solid var(--line);border-radius:18px;padding:26px 10px 0;overflow:hidden}
+.lbpl{flex:1;max-width:110px;text-align:center;text-decoration:none;color:#15171c;position:relative;display:block}
+.lbpl .pa{width:56px;height:56px;margin:0 auto 6px;border:3px solid #fff;box-shadow:0 3px 10px #0002}.lbpl.p1 .pa{width:74px;height:74px}
+.lbpl.x{visibility:hidden}.lbcr{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:21px}
+.lbpl b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lbpl span{display:block;font-size:11.5px;color:#6b7280;margin:2px 0 8px}
+.lbpl em{display:grid;place-items:center;border-radius:12px 12px 0 0;font:900 24px/1 system-ui;font-style:normal;color:#fff}
+.lbpl.p1 em{height:92px;background:linear-gradient(#f6d06a,#d9a52e)}.lbpl.p2 em{height:68px;background:linear-gradient(#d9dce2,#9aa0aa)}.lbpl.p3 em{height:52px;background:linear-gradient(#e7b38a,#b9784a)}
+.lbme{display:flex;align-items:center;gap:10px;margin:14px 0;background:#2e3138;color:#fff;border-radius:14px;padding:10px 14px;text-decoration:none}
+.lbme .r{font-weight:800;min-width:34px}.lbme .lba{width:34px;height:34px;border:2px solid #fff}.lbme .t{flex:1;font-size:14px;font-weight:600}.lbme small{display:block;color:#ffffffa0;font-weight:500;font-size:11.5px}.lbme .v{font-weight:800}
+.lbls{background:var(--pan);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.lbr{display:flex;align-items:center;gap:10px;padding:10px 14px;text-decoration:none;color:inherit}.lbr+.lbr{border-top:1px solid var(--line)}.lbr.me{background:light-dark(#f3f4f6,#222428)}
+.lbr .r{width:24px;font-weight:800;color:var(--mut);font-size:14px}.lbr .t{flex:1;min-width:0;font-size:14px;font-weight:700}.lbr small{display:block;font-size:11px;color:var(--mut);font-weight:500;margin-top:1px}
+.lbr .v{text-align:right;font-weight:800;font-size:13.5px;white-space:nowrap}
+.lbbar{display:block;height:5px;border-radius:9px;background:light-dark(#eceef1,#2a2c31);margin-top:5px;overflow:hidden}.lbbar i{display:block;height:100%;background:#7f8eab;border-radius:9px}
+.lbft{text-align:center;font-size:12px;color:var(--mut);margin:12px 0 0}
+.lbact{display:flex;align-items:center;gap:10px;margin-top:12px}
+.lbfb{all:unset;cursor:pointer;padding:9px 16px;border-radius:99px;background:#2e3138;color:#fff;font-weight:700;font-size:13.5px}
+.lbfb.sent{background:light-dark(#eceef1,#2a2c31);color:var(--mut)}.lbfb.on{background:#fff;color:#15171c;border:1px solid var(--line)}
+.lbrk{font-size:12.5px;color:var(--mut);font-weight:600}
 </style>
 <script>if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true))document.documentElement.classList.add("shell")</script><style>html:not(.shell),html:not(.shell) body{overscroll-behavior-y:none}html:not(.shell) .hdr::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--pan);pointer-events:none}.shell #sc{scroll-padding-top:150px}@media(max-width:600px){.shell #sc{scroll-padding-top:0}}html.shell,html.shell body{height:100%;overflow:hidden}html.shell body{height:100dvh;min-height:0!important;display:flex;flex-direction:column;padding-bottom:0!important}html.shell #sc{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch}html.shell .tabs{position:relative!important;flex:none;transform:none!important;will-change:auto!important}html.shell .tabs::after{display:none!important}html.shell .hdr{position:relative!important;top:0;flex:none}</style>
 <script>if(/Windows/.test(navigator.userAgent)){const r='src:url(fonts/flags.woff2) format("woff2");unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;font-display:swap';document.head.insertAdjacentHTML("beforeend",`<style>@font-face{font-family:Archivo;${r}}@font-face{font-family:"Fira Sans";${r}}@font-face{font-family:FlagsW;${r}}body,button,input,select{font-family:FlagsW,Archivo,system-ui,sans-serif}</style>`)}</script>
@@ -1013,7 +1034,7 @@ document.addEventListener("submit", async ev => {
 });
 const OWNER = (() => { try { return localStorage.getItem("ikeu-owner") === "1"; } catch { return false; } })();
 const VIEWS = { eras: vEras, albums: vAlbums, others: vOthers, jakey: vJakey, about: vAbout, collection: () => (colView = "have", vCollection()), wishlist: () => (colView = "want", vCollection()), submit: vSubmit, feedback: vFeedback, update: vUpdate, help: vHelp, request: vRequest, templates: vTemplates };
-if (OWNER) VIEWS.lab = () => `<h2 class="ptl">🧪 Work in progress</h2><p class="pmut">Only you can see this page. Visitors can't open it.</p><div class="labl"><a href="#collection"><b>📚 Collection</b><span>Cards people own</span></a><a href="#wishlist"><b>⭐ Wishlist</b><span>Cards people want</span></a><a href="#packs"><b>🃏 Daily packs</b><span>Sets to complete</span></a><a href="#profile"><b>👤 Profile page</b><span>Where people land after logging in</span></a><a href="#live"><b>🎬 Live card test</b><span>Special day bonus card that moves</span></a></div>`;
+if (OWNER) VIEWS.lab = () => `<h2 class="ptl">🧪 Work in progress</h2><p class="pmut">Only you can see this page. Visitors can't open it.</p><div class="labl"><a href="#collection"><b>📚 Collection</b><span>Cards people own</span></a><a href="#wishlist"><b>⭐ Wishlist</b><span>Cards people want</span></a><a href="#packs"><b>🃏 Daily packs</b><span>Sets to complete</span></a><a href="#profile"><b>👤 Profile page</b><span>Where people land after logging in</span></a><a href="#leaderboard"><b>🏆 Leaderboard</b><span>Top collectors, profiles and friends</span></a><a href="#live"><b>🎬 Live card test</b><span>Special day bonus card that moves</span></a></div>`;
 let pTab = "eras", pEra = "", pY = 0, pDemo = { have: [], want: [], soon: [] }, pPic = {}, pShow = [null, null, null];
 try { pShow = Object.assign([null, null, null], JSON.parse(localStorage.getItem("ikeu-showcase") || "[]")).slice(0, 3); } catch {}
 const pCardById = id => id ? CARDS.find(c => c.id === id) || MLIVE.find(c => c.id === id) || null : null;
@@ -1104,6 +1125,54 @@ if (OWNER) {
     if (id) pShow = pShow.map(x => x === id ? null : x);
     pShow[i] = id; try { localStorage.setItem("ikeu-showcase", JSON.stringify(pShow)); } catch {}
     pClose(); const y = SC.scrollTop; render(); SC.scrollTop = y;
+  });
+}
+if (OWNER) {
+  const LBU = [["shimjakeu", "images/the-sin-bliss/12.webp", "images/albums/the-sin-bliss-cover.webp", 811, 902, 14, 2, 31, 9, 64, ["the-sin-bliss-2", "dark-blood-8", "live-1"], "Jake collector since 2021"],
+    ["jaeyunie", "images/dark-blood/03.webp", "images/albums/dark-blood-cover.webp", 702, 851, 9, 0, 30, 7, 41, ["border-hakanai-6", "romance-untold-48", "the-sin-bliss-62"], "Trading only, no selling"],
+    ["pcbinder.jk", "images/dark-blood/05.webp", "images/albums/border-carnival-cover.webp", 655, 874, 11, 1, 28, 6, 88, ["orange-blood-46", "live-1", "desire-unleash-70"], "Binder pages every Sunday"],
+    ["sim.collects", "images/dark-blood/07.webp", "images/albums/dimension-answer-cover.webp", 648, 702, 7, 0, 22, 6, 23, ["japanese-events-6", "the-sin-bliss-83", "desire-unleash-81"], ""],
+    ["jakeyland", "images/the-sin-bliss/05.webp", "images/albums/border-day-one-cover.webp", 612, 655, 6, 0, 19, 4, 17, ["romance-daydream-35", "dark-blood-8", "border-hakanai-6"], "Jakey plushie lover"],
+    ["puppyjake_", "images/dark-blood/10.webp", "images/albums/dark-blood-cover.webp", 590, 790, 12, 1, 25, 3, 102, ["live-1", "the-sin-bliss-2", "japanese-events-8"], ""],
+    ["engene.jy", "images/the-sin-bliss/08.webp", "images/albums/border-hakanai-cover.webp", 544, 610, 5, 0, 18, 3, 12, ["desire-unleash-70", "orange-blood-46", "romance-untold-48"], "Australia 🇦🇺"],
+    ["ikeu.binder", "images/dark-blood/12.webp", "images/albums/the-sin-bliss-cover.webp", 517, 580, 4, 0, 15, 2, 9, ["the-sin-bliss-62", "the-sin-bliss-83", "dark-blood-8"], ""],
+    ["jaeyun.pc", "images/the-sin-bliss/03.webp", "images/albums/dimension-dilemma-cover.webp", 489, 540, 3, 0, 14, 2, 30, ["border-hakanai-6", "the-sin-bliss-2", "desire-unleash-81"], ""],
+    ["sunnyjake", "images/the-sin-bliss/09.webp", "images/albums/border-carnival-cover.webp", 455, 498, 3, 0, 11, 1, 5, ["japanese-events-6", "romance-daydream-35", "orange-blood-46"], "Paris 🇫🇷"]
+  ].map(([n, av, cv, cards, ik, pr, lv, gd, er, stk, sc, bio]) => ({ n, av, cv, cards, ik, pr, lv, gd, er, stk, sc, bio }));
+  const LBT = { cards: ["Most photocards", u => u.cards, v => `${v} cards`], ik: ["IKEUMEONG", u => u.ik, v => `${v} / 938`], er: ["Eras complete", u => u.er, v => `${v} era${v === 1 ? "" : "s"}`], stk: ["Streak", u => u.stk, v => `${v} days`], fr: ["Friends", u => u.cards, v => `${v} cards`] };
+  let lbTab = "cards", lbFr = {}; try { lbFr = JSON.parse(localStorage.getItem("ikeu-friends") || "{}"); } catch {}
+  const lbMe = () => { const by = new Map(CARDS.map(c => [c.id, c])), h = pDemo.have.filter(id => by.has(id)), ikn = Object.keys(mOwn).filter(k => mOwn[k]).length; return { n: "username", me: 1, av: pPic.av || "", cv: pPic.cv || "", cards: h.length, ik: ikn, pr: 0, lv: 0, gd: 0, er: 0, stk: 0 }; };
+  const lbAv = (u, c = "") => `<i class="lba${c}" style="${u.av ? `background-image:url('${esc(u.av)}')` : ""}"></i>`;
+  VIEWS.leaderboard = () => {
+    const [, f, fm] = LBT[lbTab], me = lbMe(), pool = (lbTab === "fr" ? LBU.filter(u => lbFr[u.n] === "f") : LBU).concat(me), all = [...pool].sort((a, b) => f(b) - f(a)), rk = all.indexOf(me) + 1, top = all.slice(0, 3), rest = all.slice(3, 12);
+    const tabs = Object.entries(LBT).map(([k, [t]]) => `<button type="button" class="pft${lbTab === k ? " on" : ""}" data-lbt="${k}">${t}</button>`).join("");
+    const href = u => u.me ? "#profile" : `#u-${u.n}`;
+    const pod = all.length < 2 ? "" : `<div class="lbpod">${[top[1], top[0], top[2]].map((u, i) => u ? `<a class="lbpl p${[2, 1, 3][i]}" href="${href(u)}">${lbAv(u, " pa")}${[2, 1, 3][i] === 1 ? `<span class="lbcr">👑</span>` : ""}<b>@${esc(u.n)}</b><span>${fm(f(u))}</span><em>${[2, 1, 3][i]}</em></a>` : `<span class="lbpl p${[2, 1, 3][i]} x"></span>`).join("")}</div>`;
+    const nxt = rk > 1 ? all[rk - 2] : null, gap = nxt ? f(nxt) - f(me) + 1 : 0;
+    const extra = u => lbTab === "ik" ? `<small>🌈 ${u.pr} Prism${u.lv ? ` · ● ${u.lv} Live` : ""} · ✨ ${u.gd} Gold</small>` : u.me ? "" : lbFr[u.n] === "f" ? `<small>Friends</small>` : "";
+    const mx = Math.max(1, f(all[0]));
+    return `<a class="tg lnk eback" href="#lab">← Go back</a><h2 class="ptl">🏆 Leaderboard</h2><p class="pmut">The biggest Jake collectors on IKEUpedia. Preview with made-up collectors.</p>
+    <div class="pftabs lbtabs">${tabs}</div>
+    ${lbTab === "fr" && pool.length < 2 ? `<p class="empty">Add people as friends from their profile to see them here.</p>` : `${pod}
+    <a class="lbme" href="#profile"><span class="r">#${rk}</span>${lbAv(me)}<span class="t">You · @username<small>${nxt ? `${gap} more to reach #${rk - 1}` : "You're number 1!"}</small></span><span class="v">${f(me)}</span></a>
+    <div class="lbls">${rest.map(u => `<a class="lbr${u.me ? " me" : ""}" href="${href(u)}"><span class="r">${all.indexOf(u) + 1}</span>${lbAv(u)}<span class="t">@${esc(u.n)}${extra(u)}<i class="lbbar"><i style="width:${(f(u) / mx * 100).toFixed(1)}%"></i></i></span><span class="v">${fm(f(u))}</span></a>`).join("")}</div>`}
+    <p class="lbft">People can hide their profile from the leaderboard in their settings.</p>`;
+  };
+  const vUser = u => () => { const st = lbFr[u.n], fb = st === "f" ? `<button type="button" class="lbfb on" data-lbf="${esc(u.n)}">✓ Friends</button>` : st === "s" ? `<button type="button" class="lbfb sent" data-lbf="${esc(u.n)}">Request sent</button>` : `<button type="button" class="lbfb" data-lbf="${esc(u.n)}">+ Add friend</button>`;
+    const sc = u.sc.map((id, i) => { const c = pCardById(id); return `<span class="pfsl${i === 1 ? " pfmid" : ""}${c ? "" : " pfe"}">${c ? `<span class="pfsm">${c.live ? mCard(c).replace(/<i class="mimg"[^>]*><\/i>/, `<video class="mimg" src="${esc(c.live)}" poster="${esc(c.img)}" muted autoplay loop playsinline preload="metadata"></video>`) : mCard(c)}</span>` : ""}</span>`; }).join("");
+    const rank = [...LBU, lbMe()].sort((a, b) => b.cards - a.cards).indexOf(u) + 1;
+    return `<a class="tg lnk eback" href="#leaderboard">← Leaderboard</a>
+    <div class="pfh"><div class="pfcv" style="background-image:url('${esc(u.cv)}')"></div><div class="pfu"><i class="pfa" style="background-image:url('${esc(u.av)}')"></i><div><b>@${esc(u.n)}</b><span>${u.bio ? esc(u.bio) : "Collecting since 2026"}</span></div></div>
+    <div class="lbact">${fb}<span class="lbrk">🏆 #${rank} most photocards</span></div>
+    <div class="pfst"><div><b>${u.cards}</b><span>have</span></div><div><b>${u.ik}</b><span>IKEUMEONG</span></div><div><b>${u.er}</b><span>eras done</span></div></div></div>
+    <h3 class="pfhd">⭐ Showcase</h3><div class="pfsw">${sc}</div>${(setTimeout(() => pFit(document.querySelector(".pfsw"))), "")}
+    <div class="pfpg"><div><b>Overall progress · ${Math.round(u.cards / CARDS.length * 100)}%</b><span><b>${u.cards}</b> / ${CARDS.length}</span></div><i><s style="width:${(u.cards / CARDS.length * 100).toFixed(1)}%"></s></i></div>`; };
+  for (const u of LBU) VIEWS["u-" + u.n] = vUser(u);
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-lbt]"); if (t) { lbTab = t.dataset.lbt; render(); return; }
+    const fb = e.target.closest("[data-lbf]"); if (!fb) return; const n = fb.dataset.lbf;
+    if (lbFr[n]) delete lbFr[n]; else { lbFr[n] = "s"; setTimeout(() => { if (lbFr[n] === "s") { lbFr[n] = "f"; try { localStorage.setItem("ikeu-friends", JSON.stringify(lbFr)); } catch {} if (location.hash === "#u-" + n) { const y = SC.scrollTop; render(); SC.scrollTop = y; } } }, 2500); }
+    try { localStorage.setItem("ikeu-friends", JSON.stringify(lbFr)); } catch {} const y = SC.scrollTop; render(); SC.scrollTop = y;
   });
 }
 let pDirty = false;
