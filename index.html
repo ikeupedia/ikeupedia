@@ -613,13 +613,17 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .pfsl.pfe{background:#ffffff80;border:1.5px dashed #b8c2d6;display:grid;place-items:center}
 .pfadd{font-size:26px;font-weight:300;color:#8a96ad;line-height:1}
 .pfsm{position:absolute;inset:0;display:block}
-.pfsm .mf,.pfpg2 .mf{position:absolute;left:0;top:0;transform-origin:0 0;text-align:left;line-height:normal}
+.pfsm .mf{position:absolute;left:0;top:0;transform-origin:0 0;text-align:left;line-height:normal}
 .pfpk{position:fixed;inset:0;z-index:300;background:#0007;display:flex;align-items:flex-end;justify-content:center}
 .pfpkb{background:var(--pan);width:100%;max-width:560px;max-height:82vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 .pfpkh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.pfpkh b{flex:1;font-size:17px}
 .pfpkh button{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;background:light-dark(#f1f2f4,#2a2c31);display:grid;place-items:center;font-size:14px}
 .pfpkl{overflow-y:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:4px 2px 8px}
-.pfpg2{all:unset;cursor:pointer;position:relative;display:block;aspect-ratio:214/310.4;border-radius:6px}
+.pfpg2{all:unset;cursor:pointer;position:relative;display:block;text-align:center;border-radius:8px}
+.pfth{display:block;aspect-ratio:214/310.4;border-radius:7px;padding:4px;box-sizing:border-box;background:#2b2d33}
+.pfth>img{display:block;width:100%;height:100%;border-radius:4px;object-fit:cover;background:#ddd}.pfth>i{display:block;width:100%;height:100%;border-radius:4px;background:#ddd center/cover}
+.pfth.t1{background:linear-gradient(135deg,#d9dce2,#9aa0aa,#e8eaee)}.pfth.t2{background:linear-gradient(135deg,#8fb4ff,#3b6fe0,#a9c6ff)}.pfth.t3{background:linear-gradient(135deg,#ffe28a,#c8962a,#fff0b8)}.pfth.t4{background:conic-gradient(from 200deg,#ff6b8b,#ffb35c,#ffe45c,#6be07a,#5cc8ff,#7a6bff,#d66bff,#ff6b8b)}.pfth.lv{background:conic-gradient(from 200deg,#ff8fb1,#e0243b,#fff,#ff5a7a,#ffc2d4,#d91f36,#fff,#ff8fb1)}
+.pfpg2 small{display:block;font-size:8.5px;letter-spacing:.5px;color:#c8962a;margin-top:3px;line-height:1}.pfpg2:has(.t0) small{color:#333}.pfpg2:has(.t1) small{color:#8a909a}.pfpg2:has(.t2) small{color:#3b6fe0}.pfpg2:has(.t4) small{color:#b05cff}.pfpg2:has(.lv) small{color:#e0243b}
 .pfpg2.on{outline:3px solid #2e3138;outline-offset:2px}
 .pfpkr{all:unset;cursor:pointer;text-align:center;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:14px}
 .pfpke{text-align:center;color:var(--mut);padding:30px 10px;font-size:14px}.pfpke a{display:inline-block;margin-top:12px;padding:11px 18px;border-radius:12px;background:#2e3138;color:#fff;text-decoration:none;font-weight:700}
@@ -1005,6 +1009,8 @@ try { pShow = Object.assign([null, null, null], JSON.parse(localStorage.getItem(
 const pCardById = id => id ? CARDS.find(c => c.id === id) || MLIVE.find(c => c.id === id) || null : null;
 try { pPic = JSON.parse(localStorage.getItem("ikeu-profile-pics") || "{}"); } catch {}
 try { pDemo = Object.assign(pDemo, JSON.parse(localStorage.getItem("ikeu-profile-demo") || "{}")); } catch {}
+function pFit(r) { if (r) for (const b of r.querySelectorAll(".pfsm")) { const f = b.querySelector(".mf"); if (!f || !b.clientWidth) continue; f.style.transform = `scale(${b.clientWidth / 214})`; mLayout(f); } }
+function pThumb(c) { const t = mTier(c), bg = c.sp ? `background-image:url('${esc(c.sp[0])}');background-size:500% 200%;background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%` : `background-image:url('${esc(c.img)}')`; return `<i class="pfth t${t}${c.live ? " lv" : ""}">${c.sp ? `<i style="${bg}"></i>` : `<img src="${esc(c.img)}" alt="" loading="lazy" decoding="async">`}</i><small>${"★".repeat(t + 1)}</small>`; }
 function pBadges(have, want, soon) {
   const n = have.length, hs = new Set(have.map(c => c.id)), eras = byDate().filter(e => { const cs = CARDS.filter(c => c.era === e.id); return cs.length && cs.every(c => hs.has(c.id)); }).length;
   const pulls = t => CARDS.filter(c => mOwn[c.id] && mTier(c) === t).length;
@@ -1032,7 +1038,7 @@ function vProfile() {
   <div class="pfh"><div class="pfcv"${pPic.cv ? ` style="background-image:url('${pPic.cv}')"` : ""}><button type="button" class="pfed" data-pp="cv">📷 Change header</button></div><div class="pfu"><i class="pfa"${pPic.av ? ` style="background-image:url('${pPic.av}')"` : av ? ` style="${pic(av)}"` : ""}><button type="button" class="pfed" data-pp="av" aria-label="Change profile picture">📷</button></i><div><b>@username</b><span>Collecting since Dec 2026</span></div></div><input type="file" accept="image/*" id="ppf" hidden>
   <div class="pfst"><div><b>${have.length}</b><span>have</span></div><div><b>${want.length}</b><span>want</span></div><div><b>${soon.length}</b><span>soon</span></div></div>
   <a class="pfik" href="#packs"><img src="images/ikeumeong-logo.webp" alt="IKEUMEONG"><span><b>Play IKEUMEONG</b>${left > 0 ? `${left} pack${left > 1 ? "s" : ""} ready today` : `Next packs in ${mWait()}`}</span><em>Open →</em></a></div>
-  <h3 class="pfhd">⭐ Showcase</h3><div class="pfsw">${ord}</div>
+  <h3 class="pfhd">⭐ Showcase</h3><div class="pfsw">${ord}</div>${(setTimeout(() => pFit(document.querySelector(".pfsw"))), "")}
   <h3 class="pfhd">🏅 Badges</h3><div class="pfbd">${pBadges(have, want, soon)}</div>
   <div class="pfpg"><div><b>Overall progress · ${pct}%</b><span><b>${have.length}</b> / ${CARDS.length}</span></div><i><s style="width:${(have.length / CARDS.length * 100).toFixed(1)}%"></s></i></div>
   ${body}`;
@@ -1047,14 +1053,12 @@ if (OWNER) {
     im.src = u; });
 }
 if (OWNER) {
-  const pFit = r => { for (const b of r.querySelectorAll(".pfsm,.pfpg2")) { const f = b.querySelector(".mf"); if (!f || !b.clientWidth) continue; f.style.transform = `scale(${b.clientWidth / 214})`; mLayout(f); } };
-  new MutationObserver(() => { const w = document.querySelector(".pfsw"); if (w && !w.dataset.f) { w.dataset.f = 1; requestAnimationFrame(() => pFit(w)); } }).observe(document.body, { childList: true, subtree: true });
   const pClose = () => { const k = $("pfpk"); if (k) k.remove(); };
   document.addEventListener("click", e => {
     const sl = e.target.closest("[data-psl]");
     if (sl) { const i = +sl.dataset.psl, ids = Object.keys(mOwn).filter(id => mOwn[id]), cs = ids.map(pCardById).filter(Boolean).sort((a, b) => mTier(b) - mTier(a));
-      document.body.insertAdjacentHTML("beforeend", `<div class="pfpk" id="pfpk"><div class="pfpkb"><div class="pfpkh"><b>Pick a card for your showcase</b><button type="button" data-pkx aria-label="Close">✕</button></div>${cs.length ? `<div class="pfpkl">${cs.map(c => `<button type="button" class="pfpg2${pShow[i] === c.id ? " on" : ""}" data-pkc="${esc(c.id)}">${mCard(c)}</button>`).join("")}</div>${pShow[i] ? `<button type="button" class="pfpkr" data-pkc="">Remove from showcase</button>` : ""}` : `<div class="pfpke">You haven't pulled any cards yet.<br>Open packs in IKEUMEONG to collect cards you can show here.<br><a href="#packs" data-pkx>Open IKEUMEONG</a></div>`}</div></div>`);
-      $("pfpk").dataset.slot = i; requestAnimationFrame(() => pFit($("pfpk"))); return; }
+      document.body.insertAdjacentHTML("beforeend", `<div class="pfpk" id="pfpk"><div class="pfpkb"><div class="pfpkh"><b>Pick a card for your showcase</b><button type="button" data-pkx aria-label="Close">✕</button></div>${cs.length ? `<div class="pfpkl">${cs.map(c => `<button type="button" class="pfpg2${pShow[i] === c.id ? " on" : ""}" data-pkc="${esc(c.id)}">${pThumb(c)}</button>`).join("")}</div>${pShow[i] ? `<button type="button" class="pfpkr" data-pkc="">Remove from showcase</button>` : ""}` : `<div class="pfpke">You haven't pulled any cards yet.<br>Open packs in IKEUMEONG to collect cards you can show here.<br><a href="#packs" data-pkx>Open IKEUMEONG</a></div>`}</div></div>`);
+      $("pfpk").dataset.slot = i; return; }
     const k = $("pfpk"); if (!k) return;
     if (e.target === k || e.target.closest("[data-pkx]")) return pClose();
     const pc = e.target.closest("[data-pkc]"); if (!pc) return;
