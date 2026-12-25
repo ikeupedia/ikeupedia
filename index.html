@@ -637,7 +637,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .pfdm[hidden]{display:none}
 .pfdm button{all:unset;cursor:pointer;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:600;color:var(--ink)}
 .pfdm button:active,.pfdm button:hover{background:light-dark(#f2f3f5,#25272b)}
-.lbtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px}.lbtabs .pft{flex:none}
+.lbtabs{flex-wrap:nowrap;justify-content:center;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px}.lbtabs .pft{flex:none}
 .lba{display:block;flex:none;width:38px;height:38px;border-radius:50%;background:light-dark(#e4e6ea,#33363c) center 25%/cover}
 .lbpod{display:flex;align-items:flex-end;justify-content:center;gap:10px;background:radial-gradient(120% 90% at 50% 20%,#fff,#e8eefb 60%,#d5dff4);border:1px solid var(--line);border-radius:18px;padding:26px 10px 0;overflow:hidden}
 .lbpl{flex:1;max-width:110px;text-align:center;text-decoration:none;color:#15171c;position:relative;display:block}
@@ -1034,7 +1034,7 @@ document.addEventListener("submit", async ev => {
 });
 const OWNER = (() => { try { return localStorage.getItem("ikeu-owner") === "1"; } catch { return false; } })();
 const VIEWS = { eras: vEras, albums: vAlbums, others: vOthers, jakey: vJakey, about: vAbout, collection: () => (colView = "have", vCollection()), wishlist: () => (colView = "want", vCollection()), submit: vSubmit, feedback: vFeedback, update: vUpdate, help: vHelp, request: vRequest, templates: vTemplates };
-if (OWNER) VIEWS.lab = () => `<h2 class="ptl">🧪 Work in progress</h2><p class="pmut">Only you can see this page. Visitors can't open it.</p><div class="labl"><a href="#collection"><b>📚 Collection</b><span>Cards people own</span></a><a href="#wishlist"><b>⭐ Wishlist</b><span>Cards people want</span></a><a href="#packs"><b>🃏 Daily packs</b><span>Sets to complete</span></a><a href="#profile"><b>👤 Profile page</b><span>Where people land after logging in</span></a><a href="#leaderboard"><b>🏆 Leaderboard</b><span>Top collectors, profiles and friends</span></a><a href="#live"><b>🎬 Live card test</b><span>Special day bonus card that moves</span></a></div>`;
+if (OWNER) VIEWS.lab = () => `<h2 class="ptl">🧪 Work in progress</h2><p class="pmut">Only you can see this page. Visitors can't open it.</p><div class="labl"><a href="#packs"><b>🃏 Daily packs</b><span>Sets to complete</span></a><a href="#profile"><b>👤 Profile page</b><span>Where people land after logging in</span></a><a href="#leaderboard"><b>🏆 Leaderboard</b><span>Top collectors and their profiles</span></a></div>`;
 let pTab = "eras", pEra = "", pY = 0, pDemo = { have: [], want: [], soon: [] }, pPic = {}, pShow = [null, null, null];
 try { pShow = Object.assign([null, null, null], JSON.parse(localStorage.getItem("ikeu-showcase") || "[]")).slice(0, 3); } catch {}
 const pCardById = id => id ? CARDS.find(c => c.id === id) || MLIVE.find(c => c.id === id) || null : null;
