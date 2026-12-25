@@ -1190,7 +1190,7 @@ if (OWNER) {
 }
 let pDirty = false;
 const pState = id => pDemo.have.includes(id) ? "have" : pDemo.soon.includes(id) ? "soon" : pDemo.want.includes(id) ? "want" : "none";
-const pStat = id => { const st = pState(id); return `<p class="dph">Click to add the card to a category</p><div class="dps">${[["have", `<i class="dsw"></i>Have`], ["none", `<i class="dsw off"></i>Don't have`], ["soon", "✈️ On the way"], ["want", "⭐ Wishlist"]].map(([k, t]) => `<button type="button" class="dpb${st === k ? " on" : ""}" data-ps="${k}" aria-pressed="${st === k}">${t}</button>`).join("")}</div>`; };
+const pStat = id => { const st = pState(id); return `<p class="dph">Click to add the card to a category</p><div class="dps">${[["have", "Have"], ["none", "Don't have"], ["soon", "On the way"], ["want", "Wishlist"]].map(([k, t]) => `<button type="button" class="dpb${st === k ? " on" : ""}" data-ps="${k}" aria-pressed="${st === k}">${t}</button>`).join("")}</div>`; };
 if (OWNER) { $("dBody").addEventListener("click", e => {
   const b = e.target.closest("[data-ps]"); if (!b || dMode !== "card") return;
   const id = shown[cur].id, k = b.dataset.ps, was = pState(id);
