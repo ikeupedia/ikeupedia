@@ -593,8 +593,8 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .pfh{overflow:hidden}
 .pfcv{position:relative;height:120px;margin:-14px -14px 0;background:linear-gradient(135deg,#dfe6f5,#f3e6ef);background-size:cover;background-position:center}
 .pfcv:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 55%,#0000001f);pointer-events:none}
-.pfh .pfu{align-items:flex-start;margin-top:-38px;position:relative;z-index:1}
-.pfh .pfu>div{padding-top:46px;min-width:0;flex:1}
+.pfh .pfu{flex-wrap:wrap;align-items:flex-end;margin-top:-38px;position:relative;z-index:1}
+.pfh .pfu>div{order:3;flex:0 0 100%;min-width:0;padding-top:2px}.pfh .pfu>.pfub{order:2;flex:0 0 auto;margin:0 0 6px auto;padding:0}
 .pfh .pfa{width:84px;height:84px;border:2px solid var(--pan);box-shadow:0 3px 10px #0003;position:relative}
 .pfed{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;z-index:2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fffffff0;box-shadow:0 1px 4px #0003;font-size:14px;color:#111}
 .pfcv .pfed{right:10px;top:10px;width:auto;height:auto;border-radius:99px;padding:6px 11px;font-size:12px;font-weight:600;display:flex;gap:5px}
@@ -658,7 +658,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .lbfb{all:unset;cursor:pointer;padding:9px 16px;border-radius:99px;background:#2e3138;color:#fff;font-weight:700;font-size:13.5px}
 .lbfb.sent{background:light-dark(#eceef1,#2a2c31);color:var(--mut)}.lbfb.on{background:#fff;color:#15171c;border:1px solid var(--line)}
 .lbrk{font-size:12.5px;color:var(--mut);font-weight:600}
-.pfub{margin-top:12px}.pfrk{display:block;font-style:normal;font-size:12.5px;font-weight:600;color:var(--mut);margin-top:4px}
+.pfrk{display:block;font-style:normal;font-size:12.5px;font-weight:600;color:var(--mut);margin-top:4px}
 .pfh .pfpg{margin:12px 0 4px}.pfh .pfpg i{height:8px}
 .pfsw.pfin{margin:14px -14px -14px;border:0;border-top:1px solid var(--line);border-radius:0 0 14px 14px}
 </style>
@@ -1168,7 +1168,7 @@ if (OWNER) {
     const sc = u.sc.map((id, i) => { const c = pCardById(id); return `<span class="pfsl${i === 1 ? " pfmid" : ""}${c ? "" : " pfe"}">${c ? `<span class="pfsm">${c.live ? mCard(c).replace(/<i class="mimg"[^>]*><\/i>/, `<video class="mimg" src="${esc(c.live)}" poster="${esc(c.img)}" muted autoplay loop playsinline preload="metadata"></video>`) : mCard(c)}</span>` : ""}</span>`; }).join("");
     const rank = [...LBU, lbMe()].sort((a, b) => b.cards - a.cards).indexOf(u) + 1;
     return `<a class="tg lnk eback" href="#leaderboard">← Leaderboard</a>
-    <div class="pfh"><div class="pfcv" style="background-image:url('${esc(u.cv)}')"></div><div class="pfu"><i class="pfa" style="background-image:url('${esc(u.av)}')"></i><div><b>@${esc(u.n)}</b><span>${u.bio ? esc(u.bio) : "Collecting since 2026"}</span><em class="pfrk">🏆 #${rank} most photocards</em></div></div><div class="pfub">${fb}</div>
+    <div class="pfh"><div class="pfcv" style="background-image:url('${esc(u.cv)}')"></div><div class="pfu"><i class="pfa" style="background-image:url('${esc(u.av)}')"></i><div><b>@${esc(u.n)}</b><span>${u.bio ? esc(u.bio) : "Collecting since 2026"}</span><em class="pfrk">🏆 #${rank} most photocards</em></div><div class="pfub">${fb}</div></div>
     <div class="pfpg"><div><b>Overall progress · ${Math.round(u.cards / CARDS.length * 100)}%</b><span><b>${u.cards}</b> / ${CARDS.length}</span></div><i><s style="width:${(u.cards / CARDS.length * 100).toFixed(1)}%"></s></i></div>
     <div class="pfst"><div><b>${u.cards}</b><span>photocards</span></div><div><b>${u.ik}</b><span>ikeumeong</span></div><div><b>${[u.cards >= 1, u.cards >= 50, u.cards >= 100, u.cards >= 500, u.er >= 1, 1, 1, u.ik > 0, u.gd > 0, u.pr > 0].filter(Boolean).length}</b><span>badges</span></div><div><b>${u.fr}</b><span>friends</span></div></div>
     <div class="pfsw pfin">${sc}</div></div>${(setTimeout(() => pFit(document.querySelector(".pfsw"))), "")}`; };
