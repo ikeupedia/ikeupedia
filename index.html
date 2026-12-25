@@ -1019,7 +1019,7 @@ function vProfile() {
   const pct = CARDS.length ? Math.round(have.length / CARDS.length * 100) : 0, left = MDAY - mUsed();
   const sc = have.slice(-3), av = sc[1] || sc[0];
   const pic = c => c.sp ? `background-image:url('${esc(c.sp[0])}');background-size:500% 200%;background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%` : `background-image:url('${esc(c.img)}')`;
-  const ord = [0, 1, 2].map(i => { const c = pCardById(pShow[i]); return `<button type="button" class="pfsl${i === 1 ? " pfmid" : ""}${c ? "" : " pfe"}" data-psl="${i}" aria-label="${c ? "Change showcase card" : "Add a card to the showcase"}">${c ? `<span class="pfsm">${mCard(c)}</span>` : `<span class="pfadd">+</span>`}</button>`; }).join("");
+  const ord = [0, 1, 2].map(i => { const c = pCardById(pShow[i]); return `<button type="button" class="pfsl${i === 1 ? " pfmid" : ""}${c ? "" : " pfe"}" data-psl="${i}" aria-label="${c ? "Change showcase card" : "Add a card to the showcase"}">${c ? `<span class="pfsm">${c.live ? mCard(c).replace(/<i class="mimg"[^>]*><\/i>/, `<video class="mimg" src="${esc(c.live)}" poster="${esc(c.img)}" muted autoplay loop playsinline preload="metadata"></video>`) : mCard(c)}</span>` : `<span class="pfadd">+</span>`}</button>`; }).join("");
   const tabs = [["have", "Have", have.length], ["want", "Want", want.length], ["soon", "Soon", soon.length], ["eras", "Eras", ""]].map(([k, t, n]) => `<button type="button" class="pft${pTab === k ? " on" : ""}" data-pt="${k}">${t}${n !== "" ? ` ${n}` : ""}</button>`).join("");
   let body;
   const PCAT = { "@have": ["Owned", "💿", have], "@soon": ["OTW", "✈️", soon], "@want": ["Wishlist", "⭐", want] };
@@ -1052,7 +1052,7 @@ if (OWNER) {
   const pClose = () => { const k = $("pfpk"); if (k) { if (k.io) k.io.disconnect(); k.remove(); } };
   document.addEventListener("click", e => {
     const sl = e.target.closest("[data-psl]");
-    if (sl) { const i = +sl.dataset.psl, ids = Object.keys(mOwn).filter(id => mOwn[id]), cs = ids.map(pCardById).filter(Boolean).sort((a, b) => mTier(b) - mTier(a));
+    if (sl) { const i = +sl.dataset.psl, ids = [...new Set([...Object.keys(mOwn).filter(id => mOwn[id]), ...MLIVE.map(c => c.id)])], cs = ids.map(pCardById).filter(Boolean).sort((a, b) => mTier(b) - mTier(a));
       document.body.insertAdjacentHTML("beforeend", `<div class="pfpk" id="pfpk"><div class="pfpkb"><div class="pfpkh"><b>Pick a card for your showcase</b><button type="button" data-pkx aria-label="Close">✕</button></div>${cs.length ? `<div class="pfpkl">${cs.map(c => `<button type="button" class="pfpg2${pShow[i] === c.id ? " on" : ""}" data-pkc="${esc(c.id)}"></button>`).join("")}</div>${pShow[i] ? `<button type="button" class="pfpkr" data-pkc="">Remove from showcase</button>` : ""}` : `<div class="pfpke">You haven't pulled any cards yet.<br>Open packs in IKEUMEONG to collect cards you can show here.<br><a href="#packs" data-pkx>Open IKEUMEONG</a></div>`}</div></div>`);
       $("pfpk").dataset.slot = i; const pk = $("pfpk"), by = new Map(cs.map(c => [c.id, c]));
       const io = new IntersectionObserver(es => { for (const en of es) { const el = en.target;
