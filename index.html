@@ -1118,8 +1118,11 @@ function mCard(c) {
   const img = c.sp ? `<i class="mimg" style="background-image:url('${esc(c.sp[0])}');background-size:500% 200%;background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%"></i>` : `<i class="mimg" style="background-image:url('${esc(c.img)}')"></i>`;
   return `<div class="mf ${MTN[t]}">${img}<div class="grp"><div class="alb">${(cv => cv.img ? `<i style="background-image:url('${esc(cv.img)}')"></i>` : `<i class="aico" style="background:${esc(cv.color)}">${cv.icon}</i>`)(mCov(c))}</div><div class="meta"><div class="hd"><span class="ty">${esc(c.type)}</span><b>${esc(name)}</b></div><div class="ev">From ${esc(e.name)}${c.region ? ` · ${esc(c.region)}` : ""}</div></div></div>${UPDATES.undisclosed.includes(c.id) ? `<span class="mund">Preview will be<br>updated later</span>` : ""}<span class="st"><span>${"★".repeat(t + 1)}</span></span></div>`;
 }
+const mRelayout = () => { for (const f of document.querySelectorAll(".mf[data-ml]")) if (f.offsetWidth) mLayout(f); };
+if (document.fonts) { document.fonts.ready.then(mRelayout); document.fonts.addEventListener("loadingdone", mRelayout); }
 function mLayout(f) {
   const m = f.querySelector(".meta"), a = f.querySelector(".alb"), hb = f.querySelector(".hd b"), ev = f.querySelector(".ev");
+  f.querySelectorAll(".pw,.glit").forEach(x => x.remove()); a.style.top = a.style.width = a.style.height = m.style.left = hb.style.fontSize = ""; f.dataset.ml = 1;
   const u = f.offsetWidth / 214 * .78, h = m.offsetHeight; a.style.top = m.offsetTop + "px"; a.style.width = a.style.height = (h - 6 * u) + "px"; m.style.left = (a.offsetLeft + a.offsetWidth - 9 * u) + "px";
   let z = 10; while (hb.scrollWidth > hb.clientWidth + .5 && z > 7) { z -= .25; hb.style.fontSize = z * u + "px"; }
   const acs = getComputedStyle(a), AL = parseFloat(acs.left), AT = parseFloat(acs.top), w = parseFloat(acs.width) + 2 * parseFloat(acs.paddingLeft), H = w, e = m.offsetTop + ev.offsetTop - AT, W = m.offsetLeft + ev.offsetLeft + ev.offsetWidth - AL, r = 6 * u;
