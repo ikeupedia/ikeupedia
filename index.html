@@ -1313,12 +1313,12 @@ document.addEventListener("click", e => { if (e.target.closest(".sbtn") && $("dl
 if (OWNER) {
   const UM = { collection: ["📚", "My collection", "profile"], templates: ["🖼️", "My templates", "mytemplates"], ikeumeong: ["🐶", "IKEUMEONG", "packs"] };
   const uIn = () => { try { return sessionStorage.getItem("ikeu-demo-in") === "1"; } catch { return false; } };
-  const uMenu = () => { $("menu").innerHTML = Object.entries(UM).map(([k, [ic, t, to]]) => `<a href="#${uIn() ? to : "login-" + k}">${ic} ${t}</a>`).join("") + `<hr><a href="#lab">🧪 Work in progress</a>` + (uIn() ? `<a href="#eras" class="mo" data-out>Log out</a>` : ""); };
+  const uMenu = () => { $("menu").innerHTML = Object.entries(UM).map(([k, [ic, t, to]]) => `<a href="#${uIn() ? to : "login-" + k}">${t}</a>`).join("") + `<hr><a href="#lab">Work in progress</a>` + (uIn() ? `<a href="#eras" class="mo" data-out>Log out</a>` : ""); };
   $("mbtn").closest(".tbar").classList.add("own"); $("mbtn").hidden = false; $("mbtn").setAttribute("aria-label", "Account menu"); $("mbtn").setAttribute("aria-expanded", "false");
   $("mbtn").innerHTML = `<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`; uMenu();
   $("menu").addEventListener("click", e => { if (e.target.closest("[data-out]")) { try { sessionStorage.removeItem("ikeu-demo-in"); } catch {} uMenu(); } menu(false); });
-  for (const [k, [ic, t, to]] of Object.entries(UM)) VIEWS["login-" + k] = () => `<form class="lgn" data-to="${to}"><h2>Log in</h2><p>Log in to open ${ic} ${t}.</p><label>Email<input type="email" autocomplete="off" placeholder="you@example.com"></label><label>Password<input type="password" autocomplete="off" placeholder="••••••••"></label><button type="submit">Log in</button><p class="lgf">Preview only: nothing is sent, any email works.</p></form>`;
-  VIEWS.mytemplates = () => `<h2 class="ptl">🖼️ My templates</h2><div class="mytp">Your templates will be here.</div>`;
+  for (const [k, [ic, t, to]] of Object.entries(UM)) VIEWS["login-" + k] = () => `<form class="lgn" data-to="${to}"><h2>Log in</h2><p>Log in to open this page</p><label>Email<input type="email" autocomplete="off" placeholder="you@example.com"></label><label>Password<input type="password" autocomplete="off" placeholder="••••••••"></label><button type="submit">Log in</button><p class="lgf">Preview only: nothing is sent, any email works.</p></form>`;
+  VIEWS.mytemplates = () => `<h2 class="ptl">My templates</h2><div class="mytp">Your templates will be here.</div>`;
   document.addEventListener("submit", e => { const f = e.target.closest(".lgn"); if (!f) return; e.preventDefault(); try { sessionStorage.setItem("ikeu-demo-in", "1"); } catch {} uMenu(); location.hash = f.dataset.to; });
 }
 $("mbtn").onclick = () => menu($("menu").hidden);
