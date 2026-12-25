@@ -452,6 +452,26 @@ main.wrap{padding-top:12px;padding-bottom:22px}
 .mnav a{color:light-dark(#1a1a1a,#e8e8e8);text-decoration:none;font:400 clamp(11px,3.33vw,15px)/1 "Fira Sans","Segoe UI",system-ui,sans-serif;padding:6px 0;white-space:nowrap}
 .mnav a[aria-current=page]{font-weight:600}
 .mbtn[hidden]{display:none}
+.hdr #menu{position:absolute;right:12px;top:calc(100% - 4px);z-index:60;min-width:210px;background:var(--pan);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px #0002;padding:6px;display:grid}
+.hdr #menu[hidden]{display:none}
+.hdr #menu a{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font:600 15px/1.1 "Fira Sans",system-ui,sans-serif}
+.hdr #menu a:active,.hdr #menu a:hover{background:light-dark(#f2f3f5,#25272b)}
+.hdr #menu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+.hdr #menu .mo{color:var(--mut);font-weight:500}
+.tbar{position:relative}
+.hdr .mbtn{flex:none;margin-left:2px}
+.tbar.own{gap:10px}
+.tbar.own .mnav{flex:0 1 auto;min-width:0;gap:clamp(6px,2vw,30px)}
+.tbar.own .mnav a{font-size:clamp(10.5px,3.05vw,15px)}
+@media(max-width:600px){.tbar.own .mbtn{width:34px;height:34px}.tbar.own .mbtn svg{width:19px;height:19px}}
+.lgn{max-width:360px;margin:24px auto;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--pan);display:grid;gap:12px}
+.lgn h2{margin:0;font-size:22px}
+.lgn p{margin:0;color:var(--mut);font-size:14px}
+.lgn label{display:grid;gap:5px;font-size:13px;font-weight:600}
+.lgn input{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg,#fff);color:inherit}
+.lgn button{font:700 15px/1 inherit;padding:13px;border:0;border-radius:12px;background:#2e3138;color:#fff;margin-top:4px}
+.lgn .lgf{font-size:12px;text-align:center}
+.mytp{text-align:center;padding:40px 16px;color:var(--mut)}
 .oico{display:grid!important;place-items:center;font-style:normal;font-size:clamp(20px,7vw,30px);background:linear-gradient(150deg,#fff6,#0000 60%),light-dark(#e8e9ed,#2a2b30)!important}
 .shc.oico{font-size:22px}.eback+.shi{margin-top:12px}
 .vers{grid-template-columns:1fr!important;gap:10px}
@@ -578,7 +598,6 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <body>
 <header class="hdr"><div class="wrap tbar"><a class="brand" href="#eras"><img class="logo" src="images/logo.svg?v=2" alt="" width="40" height="40">IKEUpedia</a>
 <nav class="mnav" aria-label="Menu"><a href="#about" data-m="about">About</a><a href="#update" data-m="update">Update</a><a href="#submit" data-m="submit">Submit</a><a href="#templates" data-m="templates">Templates</a></nav>
-<script>try { if (localStorage.getItem("ikeu-owner") === "1") document.querySelector(".mnav").insertAdjacentHTML("beforeend", '<a href="#lab" data-m="lab" aria-label="Work in progress">🧪</a>'); } catch {}</script>
 <button class="mbtn" id="mbtn" type="button" hidden></button><div id="menu" hidden></div></div></header><div id="sc">
 <div class="wrap top">
 
@@ -1292,6 +1311,17 @@ $("reset").onclick = () => { for (const id of ["q", "fKind", "fReg"]) $(id).valu
 let scrollTarget = "";
 document.addEventListener("click", e => { const a = e.target.closest("a[data-to]"); if (a) scrollTarget = a.dataset.to; });
 document.addEventListener("click", e => { if (e.target.closest(".sbtn") && $("dlg").open) $("dlg").close(); });
+if (OWNER) {
+  const UM = { collection: ["📚", "My collection", "profile"], templates: ["🖼️", "My templates", "mytemplates"], ikeumeong: ["🐶", "IKEUMEONG", "packs"] };
+  const uIn = () => { try { return sessionStorage.getItem("ikeu-demo-in") === "1"; } catch { return false; } };
+  const uMenu = () => { $("menu").innerHTML = Object.entries(UM).map(([k, [ic, t, to]]) => `<a href="#${uIn() ? to : "login-" + k}">${ic} ${t}</a>`).join("") + `<hr><a href="#lab">🧪 Work in progress</a>` + (uIn() ? `<a href="#eras" class="mo" data-out>Log out</a>` : ""); };
+  $("mbtn").closest(".tbar").classList.add("own"); $("mbtn").hidden = false; $("mbtn").setAttribute("aria-label", "Account menu"); $("mbtn").setAttribute("aria-expanded", "false");
+  $("mbtn").innerHTML = `<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`; uMenu();
+  $("menu").addEventListener("click", e => { if (e.target.closest("[data-out]")) { try { sessionStorage.removeItem("ikeu-demo-in"); } catch {} uMenu(); } menu(false); });
+  for (const [k, [ic, t, to]] of Object.entries(UM)) VIEWS["login-" + k] = () => `<form class="lgn" data-to="${to}"><h2>Log in</h2><p>Log in to open ${ic} ${t}.</p><label>Email<input type="email" autocomplete="off" placeholder="you@example.com"></label><label>Password<input type="password" autocomplete="off" placeholder="••••••••"></label><button type="submit">Log in</button><p class="lgf">Preview only: nothing is sent, any email works.</p></form>`;
+  VIEWS.mytemplates = () => `<h2 class="ptl">🖼️ My templates</h2><div class="mytp">Your templates will be here.</div>`;
+  document.addEventListener("submit", e => { const f = e.target.closest(".lgn"); if (!f) return; e.preventDefault(); try { sessionStorage.setItem("ikeu-demo-in", "1"); } catch {} uMenu(); location.hash = f.dataset.to; });
+}
 $("mbtn").onclick = () => menu($("menu").hidden);
 document.addEventListener("click", e => { if (!$("menu").hidden && !e.target.closest(".tbar")) menu(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
