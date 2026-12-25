@@ -163,7 +163,7 @@
 .mcd span b{color:var(--ink)}
 .mdb{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer}
 .mgh{margin:22px 0 2px;font-size:19px;font-weight:800}.myh{margin:16px 0 -2px;font-size:13px;font-weight:700;color:var(--mut);letter-spacing:.04em}
-.mico{width:54px;height:54px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:27px;font-style:normal;box-shadow:0 1px 3px #0002}
+.mico{width:54px;height:54px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:27px;font-style:normal;box-shadow:0 1px 3px #0002;background:linear-gradient(150deg,#fff6,#0000 60%),light-dark(#e8e9ed,#2a2b30)!important}
 .mf .alb i.aico{display:grid;place-items:center;font-style:normal;font-size:calc(22*var(--g))}
 .mset{background:var(--pan);border:1px solid var(--line);border-radius:16px;margin-top:12px;overflow:hidden;padding-top:0!important}
 .mhead{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
@@ -1229,7 +1229,7 @@ const mSets = () => mSets.v || (mSets.v = (() => {
     if (!x) continue; const cs = rest.filter(c => key(c) === id);
     if (cs.length) out.push({ e: { id: "o-" + id.replace("/", "-"), name: x.name, icon: x.icon, color: x.color }, g: "Others", cs: x.order ? cs.sort((p, q) => x.order.indexOf(p.id) - x.order.indexOf(q.id)) : sortCards(cs) });
   }
-  return al.concat(out, [{ e: { id: "live", name: "Live", icon: "🎬", color: "#ffc2d4" }, g: "Live", cs: MLIVE }]);
+  return al.concat(out, [{ e: { id: "live", name: "Live", icon: "💿", color: "#ffc2d4" }, g: "Live", cs: MLIVE }]);
 })());
 const mCov = c => { const e = eraOf[c.era]; if (e.cover) return { img: e.cover }; const o = (c.tour && TOURS.find(t => t.id === c.tour)) || OTHERS.find(o => o.id === (c.other || "japanese-events")) || {}; return { icon: o.icon || "💙", color: o.color || "#e4e4e4" }; };
 function mPic(c) { return c.sp ? `<i class="mpic" style="background-image:url('${esc(c.sp[0])}');background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%"></i>` : `<i class="mpic" style="background-image:url('${esc(c.img)}');background-size:cover"></i>`; }
