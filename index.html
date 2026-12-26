@@ -1308,7 +1308,7 @@ const MMIS = [{ k: "open", t: "Open 2 packs", g: 2, r: 5 }, { k: "rare", t: "Pul
 const mMis = () => { const m = mLS("ikeumeong-missions"); return m && m.d === mDay() ? m : { d: mDay(), open: 0, rare: 0, new: 0, got: [] }; };
 const mCan = () => mUsed() < MDAY || mBonus() > 0;
 const mWait = () => { const { r } = mLeft(); return `${String(Math.floor(r / 36e5)).padStart(2, "0")} hr ${String(Math.floor(r % 36e5 / 6e4)).padStart(2, "0")} min`; };
-function mTick() { const el = document.querySelector(".mcd"); if (!el) return; const { p } = mLeft(), ok = mCan(); el.querySelector("s").style.width = (ok ? 100 : p * 100).toFixed(1) + "%"; el.querySelector("span").innerHTML = ok && mUsed() >= MDAY ? `<b>🎁 ${mBonus() > 1 ? `${mBonus()} bonus packs` : "Bonus pack"} ready!</b>` : ok ? `<b>${MDAY - mUsed() > 1 ? `${MDAY - mUsed()} packs ready!` : "1 pack left today!"}</b>` : `Next packs in <b>${mWait()}</b>`; }
+function mTick() { const el = document.querySelector(".mcd"); if (!el) return; const { p } = mLeft(), ok = mCan(); el.querySelector("s").style.width = (ok ? 100 : p * 100).toFixed(1) + "%"; el.querySelector("span").innerHTML = ok && mUsed() >= MDAY ? `<b>${mBonus() > 1 ? `${mBonus()} bonus packs` : "Bonus pack"} ready!</b>` : ok ? `<b>${MDAY - mUsed() > 1 ? `${MDAY - mUsed()} packs ready!` : "1 pack left today!"}</b>` : `Next packs in <b>${mWait()}</b>`; }
 setInterval(mTick, 2e4);
 const MRATE = [60, 25, 10, 4, 1], MPACK = 5, MGOD = 1, MLIVEP = 300; let mLiveNext = false; let mGodNext = false;
 function mDraw() {
@@ -1385,7 +1385,7 @@ function mResults() {
 }
 function mClosePack() { $("mop").hidden = true; document.documentElement.classList.remove("mvopen"); if (mo) { const sk = mo.sk; mo = null; render(); if (sk) mStreakPop(sk); } }
 function mStreakPop(n) {
-  document.body.insertAdjacentHTML("beforeend", `<div class="mskp" role="dialog" aria-modal="true"><div class="mskc"><div class="mskg">🎁</div><h3>${n} days in a row!</h3><p>You won an extra pack 🔥<br>Open it any time.</p><button type="button" class="mobtn">Yay!</button></div></div>`);
+  document.body.insertAdjacentHTML("beforeend", `<div class="mskp" role="dialog" aria-modal="true"><div class="mskc"><div class="mskg">🎁</div><h3>${n} days in a row!</h3><p>You won an extra pack<br>Open it any time.</p><button type="button" class="mobtn">Yay!</button></div></div>`);
   const el = document.body.lastElementChild; el.onclick = e => { if (e.target === el || e.target.closest(".mobtn")) el.remove(); };
 }
 function mDaily() {
