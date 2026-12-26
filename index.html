@@ -1479,12 +1479,12 @@ const mPawS = () => { const o = mLS("ikeumeong-paw"); return o && o.d === mDay()
 function mPawPacks() {
   if (mPawPacks.v && mPawPacks.d === mDay()) return mPawPacks.v;
   let seed = [...mDay()].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483647, 7) || 7; const rn = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const pool = [[], [], [], [], []]; for (const { cs, g } of mSets()) if (g !== "Live") for (const c of cs) { const t = mTier(c); if (t < 5) pool[t].push(c); }
+  const pool = [[], [], [], [], [], []]; for (const { cs } of mSets()) for (const c of cs) pool[mTier(c)].push(c);
   const us = (window.mLBU || []).map(u => ({ n: u.n, a: u.av })).map(u => [rn(), u]).sort((a, b) => a[0] - b[0]).map(z => z[1]).slice(0, 3);
   mPawPacks.d = mDay();
-  return mPawPacks.v = us.map((u, k) => { const cs = []; for (let i = 0; i < MPACK; i++) { let r = rn() * 100, t = 0; while (t < 4 && r >= MRATE[t]) { r -= MRATE[t]; t++; } while (!pool[t].length) t--; cs.push(pool[t][rn() * pool[t].length | 0]); } cs.sort((a, b) => mTier(a) - mTier(b)); return { k, u, cs, h: [1, 3, 6][k] + (rn() * 2 | 0) }; });
+  return mPawPacks.v = us.map((u, k) => { const cs = [], god = rn() * 100 < MGOD && (pool[3].length || pool[4].length); for (let i = 0; i < MPACK; i++) { let t; if (god) t = !pool[4].length || (pool[3].length && rn() < .6) ? 3 : 4; else { let r = rn() * 100; t = 0; while (t < 4 && r >= MRATE[t]) { r -= MRATE[t]; t++; } while (!pool[t].length) t--; } cs.push(pool[t][rn() * pool[t].length | 0]); } cs.sort((a, b) => mTier(a) - mTier(b)); if (pool[5].length && rn() < (god ? .1 : 1 / MLIVEP)) cs[cs.length - 1] = pool[5][rn() * pool[5].length | 0]; return { k, u, cs, h: [1, 3, 6][k] + (rn() * 2 | 0) }; });
 }
-const MTB = ["#55565c", "#a6a7ad", "#3b7fd9", "#d9a520", "#c24dff"];
+const MTB = ["#55565c", "#a6a7ad", "#3b7fd9", "#d9a520", "#c24dff", "#e0243b"];
 function mPawH() {
   const st = mPawS();
   return `<div class="mmis mpaw"><b class="mmt">Paw pick</b><small class="mpws">${st.used ? "You used today's paw pick. Come back tomorrow" : "Pick 1 card at random from someone's pack · 1 a day"}</small>${mPawPacks().map(x => `<button type="button" class="mpwr" data-mpaw="${x.k}"${st.used ? " disabled" : ""}><span class="mpwh"><img src="${esc(x.u.a)}" alt=""><span class="mpwn"><b>@${esc(x.u.n)}</b><small>${x.h} hr ago</small></span></span><span class="mpwc">${x.cs.map(c => `<span class="mc own t${mTier(c)}">${mCard(c, 1)}</span>`).join("")}</span></button>`).join("")}</div>`;
