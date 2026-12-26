@@ -299,6 +299,7 @@
 .pbg small{display:block;font-size:10px;color:var(--mut);font-weight:500;margin-top:2px}
 .pbn{margin:0;padding:2px 14px 14px;font-size:12px;color:var(--mut)}
 .pfpkl .mf .st,.pfpkl .mf .hd b{-webkit-backdrop-filter:none;backdrop-filter:none}.pfpkl .mf .st{background:rgba(255,255,255,.78)}.pfpkl .mf .hd b{background:rgba(255,255,255,.86)}.pfpkl .msp{filter:none}.pfpg2{contain:layout}
+#psh .pfm .art{background:#e6e8ec}#psh .spr[data-bg],#psh .spr.wt{background:#e6e8ec linear-gradient(100deg,#0000 35%,#fff9 50%,#0000 65%) 0 0/250% 100% no-repeat;animation:shm 1.1s linear infinite}@keyframes shm{from{background-position:150% 0}to{background-position:-100% 0}}#psh .art img:not(.in){background:#e6e8ec linear-gradient(100deg,#0000 35%,#fff9 50%,#0000 65%) 0 0/250% 100% no-repeat;animation:shm 1.1s linear infinite}#psh .spr.in,#psh .art img.in{animation:fin .3s ease}@keyframes fin{from{opacity:0}}
 </style>
 <style>
 .otwn{margin:-4px 0 10px;text-align:left;font-size:12px;color:var(--mut)}.tnote{margin:-4px 0 14px;text-align:center;font-size:.8em;color:var(--mut)}
@@ -922,7 +923,7 @@ const art = (c, big) => {
   const tags = "";
   return `<div class="art" style="--c:${esc(e.color)}">${c.sp ? `<i class="spr" role="img" aria-label="Jake, ${esc(e.name)}, ${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}" style="background-image:url('${esc(c.sp[0])}');background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%"></i>` : c.img ? `<img src="${esc(c.img)}" alt="Jake, ${esc(e.name)}, ${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}" loading="lazy">` : `<div class="ph"><b>JAKE</b><i>${esc(e.name)}</i></div>`}${tags}</div>`;
 };
-const artS = c => c.sp ? art(c).replace(/(images\/[^'")]+?)\.webp/, "$1-m.webp") : c.img && /\.webp/.test(c.img) ? art(c).replace(/<img src="([^"]+?)\.webp([^"]*)"/, (m, a, b) => `<img src="${a}-m.webp${b}" onerror="this.onerror=null;this.src='${a}.webp${b}'"`) : art(c);
+const artS = c => c.sp ? art(c).replace(/(images\/[^'")]+?)\.webp/, "$1-m.webp") : c.img && /\.webp/.test(c.img) ? art(c).replace(/<img src="([^"]+?)\.webp([^"]*)"/, (m, a, b) => `<img src="${a}-m.webp${b}" onload="this.classList.add('in')" onerror="this.onerror=null;this.src='${a}.webp${b}'"`) : art(c);
 const card = (c, cap) => { shown.push(c); return `<button class="pc" data-i="${shown.length - 1}"><span class="pbox">${art(c)}</span><div class="cap"><b>${esc(cap ?? c.version)}</b><span>${line(c)}</span></div></button>`; };
 const grid = arr => `<div class="grid">${arr.map(c => card(c)).join("")}</div>`;
 const eraHead = (e, extra) => side(e) || e.tbd ? `<div class="sh shi"><span class="shc shp" style="--c:${esc(e.color)}"></span><div class="sht"><h2>${esc(e.name)}</h2><span>${esc(e.tbd ? "Era unknown" : e.kind)}${extra ? " · " + extra : ""}</span></div></div>` : `<div class="sh shi"><a class="shl" href="#album-${esc(e.id)}" aria-label="Open the ${esc(e.name)} album">${e.cover ? `<img class="shc" src="${esc(e.cover)}" alt="" loading="lazy">` : `<span class="shc shp" style="--c:${esc(e.color)}"></span>`}</a><div class="sht"><h2>${esc(e.name)}</h2><span>${esc(e.kind)} release · ${esc(e.date.slice(0, 4))}${extra ? " · " + extra : ""}</span></div></div>`;
@@ -1806,12 +1807,16 @@ function pOpen(k, keep) {
   const v = $("psh"), y = keep && v ? v.querySelector(".mcolb").scrollTop : 0;
   pShK = k; pSheet(t, `<div class="pshp">${h}</div>`); if (keep) $("psh").querySelector(".mcolb").scrollTop = y; pLazy($("psh"));
 }
+function pPre() {
+  if (pPre.d) return; pPre.d = 1;
+  setTimeout(() => { const by = new Map(CARDS.map(c => [c.id, c])), q = [...new Set([...pDemo.want, ...pDemo.soon, ...pDemo.have].map(id => by.get(id)).filter(c => c && c.sp).map(c => c.sp[0].replace(/\.webp/, "-m.webp")))]; const next = () => { const u = q.shift(); if (!u) return; const im = new Image(); im.onload = im.onerror = () => setTimeout(next, 20); im.src = u; }; for (let k = 0; k < 3; k++) next(); }, 600);
+}
 let pIO;
 function pLazy(v) {
   if (pIO) pIO.disconnect(); const els = v.querySelectorAll("[data-bg]"); if (!els.length) return;
-  const set = el => { el.style.backgroundImage = `url('${el.dataset.bg}')`; el.removeAttribute("data-bg"); };
+  const set = el => { const u = el.dataset.bg; el.removeAttribute("data-bg"); el.classList.add("wt"); const im = new Image(); im.onload = im.onerror = () => { el.style.backgroundImage = `url('${u}')`; el.classList.remove("wt"); if (!im.dataset.q) el.classList.add("in"); }; im.src = u; if (im.complete) { im.dataset.q = 1; im.onload(); } };
   if (!("IntersectionObserver" in window)) return els.forEach(set);
-  pIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { set(e.target); pIO.unobserve(e.target); } }, { root: v.querySelector(".mcolb"), rootMargin: "700px 0px" });
+  pIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { set(e.target); pIO.unobserve(e.target); } }, { root: v.querySelector(".mcolb"), rootMargin: "1400px 0px" });
   els.forEach(el => pIO.observe(el));
 }
 function pSheet(t, h) {
@@ -1836,7 +1841,7 @@ function mvShow() {
   requestAnimationFrame(() => mLayout(sc.querySelector(".mf")));
 }
 if (OWNER) { for (const u of ["images/ikeumeong-pack.webp?v=3", "images/ikeumeong-logo.webp?v=4"]) { const im = new Image(); im.src = u; }
-  setTimeout(() => { const q = [...new Set([...Object.values(MSELF).map(mSm), ...CARDS.filter(c => c.sp || (c.img && !c.live)).map(c => mSm(c.sp ? c.sp[0] : c.img))])]; const next = () => { const u = q.shift(); if (!u) return; const im = new Image(); im.onload = im.onerror = () => setTimeout(next, 30); im.src = u; }; for (let k = 0; k < 3; k++) next(); }, 1500); VIEWS.packs = vPacks; $("list").addEventListener("click", e => {
+  window.mWarm = () => { if (mWarm.d) return; mWarm.d = 1; const q = [...new Set([...Object.values(MSELF).map(mSm), ...CARDS.filter(c => c.sp || (c.img && !c.live)).map(c => mSm(c.sp ? c.sp[0] : c.img))])]; const next = () => { const u = q.shift(); if (!u) return; const im = new Image(); im.onload = im.onerror = () => setTimeout(next, 30); im.src = u; }; for (let k = 0; k < 3; k++) next(); }; VIEWS.packs = vPacks; $("list").addEventListener("click", e => {
   if (e.target.closest("[data-mpack]")) return mOpenPack();
   const ms = e.target.closest("[data-msel]"); if (ms) { const id = ms.dataset.msel, x = mSets().find(z => z.e.id === id), pic = MSELF[id]; if (pic && x.cs.every(c => mOwn[c.id])) { const sn = mSeen(), first = !sn.includes(id); if (!first) { mView(id, 0); mvSet = [{ sel: true, e: x.e, img: pic, id: "sel-" + id }]; mvI = 0; mvShow(); return; } if (first) { sn.push(id); mLS("ikeumeong-selfies", sn); } mPop(`<div class="mskf${first ? " new" : ""}"><div class="mc own">${mSelCard(x.e, pic)}</div>${first ? `<i class="mskl"></i>` : ""}</div><h3>${first ? "New special card!" : esc(x.e.name)}</h3><p>${first ? `Selfie · ${esc(x.e.name)}` : "Special selfie · Complete reward"}</p>`); if (first) { const sec = ms.closest(".mset"); sec.querySelector(".mgrid").remove(); sec.insertAdjacentHTML("beforeend", mGridH(x.e, x.cs, x.g)); requestAnimationFrame(mMini); } } return; }
   const mc = e.target.closest(".mc[data-mi]"); if (mc) return mView(mc.closest("[data-mg]").dataset.mg, +mc.dataset.mi);
@@ -1876,6 +1881,8 @@ function render() {
   for (const a of document.querySelectorAll("[data-m]")) a.dataset.m === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   menu(false);
   curKey = pageKey();
+  if (view === "packs" && window.mWarm) setTimeout(mWarm, 1500);
+  if (view === "profile" && OWNER) pPre();
   if (window.IntersectionObserver) { const vs = document.querySelectorAll("#list .pfsw video"); if (vs.length) { const io = new IntersectionObserver(es => es.forEach(x => { const v = x.target; if (!v.dataset.io) { v.dataset.io = 1; if (!x.isIntersecting) return; } x.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { rootMargin: "80px 0px" }); vs.forEach(v => io.observe(v)); } }
   const ps = $("psh"); if (ps && !ps.hidden && pShK) { if (view === "profile" || view === "friends") pOpen(pShK, 1); else { ps.hidden = true; pShK = ""; document.documentElement.classList.remove("mvopen"); } }
 }
