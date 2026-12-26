@@ -299,6 +299,7 @@
 .pbg .lk i{background:#eceef1;box-shadow:inset 0 0 0 1.5px #dde0e5}.pbg .lk i span{filter:grayscale(1);opacity:.35}.pbg .lk{color:var(--mut);font-weight:500}
 .pbg small{display:block;font-size:10px;color:var(--mut);font-weight:500;margin-top:2px}
 .pbn{margin:0;padding:2px 14px 14px;font-size:12px;color:var(--mut)}
+.pfpkl .mf .st,.pfpkl .mf .hd b{-webkit-backdrop-filter:none;backdrop-filter:none}.pfpkl .mf .st{background:rgba(255,255,255,.78)}.pfpkl .mf .hd b{background:rgba(255,255,255,.86)}.pfpkl .msp{filter:none}.pfpg2{contain:layout}
 </style>
 <style>
 .otwn{margin:-4px 0 10px;text-align:left;font-size:12px;color:var(--mut)}.tnote{margin:-4px 0 14px;text-align:center;font-size:.8em;color:var(--mut)}
@@ -1168,7 +1169,7 @@ let pRankFn = null, pInfo = {}, lbFr = {}; try { pInfo = JSON.parse(localStorage
 const pHandle = v => String(v || "").trim().replace(/^https?:\/\/(www\.)?(x|twitter|instagram)\.com\//i, "").replace(/^@/, "").replace(/[/?#].*$/, "").replace(/[^A-Za-z0-9_.]/g, "").slice(0, 30);
 const pLinks = (bio, x, ig) => `${bio ? `<p class="pfbio">${esc(bio)}</p>` : ""}${x || ig ? `<span class="pfln">${x ? `<a href="https://x.com/${esc(x)}" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg>@${esc(x)}</a>` : ""}${ig ? `<a href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>@${esc(ig)}</a>` : ""}</span>` : ""}`;
  try { lbFr = JSON.parse(localStorage.getItem("ikeu-friends") || "{}"); } catch {}
-const pCardById = id => id ? CARDS.find(c => c.id === id) || MLIVE.find(c => c.id === id) || null : null;
+const pCardById = id => id && id.startsWith("sel-") ? (e => e && MSELF[e.id] ? { id, sel: true, e, img: MSELF[e.id] } : null)(eraOf[id.slice(4)]) : id ? CARDS.find(c => c.id === id) || MLIVE.find(c => c.id === id) || null : null;
 try { pPic = JSON.parse(localStorage.getItem("ikeu-profile-pics") || "{}"); } catch {}
 try { pDemo = Object.assign(pDemo, JSON.parse(localStorage.getItem("ikeu-profile-demo") || "{}")); } catch {}
 function pFit(r) { if (r) for (const b of r.querySelectorAll(".pfsm")) { const f = b.querySelector(".mf"); if (!f || !b.clientWidth) continue; f.style.transform = `scale(${b.clientWidth / 214})`; mLayout(f); } }
@@ -1184,7 +1185,7 @@ function vProfile() {
   const pct = CARDS.length ? Math.round(have.length / CARDS.length * 100) : 0, left = MDAY - mUsed();
   const sc = have.slice(-3), av = sc[1] || sc[0];
   const pic = c => c.sp ? `background-image:url('${esc(c.sp[0])}');background-size:500% 200%;background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%` : `background-image:url('${esc(c.img)}')`;
-  const ord = [0, 1, 2].map(i => { const c = pCardById(pShow[i]); return `<button type="button" class="pfsl${i === 1 ? " pfmid" : ""}${c ? "" : " pfe"}" data-psl="${i}" aria-label="${c ? "Change showcase card" : "Add a card to the showcase"}">${c ? `<span class="pfsm">${c.live ? mCard(c).replace(/<i class="mimg"[^>]*><\/i>/, `<video class="mimg" src="${esc(c.live)}" poster="${esc(c.img)}" muted autoplay loop playsinline preload="metadata"></video>`) : mCard(c)}</span>` : `<span class="pfadd">+</span>`}</button>`; }).join("");
+  const ord = [0, 1, 2].map(i => { const c = pCardById(pShow[i]); return `<button type="button" class="pfsl${i === 1 ? " pfmid" : ""}${c ? "" : " pfe"}" data-psl="${i}" aria-label="${c ? "Change showcase card" : "Add a card to the showcase"}">${c ? `<span class="pfsm">${c.live ? mCard(c).replace(/<i class="mimg"[^>]*><\/i>/, `<video class="mimg" src="${esc(c.live)}" poster="${esc(c.img)}" muted autoplay loop playsinline preload="metadata"></video>`) : c.sel ? mSelCard(c.e, c.img) : mCard(c)}</span>` : `<span class="pfadd">+</span>`}</button>`; }).join("");
   const tabs = [["have", "Have", have.length], ["want", "Want", want.length], ["soon", "Soon", soon.length], ["eras", "Eras", ""]].map(([k, t, n]) => `<button type="button" class="pft${pTab === k ? " on" : ""}" data-pt="${k}">${t}${n !== "" ? ` ${n}` : ""}</button>`).join("");
   let body;
   const PCAT = { "@have": ["Owned", "💿", have], "@soon": ["OTW", "✈️", soon], "@want": ["Wishlist", "⭐", want] };
@@ -1249,12 +1250,12 @@ if (OWNER) {
   const pClose = () => { const k = $("pfpk"); if (k) { if (k.io) k.io.disconnect(); k.remove(); } };
   document.addEventListener("click", e => {
     const sl = e.target.closest("[data-psl]");
-    if (sl) { const i = +sl.dataset.psl, ids = [...new Set([...Object.keys(mOwn).filter(id => mOwn[id]), ...MLIVE.map(c => c.id)])], cs = ids.map(pCardById).filter(Boolean).sort((a, b) => mTier(b) - mTier(a));
+    if (sl) { const i = +sl.dataset.psl, ids = [...new Set([...Object.keys(mOwn).filter(id => mOwn[id]), ...MLIVE.map(c => c.id), ...mSeen().filter(e => MSELF[e] && (mSets().find(x => x.e.id === e) || { cs: [0] }).cs.every(c => mOwn[c.id])).map(e => "sel-" + e)])], tk = c => c.sel ? 4.5 : mTier(c), cs = ids.map(pCardById).filter(Boolean).sort((a, b) => tk(b) - tk(a));
       document.body.insertAdjacentHTML("beforeend", `<div class="pfpk" id="pfpk"><div class="pfpkb"><div class="pfpkh"><b>Pick a card for you to showcase<small>Click on any card to switch</small></b><button type="button" data-pkx aria-label="Close">✕</button></div>${cs.length ? `<div class="pfpkl">${cs.map(c => `<button type="button" class="pfpg2${pShow[i] === c.id ? " on" : ""}" data-pkc="${esc(c.id)}"></button>`).join("")}</div>` : `<div class="pfpke">You haven't pulled any cards yet.<br>Open packs in ikeumeong to collect cards you can show here.<br><a href="#packs" data-pkx>Open ikeumeong</a></div>`}</div></div>`);
       $("pfpk").dataset.slot = i; const pk = $("pfpk"), by = new Map(cs.map(c => [c.id, c]));
       const io = new IntersectionObserver(es => { for (const en of es) { const el = en.target;
-        if (en.isIntersecting) { if (!el.firstChild) { el.innerHTML = mCard(by.get(el.dataset.pkc)); const f = el.firstChild; f.style.transform = `scale(${el.clientWidth / 214})`; mLayout(f); } }
-        else if (el.firstChild) el.innerHTML = ""; } }, { root: pk.querySelector(".pfpkl"), rootMargin: "400px 0px" });
+        if (en.isIntersecting) { if (!el.firstChild) { const c = by.get(el.dataset.pkc); el.innerHTML = c.sel ? mSelCard(c.e, c.img) : mCard(c, 1); const f = el.firstChild; f.style.transform = `scale(${el.clientWidth / 214})`; mLayout(f); } }
+        } }, { root: pk.querySelector(".pfpkl"), rootMargin: "400px 0px" });
       pk.querySelectorAll(".pfpg2[data-pkc]").forEach(el => io.observe(el)); pk.io = io; return; }
     const k = $("pfpk"); if (!k) return;
     if (e.target === k || e.target.closest("[data-pkx]")) return pClose();
