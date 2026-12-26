@@ -188,8 +188,8 @@
 .mbpl{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 6px;margin:10px auto 0;font-size:13px;color:var(--mut)}.mbpl b{font-size:15px;color:var(--ink)}.mbpl small{flex:0 0 100%;text-align:center;font-size:11.5px}
 .mvadb{all:unset;cursor:pointer;display:table;margin:8px auto 0;padding:5px 14px;border-radius:999px;background:#2e3138;color:#fff;font-weight:700;font-size:14px;line-height:inherit}.mvadb:disabled{opacity:.35;cursor:default}
 .mvad{margin:6px 0 0;font-size:12.5px;color:var(--mut)}
-.mores .mdb2 .mf{animation:mbfade 1.1s var(--fd) ease forwards}
-.mores .mdb2 .mbic{position:absolute;left:50%;top:50%;z-index:30;font-style:normal;font-size:30px;transform:translate(-50%,-50%) scale(0);animation:mbpop .6s calc(var(--fd) + .5s) cubic-bezier(.2,.9,.3,1.4) forwards;filter:drop-shadow(0 2px 4px #0003)}
+.mores .mdb2 .mf{animation:mbfade .8s var(--fd) ease forwards}
+.mores .mdb2 .mbic{position:absolute;left:50%;top:50%;z-index:30;font-style:normal;font-size:30px;transform:translate(-50%,-50%) scale(0);animation:mbpop .6s calc(var(--fd) + .3s) cubic-bezier(.2,.9,.3,1.4) forwards;filter:drop-shadow(0 2px 4px #0003)}
 @keyframes mbfade{to{opacity:.28;filter:grayscale(1) blur(1px)}}
 @keyframes mbpop{to{transform:translate(-50%,-50%) scale(1)}}
 </style>
@@ -1329,7 +1329,7 @@ function mSparkle(on, gold) {
 function mShowCard() { const v = $("mop"), el = v.querySelector(`.mocard[data-oi="${mo.i}"]`); el.style.visibility = ""; el.classList.add("in"); mSparkle(mTier(mo.cs[mo.i]) >= 3, mTier(mo.cs[mo.i]) === 3); v.querySelector(".mocount").textContent = `${mo.i + 1} / ${mo.cs.length}`; }
 function mResults() {
   const v = $("mop");
-  v.querySelector(".mostage").innerHTML = `<div class="mores"><h3>Your new photocards</h3>${mo.cs.map((c, i) => `<div class="mc own t${mTier(c)}${mo.bn[i] ? " mdb2" : ""}" style="animation-delay:${i * 90}ms;--fd:${(0.9 + i * 0.09).toFixed(2)}s">${mCard(c)}${mo.bn[i] ? `<i class="mbic">🦴</i>` : `<span class="mnew">NEW</span>`}</div>`).join("")}${mo.bn.some(Boolean) ? `<p class="mbsum">Doubles turned into <b>${mo.bn.reduce((a, b) => a + b, 0)} 🦴 bones</b> · You have ${mBones}</p>` : ""}</div>`;
+  v.querySelector(".mostage").innerHTML = `<div class="mores"><h3>Your new photocards</h3>${mo.cs.map((c, i) => `<div class="mc own t${mTier(c)}${mo.bn[i] ? " mdb2" : ""}" style="animation-delay:${i * 90}ms;--fd:${(0.4 + i * 0.09).toFixed(2)}s">${mCard(c)}${mo.bn[i] ? `<i class="mbic">🦴</i>` : `<span class="mnew">NEW</span>`}</div>`).join("")}${mo.bn.some(Boolean) ? `<p class="mbsum">Doubles turned into <b>${mo.bn.reduce((a, b) => a + b, 0)} 🦴 bones</b> · You have ${mBones}</p>` : ""}</div>`;
   v.querySelector(".mofoot").innerHTML = `<button type="button" class="mobtn">Done</button>`; v.querySelector(".mobtn").onclick = mClosePack;
   requestAnimationFrame(mMini);
 }
