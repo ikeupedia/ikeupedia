@@ -230,6 +230,15 @@
 .mc .lk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;font-size:9.5px;font-weight:800;color:#555;text-align:center;line-height:1.3;white-space:nowrap}.mc .lk svg{display:block}
 .mskim{display:block;width:150px;aspect-ratio:214/310;object-fit:cover;margin:0 auto;border-radius:10px;box-shadow:0 0 0 3px #f1e6ff,0 6px 18px #0003}
 .mskcv{display:block;margin:0 auto;width:84px;height:84px;border-radius:14px;box-shadow:0 4px 12px #0003}
+.mc.mdisc{animation:mdisc 1.6s ease-in-out infinite;border-radius:9px}
+@keyframes mdisc{50%{box-shadow:0 0 0 2px #cdb8ff,0 0 16px #cdb8ffaa}}
+.mc.mdisc .lk{color:#6b4fa8}
+.mskf{position:relative;width:160px;margin:0 auto;padding:7px;border-radius:14px;background:conic-gradient(from 210deg,#fdf7ff,#e9e1ff,#ffffff,#ffe6f2,#e3f1ff,#ffffff,#f1e6ff,#fdf7ff);box-shadow:0 0 0 1px #d9cfee,0 8px 24px #a98bd655;overflow:hidden}
+.mskf img{display:block;width:100%;aspect-ratio:214/310;object-fit:cover;border-radius:9px}
+.mskf.new{animation:mskr .9s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes mskr{0%{transform:perspective(600px) rotateY(90deg) scale(.8);opacity:0}100%{transform:none;opacity:1}}
+.mskl{position:absolute;inset:0;background:linear-gradient(115deg,#0000 35%,#fffc 50%,#0000 65%);translate:-120% 0;animation:mskls 1.1s .7s ease-out forwards;pointer-events:none}
+@keyframes mskls{to{translate:120% 0}}
 </style>
 <style>
 .otwn{margin:-4px 0 10px;text-align:left;font-size:12px;color:var(--mut)}.tnote{margin:-4px 0 14px;text-align:center;font-size:.8em;color:var(--mut)}
@@ -1417,12 +1426,13 @@ function vPacks() {
     return `${hd}<section class="mset${op ? " open" : ""}${h === cs.length ? " mdone" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}">${e.cover ? `<img src="${esc(e.cover)}" alt="">` : `<i class="mico" style="background:${esc(e.color)}">${e.icon}</i>`}<span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em>${h === cs.length ? `<em class="mdchip">Complete</em>` : ""}</span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
     ${op ? mGridH(e, cs, g) : ""}</section>`; }).join("")}`;
 }
-const MSELF = {};
+const MSELF = { "border-hakanai": "images/live-2.webp?v=2" };
+const mSeen = () => mLS("ikeumeong-selfies") || [];
 const MLOCK = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
 function mSelH(e, cs) {
-  const done = cs.every(c => mOwn[c.id]), pic = MSELF[e.id], img = pic || e.cover || "";
+  const done = cs.every(c => mOwn[c.id]), pic = MSELF[e.id], img = pic || e.cover || "", seen = done && pic && mSeen().includes(e.id);
   const h = mCard({ id: "sel-" + e.id, era: e.id, type: "Special", version: "Selfie", detail: "", img, from: "Complete reward" }).replace(/^<div class="mf [^"]*">/, '<div class="mf selP">').replace(/<span class="st"><span>[^<]*<\/span><\/span>/, '<span class="st"><span>♡</span></span>');
-  return `<button type="button" class="mc msel${done && pic ? " own" : " clock"}" data-msel="${esc(e.id)}" aria-label="Special selfie">${h}${done && pic ? "" : `<span class="lk">${MLOCK}${done ? "Selfie<br>coming soon" : "Finish era<br>to unlock"}</span>`}</button>`;
+  return `<button type="button" class="mc msel${seen ? " own" : " clock"}${done && pic && !seen ? " mdisc" : ""}" data-msel="${esc(e.id)}" aria-label="Special selfie">${h}${seen ? "" : `<span class="lk">${done && pic ? "Tap to<br>discover" : `${MLOCK}${done ? "Selfie<br>coming soon" : "Finish era<br>to unlock"}`}</span>`}</button>`;
 }
 const mPopQ = [];
 function mPop(html) { mPopQ.push(html); if (mPopQ.length === 1) mPopNext(); }
@@ -1433,7 +1443,7 @@ function mPopNext() {
 }
 function mDoneCheck() {
   const seen = mLS("ikeumeong-done") || []; let ch = false;
-  for (const { e, cs, g } of mSets()) if (g === "Albums" && !seen.includes(e.id) && cs.every(c => mOwn[c.id])) { seen.push(e.id); ch = true; const pic = MSELF[e.id]; mPop(pic ? `<img class="mskim" src="${esc(pic)}" alt=""><h3>${esc(e.name)}<br>Complete!</h3><p>You unlocked a special selfie.</p>` : `${e.cover ? `<img class="mskcv" src="${esc(e.cover)}" alt="">` : ""}<h3>${esc(e.name)}<br>Complete!</h3><p>You collected every card.<br>Its special selfie is coming soon.</p>`); }
+  for (const { e, cs, g } of mSets()) if (g === "Albums" && !seen.includes(e.id) && cs.every(c => mOwn[c.id])) { seen.push(e.id); ch = true; const pic = MSELF[e.id]; mPop(pic ? `${e.cover ? `<img class="mskcv" src="${esc(e.cover)}" alt="">` : ""}<h3>${esc(e.name)}<br>Complete!</h3><p>A special card is waiting for you.<br>Tap it in the album to discover it.</p>` : `${e.cover ? `<img class="mskcv" src="${esc(e.cover)}" alt="">` : ""}<h3>${esc(e.name)}<br>Complete!</h3><p>You collected every card.<br>Its special selfie is coming soon.</p>`); }
   if (ch) mLS("ikeumeong-done", seen);
 }
 const mGridH = (e, cs, g) => `<div class="mgrid" data-mg="${esc(e.id)}">${g === "Albums" ? mSelH(e, cs) : ""}${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-mi="${i}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mCard(c)}${mOwn[c.id] ? "" : `<b>${String(mNo(c.id)).padStart(3, "0")}</b>`}</button>`).join("")}</div>`;
@@ -1495,7 +1505,7 @@ function mvShow() {
 }
 if (OWNER) { for (const u of ["images/ikeumeong-pack.webp?v=3", "images/ikeumeong-logo.webp"]) { const im = new Image(); im.src = u; } VIEWS.packs = vPacks; $("list").addEventListener("click", e => {
   if (e.target.closest("[data-mpack]")) return mOpenPack();
-  const ms = e.target.closest("[data-msel]"); if (ms) { const id = ms.dataset.msel, x = mSets().find(z => z.e.id === id), pic = MSELF[id]; if (pic && x.cs.every(c => mOwn[c.id])) mPop(`<img class="mskim" src="${esc(pic)}" alt=""><h3>${esc(x.e.name)}</h3><p>Special selfie · Complete reward</p>`); return; }
+  const ms = e.target.closest("[data-msel]"); if (ms) { const id = ms.dataset.msel, x = mSets().find(z => z.e.id === id), pic = MSELF[id]; if (pic && x.cs.every(c => mOwn[c.id])) { const sn = mSeen(), first = !sn.includes(id); if (first) { sn.push(id); mLS("ikeumeong-selfies", sn); } mPop(`<div class="mskf${first ? " new" : ""}"><img src="${esc(pic)}" alt="">${first ? `<i class="mskl"></i>` : ""}</div><h3>${first ? "New special card!" : esc(x.e.name)}</h3><p>${first ? `Selfie · ${esc(x.e.name)}` : "Special selfie · Complete reward"}</p>`); if (first) { const sec = ms.closest(".mset"); sec.querySelector(".mgrid").remove(); sec.insertAdjacentHTML("beforeend", mGridH(x.e, x.cs, x.g)); requestAnimationFrame(mMini); } } return; }
   const mc = e.target.closest(".mc[data-mi]"); if (mc) return mView(mc.closest("[data-mg]").dataset.mg, +mc.dataset.mi);
   const mcl = e.target.closest("[data-mclaim]"); if (mcl) { const m = mMis(), x = MMIS.find(z => z.k === mcl.dataset.mclaim); if (x && m[x.k] >= x.g && !m.got.includes(x.k)) { m.got.push(x.k); mLS("ikeumeong-missions", m); mBones += x.r; mSaveB(); render(); } return; }
   const h = e.target.closest("[data-mset]"); if (h) { const id = h.dataset.mset, sec = h.closest(".mset"), op = !mOpen.has(id); op ? mOpen.add(id) : mOpen.delete(id); sec.classList.toggle("open", op); h.setAttribute("aria-expanded", op); sec.querySelector(".mgrid")?.remove(); if (op) { const x = mSets().find(z => z.e.id === id); sec.insertAdjacentHTML("beforeend", mGridH(x.e, x.cs, x.g)); requestAnimationFrame(mMini); } return; }
@@ -1504,7 +1514,7 @@ if (OWNER) { for (const u of ["images/ikeumeong-pack.webp?v=3", "images/ikeumeon
   if (d.dataset.mdemo === "bones") { mBones += 100; mSaveB(); render(); return; }
   if (d.dataset.mdemo === "done") { const x = mSets().find(z => z.e.id === "border-hakanai"); x.cs.forEach(c => mOwn[c.id] = 1); mSaveB(); render(); mDoneCheck(); return; }
   if (d.dataset.mdemo === "streak") { mLS("ikeumeong-streak", { d: mYday(), n: 6 }); render(); return; }
-  if (d.dataset.mdemo === "clear") { ["ikeumeong-streak", "ikeumeong-missions", "ikeumeong-bonus", "ikeumeong-done"].forEach(k => { try { localStorage.removeItem(k); } catch {} }); mBones = 0; mPkN = 0; mSaveB(); try { localStorage.removeItem("ikeumeong-opened"); } catch {} }
+  if (d.dataset.mdemo === "clear") { ["ikeumeong-streak", "ikeumeong-missions", "ikeumeong-bonus", "ikeumeong-done", "ikeumeong-selfies"].forEach(k => { try { localStorage.removeItem(k); } catch {} }); mBones = 0; mPkN = 0; mSaveB(); try { localStorage.removeItem("ikeumeong-opened"); } catch {} }
   if (d.dataset.mdemo === "god") { mGodNext = true; d.textContent = "God pack ready ✓"; return; }
   if (d.dataset.mdemo === "pack") { try { localStorage.removeItem("ikeumeong-day"); } catch {} mTick(); return; }
   mOwn = {}; if (d.dataset.mdemo === "fill") for (const { cs } of mSets()) { for (const c of cs) if (Math.random() < .2) mOwn[c.id] = 1; for (let t = 0; t < 5; t++) { const o = cs.filter(c => mTier(c) === t); if (o.length) mOwn[o[Math.random() * o.length | 0].id] = 1; } }
