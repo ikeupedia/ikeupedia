@@ -1273,11 +1273,12 @@ const mSets = () => mSets.v || (mSets.v = (() => {
 })());
 const mCov = c => { const e = eraOf[c.era]; if (e.cover) return { img: e.cover }; const o = (c.tour && TOURS.find(t => t.id === c.tour)) || OTHERS.find(o => o.id === (c.other || "japanese-events")) || {}; return { icon: o.icon || "💙", color: o.color || "#e4e4e4" }; };
 function mPic(c) { return c.sp ? `<i class="mpic" style="background-image:url('${esc(c.sp[0])}');background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%"></i>` : `<i class="mpic" style="background-image:url('${esc(c.img)}');background-size:cover"></i>`; }
-let mIO = null;
+let mQ = [], mQT = 0;
 function mMini() {
-  mIO = mIO || new IntersectionObserver(es => { for (const x of es) if (x.isIntersecting) { mIO.unobserve(x.target); const f = x.target.querySelector(".mf"); if (f) mLayout(f); } }, { rootMargin: "300px 0px" });
-  const W = new Map();
-  for (const b of document.querySelectorAll(".mc")) { const f = b.querySelector(".mf"); if (!f || f.dataset.l) continue; f.dataset.l = 1; const g = b.parentElement; let w = W.get(g); if (w === undefined) { w = b.clientWidth; W.set(g, w); } f.style.transform = `scale(${w / 214})`; mIO.observe(b); }
+  const W = new Map(), vh = innerHeight, now = [], later = [];
+  for (const b of document.querySelectorAll(".mc")) { const f = b.querySelector(".mf"); if (!f || f.dataset.l) continue; f.dataset.l = 1; const g = b.parentElement; let w = W.get(g); if (w === undefined) { w = b.clientWidth; W.set(g, w); } f.style.transform = `scale(${w / 214})`; const r = b.getBoundingClientRect(); (r.bottom > -200 && r.top < vh + 200 ? now : later).push(f); }
+  now.forEach(mLayout); mQ.push(...later);
+  if (!mQT && mQ.length) { const run = () => { const t = performance.now(); while (mQ.length && performance.now() - t < 12) { const f = mQ.shift(); if (f.isConnected) mLayout(f); } mQT = mQ.length ? setTimeout(run, 16) : 0; }; mQT = setTimeout(run, 16); }
 }
 function mLeft() { const d = 864e5, r = d - (Date.now() + 9 * 36e5) % d; return { r, p: 1 - r / d }; }
 const mDay = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
