@@ -184,7 +184,7 @@ for (const id of ["orange-blood-38", "romance-untold-29", "romance-daydream-38",
 for (const id of ["orange-blood-38", "romance-daydream-38", "romance-daydream-14", "desire-unleash-27", "desire-unleash-60"]) CARDS.find(c => c.id === id).otw = true;
 for (const id of ["dicon-20", "dicon-21", "dicon-22", "the-sin-bliss-20", "season-greeting-6", "season-greeting-7"]) Object.assign(CARDS.find(c => c.id === id), { scan: "other", otw: true });
 for (const n of [1, 2, 3, 4, 7, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]) CARDS.find(c => c.id === "parallel-world-" + n).scan = "other";
-for (const n of [1, 2, 3, 4, 7, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]) CARDS.find(c => c.id === "parallel-world-" + n).otw = true;
+for (const n of [1, 2, 3, 4, 7, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 58, 59]) CARDS.find(c => c.id === "parallel-world-" + n).otw = true;
 for (const n of [17, 26, 28, 51, 53, 64, 66, 70, 72, 75, 78, 80, 84, 85, 88, 89, 90, 91, 92, 95, 98, 102, 103, 106]) CARDS.find(c => c.id === "the-sin-bliss-" + n).scan = "other";
 for (const n of [17, 26, 28, 35, 51, 53, 61, 64, 66, 67, 68, 69, 70, 72, 74, 75, 77, 78, 79, 80, 81, 82, 84, 85, 87, 88, 89, 90, 91, 92, 95, 97, 98, 101, 102, 103, 104, 105]) CARDS.find(c => c.id === "the-sin-bliss-" + n).otw = true;
 for (const c of CARDS) if (c.otw) c.scan = "other";
