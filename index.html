@@ -229,7 +229,7 @@
 .mc.clock .mf{filter:blur(5px) grayscale(1) brightness(1.15)!important;opacity:.6!important}
 .mc .lk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;font-size:9.5px;font-weight:800;color:#555;text-align:center;line-height:1.3;white-space:nowrap}.mc .lk svg{display:block}
 .mskim{display:block;width:150px;aspect-ratio:214/310;object-fit:cover;margin:0 auto;border-radius:10px;box-shadow:0 0 0 3px #f1e6ff,0 6px 18px #0003}
-.mskcv{width:84px;height:84px;border-radius:14px;box-shadow:0 4px 12px #0003}
+.mskcv{display:block;margin:0 auto;width:84px;height:84px;border-radius:14px;box-shadow:0 4px 12px #0003}
 </style>
 <style>
 .otwn{margin:-4px 0 10px;text-align:left;font-size:12px;color:var(--mut)}.tnote{margin:-4px 0 14px;text-align:center;font-size:.8em;color:var(--mut)}
@@ -1433,7 +1433,7 @@ function mPopNext() {
 }
 function mDoneCheck() {
   const seen = mLS("ikeumeong-done") || []; let ch = false;
-  for (const { e, cs, g } of mSets()) if (g === "Albums" && !seen.includes(e.id) && cs.every(c => mOwn[c.id])) { seen.push(e.id); ch = true; const pic = MSELF[e.id]; mPop(pic ? `<img class="mskim" src="${esc(pic)}" alt=""><h3>${esc(e.name)} complete!</h3><p>You unlocked a special selfie.</p>` : `<div class="mskg">${e.cover ? `<img class="mskcv" src="${esc(e.cover)}" alt="">` : ""}</div><h3>${esc(e.name)} complete!</h3><p>You collected every card.<br>Its special selfie is coming soon.</p>`); }
+  for (const { e, cs, g } of mSets()) if (g === "Albums" && !seen.includes(e.id) && cs.every(c => mOwn[c.id])) { seen.push(e.id); ch = true; const pic = MSELF[e.id]; mPop(pic ? `<img class="mskim" src="${esc(pic)}" alt=""><h3>${esc(e.name)}<br>Complete!</h3><p>You unlocked a special selfie.</p>` : `${e.cover ? `<img class="mskcv" src="${esc(e.cover)}" alt="">` : ""}<h3>${esc(e.name)}<br>Complete!</h3><p>You collected every card.<br>Its special selfie is coming soon.</p>`); }
   if (ch) mLS("ikeumeong-done", seen);
 }
 const mGridH = (e, cs, g) => `<div class="mgrid" data-mg="${esc(e.id)}">${g === "Albums" ? mSelH(e, cs) : ""}${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-mi="${i}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mCard(c)}${mOwn[c.id] ? "" : `<b>${String(mNo(c.id)).padStart(3, "0")}</b>`}</button>`).join("")}</div>`;
