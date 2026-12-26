@@ -1362,7 +1362,7 @@ if (OWNER) {
     const nxt = rk > 1 ? all[rk - 2] : null, gap = nxt ? f(nxt) - f(me) + 1 : 0;
     const extra = u => lbTab === "ik" ? `<small>🌈 ${u.pr} Prism${u.lv ? ` · ● ${u.lv} Live` : ""} · ✨ ${u.gd} Gold</small>` : u.me ? "" : lbFr[u.n] === "f" ? `<small>Friends</small>` : "";
     const mx = Math.max(1, f(all[0]));
-    return `<a class="tg lnk eback" href="#lab">← Go back</a><h2 class="ptl">Leaderboard</h2><p class="pmut">The biggest Jake collectors on IKEUpedia. Preview with made-up collectors.</p>
+    return `<a class="tg lnk eback" href="#lab">← Go back</a><h2 class="ptl" style="margin-top:22px">Leaderboard</h2><p class="pmut">The biggest Jake collectors on IKEUpedia. Tap on a profile and add each other to become friends.</p>
     <div class="pftabs lbtabs">${tabs}</div>
     ${lbTab === "fr" && pool.length < 2 ? `<p class="empty">Add people as friends from their profile to see them here.</p>` : `${pod}
     <a class="lbme" href="#profile"><span class="r">#${rk}</span>${lbAv(me)}<span class="t">You · @${esc(pInfo.un || "username")}<small>${nxt ? `${gap} more to reach #${rk - 1}` : "You're number 1!"}</small></span><span class="v">${f(me)}</span></a>
