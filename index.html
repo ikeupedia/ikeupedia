@@ -1452,7 +1452,7 @@ let mpw = null;
 function mPawOpen(k) {
   if (mPawS().used) return; const x = mPawPacks()[k]; if (!x) return;
   let v = $("mpp");
-  if (!v) { document.body.insertAdjacentHTML("beforeend", `<div class="mop" id="mpp" role="dialog" aria-modal="true" aria-label="Paw pick"><button type="button" class="mopx" aria-label="Close">✕</button><div class="mostage"></div><div class="mofoot"></div></div>`); v = $("mpp"); v.querySelector(".mopx").onclick = mPawClose; v.addEventListener("click", mPawTap); }
+  if (!v) { document.body.insertAdjacentHTML("beforeend", `<div class="mop" id="mpp" role="dialog" aria-modal="true" aria-label="Paw pick"><div class="mostage"></div><div class="mofoot"></div></div>`); v = $("mpp"); v.addEventListener("click", mPawTap); }
   mpw = { x, step: 0, perm: x.cs.map((_, i) => i).sort(() => Math.random() - .5) };
   v.querySelector(".mostage").innerHTML = `<div class="mores mpwg"><h3>@${esc(x.u.n)}'s pack</h3>${x.cs.map((c, i) => `<div class="mc own t${mTier(c)}" data-pi="${i}" style="animation-delay:${i * 90}ms"><div class="mpf">${mCard(c)}<div class="mbk"><img src="images/ikeumeong-logo.webp" alt=""></div></div></div>`).join("")}</div>`;
   v.querySelector(".mofoot").innerHTML = `<p class="mohint">The 5 cards will be shuffled face down</p><button type="button" class="mobtn" data-pgo>Shuffle</button>`;
