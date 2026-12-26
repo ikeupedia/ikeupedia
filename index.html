@@ -840,6 +840,9 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .shpr{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px}.shpr::-webkit-scrollbar{display:none}.shpr img{flex:none;width:64%;border-radius:12px;border:1px solid var(--line);scroll-snap-align:center}
 .shpd{display:flex;justify-content:center;gap:6px;margin-top:12px}.shpd i{width:6px;height:6px;border-radius:50%;background:#c9d5ef}.shpd i.on{background:#2e3138}
 .shpg{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;margin-top:14px;padding:13px 0;border-radius:99px;background:#2e3138;color:#fff;font-weight:700;font-size:15px}.shpn{text-align:center;font-size:12px;color:var(--mut);margin:8px 0 0}
+.shpbt{display:flex;gap:10px;margin-top:14px}.shpbt .shpg{margin:0;flex:1.3}.shpc{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;padding:13px 0;border-radius:99px;border:1px solid var(--line);font-weight:700;font-size:14px;color:#3d4a66;background:var(--pan,#fff)}
+.shpt{margin:-4px 0 10px;text-align:left}.shpk2{display:flex;gap:8px;margin-bottom:10px}.shpk2 button{all:unset;cursor:pointer;padding:5px 12px;border-radius:99px;border:1px solid var(--line);font-size:12.5px;font-weight:700;color:#3d4a66}
+.shpgr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-height:52vh;overflow-y:auto;padding:2px}.shpi{all:unset;cursor:pointer;position:relative;border-radius:8px;overflow:hidden;transition:opacity .15s}.shpi .art{aspect-ratio:55/85}.shpck{position:absolute;top:4px;right:4px;width:18px;height:18px;border-radius:50%;background:#2e3138;border:1.5px solid #fff;box-sizing:border-box}.shpck::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}.shpi.off{opacity:.35}.shpi.off .shpck{background:#fff8;border-color:#fff}.shpi.off .shpck::after{display:none}.shpdn{margin-top:12px}.shpdn:disabled{opacity:.5}
 </style>
 <script>if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true))document.documentElement.classList.add("shell")</script><style>html:not(.shell),html:not(.shell) body{overscroll-behavior-y:none}html:not(.shell) .hdr::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--pan);pointer-events:none}.shell #sc{scroll-padding-top:150px}@media(max-width:600px){.shell #sc{scroll-padding-top:0}}html.shell,html.shell body{height:100%;overflow:hidden}html.shell body{height:100dvh;min-height:0!important;display:flex;flex-direction:column;padding-bottom:0!important}html.shell #sc{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch}html.shell .tabs{position:relative!important;flex:none;transform:none!important;will-change:auto!important}html.shell .tabs::after{display:none!important}html.shell .hdr{position:relative!important;top:0;flex:none}</style>
 <script>if(/Windows/.test(navigator.userAgent)){const r='src:url(fonts/flags.woff2) format("woff2");unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;font-display:swap';document.head.insertAdjacentHTML("beforeend",`<style>@font-face{font-family:Archivo;${r}}@font-face{font-family:"Fira Sans";${r}}@font-face{font-family:FlagsW;${r}}body,button,input,select{font-family:FlagsW,Archivo,system-ui,sans-serif}</style>`)}</script>
@@ -1717,21 +1720,7 @@ const PCI = { "@have": '<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><pa
 const pCol = new Set((() => { try { return JSON.parse(localStorage.getItem("ikeu-closed") || "[]"); } catch { return []; } })());
 const pColS = () => { try { localStorage.setItem("ikeu-closed", JSON.stringify([...pCol])); } catch {} };
 const pShO = {};
-function pShP(files, k) {
-  const us = files.map(f => URL.createObjectURL(f)), w = document.createElement("div"), cs = navigator.canShare && navigator.canShare({ files });
-  w.className = "shp"; w.innerHTML = `<div class="shpb" role="dialog" aria-label="Share"><div class="shph"><b>${k === "@soon" ? "Share my On the way" : "Share my wishlist"}</b><span>${files.length} image${files.length === 1 ? "" : "s"}</span><button type="button" class="shpx" aria-label="Close">✕</button></div><div class="shpr">${us.map(u => `<img src="${u}" alt="">`).join("")}</div>${files.length > 1 ? `<div class="shpd">${us.map((u, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div>` : ""}<button type="button" class="shpg">${cs ? "Share" : "Save images"}</button>${cs ? `<p class="shpn">To keep them, tap Share then Save ${files.length === 1 ? "Image" : files.length + " Images"}</p>` : ""}</div>`;
-  const close = () => { w.remove(); us.forEach(u => URL.revokeObjectURL(u)); };
-  w.addEventListener("click", async e => {
-    if (e.target === w || e.target.closest(".shpx")) return close();
-    if (e.target.closest(".shpg")) { if (cs) { try { await navigator.share({ files }); } catch {} } else files.forEach((f, i) => { const a = document.createElement("a"); a.href = us[i]; a.download = f.name; document.body.append(a); a.click(); a.remove(); }); }
-  });
-  const r = w.querySelector(".shpr"), d = w.querySelectorAll(".shpd i"); r.addEventListener("scroll", () => { const i = Math.round(r.scrollLeft / (r.firstElementChild.offsetWidth + 12)); d.forEach((x, j) => x.classList.toggle("on", j === i)); }, { passive: true });
-  document.body.append(w);
-}
-async function pShare(k, btn) {
-  const cs = pShO[k] || []; if (!cs.length || btn.disabled) return;
-  const t0 = btn.textContent; btn.disabled = true; btn.textContent = "Making…";
-  try {
+async function pMake(k, cs) {
     await Promise.all(["900 126px Archivo", "600 50px Archivo", "700 36px Archivo", "400 30px Archivo"].map(f => document.fonts.load(f).catch(() => {})));
     const ld = u => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = u; }), im = {};
     const face = await ld("images/ikeumeong-face.png");
@@ -1742,7 +1731,7 @@ async function pShare(k, btn) {
       const part = cs.slice(n * 6, n * 6 + 6), rows = Math.ceil(part.length / 3), cv = document.createElement("canvas"); cv.width = 1500; cv.height = 2000;
       const x = cv.getContext("2d"), rr = (a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
       x.fillStyle = "#f4f5f7"; x.fillRect(0, 0, 1500, 2000);
-      const sub = `${cs.length} Jake photocard${cs.length === 1 ? "" : "s"}${pg > 1 ? ` · ${n + 1}/${pg}` : ""}`; x.font = "900 126px Archivo, sans-serif"; const tw1 = x.measureText(nm).width; x.font = "600 50px Archivo, sans-serif"; const tw2 = x.measureText(sub).width, X = (1500 - 220 - Math.max(tw1, tw2 + 4)) / 2;
+      const sub = "Jake photocards"; x.font = "900 126px Archivo, sans-serif"; const tw1 = x.measureText(nm).width; x.font = "600 50px Archivo, sans-serif"; const tw2 = x.measureText(sub).width, X = (1500 - 220 - Math.max(tw1, tw2 + 4)) / 2;
       rr(X, 76, 184, 184, 46); x.fillStyle = "#fff"; x.fill(); x.strokeStyle = "#e6e8ec"; x.lineWidth = 2; x.stroke();
       if (face) { const fw = 160, fh = fw * face.height / face.width; x.drawImage(face, X + 92 - fw / 2, 168 - fh / 2, fw, fh); }
       x.fillStyle = "#15171c"; x.font = "900 126px Archivo, sans-serif"; x.textBaseline = "alphabetic"; x.fillText(nm, X + 220, 178);
@@ -1762,8 +1751,34 @@ async function pShare(k, btn) {
       const b = await new Promise(r => cv.toBlob(r, "image/png"));
       files.push(new File([b], `${k === "@soon" ? "on-the-way" : "wishlist"}${pg > 1 ? "-" + (n + 1) : ""}.png`, { type: "image/png" }));
     }
-    pShP(files, k);
-  } finally { btn.disabled = false; btn.textContent = t0; }
+    return files;
+}
+async function pShare(k, btn) {
+  const all = pShO[k] || []; if (!all.length || btn.disabled) return;
+  const t0 = btn.textContent; btn.disabled = true; btn.textContent = "Making…";
+  try { const sel = new Set(all.map(c => c.id)); pShP(await pMake(k, all), k, all, sel); } finally { btn.disabled = false; btn.textContent = t0; }
+}
+function pShP(files, k, all, sel) {
+  const w = document.createElement("div"); w.className = "shp"; let us = [], fs = files;
+  const close = () => { w.remove(); us.forEach(u => URL.revokeObjectURL(u)); };
+  const view = () => {
+    us.forEach(u => URL.revokeObjectURL(u)); us = fs.map(f => URL.createObjectURL(f)); const cs = navigator.canShare && navigator.canShare({ files: fs });
+    w.innerHTML = `<div class="shpb" role="dialog" aria-label="Share"><div class="shph"><b>Share my wishlist</b><span>${fs.length} image${fs.length === 1 ? "" : "s"}</span><button type="button" class="shpx" aria-label="Close">✕</button></div><div class="shpr">${us.map(u => `<img src="${u}" alt="">`).join("")}</div>${fs.length > 1 ? `<div class="shpd">${us.map((u, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div>` : ""}<div class="shpbt"><button type="button" class="shpc">Choose cards · ${sel.size}</button><button type="button" class="shpg">${cs ? "Share" : "Save images"}</button></div>${cs ? `<p class="shpn">To keep them, tap Share then Save ${fs.length === 1 ? "Image" : fs.length + " Images"}</p>` : ""}</div>`;
+    w._cs = cs; const r = w.querySelector(".shpr"), d = w.querySelectorAll(".shpd i"); r.addEventListener("scroll", () => { const i = Math.round(r.scrollLeft / (r.firstElementChild.offsetWidth + 12)); d.forEach((x, j) => x.classList.toggle("on", j === i)); }, { passive: true });
+  };
+  const pick = () => {
+    w.innerHTML = `<div class="shpb" role="dialog" aria-label="Choose cards"><div class="shph"><b>Choose cards</b><span class="shpk">${sel.size} chosen</span><button type="button" class="shpx" aria-label="Close">✕</button></div><p class="shpn shpt">Tap a card to take it out or put it back.</p><div class="shpk2"><button type="button" data-sall="1">Select all</button><button type="button" data-sall="0">Clear</button></div><div class="shpgr">${all.map(c => `<button type="button" class="shpi${sel.has(c.id) ? "" : " off"}" data-sid="${esc(c.id)}">${artS(c)}<u class="shpck"></u></button>`).join("")}</div><button type="button" class="shpg shpdn">Done</button></div>`;
+  };
+  const cnt = () => { const t = w.querySelector(".shpk"); if (t) t.textContent = `${sel.size} chosen`; const dn = w.querySelector(".shpdn"); if (dn) dn.disabled = !sel.size; };
+  w.addEventListener("click", async e => {
+    if (e.target === w || e.target.closest(".shpx")) return close();
+    const it = e.target.closest("[data-sid]"); if (it) { const id = it.dataset.sid; sel.has(id) ? sel.delete(id) : sel.add(id); it.classList.toggle("off", !sel.has(id)); return cnt(); }
+    const sa = e.target.closest("[data-sall]"); if (sa) { sel.clear(); if (sa.dataset.sall === "1") all.forEach(c => sel.add(c.id)); w.querySelectorAll("[data-sid]").forEach(b => b.classList.toggle("off", !sel.has(b.dataset.sid))); return cnt(); }
+    if (e.target.closest(".shpc")) return pick();
+    const dn = e.target.closest(".shpdn"); if (dn) { if (!sel.size) return; dn.disabled = true; dn.textContent = "Making…"; fs = await pMake(k, all.filter(c => sel.has(c.id))); return view(); }
+    if (e.target.closest(".shpg")) { if (w._cs) { try { await navigator.share({ files: fs }); } catch {} } else fs.forEach((f, i) => { const a = document.createElement("a"); a.href = us[i]; a.download = f.name; document.body.append(a); a.click(); a.remove(); }); }
+  });
+  view(); document.body.append(w);
 }
 function pCatH(k, cs) {
   const nm = { "@have": "Owned", "@soon": "On the way", "@want": "Wishlist" }[k], tot = CARDS.length, q = Math.round(cs.length / tot * 100), ic = `<svg viewBox="0 0 24 24">${PCI[k]}</svg>`;
