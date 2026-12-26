@@ -278,6 +278,9 @@
 .mgrid .mf .st,.mpwc .mf .st{background:rgba(255,255,255,.78)}.mgrid .mf .hd b,.mpwc .mf .hd b{background:rgba(255,255,255,.86)}.mgrid .mf .mund{background:rgba(255,255,255,.9)}
 .mgrid .msp{filter:none}
 .mgrid>.mc{contain:layout paint}
+.mvpg{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+.mvpg span{font-size:12px;font-weight:700;color:var(--mut);min-width:48px;text-align:center;font-variant-numeric:tabular-nums}
+.mvpg button{width:34px;height:34px;border-radius:50%;border:1px solid #0000001a;background:#fff;font:700 20px/1 system-ui;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0 0 2px;box-shadow:0 1px 3px #0000001a}
 </style>
 <style>
 .otwn{margin:-4px 0 10px;text-align:left;font-size:12px;color:var(--mut)}.tnote{margin:-4px 0 14px;text-align:center;font-size:.8em;color:var(--mut)}
@@ -1605,6 +1608,7 @@ function mvShow() {
   sc.firstChild.style.setProperty("--u", k + "px");
   v.querySelector(".mvtilt").className = `mvtilt ${MTN[t]}`;
   v.querySelector(".mvcap").innerHTML = `<h3>${esc(c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version)}</h3><small>No. ${String(mNo(c.id)).padStart(3, "0")} <span class="mvtot">/ ${mSets().reduce((n, x) => n + x.cs.length, 0)}</span> · ${MTL[t]}</small><span class="mvst ${mOwn[c.id] ? "yes" : "no"}">${mOwn[c.id] ? "Collected" : "Not collected yet"}</span>${mOwn[c.id] ? "" : t > 4 ? `<p class="mvad">Live cards can only be pulled from packs</p>` : `<button type="button" class="mvadb" data-madopt${mBones < MCOST[t] ? " disabled" : ""}>Adopt for ${MCOST[t]} 🦴</button><p class="mvad">${mBones < MCOST[t] ? `You have ${mBones} bones · ${MCOST[t] - mBones} more needed` : `You have ${mBones} bones`}</p>`}`;
+  if (mvSet.length > 1) v.querySelector(".mvcap").insertAdjacentHTML("beforeend", `<div class="mvpg"><button type="button" data-mv="-1" aria-label="Previous card">‹</button><span>${mvI + 1} / ${mvSet.length}</span><button type="button" data-mv="1" aria-label="Next card">›</button></div>`);
   requestAnimationFrame(() => mLayout(sc.querySelector(".mf")));
 }
 if (OWNER) { for (const u of ["images/ikeumeong-pack.webp?v=3", "images/ikeumeong-logo.webp"]) { const im = new Image(); im.src = u; } VIEWS.packs = vPacks; $("list").addEventListener("click", e => {
