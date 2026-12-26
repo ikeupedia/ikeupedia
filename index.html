@@ -267,6 +267,13 @@
 .mskc:has(.mhowp){padding:18px 18px 16px}.mskc:has(.mhowp) .mobtn{padding:10px 30px;font-size:15px}
 .mvstage.mvr{animation:mvsr .28s ease-out}.mvstage.mvl{animation:mvsl .28s ease-out}
 @keyframes mvsr{from{transform:translateX(40px);opacity:.3}}@keyframes mvsl{from{transform:translateX(-40px);opacity:.3}}
+.mtop{position:relative}.mbtb{cursor:pointer}
+.mbtip{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);z-index:60;width:230px;background:#fff;border-radius:14px;box-shadow:0 6px 24px #00000026;padding:11px 13px 10px;text-align:center;animation:mbtin .18s ease-out}
+.mbtip::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.mbtip>b{display:block;font-size:12.5px;font-weight:800;margin-bottom:7px}
+.mbtg{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;font-size:11.5px;text-align:left}.mbtg span{display:flex;align-items:center;gap:6px}.mbtg em{margin-left:auto;font-style:normal;font-weight:800}
+.mbtip p{margin:8px 0 0;padding-top:7px;border-top:1px solid #0000000d;font-size:10.5px;color:var(--mut)}
+@keyframes mbtin{from{opacity:0;transform:translateX(-50%) translateY(-4px)}}
 </style>
 <style>
 .otwn{margin:-4px 0 10px;text-align:left;font-size:12px;color:var(--mut)}.tnote{margin:-4px 0 14px;text-align:center;font-size:.8em;color:var(--mut)}
@@ -1244,7 +1251,13 @@ if (OWNER) {
     ["ikeu.binder", "images/dark-blood/12.webp", "images/albums/the-sin-bliss-cover.webp", 517, 580, 4, 0, 15, 2, 9, ["the-sin-bliss-62", "the-sin-bliss-83", "dark-blood-8"], ""],
     ["jaeyun.pc", "images/the-sin-bliss/03.webp", "images/albums/dimension-dilemma-cover.webp", 489, 540, 3, 0, 14, 2, 30, ["border-hakanai-6", "the-sin-bliss-2", "desire-unleash-81"], ""],
     ["sunnyjake", "images/the-sin-bliss/09.webp", "images/albums/border-carnival-cover.webp", 455, 498, 3, 0, 11, 1, 5, ["japanese-events-6", "romance-daydream-35", "orange-blood-46"], "Paris 🇫🇷"]
-  ].map(([n, av, cv, cards, ik, pr, lv, gd, er, stk, sc, bio], i) => ({ n, av, cv, cards, ik, pr, lv, gd, er, stk, sc, bio, fr: [48, 31, 57, 22, 19, 64, 12, 9, 15, 7][i], x: ["shimjakeu", "", "pcbinder_jk", "", "jakeyland", "puppyjake_", "", "", "jaeyunpc", ""][i], ig: ["shimjakeu.pc", "jaeyunie.cards", "", "sim.collects", "", "puppyjake__", "", "ikeu.binder", "", "sunnyjake.pc"][i] })); window.mLBU = LBU;
+  ].map(([n, av, cv, cards, ik, pr, lv, gd, er, stk, sc, bio], i) => ({ n, av, cv, cards, ik, pr, lv, gd, er, stk, sc, bio, fr: [48, 31, 57, 22, 19, 64, 12, 9, 15, 7][i], x: ["shimjakeu", "", "pcbinder_jk", "", "jakeyland", "puppyjake_", "", "", "jaeyunpc", ""][i], ig: ["shimjakeu.pc", "jaeyunie.cards", "", "sim.collects", "", "puppyjake__", "", "ikeu.binder", "", "sunnyjake.pc"][i] })); document.addEventListener("click", e => {
+    const t = document.querySelector(".mbtip"), b = e.target.closest("[data-mbtip]");
+    if (t && !e.target.closest(".mbtip")) { t.remove(); if (b) return; }
+    if (!b || t) return;
+    b.parentElement.insertAdjacentHTML("beforeend", `<div class="mbtip"><b>Bones for doubles</b><div class="mbtg">${["Basic", "Silver", "Sapphire", "Gold", "Prism", "Live"].map((n, i) => `<span><i class="mrti ${["common", "rare", "srare", "ultra", "leg", "leg live"][i]}"></i>${n}<em>${MBONE[i]}</em></span>`).join("")}</div><p>Daily missions give up to ${MMIS.reduce((n, x) => n + x.r, 0)} bones a day</p></div>`);
+  });
+  window.mLBU = LBU;
   const LBT = { cards: ["Most photocards", u => u.cards, v => `${v} cards`], ik: ["Most ikeumeong cards", u => u.ik, v => `${v} / 938`] };
   let lbTab = "cards";
   const lbMe = () => { const by = new Map(CARDS.map(c => [c.id, c])), h = pDemo.have.filter(id => by.has(id)), ikn = Object.keys(mOwn).filter(k => mOwn[k]).length; return { n: "username", me: 1, av: pPic.av || "", cv: pPic.cv || "", cards: h.length, ik: ikn, pr: 0, lv: 0, gd: 0, er: 0, stk: 0 }; };
@@ -1495,7 +1508,7 @@ function mDaily() {
 function mPacks(sets) {
   requestAnimationFrame(mTick);
   const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
-  return `<div class="mpk"><div class="mtop"><div><b>${got}<small> / ${all}</small></b><span>collected</span></div><div><b>🦴 ${mBones}</b><span>bones</span></div><div><b>${mPkN}</b><span>packs opened</span></div></div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"></div><div class="mph"><img class="mpj" src="images/ikeumeong-pack.webp?v=3" alt="" fetchpriority="high" decoding="async"><img class="mpl" src="images/ikeumeong-logo.webp" alt="ikeumeong"><i class="mpw"></i><b class="mpn">Adopt them all</b><b class="mpx">5<br>cards</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">Two packs a day · Click to open</p><button type="button" class="mhow" data-mhow>How to play</button>${(() => { const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0); return ""; })()}<div class="mcd"><i class="mcb"><s></s></i><span></span></div>${mDaily()}<div class="mrx">${MTN.slice(0, 5).map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}<div class="live"><i></i><small>★★★★★★</small><b>Live</b></div></div></div>`;
+  return `<div class="mpk"><div class="mtop"><div><b>${got}<small> / ${all}</small></b><span>collected</span></div><div class="mbtb" data-mbtip role="button" tabindex="0"><b>🦴 ${mBones}</b><span>bones</span></div><div><b>${mPkN}</b><span>packs opened</span></div></div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"></div><div class="mph"><img class="mpj" src="images/ikeumeong-pack.webp?v=3" alt="" fetchpriority="high" decoding="async"><img class="mpl" src="images/ikeumeong-logo.webp" alt="ikeumeong"><i class="mpw"></i><b class="mpn">Adopt them all</b><b class="mpx">5<br>cards</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">Two packs a day · Click to open</p><button type="button" class="mhow" data-mhow>How to play</button>${(() => { const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0); return ""; })()}<div class="mcd"><i class="mcb"><s></s></i><span></span></div>${mDaily()}<div class="mrx">${MTN.slice(0, 5).map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}<div class="live"><i></i><small>★★★★★★</small><b>Live</b></div></div></div>`;
 }
 function vPacks() {
   requestAnimationFrame(mMini);
