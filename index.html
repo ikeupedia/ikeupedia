@@ -1166,7 +1166,7 @@ document.addEventListener("submit", async ev => {
 });
 const OWNER = (() => { try { return localStorage.getItem("ikeu-owner") === "1"; } catch { return false; } })();
 const VIEWS = { eras: vEras, albums: vAlbums, others: vOthers, jakey: vJakey, about: vAbout, collection: () => (colView = "have", vCollection()), wishlist: () => (colView = "want", vCollection()), submit: vSubmit, feedback: vFeedback, update: vUpdate, help: vHelp, request: vRequest, templates: vTemplates };
-if (OWNER) VIEWS.lab = () => `<h2 class="ptl">🧪 Work in progress</h2><p class="pmut">Only you can see this page. Visitors can't open it.</p><div class="labl"><a href="#packs"><b>🃏 Daily packs</b><span>Sets to complete</span></a><a href="#profile"><b>👤 Profile page</b><span>Where people land after logging in</span></a><a href="#leaderboard"><b>🏆 Leaderboard</b><span>Top collectors and their profiles</span></a></div>`;
+if (OWNER) VIEWS.lab = () => `<h2 class="ptl">Work in progress</h2><p class="pmut">Only you can see this page. Visitors can't open it.</p><div class="labl"><a href="#packs"><b>Daily packs</b><span>Sets to complete</span></a><a href="#profile"><b>Profile page</b><span>Where people land after logging in</span></a><a href="#leaderboard"><b>Leaderboard</b><span>Top collectors and their profiles</span></a></div>`;
 let pTab = "eras", pEra = "", pY = 0, pDemo = { have: [], want: [], soon: [] }, pPic = {}, pShow = [null, null, null];
 try { pShow = Object.assign([null, null, null], JSON.parse(localStorage.getItem("ikeu-showcase") || "[]")).slice(0, 3); } catch {}
 let pRankFn = null, pInfo = {}, lbFr = {}; try { pInfo = JSON.parse(localStorage.getItem("ikeu-profile-info") || "{}"); } catch {}
