@@ -1733,11 +1733,11 @@ async function pMake(k, cs) {
       const x = cv.getContext("2d"), rr = (a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
       x.fillStyle = "#f4f5f7"; x.fillRect(0, 0, 1500, 2000);
       const sub = "Jake photocards"; x.font = "900 126px Archivo, sans-serif"; const tw1 = x.measureText(nm).width; x.font = "600 50px Archivo, sans-serif"; const tw2 = x.measureText(sub).width, X = (1500 - 220 - Math.max(tw1, tw2 + 4)) / 2;
-      rr(X, 76, 184, 184, 46); x.fillStyle = "#fff"; x.fill(); x.strokeStyle = "#e6e8ec"; x.lineWidth = 2; x.stroke();
-      if (face) { const fw = 160, fh = fw * face.height / face.width; x.drawImage(face, X + 92 - fw / 2, 168 - fh / 2, fw, fh); }
-      x.fillStyle = "#15171c"; x.font = "900 126px Archivo, sans-serif"; x.textBaseline = "alphabetic"; x.fillText(nm, X + 220, 178);
-      x.fillStyle = "#3d4a66"; x.font = "600 50px Archivo, sans-serif"; x.fillText(sub, X + 224, 250);
-      const bw = 3 * W + 2 * G + 2 * P, bh = rows * H + (rows - 1) * G + 2 * P + C, bx = (1500 - bw) / 2, by = 305 + (1640 - bh) / 2;
+      rr(X, 120, 184, 184, 46); x.fillStyle = "#fff"; x.fill(); x.strokeStyle = "#e6e8ec"; x.lineWidth = 2; x.stroke();
+      if (face) { const fw = 160, fh = fw * face.height / face.width; x.drawImage(face, X + 92 - fw / 2, 212 - fh / 2, fw, fh); }
+      x.fillStyle = "#15171c"; x.font = "900 126px Archivo, sans-serif"; x.textBaseline = "alphabetic"; x.fillText(nm, X + 220, 222);
+      x.fillStyle = "#3d4a66"; x.font = "600 50px Archivo, sans-serif"; x.fillText(sub, X + 224, 294);
+      const bw = 3 * W + 2 * G + 2 * P, bh = rows * H + (rows - 1) * G + 2 * P + C, bx = (1500 - bw) / 2, by = 350 + (1610 - bh) / 2;
       x.save(); x.shadowColor = "rgba(0,0,0,.06)"; x.shadowBlur = 36; x.shadowOffsetY = 8; rr(bx, by, bw, bh, 52); x.fillStyle = "#fff"; x.fill(); x.restore();
       rr(bx, by, bw, bh, 52); x.strokeStyle = "#e6e8ec"; x.lineWidth = 2; x.stroke();
       part.forEach((c, i) => {
