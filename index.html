@@ -257,6 +257,15 @@
 .mpwg .mc.mpk1{z-index:2;transform:scale(1.08);transition:transform .3s}
 .mpwg .mc.mpdim{opacity:.45;transition:opacity .4s}
 .mvtot{opacity:.6}
+.mhow{display:block;margin:4px auto 0;border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--mut);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.mhw{text-align:left;font-size:12.5px;line-height:1.45;color:var(--mut);margin:0 0 10px}.mhw p{margin:0 0 7px}.mhw b{display:block;color:var(--ink);font-size:12.5px}
+.mrt{width:100%;border-collapse:collapse;font-size:12.5px;margin:4px 0 2px}.mrt td{padding:4px 2px;border-top:1px solid #0000000d}.mrt td:last-child{text-align:right;font-weight:700}
+.mrti{width:12px;height:17px;border-radius:3px;display:inline-block;vertical-align:middle;margin-right:7px}
+.mrti.common{background:linear-gradient(135deg,#3d3e43,#222326 50%,#36373c)}.mrti.rare{background:linear-gradient(135deg,#d0d1d5,#999aa1 50%,#c6c7cc)}.mrti.srare{background:linear-gradient(135deg,#9fd0ff,#3b7fd9 50%,#8cc4ff)}.mrti.ultra{background:linear-gradient(135deg,#fff0a8,#d9a520 45%,#fff3b8 60%,#c48f14)}.mrti.leg{background:conic-gradient(from 200deg,#ff6b8b,#ffb35c,#ffe45c,#6be07a,#5cc8ff,#7a6bff,#d66bff,#ff6b8b)}.mrti.leg.live{background:conic-gradient(from 200deg,#ff8fb1,#e0243b,#fff,#ff5a7a,#ffc2d4,#d91f36,#fff,#ff8fb1)}
+.mrtn{font-size:10.5px!important;margin:0 0 14px!important}
+.mskc{max-height:86vh;overflow-y:auto}
+.mvstage.mvr{animation:mvsr .28s ease-out}.mvstage.mvl{animation:mvsl .28s ease-out}
+@keyframes mvsr{from{transform:translateX(40px);opacity:.3}}@keyframes mvsl{from{transform:translateX(-40px);opacity:.3}}
 </style>
 <style>
 .otwn{margin:-4px 0 10px;text-align:left;font-size:12px;color:var(--mut)}.tnote{margin:-4px 0 14px;text-align:center;font-size:.8em;color:var(--mut)}
@@ -1485,7 +1494,7 @@ function mDaily() {
 function mPacks(sets) {
   requestAnimationFrame(mTick);
   const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
-  return `<div class="mpk"><div class="mtop"><div><b>${got}<small> / ${all}</small></b><span>collected</span></div><div><b>🦴 ${mBones}</b><span>bones</span></div><div><b>${mPkN}</b><span>packs opened</span></div></div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"></div><div class="mph"><img class="mpj" src="images/ikeumeong-pack.webp?v=3" alt="" fetchpriority="high" decoding="async"><img class="mpl" src="images/ikeumeong-logo.webp" alt="ikeumeong"><i class="mpw"></i><b class="mpn">Adopt them all</b><b class="mpx">5<br>cards</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">Two packs a day · Click to open</p>${(() => { const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0); return ""; })()}<div class="mcd"><i class="mcb"><s></s></i><span></span></div>${mDaily()}<div class="mrx">${MTN.slice(0, 5).map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}<div class="live"><i></i><small>★★★★★★</small><b>Live</b></div></div></div>`;
+  return `<div class="mpk"><div class="mtop"><div><b>${got}<small> / ${all}</small></b><span>collected</span></div><div><b>🦴 ${mBones}</b><span>bones</span></div><div><b>${mPkN}</b><span>packs opened</span></div></div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"></div><div class="mph"><img class="mpj" src="images/ikeumeong-pack.webp?v=3" alt="" fetchpriority="high" decoding="async"><img class="mpl" src="images/ikeumeong-logo.webp" alt="ikeumeong"><i class="mpw"></i><b class="mpn">Adopt them all</b><b class="mpx">5<br>cards</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">Two packs a day · Click to open</p><button type="button" class="mhow" data-mhow>How to play</button>${(() => { const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0); return ""; })()}<div class="mcd"><i class="mcb"><s></s></i><span></span></div>${mDaily()}<div class="mrx">${MTN.slice(0, 5).map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}<div class="live"><i></i><small>★★★★★★</small><b>Live</b></div></div></div>`;
 }
 function vPacks() {
   requestAnimationFrame(mMini);
@@ -1507,10 +1516,10 @@ function mSelH(e, cs) {
   return `<button type="button" class="mc msel${seen ? " own" : " clock"}${done && pic && !seen ? " mdisc" : ""}" data-msel="${esc(e.id)}" aria-label="Special selfie">${h}${seen ? "" : `<span class="lk">${done && pic ? "Tap to<br>discover" : `${MLOCK}${done ? "Selfie<br>coming soon" : "Finish era<br>to unlock"}`}</span>`}</button>`;
 }
 const mPopQ = [];
-function mPop(html) { mPopQ.push(html); if (mPopQ.length === 1) mPopNext(); }
+function mPop(html, btn) { mPopQ.push([html, btn || "Yay!"]); if (mPopQ.length === 1) mPopNext(); }
 function mPopNext() {
   if (!mPopQ.length) return;
-  document.body.insertAdjacentHTML("beforeend", `<div class="mskp" role="dialog" aria-modal="true"><div class="mskc">${mPopQ[0]}<button type="button" class="mobtn">Yay!</button></div></div>`);
+  document.body.insertAdjacentHTML("beforeend", `<div class="mskp" role="dialog" aria-modal="true"><div class="mskc">${mPopQ[0][0]}<button type="button" class="mobtn">${mPopQ[0][1]}</button></div></div>`);
   const el = document.body.lastElementChild; el.onclick = e => { if (e.target === el || e.target.closest(".mobtn")) { el.remove(); mPopQ.shift(); mPopNext(); } };
   if (el.querySelector(".mc .mf")) requestAnimationFrame(mMini);
 }
@@ -1559,11 +1568,13 @@ function mView(era, i) {
     tilt.addEventListener("pointermove", ev => { if (!drag) return; const r = tilt.getBoundingClientRect(); set(Math.max(-22, Math.min(22, (ev.clientX - drag.x) / r.width * 60)), Math.max(-22, Math.min(22, -(ev.clientY - drag.y) / r.height * 60))); });
     const end = () => { if (!drag) return; drag = null; tilt.classList.remove("on"); set(0, 0); };
     tilt.addEventListener("pointerup", end); tilt.addEventListener("pointercancel", end);
+    let sw = null; v.addEventListener("touchstart", ev => { const t = ev.touches[0]; sw = { x: t.clientX, y: t.clientY }; }, { passive: true });
+    v.addEventListener("touchend", ev => { if (!sw) return; const t = ev.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y; sw = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) mvGo(dx < 0 ? 1 : -1); }, { passive: true });
     document.addEventListener("keydown", ev => { if (!$("mview") || $("mview").hidden) return; if (ev.key === "Escape") mvClose(); if (ev.key === "ArrowLeft") mvGo(-1); if (ev.key === "ArrowRight") mvGo(1); });
   }
   v.hidden = false; document.documentElement.classList.add("mvopen"); mvShow();
 }
-function mvGo(d) { mvI = (mvI + d + mvSet.length) % mvSet.length; mvShow(); }
+function mvGo(d) { if (mvSet.length < 2) return; mvI = (mvI + d + mvSet.length) % mvSet.length; mvShow(); const st = $("mview").querySelector(".mvstage"); st.classList.remove("mvl", "mvr"); void st.offsetWidth; st.classList.add(d > 0 ? "mvr" : "mvl"); }
 let mvAdopted = false;
 function mvClose() { $("mview").hidden = true; document.documentElement.classList.remove("mvopen"); if (mvAdopted) { mvAdopted = false; render(); mDoneCheck(); } }
 function mvShow() {
@@ -1582,6 +1593,7 @@ if (OWNER) { for (const u of ["images/ikeumeong-pack.webp?v=3", "images/ikeumeon
   if (e.target.closest("[data-mpack]")) return mOpenPack();
   const ms = e.target.closest("[data-msel]"); if (ms) { const id = ms.dataset.msel, x = mSets().find(z => z.e.id === id), pic = MSELF[id]; if (pic && x.cs.every(c => mOwn[c.id])) { const sn = mSeen(), first = !sn.includes(id); if (!first) { mView(id, 0); mvSet = [{ sel: true, e: x.e, img: pic, id: "sel-" + id }]; mvI = 0; mvShow(); return; } if (first) { sn.push(id); mLS("ikeumeong-selfies", sn); } mPop(`<div class="mskf${first ? " new" : ""}"><div class="mc own">${mSelCard(x.e, pic)}</div>${first ? `<i class="mskl"></i>` : ""}</div><h3>${first ? "New special card!" : esc(x.e.name)}</h3><p>${first ? `Selfie · ${esc(x.e.name)}` : "Special selfie · Complete reward"}</p>`); if (first) { const sec = ms.closest(".mset"); sec.querySelector(".mgrid").remove(); sec.insertAdjacentHTML("beforeend", mGridH(x.e, x.cs, x.g)); requestAnimationFrame(mMini); } } return; }
   const mc = e.target.closest(".mc[data-mi]"); if (mc) return mView(mc.closest("[data-mg]").dataset.mg, +mc.dataset.mi);
+  if (e.target.closest("[data-mhow]")) { mPop(`<h3>How to play</h3><div class="mhw"><p><b>Packs</b> You get 2 packs a day with 5 photocards each. Swipe across the top of the pack to open it.</p><p><b>Bones</b> Cards you already have turn into bones. Open a missing card and use bones to adopt it.</p><p><b>Daily</b> Missions give a few bones. Open a pack 7 days in a row to win a bonus pack. Paw pick lets you take 1 card from someone's pack each day.</p><p><b>Eras</b> Finish every card of an album to unlock its special selfie.</p></div><table class="mrt">${MTL.slice(0, 5).map((n, i) => `<tr><td><i class="mrti ${MTN[i]}"></i>${n}</td><td>${MRATE[i]}%</td></tr>`).join("")}<tr><td><i class="mrti leg live"></i>Live</td><td>Very rare</td></tr></table><p class="mrtn">Chance for each card in a pack</p>`, "Got it"); return; }
   const pw = e.target.closest("[data-mpaw]"); if (pw) { mPawOpen(+pw.dataset.mpaw); return; }
   const mcl = e.target.closest("[data-mclaim]"); if (mcl) { const m = mMis(), x = MMIS.find(z => z.k === mcl.dataset.mclaim); if (x && m[x.k] >= x.g && !m.got.includes(x.k)) { m.got.push(x.k); mLS("ikeumeong-missions", m); mBones += x.r; mSaveB(); render(); } return; }
   const h = e.target.closest("[data-mset]"); if (h) { const id = h.dataset.mset, sec = h.closest(".mset"), op = !mOpen.has(id); op ? mOpen.add(id) : mOpen.delete(id); sec.classList.toggle("open", op); h.setAttribute("aria-expanded", op); sec.querySelector(".mgrid")?.remove(); if (op) { const x = mSets().find(z => z.e.id === id); sec.insertAdjacentHTML("beforeend", mGridH(x.e, x.cs, x.g)); requestAnimationFrame(mMini); } return; }
