@@ -1390,7 +1390,7 @@ function mStreakPop(n) {
 }
 function mDaily() {
   const n = mStreak(), td = mStreakToday(), c = n % 7, fill = td ? (c || 7) : c, m = mMis(), left = 7 - fill;
-  return `<div class="mdly"><div class="mstk"><div class="mstt"><b>🔥 ${n}-day streak</b><span>${td ? left ? `${left} more day${left === 1 ? "" : "s"} for a bonus pack` : "Bonus pack earned today 🎁" : "Open a pack today to keep it going"}</span></div><div class="mstd">${Array.from({ length: 7 }, (_, i) => `<i class="${i < fill ? "on" : ""}${i === 6 ? " gift" : ""}">${i === 6 ? "🎁" : i < fill ? "🐾" : ""}</i>`).join("")}</div></div>
+  return `<div class="mdly"><div class="mstk"><div class="mstt"><b>${n}-day streak</b><span>${td ? left ? `${left} more day${left === 1 ? "" : "s"} for a bonus pack` : "Bonus pack earned today" : "Open a pack today to keep it going"}</span></div><div class="mstd">${Array.from({ length: 7 }, (_, i) => `<i class="${i < fill ? "on" : ""}${i === 6 ? " gift" : ""}">${i === 6 ? "🎁" : i < fill ? "🐾" : ""}</i>`).join("")}</div></div>
   <div class="mmis"><b class="mmt">Daily missions</b>${MMIS.map(x => { const v = Math.min(m[x.k], x.g), dn = v >= x.g, got = m.got.includes(x.k); return `<div class="mmi${got ? " got" : ""}"><span><b>${x.t}</b><i><s style="width:${v / x.g * 100}%"></s></i></span>${got ? `<em>Done ✓</em>` : dn ? `<button type="button" class="mmc" data-mclaim="${x.k}">+${x.r} 🦴</button>` : `<em>${v}/${x.g} · +${x.r} 🦴</em>`}</div>`; }).join("")}</div></div>`;
 }
 function mPacks(sets) {
