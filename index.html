@@ -222,6 +222,14 @@
 .mskg{font-size:56px;line-height:1;animation:mskb 1.2s ease-in-out infinite}
 .mskc h3{margin:12px 0 6px;font-size:20px}.mskc p{margin:0 0 16px;color:var(--mut);font-size:14px;line-height:1.45}.mskc .mobtn{margin:0 auto}
 @keyframes mskf{from{opacity:0}}@keyframes mskz{from{scale:.7;opacity:0}}@keyframes mskb{50%{translate:0 -6px;rotate:-6deg}}
+.mset.mdone{border:2px solid transparent!important;background:linear-gradient(var(--pan),var(--pan)) padding-box,linear-gradient(120deg,#ffb3d2,#cdb8ff,#a9dcff) border-box!important}
+.mdchip{align-self:flex-start;font-style:normal;font-size:11px;font-weight:800;color:#fff;border-radius:99px;padding:2px 10px;margin-top:2px;background:linear-gradient(90deg,#ff8fbf,#a98bff,#6cc4ff)}
+.mf.selP{background:conic-gradient(from 210deg,#fdf7ff,#e9e1ff,#ffffff,#ffe6f2,#e3f1ff,#ffffff,#f1e6ff,#fdf7ff)!important;box-shadow:0 0 0 1px #d9cfee}
+.mf.selP .st{color:#a98bd6!important}
+.mc.clock .mf{filter:blur(5px) grayscale(1) brightness(1.15)!important;opacity:.6!important}
+.mc .lk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 6px;font-size:9.5px;font-weight:800;color:#555;text-align:center;line-height:1.25}
+.mskim{display:block;width:150px;aspect-ratio:214/310;object-fit:cover;margin:0 auto;border-radius:10px;box-shadow:0 0 0 3px #f1e6ff,0 6px 18px #0003}
+.mskcv{width:84px;height:84px;border-radius:14px;box-shadow:0 4px 12px #0003}
 </style>
 <style>
 .otwn{margin:-4px 0 10px;text-align:left;font-size:12px;color:var(--mut)}.tnote{margin:-4px 0 14px;text-align:center;font-size:.8em;color:var(--mut)}
@@ -1387,11 +1395,8 @@ function mResults() {
   v.querySelector(".mofoot").innerHTML = `<button type="button" class="mobtn">Done</button>`; v.querySelector(".mobtn").onclick = mClosePack;
   requestAnimationFrame(mMini);
 }
-function mClosePack() { $("mop").hidden = true; document.documentElement.classList.remove("mvopen"); if (mo) { const sk = mo.sk; mo = null; render(); if (sk) mStreakPop(sk); } }
-function mStreakPop(n) {
-  document.body.insertAdjacentHTML("beforeend", `<div class="mskp" role="dialog" aria-modal="true"><div class="mskc"><div class="mskg">🎁</div><h3>${n} days in a row!</h3><p>You won an extra pack<br>Open it any time.</p><button type="button" class="mobtn">Yay!</button></div></div>`);
-  const el = document.body.lastElementChild; el.onclick = e => { if (e.target === el || e.target.closest(".mobtn")) el.remove(); };
-}
+function mClosePack() { $("mop").hidden = true; document.documentElement.classList.remove("mvopen"); if (mo) { const sk = mo.sk; mo = null; render(); if (sk) mStreakPop(sk); mDoneCheck(); } }
+function mStreakPop(n) { mPop(`<div class="mskg">🎁</div><h3>${n} days in a row!</h3><p>You won an extra pack<br>Open it any time.</p>`); }
 function mDaily() {
   const n = mStreak(), td = mStreakToday(), c = n % 7, fill = td ? (c || 7) : c, m = mMis(), left = 7 - fill;
   return `<div class="mdly"><div class="mstk"><div class="mstt"><b>${n}-day streak</b><span>${td ? left ? `${left} more day${left === 1 ? "" : "s"} for a bonus pack` : "Bonus pack earned today" : "Open a pack today to keep it going"}</span></div><div class="mstd">${Array.from({ length: 7 }, (_, i) => `<i class="${i < fill ? "on" : ""}${i === 6 ? " gift" : ""}">${i === 6 ? "🎁" : i < fill ? "🐾" : ""}</i>`).join("")}</div></div>
@@ -1407,12 +1412,31 @@ function vPacks() {
   const sets = [...mSets()].sort((a, b) => (b.g === "Live") - (a.g === "Live")), all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
   return `<a class="tg lnk eback" href="#lab">← Go back</a><h2 class="ptl" style="margin-top:22px">🃏 IKEUmeong</h2>
   ${mPacks(sets)}
-  <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button><button type="button" class="mdb" data-mdemo="pack">New pack now</button><button type="button" class="mdb" data-mdemo="live">Next pack has a Live card</button><button type="button" class="mdb" data-mdemo="bones">Give me 100 bones</button><button type="button" class="mdb" data-mdemo="god">Next pack is a god pack</button><button type="button" class="mdb" data-mdemo="streak">Streak at 6 days</button></div>
+  <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button><button type="button" class="mdb" data-mdemo="pack">New pack now</button><button type="button" class="mdb" data-mdemo="live">Next pack has a Live card</button><button type="button" class="mdb" data-mdemo="bones">Give me 100 bones</button><button type="button" class="mdb" data-mdemo="god">Next pack is a god pack</button><button type="button" class="mdb" data-mdemo="streak">Streak at 6 days</button><button type="button" class="mdb" data-mdemo="done">Complete Border: Hakanai</button></div>
   ${sets.map(({ e, cs, g, y }, k) => { const hd = (k === 0 || sets[k - 1].g !== g ? `<h3 class="mgh">${g}</h3>` : ""); const h = cs.filter(c => mOwn[c.id]).length, op = mOpen.has(e.id), sr = cs.filter(c => mOwn[c.id] && mTier(c) >= 2 && mTier(c) <= 3).length, lg = cs.filter(c => mOwn[c.id] && mTier(c) === 4).length;
-    return `${hd}<section class="mset${op ? " open" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}">${e.cover ? `<img src="${esc(e.cover)}" alt="">` : `<i class="mico" style="background:${esc(e.color)}">${e.icon}</i>`}<span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em></span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
-    ${op ? mGridH(e, cs) : ""}</section>`; }).join("")}`;
+    return `${hd}<section class="mset${op ? " open" : ""}${h === cs.length ? " mdone" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}">${e.cover ? `<img src="${esc(e.cover)}" alt="">` : `<i class="mico" style="background:${esc(e.color)}">${e.icon}</i>`}<span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em></span>${h === cs.length ? `<i class="mdchip">Complete</i>` : `<i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i>`}</span><span class="mchev" aria-hidden="true"></span></button>
+    ${op ? mGridH(e, cs, g) : ""}</section>`; }).join("")}`;
 }
-const mGridH = (e, cs) => `<div class="mgrid" data-mg="${esc(e.id)}">${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-mi="${i}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mCard(c)}${mOwn[c.id] ? "" : `<b>${String(mNo(c.id)).padStart(3, "0")}</b>`}</button>`).join("")}</div>`;
+const MSELF = {};
+const MLOCK = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
+function mSelH(e, cs) {
+  const done = cs.every(c => mOwn[c.id]), pic = MSELF[e.id], img = pic || e.cover || "";
+  const h = mCard({ id: "sel-" + e.id, era: e.id, type: "Special", version: "Selfie", detail: "", img, from: "Complete reward" }).replace(/^<div class="mf [^"]*">/, '<div class="mf selP">').replace(/<span class="st"><span>[^<]*<\/span><\/span>/, '<span class="st"><span>♡</span></span>');
+  return `<button type="button" class="mc msel${done && pic ? " own" : " clock"}" data-msel="${esc(e.id)}" aria-label="Special selfie">${h}${done && pic ? "" : `<span class="lk">${MLOCK}${done ? "Selfie coming soon" : "Collect every card to unlock"}</span>`}</button>`;
+}
+const mPopQ = [];
+function mPop(html) { mPopQ.push(html); if (mPopQ.length === 1) mPopNext(); }
+function mPopNext() {
+  if (!mPopQ.length) return;
+  document.body.insertAdjacentHTML("beforeend", `<div class="mskp" role="dialog" aria-modal="true"><div class="mskc">${mPopQ[0]}<button type="button" class="mobtn">Yay!</button></div></div>`);
+  const el = document.body.lastElementChild; el.onclick = e => { if (e.target === el || e.target.closest(".mobtn")) { el.remove(); mPopQ.shift(); mPopNext(); } };
+}
+function mDoneCheck() {
+  const seen = mLS("ikeumeong-done") || []; let ch = false;
+  for (const { e, cs, g } of mSets()) if (g === "Albums" && !seen.includes(e.id) && cs.every(c => mOwn[c.id])) { seen.push(e.id); ch = true; const pic = MSELF[e.id]; mPop(pic ? `<img class="mskim" src="${esc(pic)}" alt=""><h3>${esc(e.name)} complete!</h3><p>You unlocked a special selfie.</p>` : `<div class="mskg">${e.cover ? `<img class="mskcv" src="${esc(e.cover)}" alt="">` : ""}</div><h3>${esc(e.name)} complete!</h3><p>You collected every card.<br>Its special selfie is coming soon.</p>`); }
+  if (ch) mLS("ikeumeong-done", seen);
+}
+const mGridH = (e, cs, g) => `<div class="mgrid" data-mg="${esc(e.id)}">${g === "Albums" ? mSelH(e, cs) : ""}${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-mi="${i}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mCard(c)}${mOwn[c.id] ? "" : `<b>${String(mNo(c.id)).padStart(3, "0")}</b>`}</button>`).join("")}</div>`;
 const MTN = ["common", "rare", "srare", "ultra", "leg", "leg live"], MTL = ["Basic", "Silver", "Sapphire", "Gold", "Prism", "Live"];
 let mvSet = [], mvI = 0, mvEra = "";
 function mCard(c) {
@@ -1458,7 +1482,7 @@ function mView(era, i) {
 }
 function mvGo(d) { mvI = (mvI + d + mvSet.length) % mvSet.length; mvShow(); }
 let mvAdopted = false;
-function mvClose() { $("mview").hidden = true; document.documentElement.classList.remove("mvopen"); if (mvAdopted) { mvAdopted = false; render(); } }
+function mvClose() { $("mview").hidden = true; document.documentElement.classList.remove("mvopen"); if (mvAdopted) { mvAdopted = false; render(); mDoneCheck(); } }
 function mvShow() {
   const v = $("mview"), c = mvSet[mvI], sc = v.querySelector(".mvsc"), t = mTier(c);
   sc.innerHTML = mCard(c); if (c.live) sc.querySelector(".mimg").outerHTML = `<video class="mimg" src="${esc(c.live)}" poster="${esc(c.img)}" muted autoplay loop playsinline preload="auto"></video>`;
@@ -1471,14 +1495,16 @@ function mvShow() {
 }
 if (OWNER) { for (const u of ["images/ikeumeong-pack.webp?v=3", "images/ikeumeong-logo.webp"]) { const im = new Image(); im.src = u; } VIEWS.packs = vPacks; $("list").addEventListener("click", e => {
   if (e.target.closest("[data-mpack]")) return mOpenPack();
+  const ms = e.target.closest("[data-msel]"); if (ms) { const id = ms.dataset.msel, x = mSets().find(z => z.e.id === id), pic = MSELF[id]; if (pic && x.cs.every(c => mOwn[c.id])) mPop(`<img class="mskim" src="${esc(pic)}" alt=""><h3>${esc(x.e.name)}</h3><p>Special selfie · Complete reward</p>`); return; }
   const mc = e.target.closest(".mc[data-mi]"); if (mc) return mView(mc.closest("[data-mg]").dataset.mg, +mc.dataset.mi);
   const mcl = e.target.closest("[data-mclaim]"); if (mcl) { const m = mMis(), x = MMIS.find(z => z.k === mcl.dataset.mclaim); if (x && m[x.k] >= x.g && !m.got.includes(x.k)) { m.got.push(x.k); mLS("ikeumeong-missions", m); mBones += x.r; mSaveB(); render(); } return; }
-  const h = e.target.closest("[data-mset]"); if (h) { const id = h.dataset.mset, sec = h.closest(".mset"), op = !mOpen.has(id); op ? mOpen.add(id) : mOpen.delete(id); sec.classList.toggle("open", op); h.setAttribute("aria-expanded", op); sec.querySelector(".mgrid")?.remove(); if (op) { const x = mSets().find(z => z.e.id === id); sec.insertAdjacentHTML("beforeend", mGridH(x.e, x.cs)); requestAnimationFrame(mMini); } return; }
+  const h = e.target.closest("[data-mset]"); if (h) { const id = h.dataset.mset, sec = h.closest(".mset"), op = !mOpen.has(id); op ? mOpen.add(id) : mOpen.delete(id); sec.classList.toggle("open", op); h.setAttribute("aria-expanded", op); sec.querySelector(".mgrid")?.remove(); if (op) { const x = mSets().find(z => z.e.id === id); sec.insertAdjacentHTML("beforeend", mGridH(x.e, x.cs, x.g)); requestAnimationFrame(mMini); } return; }
   const d = e.target.closest("[data-mdemo]"); if (!d) return;
   if (d.dataset.mdemo === "live") { mLiveNext = true; d.textContent = "Live card ready ✓"; return; }
   if (d.dataset.mdemo === "bones") { mBones += 100; mSaveB(); render(); return; }
+  if (d.dataset.mdemo === "done") { const x = mSets().find(z => z.e.id === "border-hakanai"); x.cs.forEach(c => mOwn[c.id] = 1); mSaveB(); render(); mDoneCheck(); return; }
   if (d.dataset.mdemo === "streak") { mLS("ikeumeong-streak", { d: mYday(), n: 6 }); render(); return; }
-  if (d.dataset.mdemo === "clear") { ["ikeumeong-streak", "ikeumeong-missions", "ikeumeong-bonus"].forEach(k => { try { localStorage.removeItem(k); } catch {} }); mBones = 0; mPkN = 0; mSaveB(); try { localStorage.removeItem("ikeumeong-opened"); } catch {} }
+  if (d.dataset.mdemo === "clear") { ["ikeumeong-streak", "ikeumeong-missions", "ikeumeong-bonus", "ikeumeong-done"].forEach(k => { try { localStorage.removeItem(k); } catch {} }); mBones = 0; mPkN = 0; mSaveB(); try { localStorage.removeItem("ikeumeong-opened"); } catch {} }
   if (d.dataset.mdemo === "god") { mGodNext = true; d.textContent = "God pack ready ✓"; return; }
   if (d.dataset.mdemo === "pack") { try { localStorage.removeItem("ikeumeong-day"); } catch {} mTick(); return; }
   mOwn = {}; if (d.dataset.mdemo === "fill") for (const { cs } of mSets()) { for (const c of cs) if (Math.random() < .2) mOwn[c.id] = 1; for (let t = 0; t < 5; t++) { const o = cs.filter(c => mTier(c) === t); if (o.length) mOwn[o[Math.random() * o.length | 0].id] = 1; } }
