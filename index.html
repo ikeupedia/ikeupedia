@@ -183,6 +183,11 @@
 .mc .mf{box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .mc>b{position:absolute;inset:0;z-index:5;display:grid;place-items:center;font-size:clamp(12px,3.4vw,18px);font-weight:800;color:#6e7179;letter-spacing:.02em}
 .labl{display:grid;gap:10px;margin-top:14px}.labl a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--pan);text-decoration:none;color:inherit}.labl span{color:var(--mut);font-size:13px}
+.mnew.mbn{background:#8a6d4b}
+.mbsum{flex:0 0 100%;text-align:center;font-size:13px;color:var(--mut);margin:14px 0 0}.mbsum b{color:var(--ink)}
+.mbpl{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 6px;margin:10px auto 0;font-size:13px;color:var(--mut)}.mbpl b{font-size:15px;color:var(--ink)}.mbpl small{flex:0 0 100%;text-align:center;font-size:11.5px}
+.mvadb{all:unset;cursor:pointer;display:block;margin:12px auto 0;padding:10px 20px;border-radius:999px;background:#2e3138;color:#fff;font-weight:700;font-size:14px}.mvadb:disabled{opacity:.35;cursor:default}
+.mvad{margin:6px 0 0;font-size:12.5px;color:var(--mut)}
 </style>
 <style>
 .otwn{margin:-4px 0 10px;text-align:left;font-size:12px;color:var(--mut)}.tnote{margin:-4px 0 14px;text-align:center;font-size:.8em;color:var(--mut)}
@@ -1231,7 +1236,8 @@ if (OWNER) { VIEWS.profile = vProfile; $("list").addEventListener("click", e => 
   try { localStorage.setItem("ikeu-profile-demo", JSON.stringify(pDemo)); } catch {} render();
 }); }
 else { delete VIEWS.collection; delete VIEWS.wishlist; }
-let mOwn = {}; try { mOwn = JSON.parse(localStorage.getItem("ikeumeong-owned") || "{}"); } catch {}
+let mOwn = {}, mBones = 0; try { mOwn = JSON.parse(localStorage.getItem("ikeumeong-owned") || "{}"); mBones = +localStorage.getItem("ikeumeong-bones") || 0; } catch {}
+const MBONE = [1, 2, 4, 8, 15, 20], MCOST = [10, 20, 40, 80, 150], mSaveB = () => { try { localStorage.setItem("ikeumeong-bones", String(mBones)); localStorage.setItem("ikeumeong-owned", JSON.stringify(mOwn)); } catch {} };
 const mOpen = new Set();
 const MLEG = new Set(["border-hakanai-6", "dark-blood-8", "orange-blood-46", "romance-untold-48", "romance-daydream-35", "desire-unleash-70", "desire-unleash-81", "the-sin-bliss-2", "the-sin-bliss-62", "the-sin-bliss-83", "japanese-events-6", "japanese-events-8"]);
 const MLIVE = [{ id: "live-1", live: "images/live-test.mp4", img: "images/live-test.webp", era: "parallel-world", version: "TikTok", type: "Special", detail: "", region: "", credit: "TikTok", from: "TikTok" }, { id: "live-2", live: "images/live-2.mp4?v=2", img: "images/live-2.webp?v=2", era: "parallel-world", version: "TikTok", type: "Special", detail: "", region: "", credit: "TikTok", from: "TikTok" }, { id: "live-3", live: "images/live-3.mp4?v=2", img: "images/live-3.webp?v=2", era: "parallel-world", version: "TikTok", type: "Special", detail: "", region: "", credit: "TikTok", from: "TikTok" }];
@@ -1289,9 +1295,9 @@ function mReady() {
 }
 function mTear() {
   const v = $("mop"), k = v.querySelector(".mopk"), cs = mDraw(), was = Object.assign({}, mOwn);
-  for (const c of cs) mOwn[c.id] = (mOwn[c.id] || 0) + 1;
-  try { localStorage.setItem("ikeumeong-owned", JSON.stringify(mOwn)); localStorage.setItem("ikeumeong-day", JSON.stringify({ d: mDay(), n: mUsed() + 1 })); } catch {}
-  mo = { cs, was, i: 0, n: cs.map((c, i) => (was[c.id] || 0) + cs.slice(0, i + 1).filter(x => x.id === c.id).length) };
+  const bn = cs.map(c => { if (mOwn[c.id]) { const b = MBONE[mTier(c)]; mBones += b; return b; } mOwn[c.id] = 1; return 0; });
+  try { localStorage.setItem("ikeumeong-bones", String(mBones)); localStorage.setItem("ikeumeong-owned", JSON.stringify(mOwn)); localStorage.setItem("ikeumeong-day", JSON.stringify({ d: mDay(), n: mUsed() + 1 })); } catch {}
+  mo = { cs, was, i: 0, bn };
   k.classList.add("torn"); v.querySelector(".mofoot").innerHTML = "";
   const leg = cs.some(c => mTier(c) === 4);
   if (leg) { const C = ["#fff", "#ffe45c", "#ff9fc0", "#9fdcff", "#c9a8ff", "#9ff0b0"], r = Math.random; let h = ""; for (let n = 0; n < 34; n++) { const a = -Math.PI * (.08 + r() * .84); h += `<i style="left:${(10 + r() * 80).toFixed(1)}%;--s:${12 + r() * 18}px;--c:${C[n % 6]};--d:${(r() * .45).toFixed(2)}s;--x:${(Math.cos(a) * (60 + r() * 150)).toFixed(0)}px;--y:${(Math.sin(a) * (120 + r() * 220)).toFixed(0)}px"></i>`; } k.insertAdjacentHTML("beforeend", `<div class="mlegb">${h}</div>`); }
@@ -1301,7 +1307,7 @@ function mTear() {
 }
 function mDeal() {
   const v = $("mop"), u = Math.min(250, innerWidth * .68, (innerHeight - 240) * .75) / 214;
-  v.querySelector(".mostage").innerHTML = `<div class="mocards" style="--u:${u}px">${mo.cs.map((c, i) => `<div class="mocard t${mTier(c)}" style="z-index:${20 - i}" data-oi="${i}">${mCard(c).replace('class="mf ', `style="--u:${u}px" class="mf `)}${mo.n[i] > 1 ? "" : `<span class="mnew">NEW</span>`}</div>`).join("")}</div>`;
+  v.querySelector(".mostage").innerHTML = `<div class="mocards" style="--u:${u}px">${mo.cs.map((c, i) => `<div class="mocard t${mTier(c)}" style="z-index:${20 - i}" data-oi="${i}">${mCard(c).replace('class="mf ', `style="--u:${u}px" class="mf `)}${mo.bn[i] ? `<span class="mnew mbn">+${mo.bn[i]} 🦴</span>` : `<span class="mnew">NEW</span>`}</div>`).join("")}</div>`;
   for (const f of v.querySelectorAll(".mocard .mf")) mLayout(f);
   for (const el of v.querySelectorAll(".mocard")) el.style.visibility = "hidden";
   v.querySelector(".mofoot").innerHTML = `<p class="mohint">Tap the card to see the next one</p><span class="mocount"></span>`;
@@ -1319,24 +1325,24 @@ function mSparkle(on, gold) {
 function mShowCard() { const v = $("mop"), el = v.querySelector(`.mocard[data-oi="${mo.i}"]`); el.style.visibility = ""; el.classList.add("in"); mSparkle(mTier(mo.cs[mo.i]) >= 3, mTier(mo.cs[mo.i]) === 3); v.querySelector(".mocount").textContent = `${mo.i + 1} / ${mo.cs.length}`; }
 function mResults() {
   const v = $("mop");
-  v.querySelector(".mostage").innerHTML = `<div class="mores"><h3>Your new photocards</h3>${mo.cs.map((c, i) => `<div class="mc own t${mTier(c)}" style="animation-delay:${i * 90}ms">${mCard(c)}${mo.n[i] > 1 ? "" : `<span class="mnew">NEW</span>`}</div>`).join("")}</div>`;
+  v.querySelector(".mostage").innerHTML = `<div class="mores"><h3>Your new photocards</h3>${mo.cs.map((c, i) => `<div class="mc own t${mTier(c)}" style="animation-delay:${i * 90}ms">${mCard(c)}${mo.bn[i] ? `<span class="mnew mbn">+${mo.bn[i]} 🦴</span>` : `<span class="mnew">NEW</span>`}</div>`).join("")}</div>${mo.bn.some(Boolean) ? `<p class="mbsum">Doubles turned into <b>${mo.bn.reduce((a, b) => a + b, 0)} 🦴 bones</b> · You have ${mBones}</p>` : ""}`;
   v.querySelector(".mofoot").innerHTML = `<button type="button" class="mobtn">Done</button>`; v.querySelector(".mobtn").onclick = mClosePack;
   requestAnimationFrame(mMini);
 }
 function mClosePack() { $("mop").hidden = true; document.documentElement.classList.remove("mvopen"); if (mo) { mo = null; render(); } }
 function mPacks(sets) {
   requestAnimationFrame(mTick);
-  return `<div class="mpk"><div class="mrx">${MTN.slice(0, 5).map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}<div class="live"><i></i><small>★★★★★★</small><b>Live</b></div></div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"></div><div class="mph"><img class="mpj" src="images/ikeumeong-pack.webp?v=3" alt="" fetchpriority="high" decoding="async"><img class="mpl" src="images/ikeumeong-logo.webp" alt="ikeumeong"><i class="mpw"></i><b class="mpn">Adopt them all</b><b class="mpx">5<br>cards</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">Two packs a day · Click to open</p>${(() => { const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0); return `<div class="mprg"><i><s style="width:${(got / all * 100).toFixed(1)}%"></s></i><span><b>${got}</b> / ${all} collected</span></div>`; })()}<div class="mcd"><i class="mcb"><s></s></i><span></span></div></div>`;
+  return `<div class="mpk"><div class="mrx">${MTN.slice(0, 5).map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}<div class="live"><i></i><small>★★★★★★</small><b>Live</b></div></div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"></div><div class="mph"><img class="mpj" src="images/ikeumeong-pack.webp?v=3" alt="" fetchpriority="high" decoding="async"><img class="mpl" src="images/ikeumeong-logo.webp" alt="ikeumeong"><i class="mpw"></i><b class="mpn">Adopt them all</b><b class="mpx">5<br>cards</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">Two packs a day · Click to open</p>${(() => { const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0); return `<div class="mprg"><i><s style="width:${(got / all * 100).toFixed(1)}%"></s></i><span><b>${got}</b> / ${all} collected</span></div><div class="mbpl"><b>🦴 ${mBones}</b> bones<small>Doubles turn into bones. Open a missing card to adopt it.</small></div>`; })()}<div class="mcd"><i class="mcb"><s></s></i><span></span></div></div>`;
 }
 function vPacks() {
   requestAnimationFrame(mMini);
   const sets = [...mSets()].sort((a, b) => (b.g === "Live") - (a.g === "Live")), all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
   return `<a class="tg lnk eback" href="#lab">← Go back</a><h2 class="ptl" style="margin-top:22px">🃏 IKEUmeong</h2>
   ${mPacks(sets)}
-  <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button><button type="button" class="mdb" data-mdemo="pack">New pack now</button><button type="button" class="mdb" data-mdemo="god">Next pack is a god pack</button></div>
+  <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button><button type="button" class="mdb" data-mdemo="pack">New pack now</button><button type="button" class="mdb" data-mdemo="bones">Give me 100 bones</button><button type="button" class="mdb" data-mdemo="god">Next pack is a god pack</button></div>
   ${sets.map(({ e, cs, g, y }, k) => { const hd = (k === 0 || sets[k - 1].g !== g ? `<h3 class="mgh">${g}</h3>` : ""); const h = cs.filter(c => mOwn[c.id]).length, op = mOpen.has(e.id), sr = cs.filter(c => mOwn[c.id] && mTier(c) >= 2 && mTier(c) <= 3).length, lg = cs.filter(c => mOwn[c.id] && mTier(c) === 4).length;
     return `${hd}<section class="mset${op ? " open" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}">${e.cover ? `<img src="${esc(e.cover)}" alt="">` : `<i class="mico" style="background:${esc(e.color)}">${e.icon}</i>`}<span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em></span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
-    ${op ? `<div class="mgrid" data-mg="${esc(e.id)}">${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-mi="${i}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mCard(c)}${mOwn[c.id] > 1 ? `<em class="mdup">×${mOwn[c.id]}</em>` : ""}${mOwn[c.id] ? "" : `<b>${String(mNo(c.id)).padStart(3, "0")}</b>`}</button>`).join("")}</div>` : ""}</section>`; }).join("")}`;
+    ${op ? `<div class="mgrid" data-mg="${esc(e.id)}">${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-mi="${i}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mCard(c)}${mOwn[c.id] ? "" : `<b>${String(mNo(c.id)).padStart(3, "0")}</b>`}</button>`).join("")}</div>` : ""}</section>`; }).join("")}`;
 }
 const MTN = ["common", "rare", "srare", "ultra", "leg", "leg live"], MTL = ["Basic", "Silver", "Sapphire", "Gold", "Prism", "Live"];
 let mvSet = [], mvI = 0, mvEra = "";
@@ -1370,7 +1376,7 @@ function mView(era, i) {
   if (!v) {
     document.body.insertAdjacentHTML("beforeend", `<div class="mview" id="mview" role="dialog" aria-modal="true" aria-label="Photocard"><div class="mvbox"><button type="button" class="mvx" aria-label="Close">✕</button><div class="mvbody"><div class="mvstage"><div class="mvtilt"><div class="mvsc"></div><i class="mvshine"></i></div></div><div class="mvcap"></div></div></div></div>`);
     v = $("mview");
-    v.addEventListener("click", ev => { const n = ev.target.closest("[data-mv]"); if (n) return mvGo(+n.dataset.mv); if (ev.target === v || ev.target.closest(".mvx")) mvClose(); });
+    v.addEventListener("click", ev => { if (ev.target.closest("[data-madopt]")) { const c = mvSet[mvI], k = MCOST[mTier(c)]; if (mOwn[c.id] || mBones < k) return; mBones -= k; mOwn[c.id] = 1; mSaveB(); mvAdopted = true; mvShow(); return; } const n = ev.target.closest("[data-mv]"); if (n) return mvGo(+n.dataset.mv); if (ev.target === v || ev.target.closest(".mvx")) mvClose(); });
     const tilt = v.querySelector(".mvtilt"); let drag = null;
     const set = (x, y) => { tilt.style.transform = `rotateX(${y}deg) rotateY(${x}deg)`; tilt.style.setProperty("--sx", 50 + x * 2.5 + "%"); tilt.style.setProperty("--sy", 50 - y * 2.5 + "%"); };
     tilt.addEventListener("pointerdown", ev => { drag = { x: ev.clientX, y: ev.clientY }; tilt.setPointerCapture(ev.pointerId); tilt.classList.add("on"); });
@@ -1382,7 +1388,8 @@ function mView(era, i) {
   v.hidden = false; document.documentElement.classList.add("mvopen"); mvShow();
 }
 function mvGo(d) { mvI = (mvI + d + mvSet.length) % mvSet.length; mvShow(); }
-function mvClose() { $("mview").hidden = true; document.documentElement.classList.remove("mvopen"); }
+let mvAdopted = false;
+function mvClose() { $("mview").hidden = true; document.documentElement.classList.remove("mvopen"); if (mvAdopted) { mvAdopted = false; render(); } }
 function mvShow() {
   const v = $("mview"), c = mvSet[mvI], sc = v.querySelector(".mvsc"), t = mTier(c);
   sc.innerHTML = mCard(c); if (c.live) sc.querySelector(".mimg").outerHTML = `<video class="mimg" src="${esc(c.live)}" poster="${esc(c.img)}" muted autoplay loop playsinline preload="auto"></video>`;
@@ -1390,7 +1397,7 @@ function mvShow() {
   const k = Math.min((Math.min(290, innerWidth * .86) - 90) / 214, (innerHeight - 220) / 310.4, .9);
   sc.firstChild.style.setProperty("--u", k + "px");
   v.querySelector(".mvtilt").className = `mvtilt ${MTN[t]}`;
-  v.querySelector(".mvcap").innerHTML = `<h3>${esc(c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version)}</h3><small>No. ${String(mNo(c.id)).padStart(3, "0")} · ${MTL[t]}</small><span class="mvst ${mOwn[c.id] ? "yes" : "no"}">${mOwn[c.id] > 1 ? `Collected · You have ${mOwn[c.id]}` : mOwn[c.id] ? "Collected" : "Not collected yet"}</span>`;
+  v.querySelector(".mvcap").innerHTML = `<h3>${esc(c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version)}</h3><small>No. ${String(mNo(c.id)).padStart(3, "0")} · ${MTL[t]}</small><span class="mvst ${mOwn[c.id] ? "yes" : "no"}">${mOwn[c.id] ? "Collected" : "Not collected yet"}</span>${mOwn[c.id] ? "" : t > 4 ? `<p class="mvad">Live cards can only be pulled from packs</p>` : `<button type="button" class="mvadb" data-madopt${mBones < MCOST[t] ? " disabled" : ""}>Adopt for ${MCOST[t]} 🦴</button><p class="mvad">${mBones < MCOST[t] ? `You have ${mBones} 🦴 · ${MCOST[t] - mBones} more needed` : `You have ${mBones} 🦴`}</p>`}`;
   requestAnimationFrame(() => mLayout(sc.querySelector(".mf")));
 }
 if (OWNER) { for (const u of ["images/ikeumeong-pack.webp?v=3", "images/ikeumeong-logo.webp"]) { const im = new Image(); im.src = u; } VIEWS.packs = vPacks; $("list").addEventListener("click", e => {
@@ -1398,6 +1405,8 @@ if (OWNER) { for (const u of ["images/ikeumeong-pack.webp?v=3", "images/ikeumeon
   const mc = e.target.closest(".mc[data-mi]"); if (mc) return mView(mc.closest("[data-mg]").dataset.mg, +mc.dataset.mi);
   const h = e.target.closest("[data-mset]"); if (h) { const id = h.dataset.mset; mOpen.has(id) ? mOpen.delete(id) : mOpen.add(id); render(); return; }
   const d = e.target.closest("[data-mdemo]"); if (!d) return;
+  if (d.dataset.mdemo === "bones") { mBones += 100; mSaveB(); render(); return; }
+  if (d.dataset.mdemo === "clear") { mBones = 0; mSaveB(); }
   if (d.dataset.mdemo === "god") { mGodNext = true; d.textContent = "God pack ready ✓"; return; }
   if (d.dataset.mdemo === "pack") { try { localStorage.removeItem("ikeumeong-day"); } catch {} mTick(); return; }
   mOwn = {}; if (d.dataset.mdemo === "fill") for (const { cs } of mSets()) { for (const c of cs) if (Math.random() < .2) mOwn[c.id] = 1; for (let t = 0; t < 5; t++) { const o = cs.filter(c => mTier(c) === t); if (o.length) mOwn[o[Math.random() * o.length | 0].id] = 1; } }
