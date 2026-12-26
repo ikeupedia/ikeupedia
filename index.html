@@ -244,7 +244,7 @@
 .mpwr:first-of-type{border-top:0}.mpwr:disabled{opacity:.5;cursor:default}
 .mpwr img{width:28px;height:28px;border-radius:8px;object-fit:cover;flex:none}
 .mpwn{flex:1;min-width:0;display:flex;flex-direction:column}.mpwn b{font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mpwn small{font-size:10px;color:var(--mut)}
-.mpwc{display:flex;gap:2px;flex:none}.mpwc i{width:15px;height:22px;border:1.5px solid;border-radius:3px;overflow:hidden;display:block}.mpwc i .mpic{display:block;width:100%;height:100%;background-size:500% 200%}
+.mpwc{display:flex;flex:none;padding:4px 6px 2px 14px}.mpwc i{width:22px;height:32px;border:2px solid;border-radius:4px;overflow:hidden;display:block;margin-left:-8px;background:#fff;box-shadow:0 1px 4px #0003;transform:rotate(var(--r));transform-origin:50% 100%}.mpwc i .mpic{display:block;width:100%;height:100%;background-size:500% 200%}
 .mpwc i .mpic[style*="cover"]{background-size:cover!important}
 .mpwg .mc{position:relative;perspective:900px;cursor:pointer}
 .mpf{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.3,1)}
@@ -1342,8 +1342,8 @@ const mBonus = () => +mLS("ikeumeong-bonus") || 0;
 const mYday = () => new Date(Date.now() + 9 * 36e5 - 864e5).toISOString().slice(0, 10);
 const mStreak = () => { const s = mLS("ikeumeong-streak") || {}; return s.d === mDay() || s.d === mYday() ? s.n || 0 : 0; };
 const mStreakToday = () => (mLS("ikeumeong-streak") || {}).d === mDay();
-const MMIS = [{ k: "open", t: "Open 2 packs", g: 2, r: 2 }, { k: "rare", t: "Pull a Sapphire or rarer", g: 1, r: 2 }, { k: "new", t: "Get 3 new photocards", g: 3, r: 2 }];
-const mMis = () => { const m = mLS("ikeumeong-missions"); return m && m.d === mDay() ? m : { d: mDay(), open: 0, rare: 0, new: 0, got: [] }; };
+const MMIS = [{ k: "open", t: "Open 2 packs", g: 2, r: 2 }, { k: "rare", t: "Pull a Sapphire or rarer", g: 1, r: 2 }, { k: "new", t: "Get 3 new photocards", g: 3, r: 2 }, { k: "paw", t: "Do a paw pick", g: 1, r: 2 }];
+const mMis = () => { const m = mLS("ikeumeong-missions"); return m && m.d === mDay() ? m : { d: mDay(), open: 0, rare: 0, new: 0, paw: 0, got: [] }; };
 const mCan = () => mUsed() < MDAY || mBonus() > 0;
 const mWait = () => { const { r } = mLeft(); return `${String(Math.floor(r / 36e5)).padStart(2, "0")} hr ${String(Math.floor(r % 36e5 / 6e4)).padStart(2, "0")} min`; };
 function mTick() { const el = document.querySelector(".mcd"); if (!el) return; const { p } = mLeft(), ok = mCan(); el.querySelector("s").style.width = (ok ? 100 : p * 100).toFixed(1) + "%"; el.querySelector("span").innerHTML = ok && mUsed() >= MDAY ? `<b>${mBonus() > 1 ? `${mBonus()} bonus packs` : "Bonus pack"} ready!</b>` : ok ? `<b>${MDAY - mUsed() > 1 ? `${MDAY - mUsed()} packs ready!` : "1 pack left today!"}</b>` : `Next packs in <b>${mWait()}</b>`; }
@@ -1432,10 +1432,10 @@ function mPawPacks() {
   mPawPacks.d = mDay();
   return mPawPacks.v = us.map((u, k) => { const cs = []; for (let i = 0; i < MPACK; i++) { let r = rn() * 100, t = 0; while (t < 4 && r >= MRATE[t]) { r -= MRATE[t]; t++; } while (!pool[t].length) t--; cs.push(pool[t][rn() * pool[t].length | 0]); } cs.sort((a, b) => mTier(a) - mTier(b)); return { k, u, cs, h: [1, 3, 6][k] + (rn() * 2 | 0) }; });
 }
-const MTB = ["#2b2c30", "#a6a7ad", "#3b7fd9", "#d9a520", "#c24dff"];
+const MTB = ["#55565c", "#a6a7ad", "#3b7fd9", "#d9a520", "#c24dff"];
 function mPawH() {
   const st = mPawS();
-  return `<div class="mmis mpaw"><b class="mmt">Paw pick</b><small class="mpws">${st.used ? "You used today's paw pick. Come back tomorrow" : "Pick 1 card at random from someone's pack · 1 a day"}</small>${mPawPacks().map(x => `<button type="button" class="mpwr" data-mpaw="${x.k}"${st.used ? " disabled" : ""}><img src="${esc(x.u.a)}" alt=""><span class="mpwn"><b>@${esc(x.u.n)}</b><small>${x.h} hr ago</small></span><span class="mpwc">${x.cs.map(c => `<i style="border-color:${MTB[mTier(c)]}">${mPic(c)}</i>`).join("")}</span></button>`).join("")}</div>`;
+  return `<div class="mmis mpaw"><b class="mmt">Paw pick</b><small class="mpws">${st.used ? "You used today's paw pick. Come back tomorrow" : "Pick 1 card at random from someone's pack · 1 a day"}</small>${mPawPacks().map(x => `<button type="button" class="mpwr" data-mpaw="${x.k}"${st.used ? " disabled" : ""}><img src="${esc(x.u.a)}" alt=""><span class="mpwn"><b>@${esc(x.u.n)}</b><small>${x.h} hr ago</small></span><span class="mpwc">${x.cs.map((c, i) => `<i style="border-color:${MTB[mTier(c)]};--r:${(i - 2) * 6}deg">${mPic(c)}</i>`).join("")}</span></button>`).join("")}</div>`;
 }
 let mpw = null;
 function mPawOpen(k) {
@@ -1465,7 +1465,7 @@ function mPawTap(ev) {
   const c = ev.target.closest(".mpwg .mc");
   if (c && mpw.step === 2) {
     mpw.step = 3; const cs = [...v.querySelectorAll(".mpwg .mc")], j = cs.indexOf(c), card = mpw.x.cs[mpw.perm[j]], t = mTier(card), had = mOwn[card.id];
-    if (had) mBones += MBONE[t]; else mOwn[card.id] = 1; mSaveB(); mLS("ikeumeong-paw", { d: mDay(), used: true, k: mpw.x.k });
+    if (had) mBones += MBONE[t]; else mOwn[card.id] = 1; mSaveB(); mLS("ikeumeong-paw", { d: mDay(), used: true, k: mpw.x.k }); const mi = mMis(); mi.paw = 1; mLS("ikeumeong-missions", mi);
     c.classList.add("mpk1"); c.querySelector(".mpf").classList.remove("flip");
     setTimeout(() => cs.forEach(o => { if (o !== c) { o.classList.add("mpdim"); o.querySelector(".mpf").classList.remove("flip"); } }), 900);
     const nm = card.type === "Album" ? `${card.version} ${card.detail}`.trim() : card.version === card.type && card.detail ? card.detail : card.version;
@@ -1478,7 +1478,7 @@ function mPawClose() { $("mpp").hidden = true; document.documentElement.classLis
 function mDaily() {
   const n = mStreak(), td = mStreakToday(), c = n % 7, fill = td ? (c || 7) : c, m = mMis(), left = 7 - fill;
   return `<div class="mdly"><div class="mstk"><div class="mstt"><b>${n}-day streak</b><span>${td ? left ? `${left} more day${left === 1 ? "" : "s"} for a bonus pack` : "Bonus pack earned today" : "Open a pack today to keep it going"}</span></div><div class="mstd">${Array.from({ length: 7 }, (_, i) => `<i class="${i < fill ? "on" : ""}${i === 6 ? " gift" : ""}">${i === 6 ? "🎁" : i < fill ? "🐾" : ""}</i>`).join("")}</div></div>
-  <div class="mmis"><b class="mmt">Daily missions</b>${MMIS.map(x => { const v = Math.min(m[x.k], x.g), dn = v >= x.g, got = m.got.includes(x.k); return `<div class="mmi${got ? " got" : ""}"><span><b>${x.t}</b><i><s style="width:${v / x.g * 100}%"></s></i></span>${got ? `<em>Done ✓</em>` : dn ? `<button type="button" class="mmc" data-mclaim="${x.k}">+${x.r} 🦴</button>` : `<em>${v}/${x.g} · +${x.r} 🦴</em>`}</div>`; }).join("")}</div>${mPawH()}</div>`;
+  <div class="mmis"><b class="mmt">Daily missions</b>${MMIS.map(x => { const v = Math.min(m[x.k] || 0, x.g), dn = v >= x.g, got = m.got.includes(x.k); return `<div class="mmi${got ? " got" : ""}"><span><b>${x.t}</b><i><s style="width:${v / x.g * 100}%"></s></i></span>${got ? `<em>Done ✓</em>` : dn ? `<button type="button" class="mmc" data-mclaim="${x.k}">+${x.r} 🦴</button>` : `<em>${v}/${x.g} · +${x.r} 🦴</em>`}</div>`; }).join("")}</div>${mPawH()}</div>`;
 }
 function mPacks(sets) {
   requestAnimationFrame(mTick);
