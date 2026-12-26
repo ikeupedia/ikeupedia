@@ -1304,7 +1304,7 @@ const mBonus = () => +mLS("ikeumeong-bonus") || 0;
 const mYday = () => new Date(Date.now() + 9 * 36e5 - 864e5).toISOString().slice(0, 10);
 const mStreak = () => { const s = mLS("ikeumeong-streak") || {}; return s.d === mDay() || s.d === mYday() ? s.n || 0 : 0; };
 const mStreakToday = () => (mLS("ikeumeong-streak") || {}).d === mDay();
-const MMIS = [{ k: "open", t: "Open 2 packs", g: 2, r: 5 }, { k: "rare", t: "Pull a Sapphire or rarer", g: 1, r: 5 }, { k: "new", t: "Get 3 new photocards", g: 3, r: 8 }];
+const MMIS = [{ k: "open", t: "Open 2 packs", g: 2, r: 2 }, { k: "rare", t: "Pull a Sapphire or rarer", g: 1, r: 2 }, { k: "new", t: "Get 3 new photocards", g: 3, r: 2 }];
 const mMis = () => { const m = mLS("ikeumeong-missions"); return m && m.d === mDay() ? m : { d: mDay(), open: 0, rare: 0, new: 0, got: [] }; };
 const mCan = () => mUsed() < MDAY || mBonus() > 0;
 const mWait = () => { const { r } = mLeft(); return `${String(Math.floor(r / 36e5)).padStart(2, "0")} hr ${String(Math.floor(r % 36e5 / 6e4)).padStart(2, "0")} min`; };
