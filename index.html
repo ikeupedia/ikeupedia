@@ -1467,6 +1467,7 @@ function mPawTap(ev) {
     mpw.step = 3; const cs = [...v.querySelectorAll(".mpwg .mc")], j = cs.indexOf(c), card = mpw.x.cs[mpw.perm[j]], t = mTier(card), had = mOwn[card.id];
     if (had) mBones += MBONE[t]; else mOwn[card.id] = 1; mSaveB(); mLS("ikeumeong-paw", { d: mDay(), used: true, k: mpw.x.k }); const mi = mMis(); mi.paw = 1; mLS("ikeumeong-missions", mi);
     c.classList.add("mpk1"); c.querySelector(".mpf").classList.remove("flip");
+    setTimeout(() => { if (had) { c.style.setProperty("--fd", ".5s"); c.classList.add("mdb2"); c.insertAdjacentHTML("beforeend", `<i class="mbic">🦴</i>`); } else c.insertAdjacentHTML("beforeend", `<span class="mnew">NEW</span>`); }, 550);
     setTimeout(() => cs.forEach(o => { if (o !== c) { o.classList.add("mpdim"); o.querySelector(".mpf").classList.remove("flip"); } }), 900);
     const nm = card.type === "Album" ? `${card.version} ${card.detail}`.trim() : card.version === card.type && card.detail ? card.detail : card.version;
     v.querySelector(".mofoot").innerHTML = `<p class="mohint">${had ? `You already had ${esc(nm)} · +${MBONE[t]} bones` : `You got ${esc(nm)} · ${MTL[t]}!`}</p><button type="button" class="mobtn" data-pdone>Done</button>`;
