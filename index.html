@@ -1285,7 +1285,9 @@ const mSets = () => mSets.v || (mSets.v = (() => {
     if (!x) continue; const cs = rest.filter(c => key(c) === id);
     if (cs.length) out.push({ e: { id: "o-" + id.replace("/", "-"), name: x.name, icon: x.icon, color: x.color }, g: "Others", cs: x.order ? cs.sort((p, q) => x.order.indexOf(p.id) - x.order.indexOf(q.id)) : sortCards(cs) });
   }
-  return al.concat(out, [{ e: { id: "live", name: "Live", icon: "💿", color: "#ffc2d4" }, g: "Live", cs: MLIVE }]);
+  const all = al.concat(out, [{ e: { id: "live", name: "Live", icon: "💿", color: "#ffc2d4" }, g: "Live", cs: MLIVE }]);
+  for (const x of all) x.cs = x.cs.map((c, i) => [c, i]).sort((p, q) => mTier(q[0]) - mTier(p[0]) || p[1] - q[1]).map(z => z[0]);
+  return all;
 })());
 const mCov = c => { const e = eraOf[c.era]; if (e.cover) return { img: e.cover }; const o = (c.tour && TOURS.find(t => t.id === c.tour)) || OTHERS.find(o => o.id === (c.other || "japanese-events")) || {}; return { icon: o.icon || "💙", color: o.color || "#e4e4e4" }; };
 function mPic(c) { return c.sp ? `<i class="mpic" style="background-image:url('${esc(c.sp[0])}');background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%"></i>` : `<i class="mpic" style="background-image:url('${esc(c.img)}');background-size:cover"></i>`; }
