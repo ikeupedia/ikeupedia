@@ -803,6 +803,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .pfwd{width:84px;height:84px;margin:4px auto 10px;border-radius:24px;background:linear-gradient(135deg,#f3f6fd,#d5dff4);display:grid;place-items:center;animation:mskr .9s cubic-bezier(.2,1.2,.4,1) both}.pfwd i{width:62px;height:30px;background:#3d4a66;-webkit-mask:url(images/ikeumeong-face.png?v=2) center/contain no-repeat;mask:url(images/ikeumeong-face.png?v=2) center/contain no-repeat}
 .pftabs{justify-content:center}
 .eback+.pfeh{margin-top:14px}
+.pshp{padding:6px 12px 24px}.pshp>.pfeh{margin-top:4px}.pshp>.pmut:first-child{margin-top:0}
 </style>
 <script>if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true))document.documentElement.classList.add("shell")</script><style>html:not(.shell),html:not(.shell) body{overscroll-behavior-y:none}html:not(.shell) .hdr::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--pan);pointer-events:none}.shell #sc{scroll-padding-top:150px}@media(max-width:600px){.shell #sc{scroll-padding-top:0}}html.shell,html.shell body{height:100%;overflow:hidden}html.shell body{height:100dvh;min-height:0!important;display:flex;flex-direction:column;padding-bottom:0!important}html.shell #sc{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch}html.shell .tabs{position:relative!important;flex:none;transform:none!important;will-change:auto!important}html.shell .tabs::after{display:none!important}html.shell .hdr{position:relative!important;top:0;flex:none}</style>
 <script>if(/Windows/.test(navigator.userAgent)){const r='src:url(fonts/flags.woff2) format("woff2");unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;font-display:swap';document.head.insertAdjacentHTML("beforeend",`<style>@font-face{font-family:Archivo;${r}}@font-face{font-family:"Fira Sans";${r}}@font-face{font-family:FlagsW;${r}}body,button,input,select{font-family:FlagsW,Archivo,system-ui,sans-serif}</style>`)}</script>
@@ -1345,7 +1346,8 @@ if (OWNER) {
     ${sent.length ? `<h3 class="pfhd">Requests sent</h3><div class="lbls">${sent.map(u => row(u, "Waiting for an answer")).join("")}</div>` : ""}`; };
   document.addEventListener("click", e => {
     const bg = e.target.closest("[data-pbg]"); if (bg) { const by = new Map(CARDS.map(c => [c.id, c])), L = k => pDemo[k].map(id => by.get(id)).filter(Boolean), d = document.createElement("div"); d.innerHTML = pBadges(L("have"), L("want"), L("soon")); const all = [...d.children], ok = all.filter(x => !x.classList.contains("lk")), no = all.filter(x => x.classList.contains("lk")); ok.forEach(x => { const t = x.querySelector("i").nextSibling?.textContent || ""; if (!pBSeen.includes(t)) { x.insertAdjacentHTML("afterbegin", `<em class="pnew">NEW</em>`); pBSeen.push(t); } }); try { localStorage.setItem("ikeu-badges-seen", JSON.stringify(pBSeen)); } catch {} setTimeout(() => { const y = SC.scrollTop; render(); SC.scrollTop = y; }); pSheet("Badges", `<p class="mcols">${ok.length} of ${all.length} badges earned</p><section class="mcsec"><h4 class="pbh">Earned<span>${ok.length}</span></h4>${ok.length ? `<div class="pbg">${ok.map(x => x.outerHTML).join("")}</div>` : `<p class="pbn">No badges yet</p>`}</section><section class="mcsec"><h4 class="pbh">Still to get<span>${no.length}</span></h4>${no.length ? `<div class="pbg">${no.map(x => x.outerHTML).join("")}</div>` : `<p class="pbn">You have them all!</p>`}</section>`); return; }
-    if (e.target.closest("[data-pall]")) { pY = SC.scrollTop; pTab = "eras"; pEra = "@have"; render(); SC.scrollTop = 0; return; }
+    if (e.target.closest("[data-pall]")) { pOpen("@have"); return; }
+    if (e.target.closest("a.pfsk[href=\"#friends\"]")) { e.preventDefault(); pOpen("friends"); return; }
     if (e.target.closest("[data-pik]")) { e.preventDefault(); mColOpen(); return; }
     const t = e.target.closest("[data-lbt]"); if (t) { lbTab = t.dataset.lbt; render(); return; }
     const lx = e.target.closest("[data-lbx]"); if (lx) { delete lbFr[lx.dataset.lbx]; try { localStorage.setItem("ikeu-friends", JSON.stringify(lbFr)); } catch {} const y = SC.scrollTop; render(); SC.scrollTop = y; return; }
@@ -1374,7 +1376,7 @@ if (OWNER) VIEWS.live = () => {
 };
 if (OWNER) { VIEWS.profile = vProfile; $("list").addEventListener("click", e => {
   const t = e.target.closest("[data-pt]"); if (t) { pTab = t.dataset.pt; pEra = ""; return render(); }
-  const pe = e.target.closest("[data-pe]"); if (pe) { const back = !pe.dataset.pe; if (!back) pY = SC.scrollTop; pEra = pe.dataset.pe; render(); if (back) return requestAnimationFrame(() => SC.scrollTop = pY); return SC.scrollTop = 0; }
+  const pe = e.target.closest("[data-pe]"); if (pe) { if (pe.dataset.pe) return pOpen(pe.dataset.pe); pEra = ""; return render(); }
   const d = e.target.closest("[data-pdemo]"); if (!d) return;
   if (d.dataset.pdemo === "req") { const u = (window.mLBU || []).find(u => !lbFr[u.n]); if (u) { lbFr[u.n] = "r"; try { localStorage.setItem("ikeu-friends", JSON.stringify(lbFr)); } catch {} } const y = SC.scrollTop; render(); SC.scrollTop = y; return; }
   if (d.dataset.pdemo === "clear") { pBSeen = []; try { localStorage.removeItem("ikeu-badges-seen"); localStorage.removeItem("ikeu-welcome"); } catch {} }
@@ -1658,9 +1660,19 @@ function mColOpen() {
   v.querySelector(".mcolb").innerHTML = `<p class="mcols">${own.length} of ${all.length} photocards collected</p>` + T.map((t, k) => { const tot = all.filter(c => mTier(c) === t), got = own.filter(c => mTier(c) === t); l.push(...got); return `<section class="mcsec"><button type="button" class="mch" data-ct="${t}"${got.length ? "" : " disabled"}><i class="mrti ${C[k]}"></i>${N[k]}<span>${got.length} / ${tot.length}</span><i class="mchv"></i></button><div class="mcbar"><s style="width:${tot.length ? got.length / tot.length * 100 : 0}%"></s></div></section>`; }).join("");
   v._l = l; v.hidden = false; v.querySelector(".mcolb").scrollTop = 0; document.documentElement.classList.add("mvopen");
 }
+let pShK = "";
+function pOpen(k, keep) {
+  let h, t;
+  if (k === "friends") { h = VIEWS.friends(); }
+  else { const pe = pEra, pt = pTab; pEra = k; pTab = "eras"; shown = []; h = vProfile(); pEra = pe; pTab = pt; }
+  h = h.replace(/^\s*<(a|button)[^>]*class="tg lnk eback"[^>]*>[^<]*<\/(a|button)>/, "");
+  const m = h.match(/^\s*<h2 class="ptl">([^<]*)<\/h2>/); if (m) { t = m[1]; h = h.replace(m[0], ""); } else { const b = h.match(/<div class="pfeh">[\s\S]*?<b>([^<]*)<\/b>/); t = b ? b[1].replace(/&amp;/g, "&") : ""; }
+  const v = $("psh"), y = keep && v ? v.querySelector(".mcolb").scrollTop : 0;
+  pShK = k; pSheet(t, `<div class="pshp">${h}</div>`); if (keep) $("psh").querySelector(".mcolb").scrollTop = y;
+}
 function pSheet(t, h) {
   let v = $("psh");
-  if (!v) { document.body.insertAdjacentHTML("beforeend", `<div class="mcol" id="psh" role="dialog" aria-modal="true"><div class="mcolh"><h3></h3><button type="button" class="mopx" aria-label="Close">✕</button></div><div class="mcolb"></div></div>`); v = $("psh"); v.querySelector(".mopx").onclick = () => { v.hidden = true; document.documentElement.classList.remove("mvopen"); }; }
+  if (!v) { document.body.insertAdjacentHTML("beforeend", `<div class="mcol" id="psh" role="dialog" aria-modal="true"><div class="mcolh"><h3></h3><button type="button" class="mopx" aria-label="Close">✕</button></div><div class="mcolb"></div></div>`); v = $("psh"); v.querySelector(".mopx").onclick = () => { v.hidden = true; pShK = ""; document.documentElement.classList.remove("mvopen"); }; v.addEventListener("click", e => { const b = e.target.closest(".pc"); if (b && b.dataset.i) open(+b.dataset.i); }); }
   v.querySelector("h3").textContent = t; v.querySelector(".mcolb").innerHTML = h; v.setAttribute("aria-label", t); v.hidden = false; v.querySelector(".mcolb").scrollTop = 0; document.documentElement.classList.add("mvopen");
 }
 function mvClose() { $("mview").hidden = true; document.documentElement.classList.remove("mvopen"); if (mvAdopted) { mvAdopted = false; render(); mDoneCheck(); } }
@@ -1719,6 +1731,7 @@ function render() {
   for (const a of document.querySelectorAll("[data-m]")) a.dataset.m === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   menu(false);
   curKey = pageKey();
+  const ps = $("psh"); if (ps && !ps.hidden && pShK) { if (view === "profile" || view === "friends") pOpen(pShK, 1); else { ps.hidden = true; pShK = ""; document.documentElement.classList.remove("mvopen"); } }
 }
 function menu(o) { $("menu").hidden = !o; $("mbtn").setAttribute("aria-expanded", o); }
 const lastHash = {}, TABS = ["eras", "albums", "others", "jakey"];
