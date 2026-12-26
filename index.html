@@ -1628,6 +1628,7 @@ function mvShow() {
   if (c.sel) { sc.innerHTML = mSelCard(c.e, c.img); sc.classList.remove("miss"); sc.firstChild.style.setProperty("--u", Math.min((Math.min(290, innerWidth * .86) - 90) / 214, (innerHeight - 220) / 310.4, .9) + "px"); v.querySelector(".mvtilt").className = "mvtilt selP"; v.querySelector(".mvcap").innerHTML = `<h3>Completed era</h3><small>${esc(c.e.name)} · Special</small><span class="mvst yes">Collected</span>`; requestAnimationFrame(() => mLayout(sc.querySelector(".mf"))); return; }
   const t = mTier(c);
   sc.innerHTML = mCard(c); if (c.live) sc.querySelector(".mimg").outerHTML = `<video class="mimg" src="${esc(c.live)}" poster="${esc(c.img)}" muted autoplay loop playsinline preload="auto"></video>`;
+  if (!c.live) { const u = c.sp ? c.sp[0] : c.img, mi = sc.querySelector(".mimg"); if (u && mi) mi.style.backgroundImage = `url('${u}'), url('${mSm(u)}')`; for (const d of [1, -1]) { const n = mvSet[(mvI + d + mvSet.length) % mvSet.length]; if (n && !n.sel && !n.live && (n.sp || n.img)) { const im = new Image(); im.src = n.sp ? n.sp[0] : n.img; } } }
   sc.classList.toggle("miss", !mOwn[c.id]);
   const k = Math.min((Math.min(290, innerWidth * .86) - 90) / 214, (innerHeight - 220) / 310.4, .9);
   sc.firstChild.style.setProperty("--u", k + "px");
