@@ -768,7 +768,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .lbr{display:flex;align-items:center;gap:10px;padding:10px 14px;text-decoration:none;color:inherit}.lbr+.lbr{border-top:1px solid var(--line)}.lbr.me{background:light-dark(#f3f4f6,#222428)}
 .lbr .r{width:24px;font-weight:800;color:var(--mut);font-size:14px}.lbr .t{flex:1;min-width:0;font-size:14px;font-weight:700}.lbr small{display:block;font-size:11px;color:var(--mut);font-weight:500;margin-top:1px}
 .lbr .v{text-align:right;font-weight:800;font-size:13.5px;white-space:nowrap}
-.lbbar{display:block;height:5px;border-radius:9px;background:light-dark(#eceef1,#2a2c31);margin-top:5px;overflow:hidden}.lbbar i{display:block;height:100%;background:#7f8eab;border-radius:9px}
+.lbbar{display:block;height:5px;border-radius:9px;background:light-dark(#eceef1,#2a2c31);margin-top:5px;overflow:hidden}.lbbar i{display:block;height:100%;background:linear-gradient(90deg,#c9d5ef,#a9bbe0);border-radius:9px}
 .lbft{text-align:center;font-size:12px;color:var(--mut);margin:12px 0 0}
 .lbact{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:12px}
 .lbfb{all:unset;cursor:pointer;padding:9px 16px;border-radius:99px;background:#2e3138;color:#fff;font-weight:700;font-size:13.5px}
@@ -1324,11 +1324,11 @@ if (OWNER) {
     const [, f, fm] = LBT[lbTab], me = lbMe(), pool = (lbTab === "fr" ? LBU.filter(u => lbFr[u.n] === "f") : LBU).concat(me), all = [...pool].sort((a, b) => f(b) - f(a)), rk = all.indexOf(me) + 1, top = all.slice(0, 3), rest = all.slice(3, 12);
     const tabs = Object.entries(LBT).map(([k, [t]]) => `<button type="button" class="pft${lbTab === k ? " on" : ""}" data-lbt="${k}">${t}</button>`).join("");
     const href = u => u.me ? "#profile" : `#u-${u.n}`;
-    const pod = all.length < 2 ? "" : `<div class="lbpod">${[top[1], top[0], top[2]].map((u, i) => u ? `<a class="lbpl p${[2, 1, 3][i]}" href="${href(u)}">${lbAv(u, " pa")}${[2, 1, 3][i] === 1 ? `<span class="lbcr">👑</span>` : ""}<b>@${esc(u.n)}</b><span>${fm(f(u))}</span><em>${[2, 1, 3][i]}</em></a>` : `<span class="lbpl p${[2, 1, 3][i]} x"></span>`).join("")}</div>`;
+    const pod = all.length < 2 ? "" : `<div class="lbpod">${[top[1], top[0], top[2]].map((u, i) => u ? `<a class="lbpl p${[2, 1, 3][i]}" href="${href(u)}">${lbAv(u, " pa")}${[2, 1, 3][i] === 1 ? "" : ""}<b>@${esc(u.n)}</b><span>${fm(f(u))}</span><em>${[2, 1, 3][i]}</em></a>` : `<span class="lbpl p${[2, 1, 3][i]} x"></span>`).join("")}</div>`;
     const nxt = rk > 1 ? all[rk - 2] : null, gap = nxt ? f(nxt) - f(me) + 1 : 0;
     const extra = u => lbTab === "ik" ? `<small>🌈 ${u.pr} Prism${u.lv ? ` · ● ${u.lv} Live` : ""} · ✨ ${u.gd} Gold</small>` : u.me ? "" : lbFr[u.n] === "f" ? `<small>Friends</small>` : "";
     const mx = Math.max(1, f(all[0]));
-    return `<a class="tg lnk eback" href="#lab">← Go back</a><h2 class="ptl">🏆 Leaderboard</h2><p class="pmut">The biggest Jake collectors on IKEUpedia. Preview with made-up collectors.</p>
+    return `<a class="tg lnk eback" href="#lab">← Go back</a><h2 class="ptl">Leaderboard</h2><p class="pmut">The biggest Jake collectors on IKEUpedia. Preview with made-up collectors.</p>
     <div class="pftabs lbtabs">${tabs}</div>
     ${lbTab === "fr" && pool.length < 2 ? `<p class="empty">Add people as friends from their profile to see them here.</p>` : `${pod}
     <a class="lbme" href="#profile"><span class="r">#${rk}</span>${lbAv(me)}<span class="t">You · @${esc(pInfo.un || "username")}<small>${nxt ? `${gap} more to reach #${rk - 1}` : "You're number 1!"}</small></span><span class="v">${f(me)}</span></a>
