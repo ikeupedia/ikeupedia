@@ -1435,7 +1435,7 @@ function mPawPacks() {
 const MTB = ["#55565c", "#a6a7ad", "#3b7fd9", "#d9a520", "#c24dff"];
 function mPawH() {
   const st = mPawS();
-  return `<div class="mmis mpaw"><b class="mmt">Paw pick</b><small class="mpws">${st.used ? "You used today's paw pick. Come back tomorrow" : "Pick 1 card at random from someone's pack · 1 a day"}</small>${mPawPacks().map(x => `<button type="button" class="mpwr" data-mpaw="${x.k}"${st.used ? " disabled" : ""}><img src="${esc(x.u.a)}" alt=""><span class="mpwn"><b>@${esc(x.u.n)}</b><small>${x.h} hr ago</small></span><span class="mpwc">${x.cs.map((c, i) => `<i style="border-color:${MTB[mTier(c)]};--r:${(i - 2) * 6}deg">${mPic(c)}</i>`).join("")}</span></button>`).join("")}</div>`;
+  return `<div class="mmis mpaw"><b class="mmt">Paw pick</b><small class="mpws">${st.used ? "You used today's paw pick. Come back tomorrow" : "Pick 1 card at random from someone's pack · 1 a day"}</small>${mPawPacks().map(x => `<button type="button" class="mpwr" data-mpaw="${x.k}"${st.used ? " disabled" : ""}><img src="${esc(x.u.a)}" alt=""><span class="mpwn"><b>@${esc(x.u.n)}</b><small>${x.h} hr ago</small></span><span class="mpwc">${x.cs.map((c, i) => `<i style="border-color:${MTB[mTier(c)]};--r:${(i - 2) * 4}deg">${mPic(c)}</i>`).join("")}</span></button>`).join("")}</div>`;
 }
 let mpw = null;
 function mPawOpen(k) {
