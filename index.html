@@ -226,7 +226,7 @@
 .mstats em.mdchip{color:#fff;border-color:transparent;background:linear-gradient(90deg,#ff8fbf,#a98bff,#6cc4ff)}
 .mf.selP{background:conic-gradient(from 210deg,#fdf7ff,#e9e1ff,#ffffff,#ffe6f2,#e3f1ff,#ffffff,#f1e6ff,#fdf7ff)!important;box-shadow:0 0 0 1px #d9cfee}
 .mf.selP .st{color:#a98bd6!important}
-.mc.clock .mf{filter:blur(4px) grayscale(1)!important;opacity:.45!important}.mc.clock .mf.selP{background:linear-gradient(135deg,#c9cbd1,#b4b6bd 50%,#c5c7cc)!important;box-shadow:none!important}.mc.clock .mf .glit,.mc.clock .mf .msp{display:none}
+.mc.clock .mf{filter:blur(4px) grayscale(1)!important;opacity:.45!important}.mc.clock .mf.selP{background:linear-gradient(135deg,#c9cbd1,#b4b6bd 50%,#c5c7cc)!important;box-shadow:none!important}.mc.clock .mf .glit,.mc.clock .mf .msp{display:none}.mf.selP .glit{filter:drop-shadow(0 0 calc(1.5*var(--u)) #d8c8ffcc)}
 .mc .lk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;font-size:9.5px;font-weight:800;color:#555;text-align:center;line-height:1.3;white-space:nowrap}.mc .lk svg{display:block}
 .mskim{display:block;width:150px;aspect-ratio:214/310;object-fit:cover;margin:0 auto;border-radius:10px;box-shadow:0 0 0 3px #f1e6ff,0 6px 18px #0003}
 .mskcv{display:block;margin:0 auto;width:84px;height:84px;border-radius:14px;box-shadow:0 4px 12px #0003}
@@ -1427,7 +1427,7 @@ function vPacks() {
     return `${hd}<section class="mset${op ? " open" : ""}${h === cs.length ? " mdone" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}">${e.cover ? `<img src="${esc(e.cover)}" alt="">` : `<i class="mico" style="background:${esc(e.color)}">${e.icon}</i>`}<span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em>${h === cs.length ? `<em class="mdchip">Complete</em>` : ""}</span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
     ${op ? mGridH(e, cs, g) : ""}</section>`; }).join("")}`;
 }
-const MSELF = { "border-hakanai": "images/live-2.webp?v=2" };
+const MSELF = { "border-hakanai": "images/live-2.webp?v=2", "border-day-one": "images/selfies/border-day-one.webp?1" };
 const mSeen = () => mLS("ikeumeong-selfies") || [];
 const MLOCK = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
 const mSelCard = (e, img) => mCard({ id: "sel-" + e.id, era: e.id, type: "Special", version: "Completed era", detail: "", img }).replace(/^<div class="mf [^"]*">/, '<div class="mf selP">').replace(/<span class="st"><span>[^<]*<\/span><\/span>/, '<span class="st"><span><i class="mpup"></i></span></span>');
@@ -1467,11 +1467,11 @@ function mLayout(f) {
   const acs = getComputedStyle(a), AL = parseFloat(acs.left), AT = parseFloat(acs.top), w = parseFloat(acs.width) + 2 * parseFloat(acs.paddingLeft), H = w, e = m.offsetTop + ev.offsetTop - AT, W = m.offsetLeft + ev.offsetLeft + ev.offsetWidth - AL, r = 6 * u;
   const pw = document.createElement("div"), pl = document.createElement("div"); pw.className = "pw"; pl.className = "plate"; pw.append(pl); f.querySelector(".grp").prepend(pw);
   Object.assign(pl.style, { left: AL + "px", top: AT + "px", width: W + "px", height: H + "px", clipPath: `path("M${r},0 H${w - r} Q${w},0 ${w},${r} V${e} H${W} L${W - 9 * u},${H} H${r} Q0,${H} 0,${H - r} V${r} Q0,0 ${r},0 Z")` });
-  if (f.classList.contains("leg")) {
-    const u = f.offsetWidth / 214;
+  if (f.classList.contains("leg") || f.classList.contains("selP")) {
+    const u = f.offsetWidth / 214, gc = f.classList.contains("selP") ? "#b496f0" : "#fff";
     const FW = f.offsetWidth, FH = f.offsetHeight, p = 13 * u; let g = "", seed = 7; const rn = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    for (let k = 0; k < 260; k++) { const x = rn() * FW, y = rn() * FH; if (x > p + 1 && x < FW - p - 1 && y > p + 1 && y < FH - p - 1) continue; g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${((.5 + rn() * 1.3) * u).toFixed(2)}" fill="#fff" opacity="${(.45 + rn() * .55).toFixed(2)}"/>`; }
-    const sp = (x, y, s) => `<path transform="translate(${x},${y}) scale(${s * u})" d="M0 -10 C1 -2 2 -1 10 0 C2 1 1 2 0 10 C-1 2 -2 1 -10 0 C-2 -1 -1 -2 0 -10Z" fill="#fff"/>`;
+    for (let k = 0; k < 260; k++) { const x = rn() * FW, y = rn() * FH; if (x > p + 1 && x < FW - p - 1 && y > p + 1 && y < FH - p - 1) continue; g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${((.5 + rn() * 1.3) * u).toFixed(2)}" fill="${gc}" opacity="${(.45 + rn() * .55).toFixed(2)}"/>`; }
+    const sp = (x, y, s) => `<path transform="translate(${x},${y}) scale(${s * u})" d="M0 -10 C1 -2 2 -1 10 0 C2 1 1 2 0 10 C-1 2 -2 1 -10 0 C-2 -1 -1 -2 0 -10Z" fill="${gc}"/>`;
     g += sp(8 * u, 10 * u, 1.1) + sp(FW - 10 * u, FH * .32, .8) + sp(10 * u, FH * .7, .7) + sp(FW - 14 * u, FH - 12 * u, 1.2) + sp(FW * .55, 6 * u, .6) + sp(FW * .3, FH - 6 * u, .65);
     f.insertAdjacentHTML("beforeend", `<svg class="glit" width="${FW}" height="${FH}">${g}</svg>`);
   }
