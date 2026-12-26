@@ -192,6 +192,8 @@
 .mores .mdb2 .mbic{position:absolute;left:50%;top:50%;z-index:30;font-style:normal;font-size:30px;transform:translate(-50%,-50%) scale(0);animation:mbpop .6s calc(var(--fd) + .3s) cubic-bezier(.2,.9,.3,1.4) forwards;filter:drop-shadow(0 2px 4px #0003)}
 @keyframes mbfade{to{opacity:.28;filter:grayscale(1) blur(1px)}}
 @keyframes mbpop{to{transform:translate(-50%,-50%) scale(1)}}
+.mrsp{position:absolute;inset:0;z-index:35;pointer-events:none}.mdb2 .mrsp{animation:mbfade .6s var(--fd) forwards}
+.mrsp i{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);background:var(--c);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 1px #fff);opacity:0;animation:mtw 1.6s var(--d) ease-in-out infinite}
 </style>
 <style>
 .otwn{margin:-4px 0 10px;text-align:left;font-size:12px;color:var(--mut)}.tnote{margin:-4px 0 14px;text-align:center;font-size:.8em;color:var(--mut)}
@@ -1327,9 +1329,10 @@ function mSparkle(on, gold) {
   st.insertAdjacentHTML("beforeend", `<div class="mspk">${h}</div>`);
 }
 function mShowCard() { const v = $("mop"), el = v.querySelector(`.mocard[data-oi="${mo.i}"]`); el.style.visibility = ""; el.classList.add("in"); mSparkle(mTier(mo.cs[mo.i]) >= 3, mTier(mo.cs[mo.i]) === 3); v.querySelector(".mocount").textContent = `${mo.i + 1} / ${mo.cs.length}`; }
+const mRsp = gold => { const C = gold ? ["#fff6c8", "#ffd84d", "#f5b81c", "#fff"] : ["#fff", "#ffe45c", "#ff9fc0", "#9fdcff", "#c9a8ff", "#9ff0b0"], P = [[-4, 8], [104, 18], [-6, 58], [106, 70], [20, -4], [80, 103], [102, 40], [-3, 88], [60, -5], [30, 104]]; return `<span class="mrsp">${P.map(([x, y], k) => `<i style="left:${x}%;top:${y}%;--s:${9 + (k * 7) % 9}px;--c:${C[k % C.length]};--d:${(k * 0.23 % 1.4).toFixed(2)}s"></i>`).join("")}</span>`; };
 function mResults() {
   const v = $("mop");
-  v.querySelector(".mostage").innerHTML = `<div class="mores"><h3>Your new photocards</h3>${mo.cs.map((c, i) => `<div class="mc own t${mTier(c)}${mo.bn[i] ? " mdb2" : ""}" style="animation-delay:${i * 90}ms;--fd:${(0.4 + i * 0.09).toFixed(2)}s">${mCard(c)}${mo.bn[i] ? `<i class="mbic">🦴</i>` : `<span class="mnew">NEW</span>`}</div>`).join("")}${mo.bn.some(Boolean) ? `<p class="mbsum">Doubles turned into <b>${mo.bn.reduce((a, b) => a + b, 0)} 🦴 bones</b> · You have ${mBones}</p>` : ""}</div>`;
+  v.querySelector(".mostage").innerHTML = `<div class="mores"><h3>Your new photocards</h3>${mo.cs.map((c, i) => `<div class="mc own t${mTier(c)}${mo.bn[i] ? " mdb2" : ""}" style="animation-delay:${i * 90}ms;--fd:${(0.4 + i * 0.09).toFixed(2)}s">${mCard(c)}${mo.bn[i] ? `<i class="mbic">🦴</i>` : `<span class="mnew">NEW</span>`}${mTier(c) >= 3 ? mRsp(mTier(c) === 3) : ""}</div>`).join("")}${mo.bn.some(Boolean) ? `<p class="mbsum">Doubles turned into <b>${mo.bn.reduce((a, b) => a + b, 0)} 🦴 bones</b> · You have ${mBones}</p>` : ""}</div>`;
   v.querySelector(".mofoot").innerHTML = `<button type="button" class="mobtn">Done</button>`; v.querySelector(".mobtn").onclick = mClosePack;
   requestAnimationFrame(mMini);
 }
