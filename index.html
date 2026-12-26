@@ -1796,7 +1796,7 @@ let scrollTarget = "";
 document.addEventListener("click", e => { const a = e.target.closest("a[data-to]"); if (a) scrollTarget = a.dataset.to; });
 document.addEventListener("click", e => { if (e.target.closest(".sbtn") && $("dlg").open) $("dlg").close(); });
 if (OWNER) {
-  const UM = { collection: ["📚", "My collection", "profile"], templates: ["🖼️", "My templates", "mytemplates"], ikeumeong: ["🐶", "ikeumeong", "packs"] };
+  const UM = { profile: ["", "Profile page", "profile"], leaderboard: ["", "Leaderboard", "leaderboard"], packs: ["", "Daily packs", "packs"] };
   const uIn = () => { try { return sessionStorage.getItem("ikeu-demo-in") === "1"; } catch { return false; } };
   const uMenu = () => { $("menu").innerHTML = Object.entries(UM).map(([k, [ic, t, to]]) => `<a href="#${uIn() ? to : "login-" + k}">${t}</a>`).join("") + `<hr><a href="#lab">Work in progress</a>` + (uIn() ? `<a href="#eras" class="mo" data-out>Log out</a>` : ""); };
   $("mbtn").closest(".tbar").classList.add("own"); $("mbtn").hidden = false; $("mbtn").setAttribute("aria-label", "Account menu"); $("mbtn").setAttribute("aria-expanded", "false");
