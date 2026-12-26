@@ -1267,7 +1267,12 @@ const mSets = () => mSets.v || (mSets.v = (() => {
 })());
 const mCov = c => { const e = eraOf[c.era]; if (e.cover) return { img: e.cover }; const o = (c.tour && TOURS.find(t => t.id === c.tour)) || OTHERS.find(o => o.id === (c.other || "japanese-events")) || {}; return { icon: o.icon || "💙", color: o.color || "#e4e4e4" }; };
 function mPic(c) { return c.sp ? `<i class="mpic" style="background-image:url('${esc(c.sp[0])}');background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%"></i>` : `<i class="mpic" style="background-image:url('${esc(c.img)}');background-size:cover"></i>`; }
-function mMini() { for (const b of document.querySelectorAll(".mc")) { const f = b.querySelector(".mf"); if (!f || f.dataset.l) continue; f.dataset.l = 1; f.style.transform = `scale(${b.clientWidth / 214})`; mLayout(f); } }
+let mIO = null;
+function mMini() {
+  mIO = mIO || new IntersectionObserver(es => { for (const x of es) if (x.isIntersecting) { mIO.unobserve(x.target); const f = x.target.querySelector(".mf"); if (f) mLayout(f); } }, { rootMargin: "300px 0px" });
+  const W = new Map();
+  for (const b of document.querySelectorAll(".mc")) { const f = b.querySelector(".mf"); if (!f || f.dataset.l) continue; f.dataset.l = 1; const g = b.parentElement; let w = W.get(g); if (w === undefined) { w = b.clientWidth; W.set(g, w); } f.style.transform = `scale(${w / 214})`; mIO.observe(b); }
+}
 function mLeft() { const d = 864e5, r = d - (Date.now() + 9 * 36e5) % d; return { r, p: 1 - r / d }; }
 const mDay = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
 const MDAY = 2, mUsed = () => { try { const o = JSON.parse(localStorage.getItem("ikeumeong-day") || "{}"); return o.d === mDay() ? o.n || 0 : 0; } catch { return 0; } };
@@ -1359,8 +1364,9 @@ function vPacks() {
   <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button><button type="button" class="mdb" data-mdemo="pack">New pack now</button><button type="button" class="mdb" data-mdemo="live">Next pack has a Live card</button><button type="button" class="mdb" data-mdemo="bones">Give me 100 bones</button><button type="button" class="mdb" data-mdemo="god">Next pack is a god pack</button></div>
   ${sets.map(({ e, cs, g, y }, k) => { const hd = (k === 0 || sets[k - 1].g !== g ? `<h3 class="mgh">${g}</h3>` : ""); const h = cs.filter(c => mOwn[c.id]).length, op = mOpen.has(e.id), sr = cs.filter(c => mOwn[c.id] && mTier(c) >= 2 && mTier(c) <= 3).length, lg = cs.filter(c => mOwn[c.id] && mTier(c) === 4).length;
     return `${hd}<section class="mset${op ? " open" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}">${e.cover ? `<img src="${esc(e.cover)}" alt="">` : `<i class="mico" style="background:${esc(e.color)}">${e.icon}</i>`}<span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em></span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
-    ${op ? `<div class="mgrid" data-mg="${esc(e.id)}">${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-mi="${i}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mCard(c)}${mOwn[c.id] ? "" : `<b>${String(mNo(c.id)).padStart(3, "0")}</b>`}</button>`).join("")}</div>` : ""}</section>`; }).join("")}`;
+    ${op ? mGridH(e, cs) : ""}</section>`; }).join("")}`;
 }
+const mGridH = (e, cs) => `<div class="mgrid" data-mg="${esc(e.id)}">${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-mi="${i}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mCard(c)}${mOwn[c.id] ? "" : `<b>${String(mNo(c.id)).padStart(3, "0")}</b>`}</button>`).join("")}</div>`;
 const MTN = ["common", "rare", "srare", "ultra", "leg", "leg live"], MTL = ["Basic", "Silver", "Sapphire", "Gold", "Prism", "Live"];
 let mvSet = [], mvI = 0, mvEra = "";
 function mCard(c) {
@@ -1420,7 +1426,7 @@ function mvShow() {
 if (OWNER) { for (const u of ["images/ikeumeong-pack.webp?v=3", "images/ikeumeong-logo.webp"]) { const im = new Image(); im.src = u; } VIEWS.packs = vPacks; $("list").addEventListener("click", e => {
   if (e.target.closest("[data-mpack]")) return mOpenPack();
   const mc = e.target.closest(".mc[data-mi]"); if (mc) return mView(mc.closest("[data-mg]").dataset.mg, +mc.dataset.mi);
-  const h = e.target.closest("[data-mset]"); if (h) { const id = h.dataset.mset; mOpen.has(id) ? mOpen.delete(id) : mOpen.add(id); render(); return; }
+  const h = e.target.closest("[data-mset]"); if (h) { const id = h.dataset.mset, sec = h.closest(".mset"), op = !mOpen.has(id); op ? mOpen.add(id) : mOpen.delete(id); sec.classList.toggle("open", op); h.setAttribute("aria-expanded", op); sec.querySelector(".mgrid")?.remove(); if (op) { const x = mSets().find(z => z.e.id === id); sec.insertAdjacentHTML("beforeend", mGridH(x.e, x.cs)); requestAnimationFrame(mMini); } return; }
   const d = e.target.closest("[data-mdemo]"); if (!d) return;
   if (d.dataset.mdemo === "live") { mLiveNext = true; d.textContent = "Live card ready ✓"; return; }
   if (d.dataset.mdemo === "bones") { mBones += 100; mSaveB(); render(); return; }
