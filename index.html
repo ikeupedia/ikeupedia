@@ -239,6 +239,23 @@
 .mskl{position:absolute;inset:0;background:linear-gradient(115deg,#0000 35%,#fffc 50%,#0000 65%);translate:-120% 0;animation:mskls 1.1s .7s ease-out forwards;pointer-events:none}
 @keyframes mskls{to{translate:120% 0}}
 .mpup{display:inline-block;width:2.6em;height:1.2em;vertical-align:-.25em;background:currentColor;-webkit-mask:url(images/ikeumeong-face.png?v=2) center/contain no-repeat;mask:url(images/ikeumeong-face.png?v=2) center/contain no-repeat}
+.mpws{display:block;text-align:center;font-size:10.5px;color:var(--mut);margin:-2px 0 6px}
+.mpwr{display:flex;align-items:center;gap:8px;width:100%;border:0;border-top:1px solid #0000000d;background:none;font:inherit;padding:7px 0;cursor:pointer;text-align:left;color:inherit}
+.mpwr:first-of-type{border-top:0}.mpwr:disabled{opacity:.5;cursor:default}
+.mpwr img{width:28px;height:28px;border-radius:8px;object-fit:cover;flex:none}
+.mpwn{flex:1;min-width:0;display:flex;flex-direction:column}.mpwn b{font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mpwn small{font-size:10px;color:var(--mut)}
+.mpwc{display:flex;gap:2px;flex:none}.mpwc i{width:15px;height:22px;border:1.5px solid;border-radius:3px;overflow:hidden;display:block}.mpwc i .mpic{display:block;width:100%;height:100%;background-size:500% 200%}
+.mpwc i .mpic[style*="cover"]{background-size:cover!important}
+.mpwg .mc{position:relative;perspective:900px;cursor:pointer}
+.mpf{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.3,1)}
+.mpf.flip{transform:rotateY(180deg)}
+.mpf .mf{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.mbk{position:absolute;inset:0;border-radius:9%/6.2%;transform:rotateY(180deg);-webkit-backface-visibility:hidden;backface-visibility:hidden;background:linear-gradient(150deg,#ffd6e6,#dcd2ff 50%,#cfeaff);box-shadow:inset 0 0 0 3px #fff,0 3px 10px #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8%}
+.mbk img{width:70%}.mbk .mpup{width:46%;height:auto;aspect-ratio:2.1;color:#fff}
+.mpwg .mc.mshf{animation:mshf 1.5s ease-in-out both}
+@keyframes mshf{0%{transform:none}30%,70%{transform:translate(var(--dx),var(--dy)) rotate(var(--rt))}45%{transform:translate(var(--dx),var(--dy)) rotate(calc(var(--rt) * -1))}100%{transform:none}}
+.mpwg .mc.mpk1{z-index:2;transform:scale(1.08);transition:transform .3s}
+.mpwg .mc.mpdim{opacity:.45;transition:opacity .4s}
 </style>
 <style>
 .otwn{margin:-4px 0 10px;text-align:left;font-size:12px;color:var(--mut)}.tnote{margin:-4px 0 14px;text-align:center;font-size:.8em;color:var(--mut)}
@@ -1216,7 +1233,7 @@ if (OWNER) {
     ["ikeu.binder", "images/dark-blood/12.webp", "images/albums/the-sin-bliss-cover.webp", 517, 580, 4, 0, 15, 2, 9, ["the-sin-bliss-62", "the-sin-bliss-83", "dark-blood-8"], ""],
     ["jaeyun.pc", "images/the-sin-bliss/03.webp", "images/albums/dimension-dilemma-cover.webp", 489, 540, 3, 0, 14, 2, 30, ["border-hakanai-6", "the-sin-bliss-2", "desire-unleash-81"], ""],
     ["sunnyjake", "images/the-sin-bliss/09.webp", "images/albums/border-carnival-cover.webp", 455, 498, 3, 0, 11, 1, 5, ["japanese-events-6", "romance-daydream-35", "orange-blood-46"], "Paris 🇫🇷"]
-  ].map(([n, av, cv, cards, ik, pr, lv, gd, er, stk, sc, bio], i) => ({ n, av, cv, cards, ik, pr, lv, gd, er, stk, sc, bio, fr: [48, 31, 57, 22, 19, 64, 12, 9, 15, 7][i], x: ["shimjakeu", "", "pcbinder_jk", "", "jakeyland", "puppyjake_", "", "", "jaeyunpc", ""][i], ig: ["shimjakeu.pc", "jaeyunie.cards", "", "sim.collects", "", "puppyjake__", "", "ikeu.binder", "", "sunnyjake.pc"][i] }));
+  ].map(([n, av, cv, cards, ik, pr, lv, gd, er, stk, sc, bio], i) => ({ n, av, cv, cards, ik, pr, lv, gd, er, stk, sc, bio, fr: [48, 31, 57, 22, 19, 64, 12, 9, 15, 7][i], x: ["shimjakeu", "", "pcbinder_jk", "", "jakeyland", "puppyjake_", "", "", "jaeyunpc", ""][i], ig: ["shimjakeu.pc", "jaeyunie.cards", "", "sim.collects", "", "puppyjake__", "", "ikeu.binder", "", "sunnyjake.pc"][i] })); window.mLBU = LBU;
   const LBT = { cards: ["Most photocards", u => u.cards, v => `${v} cards`], ik: ["Most ikeumeong cards", u => u.ik, v => `${v} / 938`] };
   let lbTab = "cards";
   const lbMe = () => { const by = new Map(CARDS.map(c => [c.id, c])), h = pDemo.have.filter(id => by.has(id)), ikn = Object.keys(mOwn).filter(k => mOwn[k]).length; return { n: "username", me: 1, av: pPic.av || "", cv: pPic.cv || "", cards: h.length, ik: ikn, pr: 0, lv: 0, gd: 0, er: 0, stk: 0 }; };
@@ -1406,10 +1423,62 @@ function mResults() {
 }
 function mClosePack() { $("mop").hidden = true; document.documentElement.classList.remove("mvopen"); if (mo) { const sk = mo.sk; mo = null; render(); if (sk) mStreakPop(sk); mDoneCheck(); } }
 function mStreakPop(n) { mPop(`<div class="mskg">🎁</div><h3>${n} days in a row!</h3><p>You won an extra pack<br>Open it any time.</p>`); }
+const mPawS = () => { const o = mLS("ikeumeong-paw"); return o && o.d === mDay() ? o : { d: mDay(), used: null }; };
+function mPawPacks() {
+  if (mPawPacks.v && mPawPacks.d === mDay()) return mPawPacks.v;
+  let seed = [...mDay()].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483647, 7) || 7; const rn = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const pool = [[], [], [], [], []]; for (const { cs, g } of mSets()) if (g !== "Live") for (const c of cs) { const t = mTier(c); if (t < 5) pool[t].push(c); }
+  const us = (window.mLBU || []).map(u => ({ n: u.n, a: u.av })).map(u => [rn(), u]).sort((a, b) => a[0] - b[0]).map(z => z[1]).slice(0, 3);
+  mPawPacks.d = mDay();
+  return mPawPacks.v = us.map((u, k) => { const cs = []; for (let i = 0; i < MPACK; i++) { let r = rn() * 100, t = 0; while (t < 4 && r >= MRATE[t]) { r -= MRATE[t]; t++; } while (!pool[t].length) t--; cs.push(pool[t][rn() * pool[t].length | 0]); } cs.sort((a, b) => mTier(a) - mTier(b)); return { k, u, cs, h: [1, 3, 6][k] + (rn() * 2 | 0) }; });
+}
+const MTB = ["#2b2c30", "#a6a7ad", "#3b7fd9", "#d9a520", "#c24dff"];
+function mPawH() {
+  const st = mPawS();
+  return `<div class="mmis mpaw"><b class="mmt">Paw pick</b><small class="mpws">${st.used ? "You used today's paw pick. Come back tomorrow" : "Pick 1 card at random from someone's pack · 1 a day"}</small>${mPawPacks().map(x => `<button type="button" class="mpwr" data-mpaw="${x.k}"${st.used ? " disabled" : ""}><img src="${esc(x.u.a)}" alt=""><span class="mpwn"><b>@${esc(x.u.n)}</b><small>${x.h} hr ago</small></span><span class="mpwc">${x.cs.map(c => `<i style="border-color:${MTB[mTier(c)]}">${mPic(c)}</i>`).join("")}</span></button>`).join("")}</div>`;
+}
+let mpw = null;
+function mPawOpen(k) {
+  if (mPawS().used) return; const x = mPawPacks()[k]; if (!x) return;
+  let v = $("mpp");
+  if (!v) { document.body.insertAdjacentHTML("beforeend", `<div class="mop" id="mpp" role="dialog" aria-modal="true" aria-label="Paw pick"><button type="button" class="mopx" aria-label="Close">✕</button><div class="mostage"></div><div class="mofoot"></div></div>`); v = $("mpp"); v.querySelector(".mopx").onclick = mPawClose; v.addEventListener("click", mPawTap); }
+  mpw = { x, step: 0, perm: x.cs.map((_, i) => i).sort(() => Math.random() - .5) };
+  v.querySelector(".mostage").innerHTML = `<div class="mores mpwg"><h3>@${esc(x.u.n)}'s pack</h3>${x.cs.map((c, i) => `<div class="mc own t${mTier(c)}" data-pi="${i}" style="animation-delay:${i * 90}ms"><div class="mpf">${mCard(c)}<div class="mbk"><img src="images/ikeumeong-logo.webp" alt=""><i class="mpup"></i></div></div></div>`).join("")}</div>`;
+  v.querySelector(".mofoot").innerHTML = `<p class="mohint">The 5 cards will be shuffled face down</p><button type="button" class="mobtn" data-pgo>Shuffle</button>`;
+  v.hidden = false; document.documentElement.classList.add("mvopen"); requestAnimationFrame(mMini);
+}
+function mPawTap(ev) {
+  const v = $("mpp");
+  if (ev.target.closest("[data-pgo]") && mpw.step === 0) {
+    mpw.step = 1; v.querySelector(".mofoot").innerHTML = `<p class="mohint">Shuffling…</p>`;
+    const cs = [...v.querySelectorAll(".mpwg .mc")]; cs.forEach(c => c.querySelector(".mpf").classList.add("flip"));
+    setTimeout(() => {
+      const g = v.querySelector(".mpwg").getBoundingClientRect(), cx = g.left + g.width / 2, cy = g.top + g.height / 2;
+      cs.forEach(c => { const r = c.getBoundingClientRect(); c.style.setProperty("--dx", (cx - r.left - r.width / 2) + "px"); c.style.setProperty("--dy", (cy - r.top - r.height / 2) + "px"); c.style.setProperty("--rt", ((Math.random() * 30 - 15) | 0) + "deg"); c.classList.add("mshf"); });
+      setTimeout(() => {
+        cs.forEach((c, j) => { const f = c.querySelector(".mpf"), bk = f.querySelector(".mbk"); f.querySelector(".mf").outerHTML = mCard(mpw.x.cs[mpw.perm[j]]); const nf = f.querySelector(".mf"); nf.style.transform = `scale(${c.clientWidth / 214})`; mLayout(nf); });
+        mpw.step = 2; v.querySelector(".mofoot").innerHTML = `<p class="mohint">Tap a card to pick it</p>`;
+      }, 1500);
+    }, 650);
+    return;
+  }
+  const c = ev.target.closest(".mpwg .mc");
+  if (c && mpw.step === 2) {
+    mpw.step = 3; const cs = [...v.querySelectorAll(".mpwg .mc")], j = cs.indexOf(c), card = mpw.x.cs[mpw.perm[j]], t = mTier(card), had = mOwn[card.id];
+    if (had) mBones += MBONE[t]; else mOwn[card.id] = 1; mSaveB(); mLS("ikeumeong-paw", { d: mDay(), used: true, k: mpw.x.k });
+    c.classList.add("mpk1"); c.querySelector(".mpf").classList.remove("flip");
+    setTimeout(() => cs.forEach(o => { if (o !== c) { o.classList.add("mpdim"); o.querySelector(".mpf").classList.remove("flip"); } }), 900);
+    const nm = card.type === "Album" ? `${card.version} ${card.detail}`.trim() : card.version === card.type && card.detail ? card.detail : card.version;
+    v.querySelector(".mofoot").innerHTML = `<p class="mohint">${had ? `You already had ${esc(nm)} · +${MBONE[t]} bones` : `You got ${esc(nm)} · ${MTL[t]}!`}</p><button type="button" class="mobtn" data-pdone>Done</button>`;
+    mpw.done = true; return;
+  }
+  if (ev.target.closest("[data-pdone]")) mPawClose();
+}
+function mPawClose() { $("mpp").hidden = true; document.documentElement.classList.remove("mvopen"); if (mpw && mpw.done) { mpw = null; render(); mDoneCheck(); } else mpw = null; }
 function mDaily() {
   const n = mStreak(), td = mStreakToday(), c = n % 7, fill = td ? (c || 7) : c, m = mMis(), left = 7 - fill;
   return `<div class="mdly"><div class="mstk"><div class="mstt"><b>${n}-day streak</b><span>${td ? left ? `${left} more day${left === 1 ? "" : "s"} for a bonus pack` : "Bonus pack earned today" : "Open a pack today to keep it going"}</span></div><div class="mstd">${Array.from({ length: 7 }, (_, i) => `<i class="${i < fill ? "on" : ""}${i === 6 ? " gift" : ""}">${i === 6 ? "🎁" : i < fill ? "🐾" : ""}</i>`).join("")}</div></div>
-  <div class="mmis"><b class="mmt">Daily missions</b>${MMIS.map(x => { const v = Math.min(m[x.k], x.g), dn = v >= x.g, got = m.got.includes(x.k); return `<div class="mmi${got ? " got" : ""}"><span><b>${x.t}</b><i><s style="width:${v / x.g * 100}%"></s></i></span>${got ? `<em>Done ✓</em>` : dn ? `<button type="button" class="mmc" data-mclaim="${x.k}">+${x.r} 🦴</button>` : `<em>${v}/${x.g} · +${x.r} 🦴</em>`}</div>`; }).join("")}</div></div>`;
+  <div class="mmis"><b class="mmt">Daily missions</b>${MMIS.map(x => { const v = Math.min(m[x.k], x.g), dn = v >= x.g, got = m.got.includes(x.k); return `<div class="mmi${got ? " got" : ""}"><span><b>${x.t}</b><i><s style="width:${v / x.g * 100}%"></s></i></span>${got ? `<em>Done ✓</em>` : dn ? `<button type="button" class="mmc" data-mclaim="${x.k}">+${x.r} 🦴</button>` : `<em>${v}/${x.g} · +${x.r} 🦴</em>`}</div>`; }).join("")}</div>${mPawH()}</div>`;
 }
 function mPacks(sets) {
   requestAnimationFrame(mTick);
@@ -1421,7 +1490,7 @@ function vPacks() {
   const sets = [...mSets()].sort((a, b) => (b.g === "Live") - (a.g === "Live")), all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
   return `<a class="tg lnk eback" href="#lab">← Go back</a><h2 class="ptl" style="margin-top:22px">🃏 IKEUmeong</h2>
   ${mPacks(sets)}
-  <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button><button type="button" class="mdb" data-mdemo="pack">New pack now</button><button type="button" class="mdb" data-mdemo="live">Next pack has a Live card</button><button type="button" class="mdb" data-mdemo="bones">Give me 100 bones</button><button type="button" class="mdb" data-mdemo="god">Next pack is a god pack</button><button type="button" class="mdb" data-mdemo="streak">Streak at 6 days</button><button type="button" class="mdb" data-mdemo="done">Complete Border: Hakanai</button><button type="button" class="mdb" data-mdemo="doneall">Complete all eras</button></div>
+  <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button><button type="button" class="mdb" data-mdemo="pack">New pack now</button><button type="button" class="mdb" data-mdemo="live">Next pack has a Live card</button><button type="button" class="mdb" data-mdemo="bones">Give me 100 bones</button><button type="button" class="mdb" data-mdemo="god">Next pack is a god pack</button><button type="button" class="mdb" data-mdemo="streak">Streak at 6 days</button><button type="button" class="mdb" data-mdemo="done">Complete Border: Hakanai</button><button type="button" class="mdb" data-mdemo="doneall">Complete all eras</button><button type="button" class="mdb" data-mdemo="paw">New paw pick</button></div>
   ${sets.map(({ e, cs, g, y }, k) => { const hd = (k === 0 || sets[k - 1].g !== g ? `<h3 class="mgh">${g}</h3>` : ""); const h = cs.filter(c => mOwn[c.id]).length, op = mOpen.has(e.id), sr = cs.filter(c => mOwn[c.id] && mTier(c) >= 2 && mTier(c) <= 3).length, lg = cs.filter(c => mOwn[c.id] && mTier(c) === 4).length;
     return `${hd}<section class="mset${op ? " open" : ""}${h === cs.length ? " mdone" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}">${e.cover ? `<img src="${esc(e.cover)}" alt="">` : `<i class="mico" style="background:${esc(e.color)}">${e.icon}</i>`}<span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em>${h === cs.length ? `<em class="mdchip">Complete</em>` : ""}</span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
     ${op ? mGridH(e, cs, g) : ""}</section>`; }).join("")}`;
@@ -1511,15 +1580,17 @@ if (OWNER) { for (const u of ["images/ikeumeong-pack.webp?v=3", "images/ikeumeon
   if (e.target.closest("[data-mpack]")) return mOpenPack();
   const ms = e.target.closest("[data-msel]"); if (ms) { const id = ms.dataset.msel, x = mSets().find(z => z.e.id === id), pic = MSELF[id]; if (pic && x.cs.every(c => mOwn[c.id])) { const sn = mSeen(), first = !sn.includes(id); if (!first) { mView(id, 0); mvSet = [{ sel: true, e: x.e, img: pic, id: "sel-" + id }]; mvI = 0; mvShow(); return; } if (first) { sn.push(id); mLS("ikeumeong-selfies", sn); } mPop(`<div class="mskf${first ? " new" : ""}"><div class="mc own">${mSelCard(x.e, pic)}</div>${first ? `<i class="mskl"></i>` : ""}</div><h3>${first ? "New special card!" : esc(x.e.name)}</h3><p>${first ? `Selfie · ${esc(x.e.name)}` : "Special selfie · Complete reward"}</p>`); if (first) { const sec = ms.closest(".mset"); sec.querySelector(".mgrid").remove(); sec.insertAdjacentHTML("beforeend", mGridH(x.e, x.cs, x.g)); requestAnimationFrame(mMini); } } return; }
   const mc = e.target.closest(".mc[data-mi]"); if (mc) return mView(mc.closest("[data-mg]").dataset.mg, +mc.dataset.mi);
+  const pw = e.target.closest("[data-mpaw]"); if (pw) { mPawOpen(+pw.dataset.mpaw); return; }
   const mcl = e.target.closest("[data-mclaim]"); if (mcl) { const m = mMis(), x = MMIS.find(z => z.k === mcl.dataset.mclaim); if (x && m[x.k] >= x.g && !m.got.includes(x.k)) { m.got.push(x.k); mLS("ikeumeong-missions", m); mBones += x.r; mSaveB(); render(); } return; }
   const h = e.target.closest("[data-mset]"); if (h) { const id = h.dataset.mset, sec = h.closest(".mset"), op = !mOpen.has(id); op ? mOpen.add(id) : mOpen.delete(id); sec.classList.toggle("open", op); h.setAttribute("aria-expanded", op); sec.querySelector(".mgrid")?.remove(); if (op) { const x = mSets().find(z => z.e.id === id); sec.insertAdjacentHTML("beforeend", mGridH(x.e, x.cs, x.g)); requestAnimationFrame(mMini); } return; }
   const d = e.target.closest("[data-mdemo]"); if (!d) return;
   if (d.dataset.mdemo === "live") { mLiveNext = true; d.textContent = "Live card ready ✓"; return; }
   if (d.dataset.mdemo === "bones") { mBones += 100; mSaveB(); render(); return; }
+  if (d.dataset.mdemo === "paw") { try { localStorage.removeItem("ikeumeong-paw"); } catch {} render(); return; }
   if (d.dataset.mdemo === "doneall") { const sn = mSeen(), dn = mLS("ikeumeong-done") || []; for (const x of mSets()) if (x.g === "Albums") { x.cs.forEach(c => mOwn[c.id] = 1); if (!dn.includes(x.e.id)) dn.push(x.e.id); } mLS("ikeumeong-done", dn); mSaveB(); render(); return; }
   if (d.dataset.mdemo === "done") { const x = mSets().find(z => z.e.id === "border-hakanai"); x.cs.forEach(c => mOwn[c.id] = 1); mSaveB(); render(); mDoneCheck(); return; }
   if (d.dataset.mdemo === "streak") { mLS("ikeumeong-streak", { d: mYday(), n: 6 }); render(); return; }
-  if (d.dataset.mdemo === "clear") { ["ikeumeong-streak", "ikeumeong-missions", "ikeumeong-bonus", "ikeumeong-done", "ikeumeong-selfies"].forEach(k => { try { localStorage.removeItem(k); } catch {} }); mBones = 0; mPkN = 0; mSaveB(); try { localStorage.removeItem("ikeumeong-opened"); } catch {} }
+  if (d.dataset.mdemo === "clear") { ["ikeumeong-streak", "ikeumeong-missions", "ikeumeong-bonus", "ikeumeong-done", "ikeumeong-selfies", "ikeumeong-paw"].forEach(k => { try { localStorage.removeItem(k); } catch {} }); mBones = 0; mPkN = 0; mSaveB(); try { localStorage.removeItem("ikeumeong-opened"); } catch {} }
   if (d.dataset.mdemo === "god") { mGodNext = true; d.textContent = "God pack ready ✓"; return; }
   if (d.dataset.mdemo === "pack") { try { localStorage.removeItem("ikeumeong-day"); } catch {} mTick(); return; }
   mOwn = {}; if (d.dataset.mdemo === "fill") for (const { cs } of mSets()) { for (const c of cs) if (Math.random() < .2) mOwn[c.id] = 1; for (let t = 0; t < 5; t++) { const o = cs.filter(c => mTier(c) === t); if (o.length) mOwn[o[Math.random() * o.length | 0].id] = 1; } }
