@@ -200,6 +200,14 @@
 .mgray.mred{background:repeating-conic-gradient(#ff2d4f66 0 8deg,#0000 8deg 22deg);animation:mgin .5s ease-out forwards,mgrot 12s linear infinite}
 .mgray.mred::after{background:radial-gradient(#ffffffdd,#ff7a8f88 42%,#0000 70%)}
 .mlegb i.mbo{background:none;clip-path:none;font-size:var(--s);line-height:1;font-style:normal;display:grid;place-items:center;filter:drop-shadow(0 2px 3px #0003)}
+.mtop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.mtop>div{background:#fff;border-radius:14px;padding:10px 4px;text-align:center;box-shadow:0 1px 3px #0000001a}
+.mtop b{display:block;font-size:18px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}.mtop b small{font-size:11.5px;font-weight:600;color:var(--mut)}
+.mtop span{font-size:11.5px;color:var(--mut)}
+.mpk .mrx{margin:18px 0 0;transform:scale(.82);transform-origin:top center;margin-bottom:-12px}
+.mcd{flex-direction:column;gap:5px!important;padding:7px 16px 8px!important;margin-top:10px!important}
+.mcd span{font-size:12.5px!important;text-align:center}
+.mcd .mcb{width:100%!important;min-width:90px;height:5px!important}
 </style>
 <style>
 .otwn{margin:-4px 0 10px;text-align:left;font-size:12px;color:var(--mut)}.tnote{margin:-4px 0 14px;text-align:center;font-size:.8em;color:var(--mut)}
@@ -1278,7 +1286,7 @@ const mDay = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
 const MDAY = 2, mUsed = () => { try { const o = JSON.parse(localStorage.getItem("ikeumeong-day") || "{}"); return o.d === mDay() ? o.n || 0 : 0; } catch { return 0; } };
 const mCan = () => mUsed() < MDAY;
 const mWait = () => { const { r } = mLeft(); return `${String(Math.floor(r / 36e5)).padStart(2, "0")} hr ${String(Math.floor(r % 36e5 / 6e4)).padStart(2, "0")} min`; };
-function mTick() { const el = document.querySelector(".mcd"); if (!el) return; const { p } = mLeft(), ok = mCan(); el.querySelector("s").style.width = (ok ? 100 : p * 100).toFixed(1) + "%"; el.querySelector("span").innerHTML = ok ? `<b>${MDAY - mUsed() > 1 ? `${MDAY - mUsed()} packs ready!` : "1 pack left today!"}</b>` : `Next packs in <b>${mWait()}</b>`; }
+function mTick() { const el = document.querySelector(".mcd"); if (!el) return; const { p } = mLeft(), ok = mCan(); el.querySelector("s").style.width = (ok ? 100 : p * 100).toFixed(1) + "%"; const pt = $("mpt"); if (pt) pt.textContent = ok ? MDAY - mUsed() : 0; el.querySelector("span").innerHTML = ok ? `<b>${MDAY - mUsed() > 1 ? `${MDAY - mUsed()} packs ready!` : "1 pack left today!"}</b>` : `Next packs in <b>${mWait()}</b>`; }
 setInterval(mTick, 2e4);
 const MRATE = [60, 25, 10, 4, 1], MPACK = 5, MGOD = 1, MLIVEP = 300; let mLiveNext = false; let mGodNext = false;
 function mDraw() {
@@ -1354,7 +1362,8 @@ function mResults() {
 function mClosePack() { $("mop").hidden = true; document.documentElement.classList.remove("mvopen"); if (mo) { mo = null; render(); } }
 function mPacks(sets) {
   requestAnimationFrame(mTick);
-  return `<div class="mpk"><div class="mrx">${MTN.slice(0, 5).map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}<div class="live"><i></i><small>★★★★★★</small><b>Live</b></div></div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"></div><div class="mph"><img class="mpj" src="images/ikeumeong-pack.webp?v=3" alt="" fetchpriority="high" decoding="async"><img class="mpl" src="images/ikeumeong-logo.webp" alt="ikeumeong"><i class="mpw"></i><b class="mpn">Adopt them all</b><b class="mpx">5<br>cards</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">Two packs a day · Click to open</p>${(() => { const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0); return `<div class="mprg"><i><s style="width:${(got / all * 100).toFixed(1)}%"></s></i><span><b>${got}</b> / ${all} collected</span></div><div class="mbpl"><b>🦴 ${mBones}</b> bones<small>Doubles turn into bones. Open a missing card to adopt it.</small></div>`; })()}<div class="mcd"><i class="mcb"><s></s></i><span></span></div></div>`;
+  const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
+  return `<div class="mpk"><div class="mtop"><div><b>${got}<small> / ${all}</small></b><span>collected</span></div><div><b>🦴 ${mBones}</b><span>bones</span></div><div><b id="mpt">${mCan() ? MDAY - mUsed() : 0}</b><span>packs today</span></div></div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"></div><div class="mph"><img class="mpj" src="images/ikeumeong-pack.webp?v=3" alt="" fetchpriority="high" decoding="async"><img class="mpl" src="images/ikeumeong-logo.webp" alt="ikeumeong"><i class="mpw"></i><b class="mpn">Adopt them all</b><b class="mpx">5<br>cards</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">Two packs a day · Click to open</p>${(() => { const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0); return ""; })()}<div class="mcd"><span></span><i class="mcb"><s></s></i></div><div class="mrx">${MTN.slice(0, 5).map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}<div class="live"><i></i><small>★★★★★★</small><b>Live</b></div></div></div>`;
 }
 function vPacks() {
   requestAnimationFrame(mMini);
