@@ -265,8 +265,6 @@
 .mrti.common{background:linear-gradient(135deg,#3d3e43,#222326 50%,#36373c)}.mrti.rare{background:linear-gradient(135deg,#d0d1d5,#999aa1 50%,#c6c7cc)}.mrti.srare{background:linear-gradient(135deg,#9fd0ff,#3b7fd9 50%,#8cc4ff)}.mrti.ultra{background:linear-gradient(135deg,#fff0a8,#d9a520 45%,#fff3b8 60%,#c48f14)}.mrti.leg{background:conic-gradient(from 200deg,#ff6b8b,#ffb35c,#ffe45c,#6be07a,#5cc8ff,#7a6bff,#d66bff,#ff6b8b)}.mrti.leg.live{background:conic-gradient(from 200deg,#ff8fb1,#e0243b,#fff,#ff5a7a,#ffc2d4,#d91f36,#fff,#ff8fb1)}
 .mrtn{font-size:10px!important;margin:4px 0 12px!important}
 .mskc:has(.mhowp){padding:18px 18px 16px}.mskc:has(.mhowp) .mobtn{padding:10px 30px;font-size:15px}
-.mvstage.mvr{animation:mvsr .28s ease-out}.mvstage.mvl{animation:mvsl .28s ease-out}
-@keyframes mvsr{from{transform:translateX(40px);opacity:.3}}@keyframes mvsl{from{transform:translateX(-40px);opacity:.3}}
 .mtop{position:relative}.mbtb{cursor:pointer}
 .mbtip{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);z-index:60;width:230px;background:#fff;border-radius:14px;box-shadow:0 6px 24px #00000026;padding:11px 13px 10px;text-align:center;animation:mbtin .18s ease-out}
 .mbtip::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:2px}
@@ -1610,7 +1608,7 @@ function mView(era, i, list) {
   }
   v.hidden = false; document.documentElement.classList.add("mvopen"); mvShow();
 }
-function mvGo(d) { if (mvSet.length < 2) return; mvI = (mvI + d + mvSet.length) % mvSet.length; mvShow(); const st = $("mview").querySelector(".mvstage"); st.classList.remove("mvl", "mvr"); void st.offsetWidth; st.classList.add(d > 0 ? "mvr" : "mvl"); }
+function mvGo(d) { if (mvSet.length < 2) return; mvI = (mvI + d + mvSet.length) % mvSet.length; mvShow(); }
 let mvAdopted = false;
 function mColOpen() {
   let v = $("mcol");
