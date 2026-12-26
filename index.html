@@ -194,6 +194,8 @@
 @keyframes mbpop{to{transform:translate(-50%,-50%) scale(1)}}
 .mrsp{position:absolute;inset:0;z-index:35;pointer-events:none}.mdb2 .mrsp{animation:mbfade .6s var(--fd) forwards}
 .mrsp i{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);background:var(--c);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 1px #fff);opacity:0;animation:mtw 1.6s var(--d) ease-in-out infinite}
+.mopk.mlvp{animation:mlvsh .5s ease-in-out 2;filter:drop-shadow(0 0 18px #ff2d4fcc) drop-shadow(0 0 40px #ff2d4f80)}
+@keyframes mlvsh{0%,100%{translate:0 0}20%{translate:-5px 0}40%{translate:5px 0}60%{translate:-4px 0}80%{translate:3px 0}}
 </style>
 <style>
 .otwn{margin:-4px 0 10px;text-align:left;font-size:12px;color:var(--mut)}.tnote{margin:-4px 0 14px;text-align:center;font-size:.8em;color:var(--mut)}
@@ -1269,13 +1271,15 @@ const mCan = () => mUsed() < MDAY;
 const mWait = () => { const { r } = mLeft(); return `${String(Math.floor(r / 36e5)).padStart(2, "0")} hr ${String(Math.floor(r % 36e5 / 6e4)).padStart(2, "0")} min`; };
 function mTick() { const el = document.querySelector(".mcd"); if (!el) return; const { p } = mLeft(), ok = mCan(); el.querySelector("s").style.width = (ok ? 100 : p * 100).toFixed(1) + "%"; el.querySelector("span").innerHTML = ok ? `<b>${MDAY - mUsed() > 1 ? `${MDAY - mUsed()} packs ready!` : "1 pack left today!"}</b>` : `Next packs in <b>${mWait()}</b>`; }
 setInterval(mTick, 2e4);
-const MRATE = [60, 25, 10, 4, 1], MPACK = 5, MGOD = 1; let mGodNext = false;
+const MRATE = [60, 25, 10, 4, 1], MPACK = 5, MGOD = 1, MLIVEP = 300; let mLiveNext = false; let mGodNext = false;
 function mDraw() {
   const pool = [[], [], [], [], [], []]; for (const { cs } of mSets()) for (const c of cs) pool[mTier(c)].push(c);
   const out = [], god = mGodNext || Math.random() * 100 < MGOD; mGodNext = false;
   if (god && (pool[3].length || pool[4].length)) { for (let n = 0; n < MPACK; n++) { const t = !pool[4].length || (pool[3].length && Math.random() < .6) ? 3 : 4; out.push(pool[t][Math.random() * pool[t].length | 0]); } return out.sort((a, b) => mTier(a) - mTier(b)); }
   for (let n = 0; n < MPACK; n++) { let r = Math.random() * 100, t = 0; while (t < 4 && r >= MRATE[t]) { r -= MRATE[t]; t++; } while (!pool[t].length) t--; out.push(pool[t][Math.random() * pool[t].length | 0]); }
-  return out.sort((a, b) => mTier(a) - mTier(b));
+  out.sort((a, b) => mTier(a) - mTier(b));
+  if (pool[5].length && (mLiveNext || Math.random() < 1 / MLIVEP)) out[out.length - 1] = pool[5][Math.random() * pool[5].length | 0];
+  mLiveNext = false; return out;
 }
 let mo = null;
 function mPackHTML() { return document.querySelector(".mpk .mpack").outerHTML.replace(/ data-mpack role="button" tabindex="0" aria-label="Open the pack"/, ""); }
@@ -1305,8 +1309,9 @@ function mTear() {
   try { localStorage.setItem("ikeumeong-bones", String(mBones)); localStorage.setItem("ikeumeong-owned", JSON.stringify(mOwn)); localStorage.setItem("ikeumeong-day", JSON.stringify({ d: mDay(), n: mUsed() + 1 })); } catch {}
   mo = { cs, was, i: 0, bn };
   k.classList.add("torn"); v.querySelector(".mofoot").innerHTML = "";
-  const leg = cs.some(c => mTier(c) === 4);
-  if (leg) { const C = ["#fff", "#ffe45c", "#ff9fc0", "#9fdcff", "#c9a8ff", "#9ff0b0"], r = Math.random; let h = ""; for (let n = 0; n < 34; n++) { const a = -Math.PI * (.08 + r() * .84); h += `<i style="left:${(10 + r() * 80).toFixed(1)}%;--s:${12 + r() * 18}px;--c:${C[n % 6]};--d:${(r() * .45).toFixed(2)}s;--x:${(Math.cos(a) * (60 + r() * 150)).toFixed(0)}px;--y:${(Math.sin(a) * (120 + r() * 220)).toFixed(0)}px"></i>`; } k.insertAdjacentHTML("beforeend", `<div class="mlegb">${h}</div>`); }
+  const lv = cs.some(c => mTier(c) === 5), leg = lv || cs.some(c => mTier(c) === 4);
+  if (lv) k.classList.add("mlvp");
+  if (leg) { const C = lv ? ["#ff2d4f", "#fff", "#e0112f", "#ff7a8f", "#fff", "#ff2d4f"] : ["#fff", "#ffe45c", "#ff9fc0", "#9fdcff", "#c9a8ff", "#9ff0b0"], r = Math.random; let h = ""; for (let n = 0; n < 34; n++) { const a = -Math.PI * (.08 + r() * .84); h += `<i style="left:${(10 + r() * 80).toFixed(1)}%;--s:${12 + r() * 18}px;--c:${C[n % 6]};--d:${(r() * .45).toFixed(2)}s;--x:${(Math.cos(a) * (60 + r() * 150)).toFixed(0)}px;--y:${(Math.sin(a) * (120 + r() * 220)).toFixed(0)}px"></i>`; } k.insertAdjacentHTML("beforeend", `<div class="mlegb">${h}</div>`); }
   const pre = Promise.all(cs.flatMap(c => [c.sp ? c.sp[0] : c.img, mCov(c).img]).filter(Boolean).map(u => { const im = new Image(); im.src = u; return im.decode().catch(() => {}); }));
   const wait = new Promise(r => setTimeout(r, leg ? 1800 : 1050));
   Promise.all([wait, Promise.race([pre, new Promise(r => setTimeout(r, 6000))])]).then(mDeal);
@@ -1320,15 +1325,15 @@ function mDeal() {
   mShowCard();
   v.querySelector(".mocards").onclick = () => { const el = v.querySelector(`.mocard[data-oi="${mo.i}"]`); el.classList.add("out"); mo.i++; mo.i < mo.cs.length ? mShowCard() : (mSparkle(false), setTimeout(mResults, 350)); };
 }
-function mSparkle(on, gold) {
+function mSparkle(on, gold, red) {
   const st = $("mop").querySelector(".mostage"); st.querySelector(".mspk")?.remove(); st.querySelector(".mgray")?.remove(); if (!on) return;
   st.insertAdjacentHTML("afterbegin", `<div class="mgray${gold ? "" : " mrain"}"></div>`);
-  const C = gold ? ["#fff6c8", "#ffd84d", "#f5b81c", "#fff", "#ffe9a0", "#e0a516"] : ["#fff", "#ffe45c", "#ff9fc0", "#9fdcff", "#c9a8ff", "#9ff0b0"], r = () => Math.random(); let h = "";
+  const C = red ? ["#ff2d4f", "#fff", "#e0112f", "#ff7a8f", "#fff", "#ff4766"] : gold ? ["#fff6c8", "#ffd84d", "#f5b81c", "#fff", "#ffe9a0", "#e0a516"] : ["#fff", "#ffe45c", "#ff9fc0", "#9fdcff", "#c9a8ff", "#9ff0b0"], r = () => Math.random(); let h = "";
   for (let k = 0; k < 24; k++) { const a = r() * 6.283; h += `<i class="b" style="left:50%;top:50%;--s:${14 + r() * 18}px;--c:${C[k % 6]};--d:${(r() * .15).toFixed(2)}s;--x:${(Math.cos(a) * (130 + r() * 90)).toFixed(0)}px;--y:${(Math.sin(a) * (170 + r() * 110)).toFixed(0)}px"></i>`; }
   for (let k = 0; k < 36; k++) { const sx = r() < .5 ? 10 + r() * 15 : 75 + r() * 15; h += `<i style="left:${(k % 2 ? sx : 8 + r() * 84).toFixed(1)}%;top:${(k % 2 ? 15 + r() * 70 : r() < .5 ? 10 + r() * 10 : 80 + r() * 10).toFixed(1)}%;--s:${12 + r() * 20}px;--c:${C[k % 6]};--d:${(.3 + r() * 1.2).toFixed(2)}s"></i>`; }
   st.insertAdjacentHTML("beforeend", `<div class="mspk">${h}</div>`);
 }
-function mShowCard() { const v = $("mop"), el = v.querySelector(`.mocard[data-oi="${mo.i}"]`); el.style.visibility = ""; el.classList.add("in"); mSparkle(mTier(mo.cs[mo.i]) >= 3, mTier(mo.cs[mo.i]) === 3); v.querySelector(".mocount").textContent = `${mo.i + 1} / ${mo.cs.length}`; }
+function mShowCard() { const v = $("mop"), el = v.querySelector(`.mocard[data-oi="${mo.i}"]`); el.style.visibility = ""; el.classList.add("in"); mSparkle(mTier(mo.cs[mo.i]) >= 3, mTier(mo.cs[mo.i]) === 3, mTier(mo.cs[mo.i]) === 5); v.querySelector(".mocount").textContent = `${mo.i + 1} / ${mo.cs.length}`; }
 const mRsp = t => { const C = t === 3 ? ["#fff6c8", "#ffd84d", "#f5b81c", "#fff"] : t === 5 ? ["#ff2d4f", "#fff", "#e0112f", "#ff7a8f"] : ["#fff", "#ffe45c", "#ff9fc0", "#9fdcff", "#c9a8ff", "#9ff0b0"], P = [[-4, 8], [104, 18], [-6, 58], [106, 70], [20, -4], [80, 103], [102, 40], [-3, 88], [60, -5], [30, 104]]; return `<span class="mrsp">${P.map(([x, y], k) => `<i style="left:${x}%;top:${y}%;--s:${9 + (k * 7) % 9}px;--c:${C[k % C.length]};--d:${(k * 0.23 % 1.4).toFixed(2)}s"></i>`).join("")}</span>`; };
 function mResults() {
   const v = $("mop");
@@ -1346,7 +1351,7 @@ function vPacks() {
   const sets = [...mSets()].sort((a, b) => (b.g === "Live") - (a.g === "Live")), all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
   return `<a class="tg lnk eback" href="#lab">← Go back</a><h2 class="ptl" style="margin-top:22px">🃏 IKEUmeong</h2>
   ${mPacks(sets)}
-  <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button><button type="button" class="mdb" data-mdemo="pack">New pack now</button><button type="button" class="mdb" data-mdemo="bones">Give me 100 bones</button><button type="button" class="mdb" data-mdemo="god">Next pack is a god pack</button></div>
+  <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button><button type="button" class="mdb" data-mdemo="pack">New pack now</button><button type="button" class="mdb" data-mdemo="live">Next pack has a Live card</button><button type="button" class="mdb" data-mdemo="bones">Give me 100 bones</button><button type="button" class="mdb" data-mdemo="god">Next pack is a god pack</button></div>
   ${sets.map(({ e, cs, g, y }, k) => { const hd = (k === 0 || sets[k - 1].g !== g ? `<h3 class="mgh">${g}</h3>` : ""); const h = cs.filter(c => mOwn[c.id]).length, op = mOpen.has(e.id), sr = cs.filter(c => mOwn[c.id] && mTier(c) >= 2 && mTier(c) <= 3).length, lg = cs.filter(c => mOwn[c.id] && mTier(c) === 4).length;
     return `${hd}<section class="mset${op ? " open" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}">${e.cover ? `<img src="${esc(e.cover)}" alt="">` : `<i class="mico" style="background:${esc(e.color)}">${e.icon}</i>`}<span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em></span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
     ${op ? `<div class="mgrid" data-mg="${esc(e.id)}">${cs.map((c, i) => `<button type="button" class="mc t${mTier(c)}${mOwn[c.id] ? " own" : ""}" data-mi="${i}" aria-label="${esc(c.version)} ${esc(c.type)} ${esc(c.detail)}">${mCard(c)}${mOwn[c.id] ? "" : `<b>${String(mNo(c.id)).padStart(3, "0")}</b>`}</button>`).join("")}</div>` : ""}</section>`; }).join("")}`;
@@ -1412,6 +1417,7 @@ if (OWNER) { for (const u of ["images/ikeumeong-pack.webp?v=3", "images/ikeumeon
   const mc = e.target.closest(".mc[data-mi]"); if (mc) return mView(mc.closest("[data-mg]").dataset.mg, +mc.dataset.mi);
   const h = e.target.closest("[data-mset]"); if (h) { const id = h.dataset.mset; mOpen.has(id) ? mOpen.delete(id) : mOpen.add(id); render(); return; }
   const d = e.target.closest("[data-mdemo]"); if (!d) return;
+  if (d.dataset.mdemo === "live") { mLiveNext = true; d.textContent = "Live card ready ✓"; return; }
   if (d.dataset.mdemo === "bones") { mBones += 100; mSaveB(); render(); return; }
   if (d.dataset.mdemo === "clear") { mBones = 0; mSaveB(); }
   if (d.dataset.mdemo === "god") { mGodNext = true; d.textContent = "God pack ready ✓"; return; }
