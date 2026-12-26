@@ -1720,7 +1720,7 @@ async function pShare(k, btn) {
       const x = cv.getContext("2d"), rr = (a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
       x.fillStyle = "#f4f5f7"; x.fillRect(0, 0, 1500, 2000);
       rr(L, 70, 214, 214, 52); x.fillStyle = "#fff"; x.fill(); x.strokeStyle = "#e6e8ec"; x.lineWidth = 2; x.stroke();
-      if (face) { const fw = 160, fh = fw * face.height / face.width; x.drawImage(face, L + 107 - fw / 2, 177 - fh / 2, fw, fh); }
+      if (face) { const fw = 188, fh = fw * face.height / face.width; x.drawImage(face, L + 107 - fw / 2, 177 - fh / 2, fw, fh); }
       x.fillStyle = "#15171c"; x.font = "900 150px Archivo, sans-serif"; x.textBaseline = "alphabetic"; x.fillText(nm, L + 250, 190);
       x.fillStyle = "#3d4a66"; x.font = "600 58px Archivo, sans-serif"; x.fillText(`${cs.length} Jake photocard${cs.length === 1 ? "" : "s"}${pg > 1 ? ` · ${n + 1}/${pg}` : ""}`, L + 254, 270);
       const bw = 3 * W + 2 * G + 2 * P, bh = rows * H + (rows - 1) * G + 2 * P + C, bx = (1500 - bw) / 2, by = 330 + (1620 - bh) / 2;
