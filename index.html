@@ -1277,6 +1277,7 @@ const MLEG = new Set(["border-hakanai-6", "dark-blood-8", "orange-blood-46", "ro
 const MLIVE = [{ id: "live-1", live: "images/live-test.mp4", img: "images/live-test.webp", era: "parallel-world", version: "TikTok", type: "Special", detail: "", region: "", credit: "TikTok", from: "TikTok" }, { id: "live-2", live: "images/live-2.mp4?v=2", img: "images/live-2.webp?v=2", era: "parallel-world", version: "TikTok", type: "Special", detail: "", region: "", credit: "TikTok", from: "TikTok" }, { id: "live-3", live: "images/live-3.mp4?v=2", img: "images/live-3.webp?v=2", era: "parallel-world", version: "TikTok", type: "Special", detail: "", region: "", credit: "TikTok", from: "TikTok" }];
 const mTier = c => c.live ? 5 : c.detail === "Engene Zone" || MLEG.has(c.id) ? 4 : c.type === "Album" ? 0 : c.type === "POB" || c.type === "VCE" ? 1 : c.type === "Lucky draw" ? 2 : c.type === "Broadcast" ? 4 : 3;
 const mNo = id => { if (!mNo.m) { mNo.m = {}; let n = 0; for (const { cs } of mSets()) for (const c of cs) mNo.m[c.id] = ++n; } return mNo.m[id]; };
+const MSKIP = new Set(["memorabilia-18", "memorabilia-19"]), MSKIPG = new Set(["o-enhypen-world", "o-jino"]);
 const mSets = () => mSets.v || (mSets.v = (() => {
   const al = byDate().filter(e => !side(e)).map(e => ({ e, g: "Albums", y: e.date.slice(0, 4), cs: sortCards(CARDS.filter(c => c.era === e.id)) })).filter(x => x.cs.length);
   const rest = CARDS.filter(c => side(eraOf[c.era])), key = c => c.tour ? "tour/" + c.tour : c.other || "japanese-events", out = [];
@@ -1286,6 +1287,7 @@ const mSets = () => mSets.v || (mSets.v = (() => {
     if (cs.length) out.push({ e: { id: "o-" + id.replace("/", "-"), name: x.name, icon: x.icon, color: x.color }, g: "Others", cs: x.order ? cs.sort((p, q) => x.order.indexOf(p.id) - x.order.indexOf(q.id)) : sortCards(cs) });
   }
   const all = al.concat(out, [{ e: { id: "live", name: "Live", icon: "💿", color: "#ffc2d4" }, g: "Live", cs: MLIVE }]);
+  for (let k = all.length - 1; k >= 0; k--) { all[k].cs = all[k].cs.filter(c => !MSKIP.has(c.id)); if (MSKIPG.has(all[k].e.id) || !all[k].cs.length) all.splice(k, 1); }
   for (const x of all) x.cs = x.cs.map((c, i) => [c, i]).sort((p, q) => mTier(q[0]) - mTier(p[0]) || p[1] - q[1]).map(z => z[0]);
   return all;
 })());
