@@ -256,6 +256,7 @@
 @keyframes mshf{0%{transform:none}30%,70%{transform:translate(var(--dx),var(--dy)) rotate(var(--rt))}45%{transform:translate(var(--dx),var(--dy)) rotate(calc(var(--rt) * -1))}100%{transform:none}}
 .mpwg .mc.mpk1{z-index:2;transform:scale(1.08);transition:transform .3s}
 .mpwg .mc.mpdim{opacity:.45;transition:opacity .4s}
+.mvtot{opacity:.6}
 </style>
 <style>
 .otwn{margin:-4px 0 10px;text-align:left;font-size:12px;color:var(--mut)}.tnote{margin:-4px 0 14px;text-align:center;font-size:.8em;color:var(--mut)}
@@ -1574,7 +1575,7 @@ function mvShow() {
   const k = Math.min((Math.min(290, innerWidth * .86) - 90) / 214, (innerHeight - 220) / 310.4, .9);
   sc.firstChild.style.setProperty("--u", k + "px");
   v.querySelector(".mvtilt").className = `mvtilt ${MTN[t]}`;
-  v.querySelector(".mvcap").innerHTML = `<h3>${esc(c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version)}</h3><small>No. ${String(mNo(c.id)).padStart(3, "0")} · ${MTL[t]}</small><span class="mvst ${mOwn[c.id] ? "yes" : "no"}">${mOwn[c.id] ? "Collected" : "Not collected yet"}</span>${mOwn[c.id] ? "" : t > 4 ? `<p class="mvad">Live cards can only be pulled from packs</p>` : `<button type="button" class="mvadb" data-madopt${mBones < MCOST[t] ? " disabled" : ""}>Adopt for ${MCOST[t]} 🦴</button><p class="mvad">${mBones < MCOST[t] ? `You have ${mBones} bones · ${MCOST[t] - mBones} more needed` : `You have ${mBones} bones`}</p>`}`;
+  v.querySelector(".mvcap").innerHTML = `<h3>${esc(c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version)}</h3><small>No. ${String(mNo(c.id)).padStart(3, "0")} <span class="mvtot">/ ${mSets().reduce((n, x) => n + x.cs.length, 0)}</span> · ${MTL[t]}</small><span class="mvst ${mOwn[c.id] ? "yes" : "no"}">${mOwn[c.id] ? "Collected" : "Not collected yet"}</span>${mOwn[c.id] ? "" : t > 4 ? `<p class="mvad">Live cards can only be pulled from packs</p>` : `<button type="button" class="mvadb" data-madopt${mBones < MCOST[t] ? " disabled" : ""}>Adopt for ${MCOST[t]} 🦴</button><p class="mvad">${mBones < MCOST[t] ? `You have ${mBones} bones · ${MCOST[t] - mBones} more needed` : `You have ${mBones} bones`}</p>`}`;
   requestAnimationFrame(() => mLayout(sc.querySelector(".mf")));
 }
 if (OWNER) { for (const u of ["images/ikeumeong-pack.webp?v=3", "images/ikeumeong-logo.webp"]) { const im = new Image(); im.src = u; } VIEWS.packs = vPacks; $("list").addEventListener("click", e => {
