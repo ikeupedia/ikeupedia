@@ -1709,12 +1709,12 @@ async function pShare(k, btn) {
   const cs = pShO[k] || []; if (!cs.length || btn.disabled) return;
   const t0 = btn.textContent; btn.disabled = true; btn.textContent = "Making…";
   try {
-    await Promise.all(["900 80px Archivo", "600 36px Archivo", "700 36px Archivo"].map(f => document.fonts.load(f).catch(() => {})));
+    await Promise.all(["900 80px Archivo", "600 36px Archivo", "700 36px Archivo", "400 30px Archivo"].map(f => document.fonts.load(f).catch(() => {})));
     const ld = u => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = u; }), im = {};
     const face = await ld("images/ikeumeong-face.png");
     for (const c of cs) { const u = c.sp ? c.sp[0] : c.img; if (u && !(u in im)) im[u] = ld(u); }
     for (const u in im) im[u] = await im[u];
-    const W = 316, H = 488, G = 28, P = 36, pg = Math.ceil(cs.length / 9), files = [], nm = k === "@soon" ? "On the way" : "My wishlist", un = pInfo.un || "username";
+    const W = 300, H = 464, G = 26, P = 36, C = 62, pg = Math.ceil(cs.length / 9), files = [], nm = k === "@soon" ? "On the way" : "My wishlist", un = pInfo.un || "username";
     for (let n = 0; n < pg; n++) {
       const part = cs.slice(n * 9, n * 9 + 9), rows = Math.ceil(part.length / 3), cv = document.createElement("canvas"); cv.width = 1500; cv.height = 2000;
       const x = cv.getContext("2d"), rr = (a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
@@ -1722,8 +1722,8 @@ async function pShare(k, btn) {
       rr(88, 80, 124, 124, 32); x.fillStyle = "#fff"; x.fill(); x.strokeStyle = "#e6e8ec"; x.lineWidth = 2; x.stroke();
       if (face) { const fw = 92, fh = fw * face.height / face.width; x.drawImage(face, 150 - fw / 2, 142 - fh / 2, fw, fh); }
       x.fillStyle = "#15171c"; x.font = "900 80px Archivo, sans-serif"; x.textBaseline = "alphabetic"; x.fillText(nm, 240, 150);
-      x.fillStyle = "#3d4a66"; x.font = "600 36px Archivo, sans-serif"; x.fillText(`@${un} · ${cs.length} photocard${cs.length === 1 ? "" : "s"}${pg > 1 ? ` · ${n + 1}/${pg}` : ""}`, 240, 198);
-      const bw = 3 * W + 2 * G + 2 * P, bh = rows * H + (rows - 1) * G + 2 * P, bx = (1500 - bw) / 2, by = 252 + (1592 - bh) / 2;
+      x.fillStyle = "#3d4a66"; x.font = "600 36px Archivo, sans-serif"; x.fillText(`${cs.length} Jake photocard${cs.length === 1 ? "" : "s"}${pg > 1 ? ` · ${n + 1}/${pg}` : ""}`, 240, 198);
+      const bw = 3 * W + 2 * G + 2 * P, bh = rows * H + (rows - 1) * G + 2 * P + C, bx = (1500 - bw) / 2, by = 252 + (1592 - bh) / 2;
       x.save(); x.shadowColor = "rgba(0,0,0,.06)"; x.shadowBlur = 36; x.shadowOffsetY = 8; rr(bx, by, bw, bh, 52); x.fillStyle = "#fff"; x.fill(); x.restore();
       rr(bx, by, bw, bh, 52); x.strokeStyle = "#e6e8ec"; x.lineWidth = 2; x.stroke();
       part.forEach((c, i) => {
@@ -1733,7 +1733,8 @@ async function pShare(k, btn) {
         else { x.fillStyle = eraOf[c.era]?.color || "#c9d5ef"; x.fillRect(cx, cy, W, H); }
         x.restore();
       });
-      x.fillStyle = "#3d4a66"; x.font = "700 36px Archivo, sans-serif"; x.fillText("Jake photocards", 88, 1930); x.textAlign = "right"; x.fillText("ikeupedia.com", 1412, 1930); x.textAlign = "left";
+      { const a = "Made by ", m = "@" + un, z = " on IKEUpedia", f1 = "400 30px Archivo, sans-serif", f2 = "700 30px Archivo, sans-serif"; x.font = f1; const w1 = x.measureText(a).width, w3 = x.measureText(z).width; x.font = f2; const w2 = x.measureText(m).width; let tx = 750 - (w1 + w2 + w3) / 2; const ty = by + bh - P - 4; x.fillStyle = "#6b7280"; x.font = f1; x.fillText(a, tx, ty); tx += w1; x.fillStyle = "#15171c"; x.font = f2; x.fillText(m, tx, ty); tx += w2; x.fillStyle = "#6b7280"; x.font = f1; x.fillText(z, tx, ty); }
+      x.fillStyle = "#3d4a66"; x.font = "700 36px Archivo, sans-serif"; x.fillText("Jake photocards", 88, 1930);
       const b = await new Promise(r => cv.toBlob(r, "image/png"));
       files.push(new File([b], `${k === "@soon" ? "on-the-way" : "wishlist"}${pg > 1 ? "-" + (n + 1) : ""}.png`, { type: "image/png" }));
     }
