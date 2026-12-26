@@ -240,12 +240,12 @@
 @keyframes mskls{to{translate:120% 0}}
 .mpup{display:inline-block;width:2.6em;height:1.2em;vertical-align:-.25em;background:currentColor;-webkit-mask:url(images/ikeumeong-face.png?v=2) center/contain no-repeat;mask:url(images/ikeumeong-face.png?v=2) center/contain no-repeat}
 .mpws{display:block;text-align:center;font-size:10.5px;color:var(--mut);margin:-2px 0 6px}
-.mpwr{display:flex;align-items:center;gap:8px;width:100%;border:0;border-top:1px solid #0000000d;background:none;font:inherit;padding:7px 0;cursor:pointer;text-align:left;color:inherit}
+.mpwr{display:block;width:100%;border:0;border-top:1px solid #0000000d;background:none;font:inherit;padding:8px 0;cursor:pointer;text-align:left;color:inherit}
 .mpwr:first-of-type{border-top:0}.mpwr:disabled{opacity:.5;cursor:default}
-.mpwr img{width:28px;height:28px;border-radius:8px;object-fit:cover;flex:none}
+.mpwh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.mpwh img{width:26px;height:26px;border-radius:8px;object-fit:cover;flex:none}
 .mpwn{flex:1;min-width:0;display:flex;flex-direction:column}.mpwn b{font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mpwn small{font-size:10px;color:var(--mut)}
-.mpwc{display:flex;flex:none;padding:4px 6px 2px 14px}.mpwc i{width:22px;height:32px;border:2px solid;border-radius:4px;overflow:hidden;display:block;margin-left:-8px;background:#fff;box-shadow:0 1px 4px #0003;transform:rotate(var(--r));transform-origin:50% 100%}.mpwc i .mpic{display:block;width:100%;height:100%;background-size:500% 200%}
-.mpwc i .mpic[style*="cover"]{background-size:cover!important}
+.mpwc{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.mpwc .mc{pointer-events:none}
 .mpwg .mc{position:relative;perspective:900px;cursor:pointer}
 .mpf{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.3,1)}
 .mpf.flip{transform:rotateY(180deg)}
@@ -1435,7 +1435,7 @@ function mPawPacks() {
 const MTB = ["#55565c", "#a6a7ad", "#3b7fd9", "#d9a520", "#c24dff"];
 function mPawH() {
   const st = mPawS();
-  return `<div class="mmis mpaw"><b class="mmt">Paw pick</b><small class="mpws">${st.used ? "You used today's paw pick. Come back tomorrow" : "Pick 1 card at random from someone's pack · 1 a day"}</small>${mPawPacks().map(x => `<button type="button" class="mpwr" data-mpaw="${x.k}"${st.used ? " disabled" : ""}><img src="${esc(x.u.a)}" alt=""><span class="mpwn"><b>@${esc(x.u.n)}</b><small>${x.h} hr ago</small></span><span class="mpwc">${x.cs.map((c, i) => `<i style="border-color:${MTB[mTier(c)]};--r:${(i - 2) * 4}deg">${mPic(c)}</i>`).join("")}</span></button>`).join("")}</div>`;
+  return `<div class="mmis mpaw"><b class="mmt">Paw pick</b><small class="mpws">${st.used ? "You used today's paw pick. Come back tomorrow" : "Pick 1 card at random from someone's pack · 1 a day"}</small>${mPawPacks().map(x => `<button type="button" class="mpwr" data-mpaw="${x.k}"${st.used ? " disabled" : ""}><span class="mpwh"><img src="${esc(x.u.a)}" alt=""><span class="mpwn"><b>@${esc(x.u.n)}</b><small>${x.h} hr ago</small></span></span><span class="mpwc">${x.cs.map(c => `<span class="mc own t${mTier(c)}">${mCard(c)}</span>`).join("")}</span></button>`).join("")}</div>`;
 }
 let mpw = null;
 function mPawOpen(k) {
