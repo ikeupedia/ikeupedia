@@ -293,6 +293,12 @@
 .mch span{margin-left:auto;font-size:12px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
 .mcsec .mgrid{padding:2px 12px 12px}
 .mcol .mgrid .mf .st,.mcol .mgrid .mf .hd b{-webkit-backdrop-filter:none;backdrop-filter:none}
+.pbh{display:flex;align-items:center;margin:0;padding:12px 14px 6px;font-size:14px;font-weight:800}.pbh span{margin-left:auto;font-size:12px;color:var(--mut)}
+.pbg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 4px;padding:6px 10px 14px;text-align:center;font-size:11px;font-weight:600;line-height:1.25}
+.pbg i{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 6px;border-radius:50%;font-size:24px;font-style:normal;background:radial-gradient(circle at 30% 28%,#fff,#ffe9a8 58%,#f2c14e);box-shadow:0 2px 6px #0002,inset 0 0 0 2px #fff8}
+.pbg .lk i{background:#eceef1;box-shadow:inset 0 0 0 1.5px #dde0e5}.pbg .lk i span{filter:grayscale(1);opacity:.35}.pbg .lk{color:var(--mut);font-weight:500}
+.pbg small{display:block;font-size:10px;color:var(--mut);font-weight:500;margin-top:2px}
+.pbn{margin:0;padding:2px 14px 14px;font-size:12px;color:var(--mut)}
 </style>
 <style>
 .otwn{margin:-4px 0 10px;text-align:left;font-size:12px;color:var(--mut)}.tnote{margin:-4px 0 14px;text-align:center;font-size:.8em;color:var(--mut)}
@@ -1192,7 +1198,7 @@ function vProfile() {
   <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-pdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-pdemo="clear">Empty</button></div>
   <div class="pfh"><div class="pfcv"${pPic.cv ? ` style="background-image:url('${pPic.cv}')"` : ""}><button type="button" class="pfdot" data-pdot aria-label="Edit profile pictures" aria-expanded="false">···</button><div class="pfdm" hidden><button type="button" data-pp="cv">Edit header</button><button type="button" data-pp="av">Edit profile picture</button><button type="button" data-pinfo>Edit bio and links</button></div></div><div class="pfu"><i class="pfa"${pPic.av ? ` style="background-image:url('${pPic.av}')"` : av ? ` style="${pic(av)}"` : ""}></i><div><b>@username</b><span>Collecting since Dec 2026</span>${pRankFn ? `<em class="pfrk">🏆 #${pRankFn(have.length)} most photocards</em>` : ""}${pLinks(pInfo.bio, pInfo.x, pInfo.ig)}</div></div><input type="file" accept="image/*" id="ppf" hidden>
   <div class="pfpg"><div><b>Overall progress · ${pct}%</b><span><b>${have.length}</b> / ${CARDS.length}</span></div><i><s style="width:${(have.length / CARDS.length * 100).toFixed(1)}%"></s></i></div>
-  <div class="pfst"><div class="pfsk" data-pe="@have" role="button" tabindex="0"><b>${have.length}</b><span>photocards</span></div><a class="pfsk" href="#packs"><b>${Object.keys(mOwn).filter(k => mOwn[k]).length}</b><span>ikeumeong</span></a><div class="pfsk" data-pbg role="button" tabindex="0"><b>${(pBadges(have, want, soon).match(/<div>/g) || []).length}</b><span>badges</span></div><a class="pfsk" href="#friends"><b>${Object.values(lbFr).filter(v => v === "f").length}</b><span>friends</span></a></div>
+  <div class="pfst"><div class="pfsk" data-pall role="button" tabindex="0"><b>${have.length}</b><span>photocards</span></div><a class="pfsk" href="#packs" data-pik><b>${Object.keys(mOwn).filter(k => mOwn[k]).length}</b><span>ikeumeong</span></a><div class="pfsk" data-pbg role="button" tabindex="0"><b>${(pBadges(have, want, soon).match(/<div>/g) || []).length}</b><span>badges</span></div><a class="pfsk" href="#friends"><b>${Object.values(lbFr).filter(v => v === "f").length}</b><span>friends</span></a></div>
   <a class="pfik" href="#packs"><img src="images/ikeumeong-logo.webp" alt="ikeumeong"><span><b>Play ikeumeong</b>${left > 0 ? `${left} pack${left > 1 ? "s" : ""} ready today` : `Next packs in ${mWait()}`}</span><em>Open →</em></a>
   <div class="pfsw pfin">${ord}</div></div>${(setTimeout(() => pFit(document.querySelector(".pfsw"))), "")}
 
@@ -1313,7 +1319,9 @@ if (OWNER) {
     ${fr.length ? `<div class="lbls">${fr.map(u => row(u, `${u.cards} photocards · ${u.ik} ikeumeong`)).join("")}</div>` : `<p class="empty">No friends yet. Open someone's profile from the <a href="#leaderboard">leaderboard</a> and tap "+ Add friend".</p>`}
     ${sent.length ? `<h3 class="pfhd">Requests sent</h3><div class="lbls">${sent.map(u => row(u, "Waiting for an answer")).join("")}</div>` : ""}`; };
   document.addEventListener("click", e => {
-    const bg = e.target.closest("[data-pbg]"); if (bg) { const el = document.querySelector(".pfbd"); if (el) el.previousElementSibling.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    const bg = e.target.closest("[data-pbg]"); if (bg) { const by = new Map(CARDS.map(c => [c.id, c])), L = k => pDemo[k].map(id => by.get(id)).filter(Boolean), d = document.createElement("div"); d.innerHTML = pBadges(L("have"), L("want"), L("soon")); const all = [...d.children], ok = all.filter(x => !x.classList.contains("lk")), no = all.filter(x => x.classList.contains("lk")); pSheet("Badges", `<p class="mcols">${ok.length} of ${all.length} badges earned</p><section class="mcsec"><h4 class="pbh">Earned<span>${ok.length}</span></h4>${ok.length ? `<div class="pbg">${ok.map(x => x.outerHTML).join("")}</div>` : `<p class="pbn">No badges yet</p>`}</section><section class="mcsec"><h4 class="pbh">Still to get<span>${no.length}</span></h4>${no.length ? `<div class="pbg">${no.map(x => x.outerHTML).join("")}</div>` : `<p class="pbn">You have them all!</p>`}</section>`); return; }
+    if (e.target.closest("[data-pall]")) { pY = SC.scrollTop; pTab = "eras"; pEra = "@have"; render(); requestAnimationFrame(() => document.querySelector(".pfback")?.scrollIntoView({ block: "start" })); return; }
+    if (e.target.closest("[data-pik]")) { e.preventDefault(); location.hash = "packs"; setTimeout(() => typeof mColOpen === "function" && mColOpen(), 60); return; }
     const t = e.target.closest("[data-lbt]"); if (t) { lbTab = t.dataset.lbt; render(); return; }
     const fb = e.target.closest("[data-lbf]"); if (!fb) return; const n = fb.dataset.lbf;
     if (lbFr[n]) delete lbFr[n]; else { lbFr[n] = "s"; setTimeout(() => { if (lbFr[n] === "s") { lbFr[n] = "f"; try { localStorage.setItem("ikeu-friends", JSON.stringify(lbFr)); } catch {} if (location.hash === "#u-" + n) { const y = SC.scrollTop; render(); SC.scrollTop = y; } } }, 2500); }
@@ -1621,6 +1629,11 @@ function mColOpen() {
   const N = ["Live", ...MTL.slice(0, 5).reverse()], T = [5, 4, 3, 2, 1, 0], C = ["leg live", "leg", "ultra", "srare", "rare", "common"];
   v.querySelector(".mcolb").innerHTML = `<p class="mcols">${own.length} of ${all.length} photocards collected</p>` + T.map((t, k) => { const tot = all.filter(c => mTier(c) === t), got = own.filter(c => mTier(c) === t); l.push(...got); return `<section class="mcsec"><button type="button" class="mch" data-ct="${t}"${got.length ? "" : " disabled"}><i class="mrti ${C[k]}"></i>${N[k]}<span>${got.length} / ${tot.length}</span><i class="mchv"></i></button><div class="mcbar"><s style="width:${tot.length ? got.length / tot.length * 100 : 0}%"></s></div></section>`; }).join("");
   v._l = l; v.hidden = false; v.querySelector(".mcolb").scrollTop = 0; document.documentElement.classList.add("mvopen");
+}
+function pSheet(t, h) {
+  let v = $("psh");
+  if (!v) { document.body.insertAdjacentHTML("beforeend", `<div class="mcol" id="psh" role="dialog" aria-modal="true"><div class="mcolh"><h3></h3><button type="button" class="mopx" aria-label="Close">✕</button></div><div class="mcolb"></div></div>`); v = $("psh"); v.querySelector(".mopx").onclick = () => { v.hidden = true; document.documentElement.classList.remove("mvopen"); }; }
+  v.querySelector("h3").textContent = t; v.querySelector(".mcolb").innerHTML = h; v.setAttribute("aria-label", t); v.hidden = false; v.querySelector(".mcolb").scrollTop = 0; document.documentElement.classList.add("mvopen");
 }
 function mvClose() { $("mview").hidden = true; document.documentElement.classList.remove("mvopen"); if (mvAdopted) { mvAdopted = false; render(); mDoneCheck(); } }
 function mvShow() {
