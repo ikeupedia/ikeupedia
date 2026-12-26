@@ -312,10 +312,11 @@ async function drawOtw(keep) {
   const want = tab === "want", eraIdx = Object.fromEntries(ERAS.map((e, i) => [e.id, i])), ek = r => cardOf[r.card]?.era || "-", pos = r => r.card ? (CARDS.indexOf(cardOf[r.card]) + 1) : 1e9;
   const sk = r => { const e = eraOf[ek(r)]; return !e ? "3" : (e.kind === "Korean" || e.kind === "Japanese" ? "1" : "2") + e.date; };
   const all = data.filter(r => (r.label === "want") === want).sort((a, b) => sk(a).localeCompare(sk(b)) || (eraIdx[ek(a)] ?? 1e6) - (eraIdx[ek(b)] ?? 1e6) || pos(a) - pos(b));
-  const eras = [...new Set(all.map(ek))]; if (otwEra && !eras.includes(otwEra)) otwEra = "";
-  const rows = otwEra === "" ? all : all.filter(r => ek(r) === otwEra);
+  const sv = r => parseNote(r.note).src || "-", srcIdx = v => { const i = SOURCES.indexOf(v); return i < 0 ? (v === "-" ? 1e6 : 999) : i; };
+  const eras = [...new Set(all.map(sv))].sort((x, y) => srcIdx(x) - srcIdx(y) || x.localeCompare(y)); if (otwEra && !eras.includes(otwEra)) otwEra = "";
+  const rows = otwEra === "" ? all : all.filter(r => sv(r) === otwEra);
   const bub = (v, l, n) => `<button type="button" data-era="${esc(v)}" aria-pressed="${otwEra === v}">${esc(l)} (${n})</button>`;
-  const bubbles = eras.length > 1 ? `<div class="rng ebub">${bub("", "All", all.length)}${eras.map(v => bub(v, v === "-" ? "Other" : eraOf[v]?.name || v, all.filter(r => ek(r) === v).length)).join("")}</div>` : "";
+  const bubbles = eras.length > 1 ? `<div class="rng ebub">${bub("", "All", all.length)}${eras.map(v => bub(v, v === "-" ? "Not set" : v, all.filter(r => sv(r) === v).length)).join("")}</div>` : "";
   shell(`<div class="box"><h2>Add a photocard</h2><input class="srch" id="oq" type="search" placeholder="Search a card (era, store, version…)" value="${esc(otwQ)}" autocomplete="off"><div class="res" id="ores">${otwQ ? otwSearch(have, want) : ""}</div></div>
   <div class="box"><h2>${want ? "Don't own yet" : "On the way"} (${all.length})</h2>${bubbles}${rows.length ? rows.map(r => `<div class="otw">${thumb(cardOf[r.card])}<div class="tx" data-edit="${r.id}">${r.card ? cardLines(r.card) : `<p><b>${esc(r.label)}</b></p>`}${parseNote(r.note).txt ? `<p class="note">${esc(parseNote(r.note).txt)}</p>` : ""}</div><div class="acts side">${want ? `<button type="button" class="pri" data-ord="${r.id}">📦 Ordered</button>` : ""}<button type="button"${want ? "" : ' class="pri"'} data-got="${r.id}">✓ In my binder</button>${parseNote(r.note).src ? `<span class="src">${esc(parseNote(r.note).src)}</span>` : ""}</div></div>`).join("") : `<p class="empty">${want ? "Nothing here." : "Nothing on the way."}</p>`}</div>`);
   const box = $("oq"), res = $("ores");
