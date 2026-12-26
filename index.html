@@ -200,14 +200,11 @@
 .mgray.mred{background:repeating-conic-gradient(#ff2d4f66 0 8deg,#0000 8deg 22deg);animation:mgin .5s ease-out forwards,mgrot 12s linear infinite}
 .mgray.mred::after{background:radial-gradient(#ffffffdd,#ff7a8f88 42%,#0000 70%)}
 .mlegb i.mbo{background:none;clip-path:none;font-size:var(--s);line-height:1;font-style:normal;display:grid;place-items:center;filter:drop-shadow(0 2px 3px #0003)}
-.mtop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
-.mtop>div{background:#fff;border-radius:14px;padding:10px 4px;text-align:center;box-shadow:0 1px 3px #0000001a}
-.mtop b{display:block;font-size:18px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}.mtop b small{font-size:11.5px;font-weight:600;color:var(--mut)}
-.mtop span{font-size:11.5px;color:var(--mut)}
-.mpk .mrx{margin:18px 0 0;transform:scale(.82);transform-origin:top center;margin-bottom:-12px}
-.mcd{flex-direction:column;gap:5px!important;padding:7px 16px 8px!important;margin-top:10px!important}
-.mcd span{font-size:12.5px!important;text-align:center}
-.mcd .mcb{width:100%!important;min-width:90px;height:5px!important}
+.mtop{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
+.mtop>div{background:#fff;border-radius:11px;padding:6px 4px;text-align:center;box-shadow:0 1px 3px #0000001a}
+.mtop b{display:block;font-size:14.5px;font-weight:800;line-height:1.25;color:var(--ink);font-variant-numeric:tabular-nums}.mtop b small{font-size:10px;font-weight:600;color:var(--mut)}
+.mtop span{font-size:10px;color:var(--mut)}
+.mpk .mrx{margin:16px 0 0;padding:8px 4px 7px;border-radius:14px;background:#ffffff88}
 </style>
 <style>
 .otwn{margin:-4px 0 10px;text-align:left;font-size:12px;color:var(--mut)}.tnote{margin:-4px 0 14px;text-align:center;font-size:.8em;color:var(--mut)}
@@ -1363,7 +1360,7 @@ function mClosePack() { $("mop").hidden = true; document.documentElement.classLi
 function mPacks(sets) {
   requestAnimationFrame(mTick);
   const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
-  return `<div class="mpk"><div class="mtop"><div><b>${got}<small> / ${all}</small></b><span>collected</span></div><div><b>🦴 ${mBones}</b><span>bones</span></div><div><b id="mpt">${mCan() ? MDAY - mUsed() : 0}</b><span>packs today</span></div></div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"></div><div class="mph"><img class="mpj" src="images/ikeumeong-pack.webp?v=3" alt="" fetchpriority="high" decoding="async"><img class="mpl" src="images/ikeumeong-logo.webp" alt="ikeumeong"><i class="mpw"></i><b class="mpn">Adopt them all</b><b class="mpx">5<br>cards</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">Two packs a day · Click to open</p>${(() => { const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0); return ""; })()}<div class="mcd"><span></span><i class="mcb"><s></s></i></div><div class="mrx">${MTN.slice(0, 5).map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}<div class="live"><i></i><small>★★★★★★</small><b>Live</b></div></div></div>`;
+  return `<div class="mpk"><div class="mtop"><div><b>${got}<small> / ${all}</small></b><span>collected</span></div><div><b>🦴 ${mBones}</b><span>bones</span></div><div><b id="mpt">${mCan() ? MDAY - mUsed() : 0}</b><span>packs today</span></div></div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"></div><div class="mph"><img class="mpj" src="images/ikeumeong-pack.webp?v=3" alt="" fetchpriority="high" decoding="async"><img class="mpl" src="images/ikeumeong-logo.webp" alt="ikeumeong"><i class="mpw"></i><b class="mpn">Adopt them all</b><b class="mpx">5<br>cards</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">Two packs a day · Click to open</p>${(() => { const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0); return ""; })()}<div class="mcd"><i class="mcb"><s></s></i><span></span></div><div class="mrx">${MTN.slice(0, 5).map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}<div class="live"><i></i><small>★★★★★★</small><b>Live</b></div></div></div>`;
 }
 function vPacks() {
   requestAnimationFrame(mMini);
