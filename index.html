@@ -206,6 +206,17 @@
 .mtop span{font-size:9.5px;line-height:1.2;color:var(--mut)}
 .mpk .mrx{max-width:300px;margin:14px auto 0;padding:6px 4px 5px;border-radius:12px;background:#ffffff88}
 .mpk .mrx i{width:20px;border-radius:5px;padding:2.5px}.mpk .mrx b{font-size:8.5px}.mpk .mrx small{font-size:6.5px}.mpk .mrx div{gap:3px}
+.mdly{max-width:300px;margin:14px auto 0;display:flex;flex-direction:column;gap:8px}
+.mstk,.mmis{background:#fff;border-radius:12px;padding:9px 11px;box-shadow:0 1px 3px #0000001a}
+.mstt{display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center}.mstt b{font-size:13px}.mstt span{font-size:10.5px;color:var(--mut)}
+.mstd{display:flex;justify-content:center;gap:6px;margin-top:7px}.mstd i{width:26px;height:26px;border-radius:50%;background:#eef0f4;display:grid;place-items:center;font-style:normal;font-size:12px}
+.mstd i.on{background:linear-gradient(135deg,#ffd6e6,#dcd2ff)}.mstd i.gift{background:#fff4d6;font-size:13px}.mstd i.gift.on{background:linear-gradient(135deg,#ffe58a,#ffb3c8)}
+.mmt{display:block;text-align:center;font-size:13px;margin-bottom:5px}
+.mmi{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #0000000d}.mmi:first-of-type{border-top:0}
+.mmi>span{flex:1;min-width:0}.mmi>span b{display:block;font-size:11.5px;font-weight:700}.mmi>span i{display:block;height:4px;border-radius:9px;background:#eef0f4;margin-top:4px;overflow:hidden}.mmi>span i s{display:block;height:100%;background:linear-gradient(90deg,#ffc3dd,#d8c8ff,#b9e6ff)}
+.mmi em{font-style:normal;font-size:10.5px;color:var(--mut);white-space:nowrap}.mmi.got{opacity:.55}
+.mmc{border:0;border-radius:99px;background:var(--ink);color:#fff;font:inherit;font-size:11px;font-weight:700;padding:4px 10px;cursor:pointer}
+.mskb{color:var(--ink)}
 </style>
 <style>
 .otwn{margin:-4px 0 10px;text-align:left;font-size:12px;color:var(--mut)}.tnote{margin:-4px 0 14px;text-align:center;font-size:.8em;color:var(--mut)}
@@ -1283,9 +1294,16 @@ function mMini() {
 function mLeft() { const d = 864e5, r = d - (Date.now() + 9 * 36e5) % d; return { r, p: 1 - r / d }; }
 const mDay = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
 const MDAY = 2, mUsed = () => { try { const o = JSON.parse(localStorage.getItem("ikeumeong-day") || "{}"); return o.d === mDay() ? o.n || 0 : 0; } catch { return 0; } };
-const mCan = () => mUsed() < MDAY;
+const mLS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const mBonus = () => +mLS("ikeumeong-bonus") || 0;
+const mYday = () => new Date(Date.now() + 9 * 36e5 - 864e5).toISOString().slice(0, 10);
+const mStreak = () => { const s = mLS("ikeumeong-streak") || {}; return s.d === mDay() || s.d === mYday() ? s.n || 0 : 0; };
+const mStreakToday = () => (mLS("ikeumeong-streak") || {}).d === mDay();
+const MMIS = [{ k: "open", t: "Open 2 packs", g: 2, r: 5 }, { k: "rare", t: "Pull a Sapphire or rarer", g: 1, r: 5 }, { k: "new", t: "Get 5 new photocards", g: 5, r: 8 }];
+const mMis = () => { const m = mLS("ikeumeong-missions"); return m && m.d === mDay() ? m : { d: mDay(), open: 0, rare: 0, new: 0, got: [] }; };
+const mCan = () => mUsed() < MDAY || mBonus() > 0;
 const mWait = () => { const { r } = mLeft(); return `${String(Math.floor(r / 36e5)).padStart(2, "0")} hr ${String(Math.floor(r % 36e5 / 6e4)).padStart(2, "0")} min`; };
-function mTick() { const el = document.querySelector(".mcd"); if (!el) return; const { p } = mLeft(), ok = mCan(); el.querySelector("s").style.width = (ok ? 100 : p * 100).toFixed(1) + "%"; el.querySelector("span").innerHTML = ok ? `<b>${MDAY - mUsed() > 1 ? `${MDAY - mUsed()} packs ready!` : "1 pack left today!"}</b>` : `Next packs in <b>${mWait()}</b>`; }
+function mTick() { const el = document.querySelector(".mcd"); if (!el) return; const { p } = mLeft(), ok = mCan(); el.querySelector("s").style.width = (ok ? 100 : p * 100).toFixed(1) + "%"; el.querySelector("span").innerHTML = ok && mUsed() >= MDAY ? `<b>🎁 ${mBonus() > 1 ? `${mBonus()} bonus packs` : "Bonus pack"} ready!</b>` : ok ? `<b>${MDAY - mUsed() > 1 ? `${MDAY - mUsed()} packs ready!` : "1 pack left today!"}</b>` : `Next packs in <b>${mWait()}</b>`; }
 setInterval(mTick, 2e4);
 const MRATE = [60, 25, 10, 4, 1], MPACK = 5, MGOD = 1, MLIVEP = 300; let mLiveNext = false; let mGodNext = false;
 function mDraw() {
@@ -1323,8 +1341,10 @@ function mReady() {
 function mTear() {
   const v = $("mop"), k = v.querySelector(".mopk"), cs = mDraw(), was = Object.assign({}, mOwn);
   const bn = cs.map(c => { if (mOwn[c.id]) { const b = MBONE[mTier(c)]; mBones += b; return b; } mOwn[c.id] = 1; return 0; });
-  mPkN++; try { localStorage.setItem("ikeumeong-opened", String(mPkN)); localStorage.setItem("ikeumeong-bones", String(mBones)); localStorage.setItem("ikeumeong-owned", JSON.stringify(mOwn)); localStorage.setItem("ikeumeong-day", JSON.stringify({ d: mDay(), n: mUsed() + 1 })); } catch {}
-  mo = { cs, was, i: 0, bn };
+  mPkN++; try { localStorage.setItem("ikeumeong-opened", String(mPkN)); localStorage.setItem("ikeumeong-bones", String(mBones)); localStorage.setItem("ikeumeong-owned", JSON.stringify(mOwn)); if (mUsed() < MDAY) localStorage.setItem("ikeumeong-day", JSON.stringify({ d: mDay(), n: mUsed() + 1 })); else localStorage.setItem("ikeumeong-bonus", String(Math.max(0, mBonus() - 1))); } catch {}
+  let sk = null; if (!mStreakToday()) { const n = mStreak() + 1; mLS("ikeumeong-streak", { d: mDay(), n }); if (n % 7 === 0) { mLS("ikeumeong-bonus", mBonus() + 1); sk = n; } }
+  const mi = mMis(); mi.open++; mi.rare = Math.max(mi.rare, cs.some(c => mTier(c) >= 2) ? 1 : 0); mi.new += bn.filter(b => !b).length; mLS("ikeumeong-missions", mi);
+  mo = { cs, was, i: 0, bn, sk };
   k.classList.add("torn"); v.querySelector(".mofoot").innerHTML = "";
   const lv = cs.some(c => mTier(c) === 5), leg = mDraw.god || lv || cs.some(c => mTier(c) === 4);
   if (mDraw.god) { const r = Math.random; let h = ""; for (let n = 0; n < 30; n++) { const a = -Math.PI * (.08 + r() * .84); h += `<i class="mbo" style="left:${(10 + r() * 80).toFixed(1)}%;--s:${16 + r() * 16}px;--d:${(r() * .45).toFixed(2)}s;--x:${(Math.cos(a) * (60 + r() * 150)).toFixed(0)}px;--y:${(Math.sin(a) * (120 + r() * 220)).toFixed(0)}px;--rt:${(r() * 360) | 0}deg">🦴</i>`; } k.insertAdjacentHTML("beforeend", `<div class="mlegb">${h}</div>`); }
@@ -1354,22 +1374,27 @@ function mShowCard() { const v = $("mop"), el = v.querySelector(`.mocard[data-oi
 const mRsp = t => { const C = t === 3 ? ["#fff6c8", "#ffd84d", "#f5b81c", "#fff"] : t === 5 ? ["#ff2d4f", "#fff", "#e0112f", "#ff7a8f"] : ["#fff", "#ffe45c", "#ff9fc0", "#9fdcff", "#c9a8ff", "#9ff0b0"], P = [[-4, 8], [104, 18], [-6, 58], [106, 70], [20, -4], [80, 103], [102, 40], [-3, 88], [60, -5], [30, 104]]; return `<span class="mrsp">${P.map(([x, y], k) => `<i style="left:${x}%;top:${y}%;--s:${9 + (k * 7) % 9}px;--c:${C[k % C.length]};--d:${(k * 0.23 % 1.4).toFixed(2)}s"></i>`).join("")}</span>`; };
 function mResults() {
   const v = $("mop");
-  v.querySelector(".mostage").innerHTML = `<div class="mores"><h3>Your new photocards</h3>${mo.cs.map((c, i) => `<div class="mc own t${mTier(c)}${mo.bn[i] ? " mdb2" : ""}" style="animation-delay:${i * 90}ms;--fd:${(0.4 + i * 0.09).toFixed(2)}s">${mCard(c)}${mo.bn[i] ? `<i class="mbic">🦴</i>` : `<span class="mnew">NEW</span>`}${mTier(c) >= 3 ? mRsp(mTier(c)) : ""}</div>`).join("")}${mo.bn.some(Boolean) ? `<p class="mbsum">Doubles turned into <b>${mo.bn.reduce((a, b) => a + b, 0)} 🦴 bones</b></p>` : ""}</div>`;
+  v.querySelector(".mostage").innerHTML = `<div class="mores"><h3>Your new photocards</h3>${mo.cs.map((c, i) => `<div class="mc own t${mTier(c)}${mo.bn[i] ? " mdb2" : ""}" style="animation-delay:${i * 90}ms;--fd:${(0.4 + i * 0.09).toFixed(2)}s">${mCard(c)}${mo.bn[i] ? `<i class="mbic">🦴</i>` : `<span class="mnew">NEW</span>`}${mTier(c) >= 3 ? mRsp(mTier(c)) : ""}</div>`).join("")}${mo.bn.some(Boolean) ? `<p class="mbsum">Doubles turned into <b>${mo.bn.reduce((a, b) => a + b, 0)} 🦴 bones</b></p>` : ""}${mo.sk ? `<p class="mbsum mskb">🔥 <b>${mo.sk} days in a row!</b> You earned a bonus pack 🎁</p>` : ""}</div>`;
   v.querySelector(".mofoot").innerHTML = `<button type="button" class="mobtn">Done</button>`; v.querySelector(".mobtn").onclick = mClosePack;
   requestAnimationFrame(mMini);
 }
 function mClosePack() { $("mop").hidden = true; document.documentElement.classList.remove("mvopen"); if (mo) { mo = null; render(); } }
+function mDaily() {
+  const n = mStreak(), td = mStreakToday(), c = n % 7, fill = td ? (c || 7) : c, m = mMis(), left = 7 - fill;
+  return `<div class="mdly"><div class="mstk"><div class="mstt"><b>🔥 ${n}-day streak</b><span>${td ? left ? `${left} more day${left === 1 ? "" : "s"} for a bonus pack` : "Bonus pack earned today 🎁" : "Open a pack today to keep it going"}</span></div><div class="mstd">${Array.from({ length: 7 }, (_, i) => `<i class="${i < fill ? "on" : ""}${i === 6 ? " gift" : ""}">${i === 6 ? "🎁" : i < fill ? "🐾" : ""}</i>`).join("")}</div></div>
+  <div class="mmis"><b class="mmt">Daily missions</b>${MMIS.map(x => { const v = Math.min(m[x.k], x.g), dn = v >= x.g, got = m.got.includes(x.k); return `<div class="mmi${got ? " got" : ""}"><span><b>${x.t}</b><i><s style="width:${v / x.g * 100}%"></s></i></span>${got ? `<em>Done ✓</em>` : dn ? `<button type="button" class="mmc" data-mclaim="${x.k}">+${x.r} 🦴</button>` : `<em>${v}/${x.g} · +${x.r} 🦴</em>`}</div>`; }).join("")}</div></div>`;
+}
 function mPacks(sets) {
   requestAnimationFrame(mTick);
   const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
-  return `<div class="mpk"><div class="mtop"><div><b>${got}<small> / ${all}</small></b><span>collected</span></div><div><b>🦴 ${mBones}</b><span>bones</span></div><div><b>${mPkN}</b><span>packs opened</span></div></div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"></div><div class="mph"><img class="mpj" src="images/ikeumeong-pack.webp?v=3" alt="" fetchpriority="high" decoding="async"><img class="mpl" src="images/ikeumeong-logo.webp" alt="ikeumeong"><i class="mpw"></i><b class="mpn">Adopt them all</b><b class="mpx">5<br>cards</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">Two packs a day · Click to open</p>${(() => { const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0); return ""; })()}<div class="mcd"><i class="mcb"><s></s></i><span></span></div><div class="mrx">${MTN.slice(0, 5).map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}<div class="live"><i></i><small>★★★★★★</small><b>Live</b></div></div></div>`;
+  return `<div class="mpk"><div class="mtop"><div><b>${got}<small> / ${all}</small></b><span>collected</span></div><div><b>🦴 ${mBones}</b><span>bones</span></div><div><b>${mPkN}</b><span>packs opened</span></div></div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"></div><div class="mph"><img class="mpj" src="images/ikeumeong-pack.webp?v=3" alt="" fetchpriority="high" decoding="async"><img class="mpl" src="images/ikeumeong-logo.webp" alt="ikeumeong"><i class="mpw"></i><b class="mpn">Adopt them all</b><b class="mpx">5<br>cards</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">Two packs a day · Click to open</p>${(() => { const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0); return ""; })()}<div class="mcd"><i class="mcb"><s></s></i><span></span></div>${mDaily()}<div class="mrx">${MTN.slice(0, 5).map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}<div class="live"><i></i><small>★★★★★★</small><b>Live</b></div></div></div>`;
 }
 function vPacks() {
   requestAnimationFrame(mMini);
   const sets = [...mSets()].sort((a, b) => (b.g === "Live") - (a.g === "Live")), all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
   return `<a class="tg lnk eback" href="#lab">← Go back</a><h2 class="ptl" style="margin-top:22px">🃏 IKEUmeong</h2>
   ${mPacks(sets)}
-  <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button><button type="button" class="mdb" data-mdemo="pack">New pack now</button><button type="button" class="mdb" data-mdemo="live">Next pack has a Live card</button><button type="button" class="mdb" data-mdemo="bones">Give me 100 bones</button><button type="button" class="mdb" data-mdemo="god">Next pack is a god pack</button></div>
+  <div class="mdemo"><span>Preview only</span><button type="button" class="mdb" data-mdemo="fill">Give me sample cards</button><button type="button" class="mdb" data-mdemo="clear">Empty</button><button type="button" class="mdb" data-mdemo="pack">New pack now</button><button type="button" class="mdb" data-mdemo="live">Next pack has a Live card</button><button type="button" class="mdb" data-mdemo="bones">Give me 100 bones</button><button type="button" class="mdb" data-mdemo="god">Next pack is a god pack</button><button type="button" class="mdb" data-mdemo="streak">Streak at 6 days</button></div>
   ${sets.map(({ e, cs, g, y }, k) => { const hd = (k === 0 || sets[k - 1].g !== g ? `<h3 class="mgh">${g}</h3>` : ""); const h = cs.filter(c => mOwn[c.id]).length, op = mOpen.has(e.id), sr = cs.filter(c => mOwn[c.id] && mTier(c) >= 2 && mTier(c) <= 3).length, lg = cs.filter(c => mOwn[c.id] && mTier(c) === 4).length;
     return `${hd}<section class="mset${op ? " open" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}">${e.cover ? `<img src="${esc(e.cover)}" alt="">` : `<i class="mico" style="background:${esc(e.color)}">${e.icon}</i>`}<span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em></span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
     ${op ? mGridH(e, cs) : ""}</section>`; }).join("")}`;
@@ -1434,11 +1459,13 @@ function mvShow() {
 if (OWNER) { for (const u of ["images/ikeumeong-pack.webp?v=3", "images/ikeumeong-logo.webp"]) { const im = new Image(); im.src = u; } VIEWS.packs = vPacks; $("list").addEventListener("click", e => {
   if (e.target.closest("[data-mpack]")) return mOpenPack();
   const mc = e.target.closest(".mc[data-mi]"); if (mc) return mView(mc.closest("[data-mg]").dataset.mg, +mc.dataset.mi);
+  const mcl = e.target.closest("[data-mclaim]"); if (mcl) { const m = mMis(), x = MMIS.find(z => z.k === mcl.dataset.mclaim); if (x && m[x.k] >= x.g && !m.got.includes(x.k)) { m.got.push(x.k); mLS("ikeumeong-missions", m); mBones += x.r; mSaveB(); render(); } return; }
   const h = e.target.closest("[data-mset]"); if (h) { const id = h.dataset.mset, sec = h.closest(".mset"), op = !mOpen.has(id); op ? mOpen.add(id) : mOpen.delete(id); sec.classList.toggle("open", op); h.setAttribute("aria-expanded", op); sec.querySelector(".mgrid")?.remove(); if (op) { const x = mSets().find(z => z.e.id === id); sec.insertAdjacentHTML("beforeend", mGridH(x.e, x.cs)); requestAnimationFrame(mMini); } return; }
   const d = e.target.closest("[data-mdemo]"); if (!d) return;
   if (d.dataset.mdemo === "live") { mLiveNext = true; d.textContent = "Live card ready ✓"; return; }
   if (d.dataset.mdemo === "bones") { mBones += 100; mSaveB(); render(); return; }
-  if (d.dataset.mdemo === "clear") { mBones = 0; mPkN = 0; mSaveB(); try { localStorage.removeItem("ikeumeong-opened"); } catch {} }
+  if (d.dataset.mdemo === "streak") { mLS("ikeumeong-streak", { d: mYday(), n: 6 }); render(); return; }
+  if (d.dataset.mdemo === "clear") { ["ikeumeong-streak", "ikeumeong-missions", "ikeumeong-bonus"].forEach(k => { try { localStorage.removeItem(k); } catch {} }); mBones = 0; mPkN = 0; mSaveB(); try { localStorage.removeItem("ikeumeong-opened"); } catch {} }
   if (d.dataset.mdemo === "god") { mGodNext = true; d.textContent = "God pack ready ✓"; return; }
   if (d.dataset.mdemo === "pack") { try { localStorage.removeItem("ikeumeong-day"); } catch {} mTick(); return; }
   mOwn = {}; if (d.dataset.mdemo === "fill") for (const { cs } of mSets()) { for (const c of cs) if (Math.random() < .2) mOwn[c.id] = 1; for (let t = 0; t < 5; t++) { const o = cs.filter(c => mTier(c) === t); if (o.length) mOwn[o[Math.random() * o.length | 0].id] = 1; } }
