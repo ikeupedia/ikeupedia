@@ -1272,7 +1272,7 @@ if (OWNER) {
     if (e.target.closest("[data-pinx]") || e.target.id === "pfin") return $("pfin").remove();
     if (e.target.closest("[data-pinsv]")) { const ui = $("pfun"), un0 = pInfo.un || "", unAt0 = pInfo.unAt || 0; let un = un0, unAt = unAt0; if (ui && !ui.disabled && ui.value !== un0) { if (pUnS() !== "ok") { ui.focus(); return; } un = ui.value; unAt = Date.now(); } pInfo = { un, unAt, bio: $("pfbi").value.replace(/\s+/g, " ").trim().slice(0, 150), x: pHandle($("pfxi").value), ig: pHandle($("pfgi").value), hid: $("pfhi").checked }; localStorage.setItem("ikeu-profile-info", JSON.stringify(pInfo)); $("pfin").remove(); return render(); }
   });
-  document.addEventListener("click", e => { const b = e.target.closest("[data-pp]"); if (!b) return; $("pfin")?.remove(); ppk = b.dataset.pp; $("ppf").value = ""; $("ppf").click(); });
+  document.addEventListener("click", e => { const b = e.target.closest("[data-pp]"); if (!b) return; ppk = b.dataset.pp; $("ppf").value = ""; $("ppf").click(); });
   document.addEventListener("change", e => { if (e.target.id !== "ppf" || !e.target.files[0]) return; const f = e.target.files[0], im = new Image(), u = URL.createObjectURL(f);
     im.onload = () => { const M = 1400, r = Math.min(1, M / Math.max(im.width, im.height)), cv = document.createElement("canvas"); cv.width = Math.round(im.width * r); cv.height = Math.round(im.height * r);
       cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); URL.revokeObjectURL(u); delete pPic[ppk + "T"]; pCrop(cv.toDataURL("image/jpeg", .85)); };
