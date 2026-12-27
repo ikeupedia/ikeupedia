@@ -179,6 +179,12 @@ begin
   if s.paw ? 'list' and (coalesce((s.paw ->> 'used')::boolean, false) or jsonb_array_length(s.paw -> 'list') >= 3) then
     select array_agg(v::bigint) into ids from jsonb_array_elements_text(s.paw -> 'list') v;
   else
+    insert into public.ik_packs (uid, cards, dog, at)
+    select st.id, array(select jsonb_array_elements_text(x.j -> 'cards')), (x.j ->> 'dog')::boolean, now() - interval '1 hour'
+    from public.ik_state st join public.profiles o on o.id = st.id and not o.hidden
+    cross join lateral (select public.ik_draw() as j where st.id is not null) x
+    where st.id <> me and st.day = public.ik_today() and st.used > 0
+      and not exists (select 1 from public.ik_packs k where k.uid = st.id and k.at > now() - interval '24 hours');
     with c as (
       select p.id, p.uid, exists (select 1 from public.friends f where f.accepted and ((f.a = me and f.b = p.uid) or (f.b = me and f.a = p.uid))) as fr,
         md5(me::text || public.ik_today()::text || p.id::text) as h
