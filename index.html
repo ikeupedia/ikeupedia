@@ -925,7 +925,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 <dialog id="dlg" aria-label="Photocard details"><button class="x" id="x" type="button" aria-label="Close">×</button><div id="dBody" tabindex="-1" autofocus></div>
 <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></dialog>
 
-<script src="data.js?v=kg86"></script>
+<script src="data.js?v=kg87"></script>
 <script>
 const APP = !document.documentElement.classList.contains("shell");
 const SC = APP ? document.scrollingElement : document.getElementById("sc");
@@ -1275,6 +1275,7 @@ try { lbFr = JSON.parse(localStorage.getItem("ikeu-friends") || "{}"); } catch {
 const PCAT_K = ["@have", "@soon", "@want"];
 const pCardById = id => id && id.startsWith("sel-") ? (e => e && MSELF[e.id] ? { id, sel: true, e, img: MSELF[e.id] } : null)(eraOf[id.slice(4)]) : id ? CARDS.find(c => c.id === id) || MLIVE.find(c => c.id === id) || null : null;
 try { pPic = JSON.parse(localStorage.getItem("ikeu-profile-pics") || "{}"); } catch {}
+(() => { const M = typeof MERGED === "object" ? MERGED : {}; if (!Object.keys(M).length) return; const fx = v => { if (Array.isArray(v)) { const hasN = v.some(x => x == null), seen = new Set(), out = []; for (let x of v) { if (typeof x === "string" && M[x]) x = M[x]; if (typeof x === "string" && seen.has(x)) { if (hasN) out.push(null); continue; } if (typeof x === "string") seen.add(x); out.push(x && typeof x === "object" ? fx(x) : x); } return out; } if (v && typeof v === "object") { const o = {}; for (const [k, x] of Object.entries(v)) { const n = M[k] || k; if (n in o && n !== k) continue; o[n] = x && typeof x === "object" ? fx(x) : x; } return o; } return v; }; let ch = false; for (const k of ["ikeu-profile-demo", "ikeu-showcase", "ikeu-showcase-hide", "ikeumeong-owned"]) { const raw = localStorage.getItem(k); if (!raw || !Object.keys(M).some(id => raw.includes('"' + id + '"'))) continue; try { localStorage.setItem(k, JSON.stringify(fx(JSON.parse(raw)))); ch = true; } catch {} } if (ch && localStorage.getItem("ikeu-cloud")) localStorage.setItem("ikeu-cloud-at", String(Date.now())); })();
 try { pDemo = Object.assign(pDemo, JSON.parse(localStorage.getItem("ikeu-profile-demo") || "{}")); } catch {}
 function pFit(r) { if (r) for (const b of r.querySelectorAll(".pfsm")) { const f = b.querySelector(".mf"); if (!f || !b.clientWidth) continue; f.style.transform = `scale(${b.clientWidth / 214})`; mLayout(f); } }
 function vProfile() {
