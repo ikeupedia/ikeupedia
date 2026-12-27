@@ -264,7 +264,12 @@ insert into public.blocked_words (word, kind) values
 ('hugefat','sub'),
 ('humping','sub'),
 ('hybe','name'),
-('ikeu','sub'),
+('ikeu','name'),
+('ikeupedia','sub'),
+('ikeupdate','sub'),
+('ikeumeong','sub'),
+('simjake','name'),
+('jakesim','name'),
 ('incest','sub'),
 ('intercourse','sub'),
 ('jackoff','sub'),
@@ -576,9 +581,10 @@ begin
   n2 := regexp_replace(n, '(.)\1+', '\1', 'g');
   n3 := translate(n2, 'l', 'i');
   if exists (select 1 from public.blocked_words w where
-      (w.kind = 'sub' and (position(w.word in n) > 0 or position(w.word in n2) > 0 or (w.word = 'ikeu' and position('ikeu' in n3) > 0)))
+      (w.kind = 'sub' and (position(w.word in n) > 0 or position(w.word in n2) > 0 or (w.word like 'ikeu%' and position(w.word in n3) > 0)))
       or (w.kind = 'exact' and (n = w.word or n2 = w.word))
-      or (w.kind = 'name' and (n in (w.word, 'real' || w.word, 'the' || w.word, w.word || 'real', w.word || 'official', 'official' || w.word) or n2 in (w.word, 'real' || w.word, 'the' || w.word, w.word || 'real')))) then
+      or (w.kind = 'name' and (n in (w.word, 'real' || w.word, 'the' || w.word, w.word || 'real', w.word || 'official', 'official' || w.word) or n2 in (w.word, 'real' || w.word, 'the' || w.word, w.word || 'real')
+        or (w.word = 'ikeu' and n3 in ('ikeu', 'realikeu', 'theikeu', 'ikeuofficial', 'officialikeu'))))) then
     return 'This username isn''t available';
   end if;
   if exists (select 1 from public.profiles p where p.username = u and p.id is distinct from me) then return 'Taken'; end if;

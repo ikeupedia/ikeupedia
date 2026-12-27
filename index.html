@@ -1731,7 +1731,7 @@ function mColOpen() {
 }
 function pRkB(r) { return r >= 1 && r <= 10 ? `<button type="button" class="pfrb${r < 4 ? " r" + r : ""}" data-prk="${r}" aria-label="Rank ${r}">#${r}</button>` : ""; }
 document.addEventListener("click", e => { const b = e.target.closest("[data-prk]"); if (!b) return; e.stopPropagation(); const r = +b.dataset.prk; mPop(`<div class="pfrbp${r < 4 ? " r" + r : ""}">#${r}</div><h3>#${r} most photocards</h3><p>Out of all IKEUpedia collectors</p>`, "Okay!"); }, true);
-const PUN_R = ["admin", "ikeupedia", "ikeupdate", "ikeumeong", "jake", "enhypen", "official", "support", "mod", "moderator"];
+const PUN_R = ["admin", "ikeu", "ikeupedia", "ikeupdate", "ikeumeong", "jake", "enhypen", "official", "support", "mod", "moderator"];
 const PUN_D = 30 * 864e5;
 function pUnF() { const wait = pInfo.unAt && Date.now() - pInfo.unAt < PUN_D, nx = wait ? new Date(pInfo.unAt + PUN_D).toLocaleDateString("en-GB", { day: "numeric", month: "long" }) : ""; return `<label class="pfif"><span>Username</span><div${wait ? ` class="pfdis"` : ""}><em>@</em><input id="pfun" value="${esc(pInfo.un || "")}" placeholder="username" maxlength="20" autocapitalize="off" autocomplete="off" spellcheck="false"${wait ? " disabled" : ""}></div><small class="pfus" id="pfus">${wait ? `You can change it again on ${nx}` : "3 to 20 characters: letters, numbers, . and _ · Once every 30 days"}</small></label>`; }
 function pUnS() { const ui = $("pfun"), o = $("pfus"); if (!ui || !o) return ""; const v = ui.value, set = (c, t) => { o.className = "pfus" + (c ? " " + c : ""); o.textContent = t; return c; };
