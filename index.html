@@ -1896,7 +1896,9 @@ async function uOpenC(n, k, keep) {
   const by = new Map(CARDS.map(c => [c.id, c])), show = d => { const cs = (d[k === "@soon" ? "soon" : "have"] || []).map(id => by.get(id)).filter(Boolean); shown = []; const v = $("psh"), y = keep && v ? v.querySelector(".mcolb").scrollTop : 0; pShK = `uc:${n}|${k}`; pSheet(`@${n}`, `<div class="pshp">${pCatH(k, k === "@soon" ? cs : chrono(cs), n)}</div>`); if (keep) $("psh").querySelector(".mcolb").scrollTop = y; pLazy($("psh")); };
   const c = UCC[n]; if (c && Date.now() - c.t < 6e4) return show(c.d);
   pShK = `uc:${n}|${k}`; pSheet(`@${n}`, `<p class="empty">Loading…</p>`);
-  const r = await IK.rpc("user_cards", { n }); if (pShK !== `uc:${n}|${k}`) return;
+  let r = window.AU && AU.s ? await IK.rpc("user_cards", { n }) : null;
+  if (!r || !r.ok) { try { const x = await fetch(`${SB}/rest/v1/rpc/user_cards`, { method: "POST", headers: { apikey: SBK, "Content-Type": "application/json" }, body: JSON.stringify({ n }) }); r = { ok: x.ok, j: x.ok ? await x.json() : null }; } catch { r = { ok: false }; } }
+  if (pShK !== `uc:${n}|${k}`) return;
   if (!r.ok || !r.j) { pSheet(`@${n}`, `<p class="empty">${r.ok ? "This collection isn't available." : "Couldn't load this collection, try again."}</p>`); return; }
   UCC[n] = { t: Date.now(), d: r.j }; show(r.j);
 }
