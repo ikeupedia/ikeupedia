@@ -26,7 +26,7 @@ button:disabled{opacity:.5}
 .tabs,.rng{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
 .tabs button{border-radius:999px;padding:7px 13px;border:2px solid transparent;background:var(--pan);box-shadow:0 1px 0 var(--line)}
 .tabs button[aria-pressed=true]{background:var(--logo);color:#fff;border-color:var(--char);box-shadow:0 2px 0 var(--char)}
-.rng button{border-radius:999px}
+.rng button{border-radius:999px}#rpb .rows{max-height:440px;overflow-y:auto;-webkit-overflow-scrolling:touch}#rpb .rng button{touch-action:manipulation}
 .box{background:var(--pan);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px #0000000d;padding:12px;margin-bottom:12px}
 h2{font-size:15px;font-weight:800;margin:0 0 8px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
@@ -211,7 +211,7 @@ async function drawStats() {
   <div class="kpis"><div class="kpi"><b>${s.visits}</b><span>Visits</span></div></div>
   <div class="box"><h2>Visits per day</h2>${days.length ? `<div class="chart${days.length > 10 ? " many" : ""}">${days.map(d => `<div class="col" title="${esc(d.day)}: ${d.visits} visits"><b>${d.visits}</b><i style="height:${Math.max(2, Math.round(90 * d.visits / mx))}px"></i>${days.length <= 10 ? `<small>${esc(dlab(d.day))}</small>` : ""}</div>`).join("")}</div>${days.length > 10 ? `<div class="axis"><span>${esc(dlab(days[0].day))}</span><span>${esc(dlab(days[days.length - 1].day))}</span></div>` : ""}` : `<p class="empty">No visits yet.</p>`}</div>${accBox(ac, ae)}${rareBox(rp)}`);
   app.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { range = +b.dataset.r; drawStats(); });
-  app.querySelectorAll("[data-rp]").forEach(b => b.onclick = () => { rpK = b.dataset.rp; const y = scrollY; const el = $("rpb"); el.outerHTML = rareBox(rp); app.querySelectorAll("[data-rp]").forEach(x => x.onclick = b.onclick); scrollTo(0, y); });
+  const rpb = $("rpb"); if (rpb) rpb.onclick = e => { const b = e.target.closest("[data-rp]"); if (!b || b.dataset.rp === rpK) return; rpK = b.dataset.rp; rpb.querySelectorAll("[data-rp]").forEach(x => x.setAttribute("aria-pressed", x === b)); const bx = rpb.querySelector(".box"), t = document.createElement("div"); t.innerHTML = rareBox(rp); bx.replaceWith(t.querySelector("#rpb .box")); };
 }
 async function drawInbox() {
   shell(`<p class="empty">Loading…</p>`);
