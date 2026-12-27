@@ -1392,14 +1392,24 @@ if (OWNER) {
   const vUser = u => () => { const st = lbFr[u.n], fb = st === "r" ? `<button type="button" class="lbfb" data-lbf="${esc(u.n)}">Accept friend request</button>` : st === "f" ? `<button type="button" class="lbfb on" data-lbf="${esc(u.n)}">✓ Friends</button>` : st === "s" ? `<button type="button" class="lbfb sent" data-lbf="${esc(u.n)}">Request sent</button>` : `<button type="button" class="lbfb" data-lbf="${esc(u.n)}">+ Add friend</button>`;
     const sc = u.sc.map((id, i) => { const c = pCardById(id); return `<span class="pfsl${i === 1 ? " pfmid" : ""}${c ? "" : " pfe"}">${c ? `<span class="pfsm">${c.live ? mCard(c).replace(/<i class="mimg"[^>]*><\/i>/, `<video class="mimg" src="${esc(c.live)}" poster="${esc(c.img)}" muted autoplay loop playsinline preload="metadata" disablepictureinpicture></video>`) : mCard(c)}</span>` : ""}</span>`; }).join("");
     const rank = [...LBU, lbMe()].sort((a, b) => b.cards - a.cards).indexOf(u) + 1;
-    return `${uFrom === "friends" ? `<a class="tg lnk eback" href="#profile" data-ufr>← Profile</a>` : `<a class="tg lnk eback" href="#leaderboard">← Leaderboard</a>`}
+    return `${uFrom === "friends" ? `<a class="tg lnk eback" href="#profile" data-ufr>← Profile</a>` : uFrom.startsWith("uf:") && uFrom !== "uf:" + u.n ? `<a class="tg lnk eback" href="#u-${esc(uFrom.slice(3))}" data-ufb="${esc(uFrom.slice(3))}">← @${esc(uFrom.slice(3))}'s friends</a>` : `<a class="tg lnk eback" href="#leaderboard">← Leaderboard</a>`}
     <div class="pfh"><div class="pfcv" style="background-image:url('${esc(u.cv)}')"></div><div class="pfu"><i class="pfa" style="background-image:url('${esc(u.av)}')">${pRkB(rank)}</i><div><b>@${esc(u.n)}</b>${pLinks(u.bio, u.x, u.ig)}</div><div class="pfub">${fb}</div></div>
     <div class="pfpg"><div><b>Overall progress · ${Math.round(u.cards / CARDS.length * 100)}%</b><span><b>${u.cards}</b> / ${CARDS.length}</span></div><i><s style="width:${(u.cards / CARDS.length * 100).toFixed(1)}%"></s></i></div>
-    <div class="pfst"><div><b>${u.cards}</b><span>photocards</span></div><div><b>${u.ik}</b><span>ikeumeong</span></div><div><b>${[u.cards >= 1, u.cards >= 50, u.cards >= 100, u.cards >= 500, u.er >= 1, 1, 1, u.ik > 0, u.gd > 0, u.pr > 0].filter(Boolean).length}</b><span>badges</span></div><div><b>${u.fr}</b><span>friends</span></div></div>
+    <div class="pfst"><div><b>${u.cards}</b><span>photocards</span></div><div><b>${Math.round(u.cards / 25) + u.fr % 7}</b><span>otw</span></div><div><b>${u.ik}</b><span>ikeumeong</span></div><div class="pfsk" data-ufl="${esc(u.n)}" role="button" tabindex="0"><b>${uFr(u).length + (lbFr[u.n] === "f" ? 1 : 0)}</b><span>friends</span></div></div>
     ${u.sc.some(pCardById) ? `<div class="pfsw pfin">${sc}</div>` : ""}</div>${(setTimeout(() => pFit(document.querySelector(".pfsw"))), "")}`; };
 
 
   for (const u of LBU) VIEWS["u-" + u.n] = vUser(u);
+  function uFr(u) { const h = x => { let v = 7; for (const ch of x) v = (v * 31 + ch.charCodeAt(0)) % 9973; return v; }; return LBU.filter(o => o !== u).sort((a, b) => h(u.n + a.n) - h(u.n + b.n)).slice(0, Math.min(u.fr, 8)); }
+  const uBtn = n => { const st = lbFr[n]; return st === "r" ? `<button type="button" class="lbfb" data-lbf="${esc(n)}">Accept</button>` : st === "f" ? `<button type="button" class="lbfb on" data-lbf="${esc(n)}">✓ Friends</button>` : st === "s" ? `<button type="button" class="lbfb sent" data-lbf="${esc(n)}">Sent</button>` : `<button type="button" class="lbfb" data-lbf="${esc(n)}">+ Add</button>`; };
+  window.uOpenF = (n, keep) => { const u = LBU.find(x => x.n === n); if (!u) return; const me = lbFr[n] === "f" ? lbMe() : null, L = uFr(u), v = $("psh"), y = keep && v ? v.querySelector(".mcolb").scrollTop : 0;
+    pShK = "uf:" + n; pSheet(`@${esc(n)}'s friends`, `<div class="pshp"><p class="pmut">Tap a profile to see their collection, or add them as a friend.</p><div class="lbls">${me ? `<div class="lbr lbrq"><span class="lbrqa">${lbAv(me)}<span class="t">You · @${esc(me.n)}<small class="lbbio">Friends with @${esc(n)}</small></span></span></div>` : ""}${L.map(o => `<div class="lbr lbrq"><a href="#u-${esc(o.n)}">${lbAv(o)}<span class="t">@${esc(o.n)}<small class="lbbio">${o.bio ? esc(o.bio) : "No bio yet"}</small></span></a>${uBtn(o.n)}</div>`).join("")}</div></div>`);
+    if (keep) $("psh").querySelector(".mcolb").scrollTop = y; };
+  document.addEventListener("click", e => {
+    const f = e.target.closest("[data-ufl]"); if (f) { uOpenF(f.dataset.ufl); return; }
+    const b = e.target.closest("[data-ufb]"); if (b) { e.preventDefault(); const n = b.dataset.ufb; window.addEventListener("hashchange", () => setTimeout(() => uOpenF(n), 0), { once: true }); location.hash = "u-" + n; return; }
+    if (pShK.startsWith("uf:") && e.target.closest('#psh a[href^="#u-"]')) { $("psh").hidden = true; document.documentElement.classList.remove("mvopen"); }
+  });
   pRankFn = n => LBU.filter(u => u.cards > n).length + 1;
   VIEWS.friends = () => { const fr = LBU.filter(u => lbFr[u.n] === "f"), sent = LBU.filter(u => lbFr[u.n] === "s"), got = LBU.filter(u => lbFr[u.n] === "r"), row = (u, t) => `<a class="lbr" href="#u-${esc(u.n)}">${lbAv(u)}<span class="t">@${esc(u.n)}<small>${t}</small></span><span class="v">›</span></a>`;
     return `<a class="tg lnk eback" href="#profile">← Profile</a><h2 class="ptl">Friends</h2>
@@ -1809,7 +1819,7 @@ let pShK = "", uFrom = "", pkFrom = "";
 document.addEventListener("click", e => {
   const r = e.target.closest("[data-ufr]"); if (r) { e.preventDefault(); window.addEventListener("hashchange", () => setTimeout(() => pOpen("friends"), 0), { once: true }); location.hash = "profile"; return; }
   const pk = e.target.closest('a[href="#packs"]'); if (pk) pkFrom = view === "profile" ? "profile" : "";
-  const a = e.target.closest('a[href^="#u-"]'); if (a) uFrom = a.closest("#psh") || view === "friends" ? "friends" : "";
+  const a = e.target.closest('a[href^="#u-"]'); if (a) uFrom = a.closest("#psh") && pShK.startsWith("uf:") ? pShK : a.closest("#psh") || view === "friends" ? "friends" : "";
 }, true);
 function pOpen(k, keep) {
   let h, t;
@@ -1897,7 +1907,7 @@ function render() {
   if (view === "packs" && window.mWarm) setTimeout(mWarm, 1500);
   if (view === "profile" && OWNER) pPre();
   if (window.IntersectionObserver) { const vs = document.querySelectorAll("#list .pfsw video"); if (vs.length) { const io = new IntersectionObserver(es => es.forEach(x => { const v = x.target; if (!v.dataset.io) { v.dataset.io = 1; if (!x.isIntersecting) return; } x.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { rootMargin: "80px 0px" }); vs.forEach(v => io.observe(v)); } }
-  const ps = $("psh"); if (ps && !ps.hidden && pShK) { if (view === "profile" || view === "friends") pOpen(pShK, 1); else { ps.hidden = true; pShK = ""; document.documentElement.classList.remove("mvopen"); } }
+  const ps = $("psh"); if (ps && !ps.hidden && pShK) { if (pShK.startsWith("uf:") && view === "u-" + pShK.slice(3)) window.uOpenF(pShK.slice(3), 1); else if (!pShK.startsWith("uf:") && (view === "profile" || view === "friends")) pOpen(pShK, 1); else { ps.hidden = true; pShK = ""; document.documentElement.classList.remove("mvopen"); } }
 }
 function menu(o) { $("menu").hidden = !o; $("mbtn").setAttribute("aria-expanded", o); }
 const lastHash = {}, TABS = ["eras", "albums", "others", "jakey"];
