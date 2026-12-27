@@ -2168,8 +2168,8 @@ async function auSubmit(f) {
     auMsg("Check your email", "If there's an account with this email, we sent you a link to choose a new password."); return;
   }
   if (m === "pw") {
-    await auFresh(); const { ok } = await auReq("user", { password: pw }, AU.s && AU.s.at, "PUT"); btn.disabled = false;
-    if (!ok) return auErr("Something went wrong, try again");
+    await auFresh(); const { ok, j } = await auReq("user", { password: pw }, AU.s && AU.s.at, "PUT"); btn.disabled = false;
+    if (!ok) return auErr(j && j.error_code === "same_password" ? "That's your current password, choose a new one" : j && j.error_code === "weak_password" ? "Choose a stronger password" : "Something went wrong, try again");
     if (AU.rec) { AU.rec = false; auLater("Password changed", "You're logged in with your new password."); auClose(); if (await clLoad() === true) return; auSync(); clPeople(); auNow(); return; }
     auMsg("Password changed", "You're logged in with your new password.");
   }
