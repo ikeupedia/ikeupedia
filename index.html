@@ -2170,6 +2170,7 @@ async function auSubmit(f) {
   if (m === "pw") {
     await auFresh(); const { ok } = await auReq("user", { password: pw }, AU.s && AU.s.at, "PUT"); btn.disabled = false;
     if (!ok) return auErr("Something went wrong, try again");
+    if (AU.rec) { AU.rec = false; auLater("Password changed", "You're logged in with your new password."); auClose(); if (await clLoad() === true) return; auSync(); clPeople(); auNow(); return; }
     auMsg("Password changed", "You're logged in with your new password.");
   }
 }
@@ -2223,7 +2224,7 @@ async function clLoad() {
   CL.un = pr.username; CL.avatar = pr.avatar; CL.cover = pr.cover;
   const info = { un: pr.username, unAt: Date.parse(pr.username_at) > 0 ? Date.parse(pr.username_at) : 0, bio: pr.bio, x: pr.x, ig: pr.ig, hid: pr.hidden };
   const other = localStorage.getItem("ikeu-cloud"), foreign = !!other && other !== clUid();
-  if ((!row || !Object.keys(row.data || {}).length) && foreign) { CL.load = true; for (const k of Object.keys(localStorage)) if (clKey(k) || clSide(k) || k === "ikeu-friends") delRaw(k); setRaw("ikeu-profile-info", JSON.stringify(info)); setRaw("ikeu-cloud", clUid()); setRaw("ikeu-cloud-at", "0"); location.reload(); return; }
+  if ((!row || !Object.keys(row.data || {}).length) && foreign) { CL.load = true; for (const k of Object.keys(localStorage)) if (clKey(k) || clSide(k) || k === "ikeu-friends") delRaw(k); setRaw("ikeu-profile-info", JSON.stringify(info)); setRaw("ikeu-cloud", clUid()); setRaw("ikeu-cloud-at", "0"); location.reload(); return true; }
   if (!row || !Object.keys(row.data || {}).length) { setRaw("ikeu-cloud", clUid()); const pi = clJ("ikeu-profile-info") || {}; setRaw("ikeu-profile-info", JSON.stringify(Object.assign(pi, pi.un ? {} : { un: pr.username, unAt: info.unAt }))); pInfo = clJ("ikeu-profile-info"); CL.pics = true; await clPush(); auDraw(); if (view === "profile") render(); return; }
   if (mine && lat >= sat) { if (lat > sat) clPush(); return; }
   CL.load = true;
@@ -2232,7 +2233,7 @@ async function clLoad() {
   const old = clJ("ikeu-profile-pics") || {};
   setRaw("ikeu-profile-info", JSON.stringify(info)); if (!("ikeu-showcase" in row.data)) setRaw("ikeu-showcase", JSON.stringify(pr.showcase || []));
   setRaw("ikeu-profile-pics", JSON.stringify(Object.assign(mine ? old : {}, { av: pr.avatar, cv: pr.cover })));
-  setRaw("ikeu-cloud", clUid()); setRaw("ikeu-cloud-at", String(sat)); location.reload();
+  setRaw("ikeu-cloud", clUid()); setRaw("ikeu-cloud-at", String(sat)); location.reload(); return true;
 }
 function clWipe(id) { if (CL.un === null && !(id && localStorage.getItem("ikeu-cloud") === id)) return; for (const k of Object.keys(localStorage)) if (clKey(k) || clSide(k) || k === "ikeu-friends" || k === "ikeu-cloud" || k === "ikeu-cloud-at") delRaw(k); }
 async function clPeople() {
@@ -2292,6 +2293,8 @@ async function auSync() {
     if (view === "profile") render(); else auBox();
   } catch {}
 }
+function auLater(t, b) { try { sessionStorage.setItem("ikeu-msg", JSON.stringify([t, b])); } catch {} }
+function auNow() { let m = null; try { m = JSON.parse(sessionStorage.getItem("ikeu-msg") || "null"); sessionStorage.removeItem("ikeu-msg"); } catch {} if (m) auMsg(m[0], m[1]); }
 function auDone() {
   const un = auName(); if (un && !pInfo.un) { pInfo.un = un; try { localStorage.setItem("ikeu-profile-info", JSON.stringify(pInfo)); } catch {} }
   auClose(); auDraw(); clLoad().then(() => { auSync(); clPeople(); });
@@ -2324,15 +2327,15 @@ $("dBody").addEventListener("click", e => { if (!AU.s && e.target.closest("[data
 addEventListener("hashchange", () => setTimeout(auDraw));
 (async () => {
   if (AUH) {
-    const q = new URLSearchParams(AUH);
+    const q = new URLSearchParams(AUH); try { history.replaceState(null, "", location.pathname + location.search); } catch {}
     if (q.get("access_token")) {
       const at = q.get("access_token"), { ok, j } = await auReq("user", null, at, "GET");
-      if (ok) { auKeep({ access_token: at, refresh_token: q.get("refresh_token"), expires_in: +q.get("expires_in") || 3600, user: j }); auDone(); }
-      if (q.get("type") === "recovery") { auSheet(`<h3 class="aut3">Choose a new password</h3><form id="auf" novalidate><label>New password<input id="aupw" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label><p class="auer" id="auer" hidden></p><button type="submit" class="aubt">Save</button></form>`); $("auf").dataset.m = "pw"; }
-      else if (ok && q.get("type") === "signup") auMsg("Your account is ready", "Welcome to IKEUpedia!");
+      if (ok) auKeep({ access_token: at, refresh_token: q.get("refresh_token"), expires_in: +q.get("expires_in") || 3600, user: j });
+      if (q.get("type") === "recovery") { AU.rec = true; auDraw(); auSheet(`<h3 class="aut3">Choose a new password</h3><form id="auf" novalidate><label>New password<input id="aupw" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label><p class="auer" id="auer" hidden></p><button type="submit" class="aubt">Save</button></form>`); $("auf").dataset.m = "pw"; }
+      else if (ok && q.get("type") === "signup") { const un = auName(); if (un && !pInfo.un) { pInfo.un = un; try { localStorage.setItem("ikeu-profile-info", JSON.stringify(pInfo)); } catch {} } auLater("Your account is ready", "Welcome to IKEUpedia!"); }
     } else if (q.get("error")) auMsg("This link has expired", "Ask for a new one from the log in screen.");
   }
-  await auFresh(); auDraw(); clPeople(); if (AU.s) { await clLoad(); auSync(); }
+  await auFresh(); auDraw(); clPeople(); if (AU.s && !AU.rec) { if (await clLoad() === true) return; auSync(); } if (!AU.rec) auNow();
 })();
 }
 }
