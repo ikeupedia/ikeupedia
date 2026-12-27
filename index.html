@@ -1445,7 +1445,7 @@ if (OWNER) { VIEWS.profile = vProfile; $("list").addEventListener("click", e => 
   const pe = e.target.closest("[data-pe]"); if (pe) { if (pe.dataset.pe) return pOpen(pe.dataset.pe); pEra = ""; return render(); }
 }); }
 else { delete VIEWS.collection; delete VIEWS.wishlist; }
-try { if (OWNER && !localStorage.getItem("ikeumeong-reset-1")) { ["ikeumeong-owned", "ikeumeong-done", "ikeumeong-selfies"].forEach(k => localStorage.removeItem(k)); localStorage.setItem("ikeumeong-reset-1", "1"); } } catch {}
+try { if (OWNER && !localStorage.getItem("ikeumeong-reset-2")) { Object.keys(localStorage).filter(k => k.startsWith("ikeumeong-")).forEach(k => localStorage.removeItem(k)); localStorage.setItem("ikeumeong-reset-2", "1"); } } catch {}
 let mOwn = {}, mBones = 0, mPkN = 0; try { mOwn = JSON.parse(localStorage.getItem("ikeumeong-owned") || "{}"); mBones = +localStorage.getItem("ikeumeong-bones") || 0; mPkN = +localStorage.getItem("ikeumeong-opened") || 0; } catch {}
 const MBONE = [1, 2, 4, 8, 15, 20], MCOST = [10, 20, 40, 80, 150, 300], mSaveB = () => { try { localStorage.setItem("ikeumeong-bones", String(mBones)); localStorage.setItem("ikeumeong-owned", JSON.stringify(mOwn)); } catch {} };
 const mOpen = new Set();
