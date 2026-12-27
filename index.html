@@ -1257,7 +1257,8 @@ let pRankFn = null, pInfo = {}, lbFr = {};
 try { pInfo = JSON.parse(localStorage.getItem("ikeu-profile-info") || "{}"); } catch {}
 const pHandle = v => String(v || "").trim().replace(/^https?:\/\/(www\.)?(x|twitter|instagram)\.com\//i, "").replace(/^@/, "").replace(/[/?#].*$/, "").replace(/[^A-Za-z0-9_.]/g, "").slice(0, 30);
 const pLinks = (bio, x, ig) => `${bio ? `<p class="pfbio">${esc(bio)}</p>` : ""}${x || ig ? `<span class="pfln">${x ? `<a href="https://x.com/${esc(x)}" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg>@${esc(x)}</a>` : ""}${ig ? `<a href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>@${esc(ig)}</a>` : ""}</span>` : ""}`;
- try { lbFr = JSON.parse(localStorage.getItem("ikeu-friends") || "{}"); } catch {}
+ try { if (OWNER && !localStorage.getItem("ikeu-friends-reset-1")) { localStorage.removeItem("ikeu-friends"); localStorage.setItem("ikeu-friends-reset-1", "1"); } } catch {}
+try { lbFr = JSON.parse(localStorage.getItem("ikeu-friends") || "{}"); } catch {}
 const PCAT_K = ["@have", "@soon", "@want"];
 const pCardById = id => id && id.startsWith("sel-") ? (e => e && MSELF[e.id] ? { id, sel: true, e, img: MSELF[e.id] } : null)(eraOf[id.slice(4)]) : id ? CARDS.find(c => c.id === id) || MLIVE.find(c => c.id === id) || null : null;
 try { pPic = JSON.parse(localStorage.getItem("ikeu-profile-pics") || "{}"); } catch {}
@@ -1353,16 +1354,7 @@ if (OWNER) {
   });
 }
 if (OWNER) {
-  const LBU = [["shimjakeu", "images/the-sin-bliss/12.webp", "images/albums/the-sin-bliss-cover.webp", 811, 902, 14, 2, 31, 9, 64, ["the-sin-bliss-2", "dark-blood-8", "live-1"], "Jake collector since 2021"],
-    ["jaeyunie", "images/dark-blood/03.webp", "images/albums/dark-blood-cover.webp", 702, 851, 9, 0, 30, 7, 41, ["border-hakanai-6", "romance-untold-48", "the-sin-bliss-62"], "Trading only, no selling"],
-    ["pcbinder.jk", "images/dark-blood/05.webp", "images/albums/border-carnival-cover.webp", 655, 874, 11, 1, 28, 6, 88, ["orange-blood-46", "live-1", "desire-unleash-70"], "Binder pages every Sunday"],
-    ["sim.collects", "images/dark-blood/07.webp", "images/albums/dimension-answer-cover.webp", 648, 702, 7, 0, 22, 6, 23, ["japanese-events-6", "the-sin-bliss-83", "desire-unleash-81"], ""],
-    ["jakeyland", "images/the-sin-bliss/05.webp", "images/albums/border-day-one-cover.webp", 612, 655, 6, 0, 19, 4, 17, ["romance-daydream-35", "dark-blood-8", "border-hakanai-6"], "Jakey plushie lover"],
-    ["puppyjake_", "images/dark-blood/10.webp", "images/albums/dark-blood-cover.webp", 590, 790, 12, 1, 25, 3, 102, ["live-1", "the-sin-bliss-2", "japanese-events-8"], ""],
-    ["engene.jy", "images/the-sin-bliss/08.webp", "images/albums/border-hakanai-cover.webp", 544, 610, 5, 0, 18, 3, 12, ["desire-unleash-70", "orange-blood-46", "romance-untold-48"], "Australia 🇦🇺"],
-    ["ikeu.binder", "images/dark-blood/12.webp", "images/albums/the-sin-bliss-cover.webp", 517, 580, 4, 0, 15, 2, 9, ["the-sin-bliss-62", "the-sin-bliss-83", "dark-blood-8"], ""],
-    ["jaeyun.pc", "images/the-sin-bliss/03.webp", "images/albums/dimension-dilemma-cover.webp", 489, 540, 3, 0, 14, 2, 30, ["border-hakanai-6", "the-sin-bliss-2", "desire-unleash-81"], ""],
-    ["sunnyjake", "images/the-sin-bliss/09.webp", "images/albums/border-carnival-cover.webp", 455, 498, 3, 0, 11, 1, 5, ["japanese-events-6", "romance-daydream-35", "orange-blood-46"], "Paris 🇫🇷"]
+  const LBU = [
   ].map(([n, av, cv, cards, ik, pr, lv, gd, er, stk, sc, bio], i) => ({ n, av, cv, cards, ik, pr, lv, gd, er, stk, sc, bio, fr: [48, 31, 57, 22, 19, 64, 12, 9, 15, 7][i], x: ["shimjakeu", "", "pcbinder_jk", "", "jakeyland", "puppyjake_", "", "", "jaeyunpc", ""][i], ig: ["shimjakeu.pc", "jaeyunie.cards", "", "sim.collects", "", "puppyjake__", "", "ikeu.binder", "", "sunnyjake.pc"][i] })); document.addEventListener("click", e => {
     const t = document.querySelector(".mbtip"), b = e.target.closest("[data-mbtip]");
     if (t && !e.target.closest(".mbtip")) { t.remove(); if (b) return; }
