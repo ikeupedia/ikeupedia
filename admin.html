@@ -333,7 +333,11 @@ async function drawOtw(keep) {
   if (keep) { scrollTo(0, y0); requestAnimationFrame(() => scrollTo(0, y0)); }
 }
 function draw() { if (tab === "otw" || tab === "want") drawOtw(); else if (tab === "inbox" || tab === "requests") drawInbox(); else if (tab === "scans") drawScans(); else drawStats(); }
-async function start() { await refreshCounts(); draw(); }
+async function start() {
+  const { data, error } = await sb.rpc("is_admin");
+  if (!error && data !== true) { await sb.auth.signOut(); showLogin(); $("lerr").textContent = "This account can't open the back office."; $("lerr").hidden = false; return; }
+  await refreshCounts(); draw();
+}
 sb.auth.getSession().then(({ data }) => data.session ? start() : showLogin());
 </script>
 </body>
