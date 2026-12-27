@@ -2291,6 +2291,7 @@ async function auSubmit(f) {
     const ux = await clUnOk(un); if (ux) { btn.disabled = false; return auErr(ux); }
     const { ok, st, j } = await auReq(`signup?redirect_to=${encodeURIComponent(auBack)}`, { email: em, password: pw, data: { username: un } }); btn.disabled = false;
     if (!ok && (st === 429 || auRl(j))) return auErr(AU_RL);
+    if (!ok && /sending|smtp|mail/i.test((j && (j.msg || j.message || j.error_description)) || "")) { auSheet(`${auIc}<h3>Almost there!</h3><p>Your account is made, but lots of people are signing up right now and we couldn't send your confirmation email yet.</p><p>Try again in a little while with the button below, or log in later and tap <b>Send the link again</b>.</p><button type="button" class="aubt" data-au="x">Okay</button>${auRsB(em)}`); return; }
     if (!ok) return auErr(j.error_code === "signup_disabled" || /not allowed/i.test(j.msg || "") ? "Sign-ups aren't open yet" : j.error_code === "user_already_exists" ? "This email already has an account" : j.error_code === "weak_password" ? "Choose a stronger password" : "Something went wrong, try again");
     if (j.access_token) { auKeep(j); auDone(); return; }
     auSent(em); return;
