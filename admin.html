@@ -263,6 +263,165 @@ async function drawRare() {
   shell(rareBox(rp) || `<p class="empty">No rare pulls yet.</p>`);
   const rpb = $("rpb"); if (rpb) rpb.onclick = e => { const b = e.target.closest("[data-rp]"); if (!b || b.dataset.rp === rpK) return; rpK = b.dataset.rp; rpb.querySelectorAll("[data-rp]").forEach(x => x.setAttribute("aria-pressed", x === b)); const bx = rpb.querySelector(".box"), t = document.createElement("div"); t.innerHTML = rareBox(rp); bx.replaceWith(t.querySelector("#rpb .box")); };
 }
+async function drawInbox() {
+  shell(`<p class="empty">Loading…</p>`);
+  const fb = tab !== "requests";
+  if (fb && inboxShow === "done") inboxShow = "new";
+  if (!fb && (inboxShow === "message" || inboxShow === "idea")) inboxShow = "new";
+  let q = sb.from("messages").select("*").eq("kind", tab === "requests" ? "request" : "feedback").order("created_at", { ascending: false }).limit(200);
+  if (inboxShow !== "all") q = q.eq("status", inboxShow);
+  const { data, error } = await q;
+  if (error) return shell(`<div class="box err">Couldn't load the inbox: ${esc(error.message)}</div>`);
+  const urls = {}, files = data.filter(m => m.file).map(m => m.file);
+  if (files.length) { const { data: signed } = await sb.storage.from("scans").createSignedUrls(files, 3600); (signed || []).forEach((u, i) => { urls[files[i]] = u.signedUrl; }); }
+  const f = (v, l) => `<button type="button" data-f="${v}" aria-pressed="${inboxShow === v}">${l}</button>`;
+  shell(`<div class="rng">${f("new", "New")}${fb ? f("message", "💌 Messages") + f("idea", "💡 Ideas") : f("done", "Done")}${f("all", "All")}</div>${data.length ? data.map(m => `<div class="msg ${m.status === "new" ? "new" : ""}">
+    <div class="top"><span class="tag ${m.status === "new" ? "new" : ""}">${m.kind === "request" ? "Card request" : m.status === "idea" ? "Idea" : m.status === "message" ? "Message" : "Feedback"}</span><span>${when(m.created_at)}</span>${m.who ? `<span>from <b>${esc(m.who)}</b></span>` : ""}</div>
+    ${m.era ? `<p><b>Era:</b> ${esc(m.era)}</p>` : ""}${m.source ? `<p><b>From:</b> ${esc(m.source)}</p>` : ""}${m.link ? `<p><b>Picture:</b> <a href="${esc(m.link)}" target="_blank" rel="noopener noreferrer">${esc(m.link)}</a></p>` : ""}${m.body ? `<p>${esc(m.body)}</p>` : ""}${m.file ? `<a href="${esc(urls[m.file] || "#")}" target="_blank" rel="noopener"><img class="up" src="${esc(urls[m.file] || "")}" alt="Picture sent with the request" style="width:150px;margin-top:6px"></a>` : ""}
+    <div class="acts">${fb ? (m.status === "new" ? `<button type="button" data-msg="${m.id}">💌 Message</button><button type="button" data-idea="${m.id}">💡 Idea</button>` : `${m.status === "idea" ? `<button type="button" data-msg="${m.id}">Move to messages</button>` : `<button type="button" data-idea="${m.id}">Move to ideas</button>`}<button type="button" data-undo="${m.id}">Move back to new</button>`) : m.status === "new" ? `<button type="button" data-done="${m.id}">✓ Mark as done</button>` : `<button type="button" data-undo="${m.id}">Move back to new</button>`}${m.file ? `<a class="btn" href="${esc(urls[m.file] || "#")}" download target="_blank" rel="noopener">Download picture</a>` : ""}<button type="button" data-del="${m.id}" data-file="${esc(m.file || "")}">Delete</button></div></div>`).join("") : `<p class="empty">${inboxShow === "new" ? "No new messages." : "Nothing here."}</p>`}`);
+  app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { inboxShow = b.dataset.f; drawInbox(); });
+  const act = async (sel, fn) => app.querySelectorAll(sel).forEach(b => b.onclick = async () => { b.disabled = true; await fn(+Object.values(b.dataset)[0]); await refreshCounts(); drawInbox(); });
+  act("[data-done]", id => sb.from("messages").update({ status: "done" }).eq("id", id));
+  act("[data-msg]", id => sb.from("messages").update({ status: "message" }).eq("id", id));
+  act("[data-idea]", id => sb.from("messages").update({ status: "idea" }).eq("id", id));
+  act("[data-undo]", id => sb.from("messages").update({ status: "new" }).eq("id", id));
+  app.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => { if (!confirm("Delete this message?")) return; b.disabled = true; if (b.dataset.file) await sb.storage.from("scans").remove([b.dataset.file]); await sb.from("messages").delete().eq("id", +b.dataset.del); await refreshCounts(); drawInbox(); });
+}
+async function drawScans() {
+  shell(`<p class="empty">Loading…</p>`);
+  let q = sb.from("scans").select("*").order("created_at", { ascending: false }).limit(100);
+  if (scanShow !== "all") q = q.eq("status", scanShow);
+  const { data, error } = await q;
+  if (error) return shell(`<div class="box err">Couldn't load the scans: ${esc(error.message)}</div>`);
+  const urls = {};
+  if (data.length) { const { data: signed } = await sb.storage.from("scans").createSignedUrls(data.map(s => s.file), 3600); (signed || []).forEach((u, i) => { urls[data[i].file] = u.signedUrl; }); }
+  const f = (v, l) => `<button type="button" data-f="${v}" aria-pressed="${scanShow === v}">${l}</button>`;
+  shell(`<div class="rng">${f("new", "New")}${f("approved", "Approved")}${f("rejected", "Rejected")}${f("all", "All")}</div>${data.length ? data.map(s => `<div class="msg ${s.status === "new" ? "new" : ""}"><div class="scan">
+    <div><a href="${esc(urls[s.file] || "#")}" target="_blank" rel="noopener"><img class="up" src="${esc(urls[s.file] || "")}" alt="Uploaded scan"></a><span class="note">Their scan</span></div>
+    <div class="cur">${thumb(cardOf[s.card])}<span class="note">On the site now</span></div>
+    <div class="info"><div class="top"><span class="tag ${s.status === "new" ? "new" : ""}">${s.status === "new" ? "New" : s.status === "approved" ? "Approved" : "Rejected"}</span><span>${when(s.created_at)}</span></div>
+    <p>${cardName(s.card)}</p>${s.who ? `<p><b>Credit:</b> ${esc(s.who)}</p>` : `<p class="note">No @ given</p>`}${s.note ? `<p>${esc(s.note)}</p>` : ""}
+    <div class="acts">${s.status !== "approved" ? `<button type="button" data-ok="${s.id}">✓ Approve</button>` : ""}${s.status !== "rejected" ? `<button type="button" data-no="${s.id}">✕ Reject</button>` : ""}<a class="btn" href="${esc(urls[s.file] || "#")}" download target="_blank" rel="noopener">Download</a><button type="button" data-del="${s.id}" data-file="${esc(s.file)}">Delete</button></div>
+    <p class="note">To put an approved scan on the site, download it and add it to the site with the @ to credit.</p></div></div></div>`).join("") : `<p class="empty">${scanShow === "new" ? "No new scans." : "Nothing here."}</p>`}`);
+  app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { scanShow = b.dataset.f; drawScans(); });
+  const act = (sel, fn) => app.querySelectorAll(sel).forEach(b => b.onclick = async () => { b.disabled = true; await fn(b); await refreshCounts(); drawScans(); });
+  act("[data-ok]", b => sb.from("scans").update({ status: "approved" }).eq("id", +b.dataset.ok));
+  act("[data-no]", b => sb.from("scans").update({ status: "rejected" }).eq("id", +b.dataset.no));
+  act("[data-del]", async b => { if (!confirm("Delete this scan and its picture?")) return; await sb.storage.from("scans").remove([b.dataset.file]); await sb.from("scans").delete().eq("id", +b.dataset.del); });
+}
+const cardText = c => { const e = eraOf[c.era]; return [c.version, c.detail, c.type, c.region, e && e.name, c.id].join(" ").toLowerCase(); };
+function otwSearch(have, want) {
+  const q = otwQ.trim().toLowerCase(); if (q.length < 2) return `<p class="note">Type at least 2 letters, for example "yoi ums" or "sadame hmv".</p>`;
+  const words = q.split(/\s+/), found = CARDS.filter(c => words.every(w => cardText(c).includes(w))).slice(0, 25);
+  const free = `<div class="otw"><span class="thumb"></span><div class="tx"><p>Not on the site yet: <b>${esc(otwQ.trim())}</b></p></div><div class="acts"><button type="button" data-addfree="1">+ Add</button></div></div>`;
+  return (found.length ? found.map(c => `<div class="otw">${thumb(c)}<div class="tx"><p>${cardName(c.id)}</p></div><div class="acts">${have.has(c.id) ? `<span class="note">Already listed</span>` : `<button type="button" data-add="${esc(c.id)}">+ Add</button>`}</div></div>`).join("") : `<p class="empty">No card found.</p>`) + (want ? "" : free);
+}
+const cardLines = id => { const c = cardOf[id]; if (!c) return `<p><b>${esc(id)}</b></p>`; const e = eraOf[c.era]; return `<p><b>${esc(c.version)}</b></p>${c.detail ? `<p>${esc(c.detail)}</p>` : ""}<p class="note">${esc(e ? e.name : c.era)}</p>`; };
+const SOURCES = ["Kelsey", "Blanca", "Elena", "Xianyu", "Bunjang", "Mercari", "Weverse", "Other"];
+const parseNote = n => { n = n || ""; const i = n.indexOf("\n"), first = i < 0 ? n : n.slice(0, i); return SOURCES.includes(first) ? { src: first, txt: i < 0 ? "" : n.slice(i + 1) } : { src: "", txt: n }; };
+function otwSheet(r, save) {
+  const cur = parseNote(r.note); let src = cur.src;
+  const el = document.createElement("div"); el.className = "sheet";
+  el.innerHTML = `<div><div class="hd">${thumb(cardOf[r.card])}<div>${r.card ? cardName(r.card) : `<b>${esc(r.label)}</b>`}</div></div>
+  <div class="chips">${SOURCES.map(x => `<button type="button" data-s="${x}" aria-pressed="${src === x}">${x}</button>`).join("")}</div>
+  <textarea id="stx" placeholder="Write anything (price, tracking, date…)" maxlength="400">${esc(cur.txt)}</textarea>
+  <div class="row2"><button type="button" id="scl">Cancel</button><button type="button" class="pri" id="sok">Save</button></div></div>`;
+  document.body.appendChild(el);
+  el.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { src = src === b.dataset.s ? "" : b.dataset.s; el.querySelectorAll("[data-s]").forEach(x => x.setAttribute("aria-pressed", x.dataset.s === src)); });
+  el.onclick = e => { if (e.target === el) el.remove(); }; el.querySelector("#scl").onclick = () => el.remove();
+  el.querySelector("#sok").onclick = async e => { e.target.disabled = true; const txt = el.querySelector("#stx").value.trim(); const note = (src ? src + (txt ? "\n" + txt : "") : txt).slice(0, 500) || null; el.remove(); await save(note); };
+}
+const OTW_SEED = ["parallel-world-59", "parallel-world-58", "season-greeting-6", "season-greeting-7", "the-sin-bliss-20", "dicon-20", "dicon-21", "dicon-22", "parallel-world-1", "parallel-world-2", "parallel-world-3", "parallel-world-4", "parallel-world-7", "parallel-world-11", "parallel-world-12", "parallel-world-13", "parallel-world-14", "parallel-world-15", "parallel-world-16", "parallel-world-17", "parallel-world-18", "parallel-world-19", "parallel-world-20", "parallel-world-21", "parallel-world-22", "parallel-world-23", "parallel-world-25", "parallel-world-26", "parallel-world-27", "parallel-world-28", "parallel-world-29", "parallel-world-32", "parallel-world-33", "parallel-world-34", "parallel-world-35", "parallel-world-36", "parallel-world-37", "parallel-world-38", "parallel-world-39", "parallel-world-40", "parallel-world-41", "parallel-world-42", "parallel-world-43", "parallel-world-44", "parallel-world-45", "parallel-world-46", "parallel-world-47", "parallel-world-48", "parallel-world-49", "parallel-world-50", "parallel-world-51", "parallel-world-52", "parallel-world-53", "parallel-world-54", "parallel-world-55", "parallel-world-56", "romance-daydream-38", "romance-daydream-14", "desire-unleash-27", "desire-unleash-60", "orange-blood-38", "the-sin-bliss-17", "the-sin-bliss-26", "the-sin-bliss-28", "the-sin-bliss-35", "the-sin-bliss-51", "the-sin-bliss-53", "the-sin-bliss-61", "the-sin-bliss-64", "the-sin-bliss-66", "the-sin-bliss-67", "the-sin-bliss-68", "the-sin-bliss-69", "the-sin-bliss-70", "the-sin-bliss-72", "the-sin-bliss-74", "the-sin-bliss-75", "the-sin-bliss-77", "the-sin-bliss-78", "the-sin-bliss-79", "the-sin-bliss-80", "the-sin-bliss-81", "the-sin-bliss-82", "the-sin-bliss-84", "the-sin-bliss-85", "the-sin-bliss-87", "the-sin-bliss-88", "the-sin-bliss-89", "the-sin-bliss-90", "the-sin-bliss-91", "the-sin-bliss-92", "the-sin-bliss-95", "the-sin-bliss-97", "the-sin-bliss-98", "the-sin-bliss-101", "the-sin-bliss-102", "the-sin-bliss-103", "the-sin-bliss-104", "the-sin-bliss-105"];
+const WANT_SEED = [];
+const TO_OTW = ["parallel-world-1", "parallel-world-2", "parallel-world-3", "parallel-world-4", "parallel-world-7", "parallel-world-11", "parallel-world-12", "parallel-world-13", "orange-blood-38"];
+async function seedList(list, key, label, have) {
+  let done = []; try { done = JSON.parse(localStorage.getItem(key) || "[]"); } catch {}
+  const todo = list.filter(id => !done.includes(id) && cardOf[id]);
+  if (!todo.length) return false;
+  const add = todo.filter(id => !have.has(id));
+  if (add.length) { const { error } = await sb.from("otw").insert(add.map(card => (label ? { card, label } : { card }))); if (error) return false; }
+  try { localStorage.setItem(key, JSON.stringify(done.concat(todo))); } catch {}
+  return add.length > 0;
+}
+const ARRIVED = ["the-sin-bliss-86"];
+const DROP_WANT = ["manifesto-day-1-36", "memorabilia-17", "the-sin-bliss-25"];
+async function dropWant() {
+  let done = []; try { done = JSON.parse(localStorage.getItem("want-dropped") || "[]"); } catch {}
+  const todo = DROP_WANT.filter(id => !done.includes(id));
+  if (!todo.length) return false;
+  const { error } = await sb.from("otw").delete().eq("label", "want").in("card", todo);
+  if (error) return false;
+  try { localStorage.setItem("want-dropped", JSON.stringify(done.concat(todo))); } catch {}
+  return true;
+}
+async function clearArrived() {
+  let done = []; try { done = JSON.parse(localStorage.getItem("otw-arrived") || "[]"); } catch {}
+  const todo = ARRIVED.filter(id => !done.includes(id));
+  if (!todo.length) return false;
+  const { error } = await sb.from("otw").delete().is("label", null).in("card", todo);
+  if (error) return false;
+  try { localStorage.setItem("otw-arrived", JSON.stringify(done.concat(todo))); } catch {}
+  return true;
+}
+const TO_WANT = ["the-sin-bliss-106"];
+async function moveToWant() {
+  let done = []; try { done = JSON.parse(localStorage.getItem("want-moved") || "[]"); } catch {}
+  const todo = TO_WANT.filter(id => !done.includes(id));
+  if (!todo.length) return false;
+  const { data, error } = await sb.from("otw").update({ label: "want" }).is("label", null).in("card", todo).select("card");
+  if (error) return false;
+  const miss = todo.filter(id => !(data || []).some(r => r.card === id));
+  if (miss.length) { const { data: ex } = await sb.from("otw").select("card").in("card", miss); const got = new Set((ex || []).map(r => r.card)); miss.splice(0, miss.length, ...miss.filter(id => !got.has(id))); }
+  if (miss.length) { const { error: e2 } = await sb.from("otw").insert(miss.map(card => ({ card, label: "want" }))); if (e2) return false; }
+  try { localStorage.setItem("want-moved", JSON.stringify(done.concat(todo))); } catch {}
+  return true;
+}
+async function moveToOtw() {
+  let done = []; try { done = JSON.parse(localStorage.getItem("otw-moved") || "[]"); } catch {}
+  const todo = TO_OTW.filter(id => !done.includes(id));
+  if (!todo.length) return false;
+  const { error } = await sb.from("otw").update({ label: null }).eq("label", "want").in("card", todo);
+  if (error) return false;
+  try { localStorage.setItem("otw-moved", JSON.stringify(done.concat(todo))); } catch {}
+  return true;
+}
+const seedOtw = async have => (await seedList(OTW_SEED, "otw-seeded", null, have)) | (await seedList(WANT_SEED, "want-seeded", "want", have));
+async function drawOtw(keep) {
+  const y0 = keep ? scrollY : 0;
+  if (!keep) shell(`<p class="empty">Loading…</p>`);
+  const { data, error } = await sb.from("otw").select("*").order("created_at", { ascending: false });
+  if (error) return shell(`<div class="box err">Couldn't load OTW: ${esc(error.message)}${/otw/.test(error.message) ? "<br>The OTW table isn't set up yet: run the OTW part of backoffice/setup.sql in Supabase → SQL Editor." : ""}</div>`);
+  const seen = new Set(), dup = data.slice().sort((a, b) => a.id - b.id).filter(r => { if (!r.card) return false; const k = r.card + "|" + (r.label || ""); if (seen.has(k)) return true; seen.add(k); return false; }).map(r => r.id);
+  if (dup.length) { await sb.from("otw").delete().in("id", dup); await refreshCounts(); return drawOtw(keep); }
+  if (await dropWant()) { await refreshCounts(); return drawOtw(); }
+  if (await clearArrived()) { await refreshCounts(); return drawOtw(); }
+  if (await moveToOtw()) { await refreshCounts(); return drawOtw(); }
+  if (await moveToWant()) { await refreshCounts(); return drawOtw(); }
+  const have = new Set(data.map(r => r.card).filter(Boolean));
+  if (await seedOtw(have)) { await refreshCounts(); return drawOtw(); }
+  const want = tab === "want", eraIdx = Object.fromEntries(ERAS.map((e, i) => [e.id, i])), ek = r => cardOf[r.card]?.era || "-", pos = r => r.card ? (CARDS.indexOf(cardOf[r.card]) + 1) : 1e9;
+  const sk = r => { const e = eraOf[ek(r)]; return !e ? "3" : (e.kind === "Korean" || e.kind === "Japanese" ? "1" : "2") + e.date; };
+  const all = data.filter(r => (r.label === "want") === want).sort((a, b) => sk(a).localeCompare(sk(b)) || (eraIdx[ek(a)] ?? 1e6) - (eraIdx[ek(b)] ?? 1e6) || pos(a) - pos(b));
+  const sv = r => parseNote(r.note).src || "-", srcIdx = v => { const i = SOURCES.indexOf(v); return i < 0 ? (v === "-" ? 1e6 : 999) : i; };
+  const eras = [...new Set(all.map(sv))].sort((x, y) => srcIdx(x) - srcIdx(y) || x.localeCompare(y)); if (otwEra && !eras.includes(otwEra)) otwEra = "";
+  const rows = otwEra === "" ? all : all.filter(r => sv(r) === otwEra);
+  const bub = (v, l, n) => `<button type="button" data-era="${esc(v)}" aria-pressed="${otwEra === v}">${esc(l)} (${n})</button>`;
+  const bubbles = eras.length > 1 ? `<div class="rng ebub">${bub("", "All", all.length)}${eras.map(v => bub(v, v === "-" ? "Not set" : v, all.filter(r => sv(r) === v).length)).join("")}</div>` : "";
+  shell(`<div class="box"><h2>Add a photocard</h2><input class="srch" id="oq" type="search" placeholder="Search a card (era, store, version…)" value="${esc(otwQ)}" autocomplete="off"><div class="res" id="ores">${otwQ ? otwSearch(have, want) : ""}</div></div>
+  <div class="box"><h2>${want ? "Don't own yet" : "On the way"} (${all.length})</h2>${bubbles}${rows.length ? rows.map(r => `<div class="otw">${thumb(cardOf[r.card])}<div class="tx" data-edit="${r.id}">${r.card ? cardLines(r.card) : `<p><b>${esc(r.label)}</b></p>`}${parseNote(r.note).txt ? `<p class="note">${esc(parseNote(r.note).txt)}</p>` : ""}</div><div class="acts side">${want ? `<button type="button" class="pri" data-ord="${r.id}">📦 Ordered</button>` : ""}<button type="button"${want ? "" : ' class="pri"'} data-got="${r.id}">✓ In my binder</button>${parseNote(r.note).src ? `<span class="src">${esc(parseNote(r.note).src)}</span>` : ""}</div></div>`).join("") : `<p class="empty">${want ? "Nothing here." : "Nothing on the way."}</p>`}</div>`);
+  const box = $("oq"), res = $("ores");
+  const wire = () => {
+    res.querySelectorAll("[data-add]").forEach(b => b.onclick = () => otwSheet({ card: b.dataset.add }, async note => { const { error } = await sb.from("otw").insert(want ? { card: b.dataset.add, note, label: "want" } : { card: b.dataset.add, note }); if (error) return alert(error.message); otwQ = ""; await refreshCounts(); drawOtw(); }));
+    res.querySelectorAll("[data-addfree]").forEach(b => b.onclick = () => { const label = otwQ.trim().slice(0, 200); otwSheet({ label }, async note => { const { error } = await sb.from("otw").insert({ label, note }); if (error) return alert(error.message); otwQ = ""; await refreshCounts(); drawOtw(); }); });
+  };
+  box.oninput = () => { otwQ = box.value; res.innerHTML = otwQ ? otwSearch(have, want) : ""; wire(); };
+  wire();
+  app.querySelectorAll("[data-era]").forEach(b => b.onclick = () => { otwEra = b.dataset.era; drawOtw(true); });
+  app.querySelectorAll("[data-got]").forEach(b => b.onclick = async () => { if (!confirm(`It's in your binder? This removes it from ${want ? "this list" : "OTW"}.`)) return; b.disabled = true; await sb.from("otw").delete().eq("id", +b.dataset.got); await refreshCounts(); drawOtw(true); });
+  app.querySelectorAll("[data-ord]").forEach(b => b.onclick = async () => { b.disabled = true; await sb.from("otw").update({ label: null }).eq("id", +b.dataset.ord); await refreshCounts(); drawOtw(true); });
+  app.querySelectorAll("[data-edit]").forEach(t => t.onclick = () => { const r = data.find(x => x.id === +t.dataset.edit); otwSheet(r, async note => { await sb.from("otw").update({ note }).eq("id", r.id); drawOtw(true); }); });
+  if (keep) { scrollTo(0, y0); requestAnimationFrame(() => scrollTo(0, y0)); }
+}
 function draw() { if (tab === "users") return drawUsers(); if (tab === "visits") return drawVisits(); if (tab === "accounts") return drawAccounts(); if (tab === "reminders") return drawReminders(); if (tab === "rare") return drawRare(); if (tab === "otw" || tab === "want") drawOtw(); else if (tab === "inbox" || tab === "requests") drawInbox(); else if (tab === "scans") drawScans(); else drawStats(); }
 async function start() {
   const { data, error } = await sb.rpc("is_admin");
