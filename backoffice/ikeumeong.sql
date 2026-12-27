@@ -96,7 +96,7 @@ begin
     out := out || c;
   end loop;
   select array_agg(x order by k.tier, x.o) into out from unnest(out) with ordinality as x(x, o) join public.ik_cards k on k.id = x.x;
-  if random() < (case when dog then .1 else .05 end) then
+  if random() < (case when dog then .05 else .01 end) then
     select id into lv from public.ik_cards where tier = 5 order by random() limit 1;
     if lv is not null then out[5] := lv; end if;
   end if;
