@@ -2221,6 +2221,8 @@ async function clLoad() {
   const row = d.j && d.j[0], pr = p.j[0], mine = localStorage.getItem("ikeu-cloud") === clUid(), lat = +localStorage.getItem("ikeu-cloud-at") || 0, sat = row ? Date.parse(row.updated_at) || 0 : 0;
   CL.un = pr.username; CL.avatar = pr.avatar; CL.cover = pr.cover;
   const info = { un: pr.username, unAt: Date.parse(pr.username_at) > 0 ? Date.parse(pr.username_at) : 0, bio: pr.bio, x: pr.x, ig: pr.ig, hid: pr.hidden };
+  const other = localStorage.getItem("ikeu-cloud"), foreign = !!other && other !== clUid();
+  if ((!row || !Object.keys(row.data || {}).length) && foreign) { CL.load = true; for (const k of Object.keys(localStorage)) if (clKey(k) || clSide(k) || k === "ikeu-friends") delRaw(k); setRaw("ikeu-profile-info", JSON.stringify(info)); setRaw("ikeu-cloud", clUid()); setRaw("ikeu-cloud-at", "0"); location.reload(); return; }
   if (!row || !Object.keys(row.data || {}).length) { setRaw("ikeu-cloud", clUid()); const pi = clJ("ikeu-profile-info") || {}; setRaw("ikeu-profile-info", JSON.stringify(Object.assign(pi, pi.un ? {} : { un: pr.username, unAt: info.unAt }))); pInfo = clJ("ikeu-profile-info"); CL.pics = true; await clPush(); auDraw(); if (view === "profile") render(); return; }
   if (mine && lat >= sat) { if (lat > sat) clPush(); return; }
   CL.load = true;
@@ -2231,7 +2233,7 @@ async function clLoad() {
   setRaw("ikeu-profile-pics", JSON.stringify(Object.assign(mine ? old : {}, { av: pr.avatar, cv: pr.cover })));
   setRaw("ikeu-cloud", clUid()); setRaw("ikeu-cloud-at", String(sat)); location.reload();
 }
-function clWipe() { if (CL.un === null) return; for (const k of Object.keys(localStorage)) if (clKey(k) || clSide(k) || k === "ikeu-friends" || k === "ikeu-cloud" || k === "ikeu-cloud-at") delRaw(k); }
+function clWipe(id) { if (CL.un === null && !(id && localStorage.getItem("ikeu-cloud") === id)) return; for (const k of Object.keys(localStorage)) if (clKey(k) || clSide(k) || k === "ikeu-friends" || k === "ikeu-cloud" || k === "ikeu-cloud-at") delRaw(k); }
 async function clPeople() {
   const h = { apikey: SBK, "Content-Type": "application/json", ...(AU.s ? { Authorization: "Bearer " + AU.s.at } : {}) };
   try {
@@ -2293,7 +2295,7 @@ function auDone() {
   const un = auName(); if (un && !pInfo.un) { pInfo.un = un; try { localStorage.setItem("ikeu-profile-info", JSON.stringify(pInfo)); } catch {} }
   auClose(); auDraw(); clLoad().then(() => { auSync(); clPeople(); });
 }
-async function auOut() { const t = AU.s && AU.s.at; auSave(null); clWipe(); if (t) await auReq("logout", null, t); location.replace(location.pathname + location.search); }
+async function auOut() { const t = AU.s && AU.s.at, id = clUid(); auSave(null); clWipe(id); if (t) await auReq("logout", null, t); location.replace(location.pathname + location.search); }
 window.auOut = auOut;
 document.addEventListener("click", e => {
   const t = e.target;
