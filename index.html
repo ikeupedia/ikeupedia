@@ -1382,7 +1382,7 @@ if (OWNER) {
     const nxt = rk > 1 ? all[rk - 2] : null, gap = nxt ? f(nxt) - f(me) + 1 : 0;
     const extra = u => lbTab === "ik" ? `<small>🌈 ${u.pr} Prism${u.lv ? ` · ● ${u.lv} Live` : ""} · ✨ ${u.gd} Gold</small>` : u.me ? "" : lbFr[u.n] === "f" ? `<small>Friends</small>` : "";
     const mx = Math.max(1, f(all[0]));
-    return `<h2 class="ptl" style="margin-top:22px">Leaderboard</h2><p class="pmut">The biggest Jake collectors on IKEUpedia. Tap on a profile and add each other to become friends.</p><div class="pfqk"><a class="tg lnk eback" href="#profile">My profile →</a><a class="tg lnk eback" href="#packs">ikeumeong →</a></div>
+    return `<h2 class="ptl" style="margin-top:22px">Leaderboard</h2><p class="pmut">The biggest Jake collectors on IKEUpedia. Tap on a profile and add each other to become friends.</p><div class="pfqk"><a class="tg lnk eback" href="#profile">← My profile</a><a class="tg lnk eback" href="#packs">ikeumeong →</a></div>
     <div class="pftabs lbtabs">${tabs}</div>
     ${lbTab === "fr" && pool.length < 2 ? `<p class="empty">Add people as friends from their profile to see them here.</p>` : `${pod}
     <a class="lbme" href="#profile"><span class="r">#${rk}</span>${lbAv(me)}<span class="t">You · @${esc(pInfo.un || "username")}<small>${nxt ? `${gap} more to reach #${rk - 1}` : "You're number 1!"}</small></span><span class="v">${f(me)}</span></a>
@@ -1630,7 +1630,7 @@ function mPacks(sets) {
 function vPacks() {
   requestAnimationFrame(mMini);
   const sets = [...mSets()].sort((a, b) => (b.g === "Live") - (a.g === "Live")), all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
-  return `<h2 class="ptl" style="margin-top:22px">IKEUmeong</h2><p class="pmut">Open packs every day, adopt Jake photocards and complete every era.</p><div class="pfqk"><a class="tg lnk eback" href="#leaderboard">← Leaderboard</a><a class="tg lnk eback" href="#profile">← My profile</a></div>
+  return `<h2 class="ptl" style="margin-top:22px">IKEUmeong</h2><p class="pmut">Open packs every day, adopt Jake photocards and complete every era.</p><div class="pfqk"><a class="tg lnk eback" href="#leaderboard">← Leaderboard</a><a class="tg lnk eback" href="#profile">My profile →</a></div>
   ${mPacks(sets)}
   ${sets.map(({ e, cs, g, y }, k) => { const hd = (k === 0 || sets[k - 1].g !== g ? `<h3 class="mgh">${g}</h3>` : ""); const h = cs.filter(c => mOwn[c.id]).length, op = mOpen.has(e.id), sr = cs.filter(c => mOwn[c.id] && mTier(c) >= 2 && mTier(c) <= 3).length, lg = cs.filter(c => mOwn[c.id] && mTier(c) === 4).length;
     return `${hd}<section class="mset${op ? " open" : ""}${h === cs.length ? " mdone" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}">${e.cover ? `<img src="${esc(e.cover)}" alt="">` : `<i class="mico" style="background:${esc(e.color)}">${e.icon}</i>`}<span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em>${h === cs.length ? `<em class="mdchip">Complete</em>` : ""}</span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
