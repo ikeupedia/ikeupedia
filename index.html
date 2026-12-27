@@ -884,6 +884,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .ntr{height:78px;box-sizing:border-box;padding:0 12px}.ntr .lba,.nti{width:44px;height:44px}.ntc{width:44px;height:58px;border-radius:6px}.ntx{display:flex;flex-direction:column;justify-content:center;min-width:0}.ntx>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ntb{flex-direction:row;align-items:center;gap:6px}.ntb .lbfb{padding:7px 12px}.ntdx{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:var(--mut);background:var(--soft,#0000000d)}
 .lbsr{display:block;margin:4px 0 14px}.lbsr input{width:100%;box-sizing:border-box;font-size:16px}#lbres:empty{display:none}#lbres{margin-bottom:14px}.lbgo{font-size:12.5px!important;color:var(--mut)}
 .auspam{font-size:13px!important;color:var(--mut);margin-top:6px!important}.auspl{margin:6px 2px 0;text-align:left;font-size:13px;color:var(--mut)}.aurs{margin:10px 2px 0;text-align:center;font-size:13px;color:var(--mut)}.aufp[disabled]{opacity:.5;cursor:default}
+.gfpk{display:flex;justify-content:center;gap:14px;height:158px;margin:-4px 0 12px;filter:drop-shadow(0 8px 10px #00000030)}.gfp{position:relative;width:88px;height:158px;display:block}.gfp .mpack{position:absolute;left:0;top:0;width:160px;max-width:none;transform-origin:0 0;transform:scale(.55);pointer-events:none;cursor:default}.gfp:first-child{transform:rotate(-7deg)}.gfp:last-child{transform:rotate(7deg)}.gfc h3{margin:4px 0 8px}.gfc p{margin:0 0 16px}
 </style>
 <script>if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true))document.documentElement.classList.add("shell")</script><style>html:not(.shell),html:not(.shell) body{overscroll-behavior-y:none}html:not(.shell) .hdr::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--pan);pointer-events:none}.shell #sc{scroll-padding-top:150px}@media(max-width:600px){.shell #sc{scroll-padding-top:0}}html.shell,html.shell body{height:100%;overflow:hidden}html.shell body{height:100dvh;min-height:0!important;display:flex;flex-direction:column;padding-bottom:0!important}html.shell #sc{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch}html.shell .tabs{position:relative!important;flex:none;transform:none!important;will-change:auto!important}html.shell .tabs::after{display:none!important}html.shell .hdr{position:relative!important;top:0;flex:none}</style>
 <script>if(/Windows/.test(navigator.userAgent)){const r='src:url(fonts/flags.woff2) format("woff2");unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;font-display:swap';document.head.insertAdjacentHTML("beforeend",`<style>@font-face{font-family:Archivo;${r}}@font-face{font-family:"Fira Sans";${r}}@font-face{font-family:FlagsW;${r}}body,button,input,select{font-family:FlagsW,Archivo,system-ui,sans-serif}</style>`)}</script>
@@ -2298,9 +2299,18 @@ async function ikLoad() {
   if (!clUid()) return;
   const a = await ikRpc("is_admin");
   if (a.ok && a.j === true) { const M = new Map(); for (const { cs } of mSets()) for (const c of cs) M.set(c.id, mTier(c)); const L = [...M], txt = JSON.stringify(L); let h = 7; for (let i = 0; i < txt.length; i++) h = (h * 31 + txt.charCodeAt(i)) | 0; if (localStorage.getItem("ik-pool-h") !== String(h)) { const r = await ikRpc("ik_sync", { cards: L }); if (r.ok) setRaw("ik-pool-h", String(h)); } }
-  const r = await ikRpc("ik_me"); if (!r.ok) return; ikApply(r.j);
+  const r = await ikRpc("ik_me"); if (!r.ok) return; ikApply(r.j); setTimeout(gfPop, 900);
   if (["packs", "profile", "leaderboard"].includes(view) && document.activeElement?.id !== "lbq" && !document.querySelector("#mop:not([hidden]),#mpp:not([hidden]),#mview")) { const y = SC.scrollTop; render(); SC.scrollTop = y; }
 }
+const GIFT = { id: "launch", end: "2026-12-29" }, gfSeen = () => localStorage.getItem("ikeu-gift") === GIFT.id, gfOn = () => !!clUid() && mDay() <= GIFT.end && (mBonus() > 0 || gfSeen());
+function gfPop() {
+  if (!clUid() || view !== "packs" || mDay() > GIFT.end || mBonus() <= 0 || gfSeen() || document.querySelector(".mskp,#mop:not([hidden])")) return;
+  const pk = document.querySelector(".mpk .mpack"), p = pk ? `<span class="gfp">${mPackHTML()}</span>` : "";
+  document.body.insertAdjacentHTML("beforeend", `<div class="mskp" role="dialog" aria-modal="true"><div class="mskc gfc">${p ? `<div class="gfpk">${p}${p}</div>` : `<div class="ufav"><span class="ausi"><img src="images/ikeumeong-face.png" alt=""></span></div>`}<h3>2 free packs for launch day!</h3><p>Thank you everyone for the amazing feedback, enjoy the free packs!</p><div class="ufb"><button type="button" class="mobtn">Open my packs</button></div></div></div>`);
+  const el = document.body.lastElementChild; setRaw("ikeu-gift", GIFT.id); ntDraw();
+  el.onclick = ev => { if (ev.target === el || ev.target.closest(".mobtn")) el.remove(); };
+}
+addEventListener("hashchange", () => setTimeout(gfPop, 600));
 const ntSeen = () => clJ("ikeu-notif") || {}, ntAv = u => `<i class="lba${u.av ? "" : " lba0"}" style="${u.av ? `background-image:url('${esc(u.av)}')` : ""}"></i>`;
 function ntList() {
   if (!clUid()) return [];
@@ -2313,7 +2323,8 @@ function ntList() {
   const lim = new Date(Date.now() - 21 * 864e5).toISOString().slice(0, 10);
   for (const [d, ids] of (UPDATES.recent || []).slice(0, 8)) { if (!Array.isArray(ids) || d < lim) continue; const cs = ids.map(id => CARDS.find(c => c.id === id)).filter(Boolean); if (!cs.length) continue; const c = cs[0], e = eraOf[c.era];
     out.push({ t: d + "T00:00:00Z", un: !S.d || d > S.d, h: `<a class="ntr" href="#${esc(c.era)}" data-ntgo><span class="ntc">${artS(c)}</span><span class="ntx">${cs.length > 1 ? `<b>${cs.length} new photocards</b> added` : `New photocard: <b>${esc(c.version)}${c.detail ? " " + esc(c.detail) : ""}</b>`}<small>${esc(e ? e.name : "")} · ${dl(d)}</small></span><span class="v">›</span></a>` }); }
-  if (mCan()) { const n = mUsed() < MDAY ? MDAY - mUsed() : mBonus(); out.push({ t: mDay() + "T00:00:00+09:00", un: S.pk !== mDay(), h: `<a class="ntr" href="#packs" data-ntgo><span class="nti"><img src="images/ikeumeong-face.png" alt=""></span><span class="ntx"><b>${n > 1 ? `${n} ikeumeong packs` : "1 ikeumeong pack"}</b> ready to open<small>New packs every day at midnight KST</small></span><span class="v">›</span></a>` }); }
+  if (gfOn()) out.push({ t: GIFT.end + "T00:00:00+09:00", un: S.g !== GIFT.id && !gfSeen(), h: `<a class="ntr" href="#packs" data-ntgo><span class="nti"><img src="images/ikeumeong-face.png" alt=""></span><span class="ntx"><b>2 free packs for launch day!</b> Thank you everyone for the amazing feedback, enjoy the free packs!<small>From IKEUpedia</small></span><span class="v">›</span></a>` });
+  if (mCan()) { const n = Math.max(0, MDAY - mUsed()) + mBonus(); out.push({ t: mDay() + "T00:00:00+09:00", un: S.pk !== mDay(), h: `<a class="ntr" href="#packs" data-ntgo><span class="nti"><img src="images/ikeumeong-face.png" alt=""></span><span class="ntx"><b>${n > 1 ? `${n} ikeumeong packs` : "1 ikeumeong pack"}</b> ready to open<small>New packs every day at midnight KST</small></span><span class="v">›</span></a>` }); }
   return out.sort((a, b) => (b.t > a.t) - (b.t < a.t));
 }
 function ntDraw() {
@@ -2324,7 +2335,7 @@ function ntOpen() {
   const L = ntList(), was = ntSeen();
   auSheet(`<h3 class="aut3">Notifications</h3><p class="ntcap">New photocards, recently disclosed photocards, friend requests and more will show up here.</p><div class="ntl">${L.length ? L.map(x => `<div class="ntw${x.un ? " un" : ""}">${x.h}</div>`).join("") : `<p class="ntno">Nothing new for now. Friend requests, new photocards and your daily packs will show up here.</p>`}</div>`);
   document.querySelector(".aus").classList.add("ntsh");
-  setRaw("ikeu-notif", JSON.stringify({ t: new Date().toISOString(), d: new Date().toISOString().slice(0, 10), pk: mCan() ? mDay() : was.pk || "", acc: (CL.fra || []).filter(x => x.mine && x.ok).map(x => x.n) })); clTouch("ikeu-notif"); ntDraw();
+  setRaw("ikeu-notif", JSON.stringify({ t: new Date().toISOString(), d: new Date().toISOString().slice(0, 10), pk: mCan() ? mDay() : was.pk || "", acc: (CL.fra || []).filter(x => x.mine && x.ok).map(x => x.n), g: gfOn() ? GIFT.id : was.g || "" })); clTouch("ikeu-notif"); ntDraw();
 }
 window.ntDraw = ntDraw; window.ntCount = () => ntList().filter(x => x.un).length;
 document.addEventListener("click", e => {
