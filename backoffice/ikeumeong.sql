@@ -176,7 +176,7 @@ declare me uuid := auth.uid(); s public.ik_state; ids bigint[];
 begin
   if me is null then raise exception 'Log in first'; end if;
   s := public.ik_row(me);
-  if s.paw ? 'list' then
+  if s.paw ? 'list' and (coalesce((s.paw ->> 'used')::boolean, false) or jsonb_array_length(s.paw -> 'list') >= 3) then
     select array_agg(v::bigint) into ids from jsonb_array_elements_text(s.paw -> 'list') v;
   else
     with c as (
