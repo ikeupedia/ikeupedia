@@ -883,6 +883,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .ntcap{margin:6px 8px 0;font-size:13px;line-height:1.4;color:var(--mut)}
 .ntr{height:78px;box-sizing:border-box;padding:0 12px}.ntr .lba,.nti{width:44px;height:44px}.ntc{width:44px;height:58px;border-radius:6px}.ntx{display:flex;flex-direction:column;justify-content:center;min-width:0}.ntx>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ntb{flex-direction:row;align-items:center;gap:6px}.ntb .lbfb{padding:7px 12px}.ntdx{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:var(--mut);background:var(--soft,#0000000d)}
 .lbsr{display:block;margin:4px 0 14px}.lbsr input{width:100%;box-sizing:border-box;font-size:16px}#lbres:empty{display:none}#lbres{margin-bottom:14px}.lbgo{font-size:12.5px!important;color:var(--mut)}
+.auspam{font-size:13px!important;color:var(--mut);margin-top:6px!important}.aurs{margin:10px 2px 0;text-align:center;font-size:13px;color:var(--mut)}.aufp[disabled]{opacity:.5;cursor:default}
 </style>
 <script>if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true))document.documentElement.classList.add("shell")</script><style>html:not(.shell),html:not(.shell) body{overscroll-behavior-y:none}html:not(.shell) .hdr::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--pan);pointer-events:none}.shell #sc{scroll-padding-top:150px}@media(max-width:600px){.shell #sc{scroll-padding-top:0}}html.shell,html.shell body{height:100%;overflow:hidden}html.shell body{height:100dvh;min-height:0!important;display:flex;flex-direction:column;padding-bottom:0!important}html.shell #sc{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch}html.shell .tabs{position:relative!important;flex:none;transform:none!important;will-change:auto!important}html.shell .tabs::after{display:none!important}html.shell .hdr{position:relative!important;top:0;flex:none}</style>
 <script>if(/Windows/.test(navigator.userAgent)){const r='src:url(fonts/flags.woff2) format("woff2");unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;font-display:swap';document.head.insertAdjacentHTML("beforeend",`<style>@font-face{font-family:Archivo;${r}}@font-face{font-family:"Fira Sans";${r}}@font-face{font-family:FlagsW;${r}}body,button,input,select{font-family:FlagsW,Archivo,system-ui,sans-serif}</style>`)}</script>
@@ -2165,6 +2166,16 @@ function auUn(v) {
 }
 const auRl = j => !!j && (j.code === 429 || /rate_limit/.test(j.error_code || "") || /rate limit/i.test(j.msg || "")), AU_RL = "Lots of people are signing up right now, please try again in a few minutes";
 function auMsg(t, p) { auSheet(`${auIc}<h3>${t}</h3><p>${p}</p><button type="button" class="aubt" data-au="x">Okay</button>`); }
+const auSpam = '<p class="auspam">Can\'t find it? Please make sure to check your spam folder.</p>', auRsB = em => `<button type="button" class="aufp" data-aurs="${esc(em)}">Send the link again</button><p class="aurs" hidden></p>`;
+function auSent(em) { auSheet(`${auIc}<h3>Check your email</h3><p>We sent you a link to confirm your account. Open it on this phone to log in.</p>${auSpam}<button type="button" class="aubt" data-au="x">Okay</button>${auRsB(em)}`); }
+async function auResend(b) {
+  const em = b.dataset.aurs, o = b.parentElement.querySelector(".aurs"), say = t => { if (o) { o.textContent = t; o.hidden = !t; } };
+  b.disabled = true; say("");
+  const { ok, st, j } = await auReq(`resend?redirect_to=${encodeURIComponent(auBack)}`, { type: "signup", email: em });
+  if (ok) { say("We sent you a new link. Please make sure to check your spam folder too."); setTimeout(() => { b.disabled = false; }, 60000); return; }
+  b.disabled = false;
+  say(/second/i.test((j && j.msg) || "") ? "Please wait a minute before asking for a new link" : st === 429 || auRl(j) ? AU_RL : "Something went wrong, try again");
+}
 async function auSubmit(f) {
   const m = f.dataset.m, btn = f.querySelector("[type=submit]"), em = ($("auem") || {}).value?.trim() || "", pw = ($("aupw") || {}).value || "";
   auErr("");
@@ -2176,6 +2187,7 @@ async function auSubmit(f) {
   btn.disabled = true;
   if (m === "in") {
     const { ok, j } = await auReq("token?grant_type=password", { email: em, password: pw }); btn.disabled = false;
+    if (!ok && j.error_code === "email_not_confirmed") { auErr("Confirm your email first, the link is in your inbox or spam"); const e = $("auer"); if (e && !e.nextElementSibling?.matches("[data-aurs]")) e.insertAdjacentHTML("afterend", auRsB(em)); else if (e) e.nextElementSibling.dataset.aurs = em; return; }
     if (!ok) return auErr(j.error_code === "email_not_confirmed" ? "Confirm your email first, the link is in your inbox" : j.error_code === "invalid_credentials" ? "Wrong email or password" : "Something went wrong, try again");
     auKeep(j); auDone(); return;
   }
@@ -2185,12 +2197,12 @@ async function auSubmit(f) {
     if (!ok && (st === 429 || auRl(j))) return auErr(AU_RL);
     if (!ok) return auErr(j.error_code === "signup_disabled" || /not allowed/i.test(j.msg || "") ? "Sign-ups aren't open yet" : j.error_code === "user_already_exists" ? "This email already has an account" : j.error_code === "weak_password" ? "Choose a stronger password" : "Something went wrong, try again");
     if (j.access_token) { auKeep(j); auDone(); return; }
-    auMsg("Check your email", "We sent you a link to confirm your account. Open it on this phone to log in."); return;
+    auSent(em); return;
   }
   if (m === "fp") {
     const r = await auReq(`recover?redirect_to=${encodeURIComponent(auBack)}`, { email: em }); btn.disabled = false;
     if (!r.ok && (r.st === 429 || auRl(r.j))) return auErr(AU_RL);
-    auMsg("Check your email", "If there's an account with this email, we sent you a link to choose a new password."); return;
+    auSheet(`${auIc}<h3>Check your email</h3><p>If there's an account with this email, we sent you a link to choose a new password.</p>${auSpam}<button type="button" class="aubt" data-au="x">Okay</button>`); return;
   }
   if (m === "pw") {
     await auFresh(); const { ok, j } = await auReq("user", { password: pw }, AU.s && AU.s.at, "PUT"); btn.disabled = false;
@@ -2387,6 +2399,7 @@ document.addEventListener("click", e => {
   if (t.closest("[data-audel]")) { document.body.insertAdjacentHTML("beforeend", `<div class="mskp" role="dialog" aria-modal="true"><div class="mskc"><div class="ufav"><span class="ausi"><img src="images/ikeumeong-face.png" alt=""></span></div><h3>Delete your account?</h3><p>Your profile, your collection, your ikeumeong cards and your friends will be deleted for good. This can't be undone.</p><p class="auer" hidden></p><div class="ufb"><button type="button" class="mobtn ufy">Delete my account</button><button type="button" class="ufn">Cancel</button></div></div></div>`); const el = document.body.lastElementChild; el.onclick = async ev => { if (ev.target.closest(".ufy")) { const bt = ev.target.closest(".ufy"), er = el.querySelector(".auer"); bt.disabled = true; bt.textContent = "Deleting…"; const ok = await auDel(); if (ok === true) { el.remove(); const pf = $("pfin"); if (pf) pf.remove(); return; } bt.disabled = false; bt.textContent = "Delete my account"; er.textContent = ok || "Something went wrong, try again"; er.hidden = false; return; } if (ev.target === el || ev.target.closest(".ufn")) el.remove(); }; return; }
   if (t.closest("[data-aulo]")) { document.body.insertAdjacentHTML("beforeend", `<div class="mskp" role="dialog" aria-modal="true"><div class="mskc"><div class="ufav"><span class="ausi"><img src="images/ikeumeong-face.png" alt=""></span></div><h3>Log out?</h3><p>Are you sure you want to log out? You can log back in any time.</p><div class="ufb"><button type="button" class="mobtn ufy">Log out</button><button type="button" class="ufn">Cancel</button></div></div></div>`); const el = document.body.lastElementChild; el.onclick = ev => { if (ev.target.closest(".ufy")) { el.remove(); const pf = $("pfin"); if (pf) pf.remove(); auOut(); return; } if (ev.target === el || ev.target.closest(".ufn")) el.remove(); }; return; }
   if (t.closest(".aubg") || t.closest(".aucl") || t.closest('[data-au="x"]')) { const rec = AU.rec && $("auf") && $("auf").dataset.m === "pw"; auClose(); if (rec) { AU.rec = false; (async () => { if (await clLoad() === true) return; auSync(); clPeople(); auNow(); })(); } return; }
+  const rs = t.closest("[data-aurs]"); if (rs) { if (!rs.disabled) auResend(rs); return; }
   const a = t.closest("[data-au]"); if (!a) return;
   const k = a.dataset.au;
   if (k === "up" || k === "in") return auForm(k);
