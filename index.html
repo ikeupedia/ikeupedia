@@ -876,6 +876,10 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .lbme.lbin{width:100%;box-sizing:border-box;border:0;font:inherit;text-align:left;cursor:pointer}
 .pflr{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:14px}.pflr .pflo{margin:0}.pflr span{color:var(--mut)}.pflo.pfdl{color:var(--mut)}
 .mpwe{margin:8px 0 2px;font-size:13px;color:var(--mut);text-align:center}
+.tabs .aut{position:relative}.ntbd{position:absolute;top:0;left:50%;margin-left:5px;min-width:17px;height:17px;border-radius:9px;background:#e0243b;color:#fff;font-size:10.5px;line-height:17px;font-weight:700;font-style:normal;text-align:center;padding:0 4px;box-sizing:border-box;box-shadow:0 0 0 2px var(--bg)}
+.ntbx{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:-6px 0 14px;box-shadow:0 6px 20px #0000000d;font-size:14px;color:var(--ink)}.ntbx span{font-size:17px}.ntbx em{margin-left:auto;font-style:normal;font-size:13px;font-weight:600;color:var(--mut)}.ntbx .ntbd{position:static;margin:0;box-shadow:none}.ntbx.pnt{margin:0 0 14px}
+.ntl{display:grid;gap:6px;margin-top:12px;text-align:left}.ntw{border-radius:12px;border:1px solid var(--line)}.ntw.un{background:var(--tint);border-color:transparent}.ntr{display:flex;align-items:center;gap:10px;padding:10px 12px;color:inherit;text-decoration:none}.ntr .lba{width:40px;height:40px;flex:none}.ntx{flex:1;min-width:0;font-size:14px;line-height:1.3}.ntx small{display:block;color:var(--mut);font-size:12px;margin-top:2px}.ntb{display:flex;flex-direction:column;gap:5px}.ntb .lbfb{margin:0;padding:6px 12px;font-size:12.5px}.ntr .v{color:var(--mut);font-size:18px}
+.ntc{width:34px;height:52px;flex:none;border-radius:5px;overflow:hidden;display:block}.ntc>*{width:100%!important;height:100%!important;margin:0!important}.ntc img{width:100%;height:100%;object-fit:cover}.nti{width:40px;height:40px;flex:none;border-radius:11px;background:linear-gradient(135deg,#eef2fb,#d9e2f6);display:grid;place-items:center}.nti img{width:30px}.ntno{color:var(--mut);font-size:14px;margin:18px 6px}
 </style>
 <script>if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true))document.documentElement.classList.add("shell")</script><style>html:not(.shell),html:not(.shell) body{overscroll-behavior-y:none}html:not(.shell) .hdr::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--pan);pointer-events:none}.shell #sc{scroll-padding-top:150px}@media(max-width:600px){.shell #sc{scroll-padding-top:0}}html.shell,html.shell body{height:100%;overflow:hidden}html.shell body{height:100dvh;min-height:0!important;display:flex;flex-direction:column;padding-bottom:0!important}html.shell #sc{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch}html.shell .tabs{position:relative!important;flex:none;transform:none!important;will-change:auto!important}html.shell .tabs::after{display:none!important}html.shell .hdr{position:relative!important;top:0;flex:none}</style>
 <script>if(/Windows/.test(navigator.userAgent)){const r='src:url(fonts/flags.woff2) format("woff2");unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;font-display:swap';document.head.insertAdjacentHTML("beforeend",`<style>@font-face{font-family:Archivo;${r}}@font-face{font-family:"Fira Sans";${r}}@font-face{font-family:FlagsW;${r}}body,button,input,select{font-family:FlagsW,Archivo,system-ui,sans-serif}</style>`)}</script>
@@ -1287,7 +1291,7 @@ function vProfile() {
   if (pTab === "eras" && pEra && !pc && body && body.startsWith('<button type="button" class="tg lnk pfback" data-pe="">← All eras</button>')) return `<button type="button" class="tg lnk eback" data-pe="">← Profile</button>` + body.replace('<button type="button" class="tg lnk pfback" data-pe="">← All eras</button>', "");
   if (pc && pTab === "eras") { const cs = chrono([...pc[2]]); return `<button type="button" class="tg lnk eback" data-pe="">← Profile</button><h2 class="ptl">${pc[0] === "OTW" ? "On the way" : pc[0]}</h2>${pCatH(pEra, cs)}`; }
   return `<h2 class="ptl" style="margin-top:22px">My profile</h2><p class="pmut">If you don't want your profile to show up anywhere, turn it off in Edit profile.</p>
-  <div class="pfqk"><a class="tg lnk eback" href="#leaderboard">← Leaderboard</a><a class="tg lnk eback" href="#packs">ikeumeong →</a></div>
+  <div class="pfqk"><a class="tg lnk eback" href="#leaderboard">← Leaderboard</a><a class="tg lnk eback" href="#packs">ikeumeong →</a></div>${window.AU && AU.s && window.ntCount ? (() => { const n = ntCount(); return `<button type="button" class="ntbx pnt" data-nt><span>🔔</span><b>Notifications</b>${n ? `<i class="ntbd">${n > 9 ? "9+" : n}</i>` : ""}<em>See →</em></button>`; })() : ""}
   ${(() => { const S = [[mPkN > 0, "Open your first ikeumeong pack", "#packs"], [have.length > 0, "Mark the photocards you own", "#eras"], [!!(pPic.av || pPic.cv || pInfo.bio), "Customize your profile", ""]]; const wl = localStorage.getItem("ikeu-welcome"); if (S.every(x => x[0])) { if (wl === "box") { localStorage.setItem("ikeu-welcome", "done"); setTimeout(() => typeof mPop === "function" && mPop(`<div class="pfwd"><i></i></div><h3>You're all set!</h3><p>Your profile is ready.<br>Enjoy IKEUpedia!</p>`, "Thank you!"), 350); } return ""; } if (wl !== "box") localStorage.setItem("ikeu-welcome", "box"); return `<div class="pfwl"><b>Welcome to your profile!</b><span>3 steps to get started</span><ol>${S.map(([d, t, h]) => `<li class="${d ? "dn" : ""}">${h && !d ? `<a href="${h}">${t}</a>` : !h && !d ? `<button type="button" data-pinfo>${t}</button>` : t}</li>`).join("")}</ol></div>`; })()}
   <div class="pfh"><div class="pfcv${pPic.cv ? "" : " pfcv0"}"${pPic.cv ? ` style="background-image:url('${pPic.cv}')"` : ""}><button type="button" class="pfedb" data-pinfo>Edit profile</button></div><div class="pfu"><i class="pfa${pPic.av ? "" : " pfa0"}"${pPic.av ? ` style="background-image:url('${pPic.av}')"` : ""}>${pRankFn && have.length ? pRkB(pRankFn(have.length)) : ""}</i><div><b>@${esc(pInfo.un || "username")}${window.AU && AU.admin ? `<em class="pfadm">Admin</em>` : ""}</b>${pInfo.hid ? `<em class="pfhid">Hidden profile</em>` : ""}${pLinks(pInfo.bio, pInfo.x, pInfo.ig)}${pInfo.bio ? "" : `<p class="pfbio pfbio0">Add a bio in Edit profile</p>`}</div></div><input type="file" accept="image/*" id="ppf" hidden>
   <div class="pfpg"><div><b>Overall progress · ${pct}%</b><span><b>${have.length}</b> / ${CARDS.length}</span></div><i><s style="width:${(have.length / CARDS.length * 100).toFixed(1)}%"></s></i></div>
@@ -1908,7 +1912,7 @@ function nstrip() {
 }
 function render() {
   shown = []; nsSaved = null;
-  if (view === "eras" && !$("nstrip").innerHTML) nstrip(); $("nstrip").hidden = view !== "eras" || !nsL.length; if (window.auBox) auBox();
+  if (view === "eras" && !$("nstrip").innerHTML) nstrip(); $("nstrip").hidden = view !== "eras" || !nsL.length; if (window.auBox) auBox(); if (window.ntDraw) ntDraw();
   $("bar").hidden = view !== "eras";
   for (const t of document.querySelectorAll(".tab")) t.dataset.v === view ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current");
   $("list").innerHTML = VIEWS[view]();
@@ -2120,14 +2124,14 @@ function auDraw() {
   let t = d.querySelector(".aut"); if (!t) { d.insertAdjacentHTML("beforeend", `<button class="tab aut" type="button"></button>`); t = d.querySelector(".aut"); }
   if (AU.s) { t.dataset.v = "profile"; t.innerHTML = auPerson + "Me"; } else { delete t.dataset.v; t.innerHTML = auPerson + "Log in"; }
   view === "profile" && AU.s ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current");
-  auBox();
+  auBox(); ntDraw();
 }
 function auBox() {
   let b = $("aub"); if (!b) { $("nstrip").insertAdjacentHTML("afterend", `<div id="aub" hidden></div>`); b = $("aub"); }
   b.hidden = view !== "eras" || !!era; if (b.hidden) return;
   if (!AU.s) { b.innerHTML = `<div class="aub"><span class="aui"><img src="images/ikeumeong-face.png" alt=""></span><span class="aux"><b>Your profile</b><small>Track your Jake photocard<br>collection and more</small></span><button type="button" class="nsa" data-au="up">Sign up →</button></div>`; return; }
   const left = MDAY - mUsed(), av = pPic.av;
-  b.innerHTML = `<div class="aub"><span class="aui${av ? " auiv" : ""}"${av ? ` style="background-image:url('${av}')"` : ""}>${av ? "" : `<img src="images/ikeumeong-face.png" alt="">`}</span><span class="aux"><b>Hi @${esc(auName() || "you")}</b><small>${pDemo.have.length} / ${CARDS.length} collected</small><small>${left > 0 ? `${left} ikeumeong pack${left > 1 ? "s" : ""} ready` : `Next packs in ${mWait()}`}</small></span><a class="nsa" href="#profile">Profile →</a></div>`;
+  b.innerHTML = `<div class="aub"><span class="aui${av ? " auiv" : ""}"${av ? ` style="background-image:url('${av}')"` : ""}>${av ? "" : `<img src="images/ikeumeong-face.png" alt="">`}</span><span class="aux"><b>Hi @${esc(auName() || "you")}</b><small>${pDemo.have.length} / ${CARDS.length} collected</small><small>${left > 0 ? `${left} ikeumeong pack${left > 1 ? "s" : ""} ready` : `Next packs in ${mWait()}`}</small></span><a class="nsa" href="#profile">Profile →</a></div>${(() => { const n = window.ntDraw ? ntList().filter(x => x.un).length : 0; return n ? `<button type="button" class="ntbx" data-nt><span>🔔</span><b>${n} new notification${n > 1 ? "s" : ""}</b><em>See →</em></button>` : ""; })()}`;
 }
 window.auBox = auBox;
 function auClose() { document.querySelectorAll(".aubg,.aus").forEach(e => e.remove()); }
@@ -2186,7 +2190,7 @@ async function auSubmit(f) {
 const CL = { un: null, load: false, t: 0, pics: false, srv: {}, people: false };
 window.unSrv = CL.srv;
 const clUid = () => AU.s && AU.s.user && AU.s.user.id;
-const clKey = k => /^(ikeu-profile-demo|ikeu-closed|ikeu-welcome|ikeu-showcase|ikeu-showcase-hide|ikeumeong-(selfies|done))$/.test(k);
+const clKey = k => /^(ikeu-profile-demo|ikeu-closed|ikeu-welcome|ikeu-showcase|ikeu-showcase-hide|ikeu-notif|ikeumeong-(selfies|done))$/.test(k);
 const clIk = k => k.startsWith("ikeumeong-") && k !== "ikeumeong-reset-2";
 const clSide = k => k === "ikeu-profile-info" || k === "ikeu-profile-pics" || k === "ikeu-showcase";
 const SP = Storage.prototype, oSet = SP.setItem, oDel = SP.removeItem;
@@ -2257,8 +2261,8 @@ async function clPeople() {
     const list = rows.filter(r => r.id !== me).map(r => ({ id: r.id, n: r.username, av: r.avatar, cv: r.cover, cards: r.cards, ot: r.ot, ik: r.ik, pr: r.pr, gd: r.gd, lv: r.lv, er: 0, stk: 0, sc: Array.isArray(r.showcase) ? r.showcase : [], bio: r.bio, x: r.x, ig: r.ig, fr: fc[r.id] || 0, adm: ad.has(r.id) }));
     window.lbSet(list); CL.people = true;
     for (const k of Object.keys(lbFr)) delete lbFr[k];
-    if (me) { const f = await clRest("rest/v1/friends?select=a,b,accepted"); const byId = new Map(list.map(u => [u.id, u.n])); if (f && f.ok) for (const x of f.j) { const o = x.a === me ? x.b : x.a, n = byId.get(o); if (n) lbFr[n] = x.accepted ? "f" : x.a === me ? "s" : "r"; } }
-    setRaw("ikeu-friends", JSON.stringify(lbFr));
+    if (me) { const f = await clRest("rest/v1/friends?select=a,b,accepted,created_at"); const byId = new Map(list.map(u => [u.id, u.n])); const fa = []; if (f && f.ok) { for (const x of f.j) { const o = x.a === me ? x.b : x.a, n = byId.get(o); if (n) { lbFr[n] = x.accepted ? "f" : x.a === me ? "s" : "r"; fa.push({ n, at: x.created_at, mine: x.a === me, ok: x.accepted }); } } CL.fra = fa; } }
+    setRaw("ikeu-friends", JSON.stringify(lbFr)); ntDraw(); if (document.querySelector(".aus.ntsh")) ntOpen();
     if (/^#u-/.test(location.hash) && view !== location.hash.slice(1)) dispatchEvent(new HashChangeEvent("hashchange"));
     else if (["leaderboard", "profile", "friends"].includes(view) || view.startsWith("u-")) { const y = SC.scrollTop; render(); SC.scrollTop = y; }
   } catch {}
@@ -2273,6 +2277,39 @@ async function ikLoad() {
   const r = await ikRpc("ik_me"); if (!r.ok) return; ikApply(r.j);
   if (["packs", "profile", "leaderboard"].includes(view) && !document.querySelector("#mop:not([hidden]),#mpp:not([hidden]),#mview")) { const y = SC.scrollTop; render(); SC.scrollTop = y; }
 }
+const ntSeen = () => clJ("ikeu-notif") || {}, ntAv = u => `<i class="lba${u.av ? "" : " lba0"}" style="${u.av ? `background-image:url('${esc(u.av)}')` : ""}"></i>`;
+function ntList() {
+  if (!clUid()) return [];
+  const S = ntSeen(), out = [], M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], dl = d => `${M[+d.slice(5, 7) - 1]} ${+d.slice(8, 10)}`, ago = t => { const m = Math.round((Date.now() - Date.parse(t)) / 6e4); return m < 60 ? `${Math.max(1, m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`; };
+  for (const x of CL.fra || []) {
+    const u = (window.mLBU || []).find(z => z.n === x.n); if (!u) continue;
+    if (!x.mine && !x.ok) out.push({ t: x.at, un: !S.t || x.at > S.t, h: `<div class="ntr">${ntAv(u)}<span class="ntx"><b>@${esc(x.n)}</b> sent you a friend request<small>${ago(x.at)}</small></span><span class="ntb"><button type="button" class="lbfb" data-lbf="${esc(x.n)}">Accept</button><button type="button" class="lbfb sent" data-lbx="${esc(x.n)}">Decline</button></span></div>` });
+    if (x.mine && x.ok) { const un = !(S.acc || []).includes(x.n); if (un || Date.now() - Date.parse(x.at) < 14 * 864e5) out.push({ t: un ? new Date().toISOString() : x.at, un, h: `<a class="ntr" href="#u-${esc(x.n)}">${ntAv(u)}<span class="ntx"><b>@${esc(x.n)}</b> accepted your friend request<small>You're friends now</small></span><span class="v">›</span></a>` }); }
+  }
+  const lim = new Date(Date.now() - 21 * 864e5).toISOString().slice(0, 10);
+  for (const [d, ids] of (UPDATES.recent || []).slice(0, 8)) { if (!Array.isArray(ids) || d < lim) continue; const cs = ids.map(id => CARDS.find(c => c.id === id)).filter(Boolean); if (!cs.length) continue; const c = cs[0], e = eraOf[c.era];
+    out.push({ t: d + "T00:00:00Z", un: !S.d || d > S.d, h: `<a class="ntr" href="#${esc(c.era)}" data-ntgo><span class="ntc">${artS(c)}</span><span class="ntx">${cs.length > 1 ? `<b>${cs.length} new photocards</b> added` : `New photocard: <b>${esc(c.version)}${c.detail ? " " + esc(c.detail) : ""}</b>`}<small>${esc(e ? e.name : "")} · ${dl(d)}</small></span><span class="v">›</span></a>` }); }
+  if (mCan()) { const n = mUsed() < MDAY ? MDAY - mUsed() : mBonus(); out.push({ t: mDay() + "T00:00:00+09:00", un: S.pk !== mDay(), h: `<a class="ntr" href="#packs" data-ntgo><span class="nti"><img src="images/ikeumeong-face.png" alt=""></span><span class="ntx"><b>${n > 1 ? `${n} ikeumeong packs` : "1 ikeumeong pack"}</b> ready to open<small>New packs every day at midnight KST</small></span><span class="v">›</span></a>` }); }
+  return out.sort((a, b) => (b.t > a.t) - (b.t < a.t));
+}
+function ntDraw() {
+  const t = document.querySelector(".tabs .aut"); if (!t) return; const n = clUid() ? ntList().filter(x => x.un).length : 0;
+  let b = t.querySelector(".ntbd"); if (!n) { if (b) b.remove(); return; } if (!b) { t.insertAdjacentHTML("beforeend", `<i class="ntbd"></i>`); b = t.querySelector(".ntbd"); } b.textContent = n > 9 ? "9+" : n;
+}
+function ntOpen() {
+  const L = ntList(), was = ntSeen();
+  auSheet(`<h3 class="aut3">Notifications</h3><div class="ntl">${L.length ? L.map(x => `<div class="ntw${x.un ? " un" : ""}">${x.h}</div>`).join("") : `<p class="ntno">Nothing new for now. Friend requests, new photocards and your daily packs will show up here.</p>`}</div>`);
+  document.querySelector(".aus").classList.add("ntsh");
+  setRaw("ikeu-notif", JSON.stringify({ t: new Date().toISOString(), d: new Date().toISOString().slice(0, 10), pk: mCan() ? mDay() : was.pk || "", acc: (CL.fra || []).filter(x => x.mine && x.ok).map(x => x.n) })); clTouch("ikeu-notif"); ntDraw();
+}
+window.ntDraw = ntDraw; window.ntCount = () => ntList().filter(x => x.un).length;
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-nt]")) { e.preventDefault(); setTimeout(ntOpen); return; }
+  if (e.target.closest(".ntsh [data-ntgo]")) { auClose(); return; }
+  if (e.target.closest(".ntsh a.ntr")) { auClose(); return; }
+  if (e.target.closest(".ntsh [data-lbf],.ntsh [data-lbx]")) setTimeout(() => { if (document.querySelector(".aus.ntsh")) ntOpen(); }, 60);
+});
+setInterval(() => { if (clUid() && document.visibilityState === "visible") clPeople(); }, 18e4);
 window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad }; window.auAsk = auAsk;
 const clId = n => (window.mLBU || []).find(u => u.n === n);
 document.addEventListener("click", e => {
