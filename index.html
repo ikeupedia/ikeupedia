@@ -1427,7 +1427,7 @@ if (OWNER) {
     return hit.length ? `<div class="lbls">${hit.map(u => `<a class="lbr" href="#u-${esc(u.n)}">${lbAv(u)}<span class="t">@${esc(u.n)}${lbSt(u.n) ? `<small>${lbSt(u.n)}</small>` : ""}</span><span class="v lbgo">${lbFr[u.n] ? "View" : "Add"} →</span></a>`).join("")}</div>` : `<p class="empty">No one found with that username.</p>`; };
   window.lbSearch = v => { lbQ = v; const r = $("lbres"), m = $("lbmain"); if (!r || !m) return; r.innerHTML = lbFind(v); m.hidden = !!v.trim(); };
   const lbMe = () => { const by = new Map(CARDS.map(c => [c.id, c])), h = pDemo.have.filter(id => by.has(id)), otn = pDemo.soon.filter(id => by.has(id)).length, ikn = Object.keys(mOwn).filter(k => mOwn[k]).length; return { n: pInfo.un || "username", me: 1, av: pPic.av || "", cv: pPic.cv || "", cards: h.length, ot: otn, ik: ikn, pr: 0, lv: 0, gd: 0, er: 0, stk: 0 }; };
-  const lbLv = u => { if (!window.ikMyLv) return ""; const l = u.me ? ikMyLv().l : u.ik || u.op ? ikLvOf(ikXp(u.ik || 0, u.op || 0)).l : 0; return l ? `<mark class="lblv">Lv. ${l}</mark>` : ""; };
+  const lbLv = u => { if (!window.ikMyLv || lbTab !== "ik") return ""; const l = u.me ? ikMyLv().l : u.ik || u.op ? ikLvOf(ikXp(u.ik || 0, u.op || 0)).l : 0; return l ? `<mark class="lblv">Lv. ${l}</mark>` : ""; };
   const lbAv = (u, c = "") => `<i class="lba${c}${u.av ? "" : " lba0"}" style="${u.av ? `background-image:url('${esc(u.av)}')` : ""}"></i>`;
   VIEWS.leaderboard = () => {
     const [, f, fm] = LBT[lbTab], me = lbMe(), pool = (lbTab === "fr" ? LBU.filter(u => lbFr[u.n] === "f") : LBU).concat(window.AU && AU.s ? me : []), all = [...pool].sort((a, b) => f(b) - f(a)), rk = all.indexOf(me) + 1, top = all.slice(0, 3), rest = all.slice(3, 12);
