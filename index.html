@@ -870,7 +870,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .aus .auer{margin:12px 2px 0;text-align:left;font-size:13.5px;color:#c0392b}.aus form .aubt{margin-top:18px}
 .aufp{all:unset;cursor:pointer;display:block;margin:14px auto 0;font-size:13.5px;color:var(--mut);text-decoration:underline}
 .pflo{all:unset;cursor:pointer;display:block;margin:14px auto 0;font-size:14px;font-weight:600;color:#c0392b}
-.pfqk{display:flex;justify-content:center;gap:10px;margin:0 0 16px}.pfqk .eback{margin:0;flex:1;max-width:200px;justify-content:center;text-align:center}
+.qkn{display:flex;gap:6px;margin:0 0 16px}.qkn a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 3px;border-radius:12px;border:1px solid var(--line);background:var(--pan);color:var(--ink);font-weight:600;font-size:12.5px;line-height:1.15;text-decoration:none;box-shadow:0 1px 2px #0000000d}.qkn a[aria-current]{background:light-dark(#2f3542,#e8eaf0);border-color:light-dark(#2f3542,#e8eaf0);color:light-dark(#fff,#202126)}.pfqk{display:flex;justify-content:center;gap:10px;margin:0 0 16px}.pfqk .eback{margin:0;flex:1;max-width:200px;justify-content:center;text-align:center}
 
 
 .lbme.lbin{width:100%;box-sizing:border-box;border:0;font:inherit;text-align:left;cursor:pointer}
@@ -1298,7 +1298,7 @@ function vProfile() {
   if (pTab === "eras" && pEra && !pc && body && body.startsWith('<button type="button" class="tg lnk pfback" data-pe="">← All eras</button>')) return `<button type="button" class="tg lnk eback" data-pe="">← Profile</button>` + body.replace('<button type="button" class="tg lnk pfback" data-pe="">← All eras</button>', "");
   if (pc && pTab === "eras") { const cs = chrono([...pc[2]]); return `<button type="button" class="tg lnk eback" data-pe="">← Profile</button><h2 class="ptl">${pc[0] === "OTW" ? "On the way" : pc[0]}</h2>${pCatH(pEra, cs)}`; }
   return `<h2 class="ptl" style="margin-top:22px">My profile</h2><p class="pmut">If you don't want your profile to show up anywhere, turn it off in Edit profile.</p>
-  <div class="pfqk"><a class="tg lnk eback" href="#leaderboard">← Leaderboard</a><a class="tg lnk eback" href="#packs">ikeumeong →</a></div>${window.AU && AU.s && window.ntCount ? (() => { const n = ntCount(); return `<button type="button" class="ntbx pnt" data-nt><b>Notifications</b>${n ? `<i class="ntbd">${n > 9 ? "9+" : n}</i>` : ""}<em>See →</em></button>`; })() : ""}
+  ${qkNav("pf")}${window.AU && AU.s && window.ntCount ? (() => { const n = ntCount(); return `<button type="button" class="ntbx pnt" data-nt><b>Notifications</b>${n ? `<i class="ntbd">${n > 9 ? "9+" : n}</i>` : ""}<em>See →</em></button>`; })() : ""}
   ${(() => { const S = [[mPkN > 0, "Open your first ikeumeong pack", "#packs"], [have.length > 0, "Mark the photocards you own", "#eras"], [!!(pPic.av || pPic.cv || pInfo.bio), "Customize your profile", ""]]; const wl = localStorage.getItem("ikeu-welcome"); if (S.every(x => x[0])) { if (wl === "box") { localStorage.setItem("ikeu-welcome", "done"); setTimeout(() => typeof mPop === "function" && mPop(`<div class="pfwd"><i></i></div><h3>You're all set!</h3><p>Your profile is ready.<br>Enjoy IKEUpedia!</p>`, "Thank you!"), 350); } return ""; } if (wl !== "box") localStorage.setItem("ikeu-welcome", "box"); return `<div class="pfwl"><b>Welcome to your profile!</b><span>3 steps to get started</span><ol>${S.map(([d, t, h]) => `<li class="${d ? "dn" : ""}">${h && !d ? `<a href="${h}">${t}</a>` : !h && !d ? `<button type="button" data-pinfo>${t}</button>` : t}</li>`).join("")}</ol></div>`; })()}
   <div class="pfh"><div class="pfcv${pPic.cv ? "" : " pfcv0"}"${pPic.cv ? ` style="background-image:url('${pPic.cv}')"` : ""}><button type="button" class="pfedb" data-pinfo>Edit profile</button></div><div class="pfu"><i class="pfa${pPic.av ? "" : " pfa0"}"${pPic.av ? ` style="background-image:url('${pPic.av}')"` : ""}>${pRankFn && have.length ? pRkB(pRankFn(have.length)) : ""}</i><div><b>@${esc(pInfo.un || "username")}${window.AU && AU.admin ? `<em class="pfadm">Admin</em>` : ""}</b>${pInfo.hid ? `<em class="pfhid">Hidden profile</em>` : ""}${pLinks(pInfo.bio, pInfo.x, pInfo.ig)}${pInfo.bio ? "" : `<p class="pfbio pfbio0">Add a bio in Edit profile</p>`}</div></div><input type="file" accept="image/*" id="ppf" hidden>
   <div class="pfpg"><div><b>Overall progress · ${pct}%</b><span><b>${have.length}</b> / ${CARDS.length}</span></div><i><s style="width:${(have.length / CARDS.length * 100).toFixed(1)}%"></s></i></div>
@@ -1389,7 +1389,7 @@ if (OWNER) {
   const ikFb = n => { const st = lbFr[n]; return st === "r" ? `<button type="button" class="lbfb" data-lbf="${esc(n)}">Accept friend request</button>` : st === "f" ? `<button type="button" class="lbfb on" data-lbf="${esc(n)}">✓ Friends</button>` : st === "s" ? `<button type="button" class="lbfb sent" data-lbf="${esc(n)}">Request sent</button>` : `<button type="button" class="lbfb" data-lbf="${esc(n)}">+ Add friend</button>`; };
   const ikCardH = c => `<span class="mc own ikfc t${mTier(c)}">${c.live ? mCard(c, 1).replace(/<i class="mimg"[^>]*><\/i>/, `<video class="mimg" src="${esc(c.live)}" poster="${esc(c.img)}" muted autoplay loop playsinline preload="metadata" disablepictureinpicture></video>`) : mCard(c, 1)}</span>`;
   VIEWS.ikp = () => {
-    const n = window.ikpN || "", me = ikMe(n), c = ikGet(n), d = c.d, top = `<div class="pfqk"><a class="tg lnk eback" href="#leaderboard">← Leaderboard</a><a class="tg lnk eback" href="#packs">ikeumeong →</a></div>`;
+    const n = window.ikpN || "", me = ikMe(n), c = ikGet(n), d = c.d, top = `${qkNav("ikp")}`;
     if (!d) return top + (c.ld ? `<p class="empty">Loading…</p>` : `<p class="empty">This profile isn't available.</p>`);
     const P = ikPool(), own = me ? Object.keys(mOwn).filter(k => mOwn[k] && P.has(k)) : (d.own || []).filter(k => P.has(k)), has = new Set(own), opened = me ? Math.max(mPkN, d.opened || 0) : d.opened || 0;
     const L = ikLvOf(ikXp(own.length, opened)), pr = Math.min(1, (L.xp - L.a) / (L.b - L.a)), av = me ? pPic.av || d.a : d.a, lu = LBU.find(u => u.n.toLowerCase() === n), cv = me ? pPic.cv || "" : (lu && lu.cv) || "";
@@ -1436,7 +1436,7 @@ if (OWNER) {
     const nxt = rk > 1 ? all[rk - 2] : null, gap = nxt ? f(nxt) - f(me) + 1 : 0;
     const extra = u => lbTab === "ik" ? `<small>🌈 ${u.pr} Prism${u.lv ? ` · ● ${u.lv} Live` : ""} · ✨ ${u.gd} Gold</small>` : (t => t ? `<small>${t}</small>` : "")([u.ot ? `${u.cards} owned · ${u.ot} otw` : "", !u.me && lbFr[u.n] === "f" ? "Friends" : ""].filter(Boolean).join(" · "));
     const mx = Math.max(1, f(all[0]));
-    return `<h2 class="ptl" style="margin-top:22px">Leaderboard</h2><p class="pmut">The biggest Jake collectors on IKEUpedia. Tap on a profile and add each other to become friends.</p><div class="pfqk"><a class="tg lnk eback" href="#profile">← My profile</a><a class="tg lnk eback" href="#packs">ikeumeong →</a></div>
+    return `<h2 class="ptl" style="margin-top:22px">Leaderboard</h2><p class="pmut">The biggest Jake collectors on IKEUpedia. Tap on a profile and add each other to become friends.</p>${qkNav("lb")}
     <label class="srch lbsr"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="lbq" type="search" placeholder="Search usernames" aria-label="Search usernames" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc(lbQ)}"></label>
     <div id="lbres">${lbFind(lbQ)}</div><div id="lbmain"${lbQ.trim() ? " hidden" : ""}>
     <div class="pftabs lbtabs">${tabs}</div>
@@ -1708,7 +1708,7 @@ function mPacks(sets) {
 function vPacks() {
   requestAnimationFrame(mMini);
   const sets = [...mSets()].sort((a, b) => (b.g === "Live") - (a.g === "Live")), all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
-  return `<h2 class="ptl" style="margin-top:22px">IKEUmeong</h2><p class="pmut">Open packs every day, adopt Jake photocards and complete every era.</p><div class="pfqk"><a class="tg lnk eback" href="#leaderboard">← Leaderboard</a><a class="tg lnk eback" href="${window.AU && AU.s && pInfo.un ? `#ik-${esc(pInfo.un)}` : "#profile"}">My profile →</a></div>
+  return `<h2 class="ptl" style="margin-top:22px">IKEUmeong</h2><p class="pmut">Open packs every day, adopt Jake photocards and complete every era.</p>${qkNav("ik")}
   ${mPacks(sets)}
   ${sets.map(({ e, cs, g, y }, k) => { const hd = (k === 0 || sets[k - 1].g !== g ? `<h3 class="mgh">${g}</h3>` : ""); const h = cs.filter(c => mOwn[c.id]).length, op = mOpen.has(e.id), sr = cs.filter(c => mOwn[c.id] && mTier(c) >= 2 && mTier(c) <= 3).length, lg = cs.filter(c => mOwn[c.id] && mTier(c) === 4).length;
     return `${hd}<section class="mset${op ? " open" : ""}${h === cs.length ? " mdone" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}">${e.cover ? `<img src="${esc(e.cover)}" alt="">` : `<i class="mico" style="background:${esc(e.color)}">${e.icon}</i>`}<span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em>${h === cs.length ? `<em class="mdchip">Complete</em>` : ""}</span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
@@ -1988,6 +1988,7 @@ function go(v) {
   if ((location.hash.slice(1) || "eras") !== h) location.hash = h; else { restoreNext = false; route(); }
 }
 let prevH = "", curH = "";
+function qkNav(cur) { const ikp = window.AU && AU.s && pInfo.un ? `#ik-${esc(pInfo.un)}` : "#profile", on = (window.ikpN || "") === (pInfo.un || "").toLowerCase(); return `<nav class="qkn">${[["pf", "#profile", "My profile"], ["lb", "#leaderboard", "Leaderboard"], ["ik", "#packs", "ikeumeong"], ["ikp", ikp, "My ikeuprofile"]].map(([k, h, t]) => `<a href="${h}"${k === cur && (k !== "ikp" || on) ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`; }
 function route() {
   const h = location.hash.slice(1);
   if (h !== curH) { prevH = curH; curH = h; }
