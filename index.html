@@ -1378,7 +1378,7 @@ if (OWNER) {
     b.parentElement.insertAdjacentHTML("beforeend", `<div class="mbtip"><b>Bones for doubles</b><div class="mbtg">${["Basic", "Silver", "Sapphire", "Gold", "Prism", "Live"].map((n, i) => `<span><i class="mrti ${["common", "rare", "srare", "ultra", "leg", "leg live"][i]}"></i>${n}<em>${MBONE[i]}</em></span>`).join("")}</div><p>Daily missions give up to ${MMIS.reduce((n, x) => n + x.r, 0)} bones a day</p></div>`);
   });
   window.mLBU = LBU;
-  const LBT = { cards: ["Most photocards", u => u.cards + (u.ot || 0), v => `${v} cards`], ik: ["Most ikeumeong cards", u => u.ik, v => `${v} / 938`] };
+  const LBT = { cards: ["Most photocards", u => u.cards + (u.ot || 0), v => `${v} cards`], ik: ["Most ikeumeong cards", u => u.ik, v => `${v} / ${mSets().reduce((n, x) => n + x.cs.length, 0)}`] };
   let lbTab = "cards", lbQ = "";
   const lbSt = n => ({ f: "Friends", s: "Request sent", r: "Wants to be friends" })[lbFr[n]] || "";
   const lbFind = q => { q = q.trim().replace(/^@/, "").toLowerCase(); if (!q) return ""; const me = (pInfo.un || "").toLowerCase(), hit = LBU.filter(u => u.n.toLowerCase() !== me && u.n.toLowerCase().includes(q)).sort((a, b) => (b.n.toLowerCase().startsWith(q) - a.n.toLowerCase().startsWith(q)) || a.n.localeCompare(b.n)).slice(0, 20);
