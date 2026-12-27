@@ -1336,7 +1336,7 @@ if (OWNER) {
   const pClose = () => { const k = $("pfpk"); if (k) { if (k.io) k.io.disconnect(); k.remove(); } };
   document.addEventListener("click", e => {
     const sl = e.target.closest("[data-psl]");
-    if (sl) { const i = +sl.dataset.psl, ids = [...new Set([...Object.keys(mOwn).filter(id => mOwn[id]), ...MLIVE.map(c => c.id), ...mSeen().filter(e => MSELF[e] && (mSets().find(x => x.e.id === e) || { cs: [0] }).cs.every(c => mOwn[c.id])).map(e => "sel-" + e)])], tk = c => c.sel ? 4.5 : mTier(c), cs = ids.map(pCardById).filter(Boolean).sort((a, b) => tk(b) - tk(a));
+    if (sl) { const i = +sl.dataset.psl, ids = [...new Set([...Object.keys(mOwn).filter(id => mOwn[id]), ...mSeen().filter(e => MSELF[e] && (mSets().find(x => x.e.id === e) || { cs: [0] }).cs.every(c => mOwn[c.id])).map(e => "sel-" + e)])], tk = c => c.sel ? 4.5 : mTier(c), cs = ids.map(pCardById).filter(Boolean).sort((a, b) => tk(b) - tk(a));
       document.body.insertAdjacentHTML("beforeend", `<div class="pfpk" id="pfpk"><div class="pfpkb"><div class="pfpkh"><b>Pick a card for you to showcase<small>Click on any card to switch</small></b><button type="button" data-pkx aria-label="Close">✕</button></div>${cs.length ? `<div class="pfpkl">${cs.map(c => `<button type="button" class="pfpg2${pShow[i] === c.id ? " on" : ""}" data-pkc="${esc(c.id)}"></button>`).join("")}</div>` : `<div class="pfpke">You haven't pulled any cards yet.<br>Open packs in ikeumeong to collect cards you can show here.<br><a href="#packs" data-pkx>Open ikeumeong</a></div>`}</div></div>`);
       $("pfpk").dataset.slot = i; const pk = $("pfpk"), by = new Map(cs.map(c => [c.id, c]));
       const io = new IntersectionObserver(es => { for (const en of es) { const el = en.target;
@@ -1445,6 +1445,7 @@ if (OWNER) { VIEWS.profile = vProfile; $("list").addEventListener("click", e => 
   const pe = e.target.closest("[data-pe]"); if (pe) { if (pe.dataset.pe) return pOpen(pe.dataset.pe); pEra = ""; return render(); }
 }); }
 else { delete VIEWS.collection; delete VIEWS.wishlist; }
+try { if (OWNER && !localStorage.getItem("ikeumeong-reset-1")) { ["ikeumeong-owned", "ikeumeong-done", "ikeumeong-selfies"].forEach(k => localStorage.removeItem(k)); localStorage.setItem("ikeumeong-reset-1", "1"); } } catch {}
 let mOwn = {}, mBones = 0, mPkN = 0; try { mOwn = JSON.parse(localStorage.getItem("ikeumeong-owned") || "{}"); mBones = +localStorage.getItem("ikeumeong-bones") || 0; mPkN = +localStorage.getItem("ikeumeong-opened") || 0; } catch {}
 const MBONE = [1, 2, 4, 8, 15, 20], MCOST = [10, 20, 40, 80, 150, 300], mSaveB = () => { try { localStorage.setItem("ikeumeong-bones", String(mBones)); localStorage.setItem("ikeumeong-owned", JSON.stringify(mOwn)); } catch {} };
 const mOpen = new Set();
