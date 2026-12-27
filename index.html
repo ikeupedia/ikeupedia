@@ -1375,13 +1375,13 @@ if (OWNER) {
     b.parentElement.insertAdjacentHTML("beforeend", `<div class="mbtip"><b>Bones for doubles</b><div class="mbtg">${["Basic", "Silver", "Sapphire", "Gold", "Prism", "Live"].map((n, i) => `<span><i class="mrti ${["common", "rare", "srare", "ultra", "leg", "leg live"][i]}"></i>${n}<em>${MBONE[i]}</em></span>`).join("")}</div><p>Daily missions give up to ${MMIS.reduce((n, x) => n + x.r, 0)} bones a day</p></div>`);
   });
   window.mLBU = LBU;
-  const LBT = { cards: ["Most photocards", u => u.cards, v => `${v} cards`], ik: ["Most ikeumeong cards", u => u.ik, v => `${v} / 938`] };
+  const LBT = { cards: ["Most photocards", u => u.cards + (u.ot || 0), v => `${v} cards`], ik: ["Most ikeumeong cards", u => u.ik, v => `${v} / 938`] };
   let lbTab = "cards", lbQ = "";
   const lbSt = n => ({ f: "Friends", s: "Request sent", r: "Wants to be friends" })[lbFr[n]] || "";
   const lbFind = q => { q = q.trim().replace(/^@/, "").toLowerCase(); if (!q) return ""; const me = (pInfo.un || "").toLowerCase(), hit = LBU.filter(u => u.n.toLowerCase() !== me && u.n.toLowerCase().includes(q)).sort((a, b) => (b.n.toLowerCase().startsWith(q) - a.n.toLowerCase().startsWith(q)) || a.n.localeCompare(b.n)).slice(0, 20);
     return hit.length ? `<div class="lbls">${hit.map(u => `<a class="lbr" href="#u-${esc(u.n)}">${lbAv(u)}<span class="t">@${esc(u.n)}${lbSt(u.n) ? `<small>${lbSt(u.n)}</small>` : ""}</span><span class="v lbgo">${lbFr[u.n] ? "View" : "Add"} →</span></a>`).join("")}</div>` : `<p class="empty">No one found with that username.</p>`; };
   window.lbSearch = v => { lbQ = v; const r = $("lbres"), m = $("lbmain"); if (!r || !m) return; r.innerHTML = lbFind(v); m.hidden = !!v.trim(); };
-  const lbMe = () => { const by = new Map(CARDS.map(c => [c.id, c])), h = pDemo.have.filter(id => by.has(id)), ikn = Object.keys(mOwn).filter(k => mOwn[k]).length; return { n: pInfo.un || "username", me: 1, av: pPic.av || "", cv: pPic.cv || "", cards: h.length, ik: ikn, pr: 0, lv: 0, gd: 0, er: 0, stk: 0 }; };
+  const lbMe = () => { const by = new Map(CARDS.map(c => [c.id, c])), h = pDemo.have.filter(id => by.has(id)), otn = pDemo.soon.filter(id => by.has(id)).length, ikn = Object.keys(mOwn).filter(k => mOwn[k]).length; return { n: pInfo.un || "username", me: 1, av: pPic.av || "", cv: pPic.cv || "", cards: h.length, ot: otn, ik: ikn, pr: 0, lv: 0, gd: 0, er: 0, stk: 0 }; };
   const lbAv = (u, c = "") => `<i class="lba${c}${u.av ? "" : " lba0"}" style="${u.av ? `background-image:url('${esc(u.av)}')` : ""}"></i>`;
   VIEWS.leaderboard = () => {
     const [, f, fm] = LBT[lbTab], me = lbMe(), pool = (lbTab === "fr" ? LBU.filter(u => lbFr[u.n] === "f") : LBU).concat(window.AU && AU.s ? me : []), all = [...pool].sort((a, b) => f(b) - f(a)), rk = all.indexOf(me) + 1, top = all.slice(0, 3), rest = all.slice(3, 12);
@@ -1389,7 +1389,7 @@ if (OWNER) {
     const href = u => u.me ? "#profile" : `#u-${u.n}`;
     const pod = all.length < 2 ? "" : `<div class="lbpod">${[top[1], top[0], top[2]].map((u, i) => u ? `<a class="lbpl p${[2, 1, 3][i]}" href="${href(u)}">${lbAv(u, " pa")}<b>@${esc(u.n)}</b><span>${fm(f(u))}</span><em>${[2, 1, 3][i]}</em></a>` : `<span class="lbpl p${[2, 1, 3][i]} x"></span>`).join("")}</div>`;
     const nxt = rk > 1 ? all[rk - 2] : null, gap = nxt ? f(nxt) - f(me) + 1 : 0;
-    const extra = u => lbTab === "ik" ? `<small>🌈 ${u.pr} Prism${u.lv ? ` · ● ${u.lv} Live` : ""} · ✨ ${u.gd} Gold</small>` : u.me ? "" : lbFr[u.n] === "f" ? `<small>Friends</small>` : "";
+    const extra = u => lbTab === "ik" ? `<small>🌈 ${u.pr} Prism${u.lv ? ` · ● ${u.lv} Live` : ""} · ✨ ${u.gd} Gold</small>` : (t => t ? `<small>${t}</small>` : "")([u.ot ? `${u.cards} owned · ${u.ot} otw` : "", !u.me && lbFr[u.n] === "f" ? "Friends" : ""].filter(Boolean).join(" · "));
     const mx = Math.max(1, f(all[0]));
     return `<h2 class="ptl" style="margin-top:22px">Leaderboard</h2><p class="pmut">The biggest Jake collectors on IKEUpedia. Tap on a profile and add each other to become friends.</p><div class="pfqk"><a class="tg lnk eback" href="#profile">← My profile</a><a class="tg lnk eback" href="#packs">ikeumeong →</a></div>
     <label class="srch lbsr"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="lbq" type="search" placeholder="Search usernames" aria-label="Search usernames" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc(lbQ)}"></label>
