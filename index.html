@@ -875,6 +875,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 
 .lbme.lbin{width:100%;box-sizing:border-box;border:0;font:inherit;text-align:left;cursor:pointer}
 .pflr{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:14px}.pflr .pflo{margin:0}.pflr span{color:var(--mut)}.pflo.pfdl{color:var(--mut)}
+.mpwe{margin:8px 0 2px;font-size:13px;color:var(--mut);text-align:center}
 </style>
 <script>if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true))document.documentElement.classList.add("shell")</script><style>html:not(.shell),html:not(.shell) body{overscroll-behavior-y:none}html:not(.shell) .hdr::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--pan);pointer-events:none}.shell #sc{scroll-padding-top:150px}@media(max-width:600px){.shell #sc{scroll-padding-top:0}}html.shell,html.shell body{height:100%;overflow:hidden}html.shell body{height:100dvh;min-height:0!important;display:flex;flex-direction:column;padding-bottom:0!important}html.shell #sc{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch}html.shell .tabs{position:relative!important;flex:none;transform:none!important;will-change:auto!important}html.shell .tabs::after{display:none!important}html.shell .hdr{position:relative!important;top:0;flex:none}</style>
 <script>if(/Windows/.test(navigator.userAgent)){const r='src:url(fonts/flags.woff2) format("woff2");unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;font-display:swap';document.head.insertAdjacentHTML("beforeend",`<style>@font-face{font-family:Archivo;${r}}@font-face{font-family:"Fira Sans";${r}}@font-face{font-family:FlagsW;${r}}body,button,input,select{font-family:FlagsW,Archivo,system-ui,sans-serif}</style>`)}</script>
@@ -1514,6 +1515,7 @@ function mDraw() {
 let mo = null;
 function mPackHTML() { return document.querySelector(".mpk .mpack").outerHTML.replace(/ data-mpack role="button" tabindex="0" aria-label="Open the pack"/, ""); }
 function mOpenPack() {
+  if (!(window.AU && AU.s)) { if (window.auAsk) auAsk(); return; }
   let v = $("mop");
   if (!v) { document.body.insertAdjacentHTML("beforeend", `<div class="mop" id="mop" role="dialog" aria-modal="true" aria-label="Open a pack"><button type="button" class="mopx" aria-label="Close">✕</button><div class="mostage"></div><div class="mofoot"></div></div>`); v = $("mop"); v.querySelector(".mopx").onclick = mClosePack; }
   const p = mPackHTML();
@@ -1533,12 +1535,14 @@ function mReady() {
   k.onpointermove = ev => { if (!d) return; const p = x(ev); d.lo = Math.min(d.lo, p); d.hi = Math.max(d.hi, p); cut.style.setProperty("--cx", Math.max(0, Math.min(100, p * 100)) + "%"); if (d.hi - d.lo > .6) { d = null; k.onpointerdown = k.onpointermove = k.onpointerup = null; mTear(); } };
   k.onpointerup = k.onpointercancel = () => { d = null; cut.classList.remove("drag"); cut.style.removeProperty("--cx"); };
 }
-function mTear() {
-  const v = $("mop"), k = v.querySelector(".mopk"), cs = mDraw(), was = Object.assign({}, mOwn);
-  const bn = cs.map(c => { if (mOwn[c.id]) { const b = MBONE[mTier(c)]; mBones += b; return b; } mOwn[c.id] = 1; return 0; });
-  mPkN++; try { localStorage.setItem("ikeumeong-opened", String(mPkN)); localStorage.setItem("ikeumeong-bones", String(mBones)); localStorage.setItem("ikeumeong-owned", JSON.stringify(mOwn)); if (mUsed() < MDAY) localStorage.setItem("ikeumeong-day", JSON.stringify({ d: mDay(), n: mUsed() + 1 })); else localStorage.setItem("ikeumeong-bonus", String(Math.max(0, mBonus() - 1))); } catch {}
-  let sk = null; if (!mStreakToday()) { const n = mStreak() + 1; mLS("ikeumeong-streak", { d: mDay(), n }); if (n % 7 === 0) { mLS("ikeumeong-bonus", mBonus() + 1); sk = n; } }
-  const mi = mMis(); mi.open++; mi.rare = Math.max(mi.rare, cs.some(c => mTier(c) >= 2) ? 1 : 0); mi.new += bn.filter(b => !b).length; mLS("ikeumeong-missions", mi);
+const mById = () => { const M = new Map(); for (const { cs } of mSets()) for (const c of cs) M.set(c.id, c); return M; };
+async function mTear() {
+  const v = $("mop"), k = v.querySelector(".mopk"), was = Object.assign({}, mOwn);
+  v.querySelector(".mofoot").innerHTML = `<p class="mohint">Opening…</p>`;
+  const r = await IK.rpc("ik_open");
+  if (!r.ok) { v.querySelector(".mofoot").innerHTML = `<p class="mohint">${esc(r.m)}</p><button type="button" class="mobtn">Close</button>`; v.querySelector(".mobtn").onclick = mClosePack; IK.load(); return; }
+  const by = mById(), cs = [], bn = []; r.j.cards.forEach((id, i) => { const c = by.get(id); if (c) { cs.push(c); bn.push(r.j.bn[i] || 0); } });
+  mDraw.god = !!r.j.dog; IK.apply(r.j.state); const sk = r.j.sk || null;
   mo = { cs, was, i: 0, bn, sk };
   k.classList.add("torn"); v.querySelector(".mofoot").innerHTML = "";
   const lv = cs.some(c => mTier(c) === 5), leg = mDraw.god || lv || cs.some(c => mTier(c) === 4);
@@ -1577,17 +1581,14 @@ function mClosePack() { $("mop").hidden = true; document.documentElement.classLi
 function mStreakPop(n) { mPop(`<div class="mskg">🎁</div><h3>${n} days in a row!</h3><p>You won an extra pack<br>Open it any time.</p>`); }
 const mPawS = () => { const o = mLS("ikeumeong-paw"); return o && o.d === mDay() ? o : { d: mDay(), used: null }; };
 function mPawPacks() {
-  if (mPawPacks.v && mPawPacks.d === mDay()) return mPawPacks.v;
-  let seed = [...mDay()].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483647, 7) || 7; const rn = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const pool = [[], [], [], [], [], []]; for (const { cs } of mSets()) for (const c of cs) pool[mTier(c)].push(c);
-  const us = (window.mLBU || []).map(u => ({ n: u.n, a: u.av })).map(u => [rn(), u]).sort((a, b) => a[0] - b[0]).map(z => z[1]).slice(0, 3);
-  mPawPacks.d = mDay();
-  return mPawPacks.v = us.map((u, k) => { const cs = [], god = rn() * 100 < MGOD && (pool[3].length || pool[4].length); for (let i = 0; i < MPACK; i++) { let t; if (god) t = !pool[4].length || (pool[3].length && rn() < .6) ? 3 : 4; else { let r = rn() * 100; t = 0; while (t < 4 && r >= MRATE[t]) { r -= MRATE[t]; t++; } while (!pool[t].length) t--; } cs.push(pool[t][rn() * pool[t].length | 0]); } cs.sort((a, b) => mTier(a) - mTier(b)); if (pool[5].length && rn() < (god ? .1 : 1 / MLIVEP)) cs[cs.length - 1] = pool[5][rn() * pool[5].length | 0]; return { k, u, cs, h: [1, 3, 6][k] + (rn() * 2 | 0) }; });
+  const P = window.IKP; if (P && P.d === mDay()) return P.v;
+  if (!mPawPacks.ld && window.AU && AU.s && window.IK) { mPawPacks.ld = true; IK.rpc("ik_paw_packs").then(r => { mPawPacks.ld = false; if (!r.ok) return; const by = mById(); window.IKP = { d: mDay(), v: r.j.map((x, k) => ({ k, id: x.id, u: { n: x.n, a: x.a || "images/ikeumeong-face.png" }, cs: x.cs.map(id => by.get(id)).filter(Boolean), h: x.h })).filter(x => x.cs.length) }; if (view === "packs" && !document.querySelector("#mop:not([hidden]),#mpp:not([hidden])")) { const y = SC.scrollTop; render(); SC.scrollTop = y; } }); }
+  return [];
 }
 const MTB = ["#55565c", "#a6a7ad", "#3b7fd9", "#d9a520", "#c24dff", "#e0243b"];
 function mPawH() {
   const st = mPawS();
-  return `<div class="mmis mpaw"><b class="mmt">Paw pick</b><small class="mpws">${st.used ? "You used today's paw pick. Come back tomorrow" : "Pick 1 card at random from someone's pack · 1 a day"}</small>${mPawPacks().map(x => `<button type="button" class="mpwr" data-mpaw="${x.k}"${st.used ? " disabled" : ""}><span class="mpwh"><img src="${esc(x.u.a)}" alt=""><span class="mpwn"><b>@${esc(x.u.n)}</b><small>${x.h} hr ago</small></span></span><span class="mpwc">${x.cs.map(c => `<span class="mc own t${mTier(c)}">${mCard(c, 1)}</span>`).join("")}</span></button>`).join("")}</div>`;
+  return `<div class="mmis mpaw"><b class="mmt">Paw pick</b><small class="mpws">${st.used ? "You used today's paw pick. Come back tomorrow" : "Pick 1 card at random from someone's pack · 1 a day"}</small>${!(window.AU && AU.s) ? `<p class="mpwe">Log in to pick a card from someone's pack</p>` : window.IKP && window.IKP.d === mDay() && !window.IKP.v.length ? `<p class="mpwe">No packs to pick from yet. Packs other people open show up here</p>` : ""}${mPawPacks().map(x => `<button type="button" class="mpwr" data-mpaw="${x.k}"${st.used ? " disabled" : ""}><span class="mpwh"><img src="${esc(x.u.a)}" alt=""><span class="mpwn"><b>@${esc(x.u.n)}</b><small>${x.h} hr ago</small></span></span><span class="mpwc">${x.cs.map(c => `<span class="mc own t${mTier(c)}">${mCard(c, 1)}</span>`).join("")}</span></button>`).join("")}</div>`;
 }
 let mpw = null;
 function mPawOpen(k) {
@@ -1616,14 +1617,20 @@ function mPawTap(ev) {
   }
   const c = ev.target.closest(".mpwg .mc");
   if (c && mpw.step === 2) {
-    mpw.step = 3; const cs = [...v.querySelectorAll(".mpwg .mc")], j = cs.indexOf(c), card = mpw.x.cs[mpw.perm[j]], t = mTier(card), had = mOwn[card.id];
-    if (had) mBones += MBONE[t]; else mOwn[card.id] = 1; mSaveB(); mLS("ikeumeong-paw", { d: mDay(), used: true, k: mpw.x.k }); const mi = mMis(); mi.paw = 1; mLS("ikeumeong-missions", mi);
+    mpw.step = 3; const cs = [...v.querySelectorAll(".mpwg .mc")], j = cs.indexOf(c);
+    v.querySelector(".mofoot").innerHTML = `<p class="mohint">Picking…</p>`;
+    IK.rpc("ik_paw", { pack: mpw.x.id }).then(r => {
+    if (!r.ok) { v.querySelector(".mofoot").innerHTML = `<p class="mohint">${esc(r.m)}</p><button type="button" class="mobtn" data-pdone>Close</button>`; return; }
+    const i2 = mpw.x.cs.findIndex(z => z.id === r.j.card);
+    if (i2 >= 0 && mpw.perm[j] !== i2) { const jj = mpw.perm.indexOf(i2); [mpw.perm[j], mpw.perm[jj]] = [mpw.perm[jj], mpw.perm[j]]; for (const q of [j, jj]) { const f = cs[q].querySelector(".mpf"); f.querySelector(".mf").outerHTML = mCard(mpw.x.cs[mpw.perm[q]]); const nf = f.querySelector(".mf"); nf.style.transform = `scale(${cs[q].clientWidth / 214})`; mLayout(nf); } }
+    const card = i2 >= 0 ? mpw.x.cs[i2] : mById().get(r.j.card) || mpw.x.cs[mpw.perm[j]], t = mTier(card), had = r.j.had; IK.apply(r.j.state);
     c.classList.add("mpk1"); c.querySelector(".mpf").classList.remove("flip");
     setTimeout(() => { if (had) { c.style.setProperty("--fd", ".5s"); c.classList.add("mdb2"); c.insertAdjacentHTML("beforeend", `<i class="mbic">🦴</i>`); } else c.insertAdjacentHTML("beforeend", `<span class="mnew">NEW</span>`); }, 550);
     setTimeout(() => cs.forEach(o => { if (o !== c) { o.classList.add("mpdim"); o.querySelector(".mpf").classList.remove("flip"); } }), 900);
     const nm = card.type === "Album" ? `${card.version} ${card.detail}`.trim() : card.version === card.type && card.detail ? card.detail : card.version;
-    v.querySelector(".mofoot").innerHTML = `<p class="mohint">${had ? `You already had ${esc(nm)} · +${MBONE[t]} bones` : `You got ${esc(nm)} · ${MTL[t]}!`}</p><button type="button" class="mobtn" data-pdone>Done</button>`;
-    mpw.done = true; return;
+    v.querySelector(".mofoot").innerHTML = `<p class="mohint">${had ? `You already had ${esc(nm)} · +${r.j.b} bones` : `You got ${esc(nm)} · ${MTL[t]}!`}</p><button type="button" class="mobtn" data-pdone>Done</button>`;
+    mpw.done = true; });
+    return;
   }
   if (ev.target.closest("[data-pdone]")) mPawClose();
 }
@@ -1703,7 +1710,7 @@ function mView(era, i, list) {
   if (!v) {
     document.body.insertAdjacentHTML("beforeend", `<div class="mview" id="mview" role="dialog" aria-modal="true" aria-label="Photocard"><div class="mvbox"><button type="button" class="mvx" aria-label="Close">✕</button><div class="mvbody"><div class="mvstage"><div class="mvtilt"><div class="mvsc"></div><i class="mvshine"></i></div></div><div class="mvcap"></div></div></div></div>`);
     v = $("mview");
-    v.addEventListener("click", ev => { if (ev.target.closest("[data-madopt]")) { const c = mvSet[mvI], k = MCOST[mTier(c)]; if (mOwn[c.id] || mBones < k) return; mBones -= k; mOwn[c.id] = 1; mSaveB(); mvAdopted = true; mvShow(); return; } const n = ev.target.closest("[data-mv]"); if (n) return mvGo(+n.dataset.mv); if (ev.target === v || ev.target.closest(".mvx")) mvClose(); });
+    v.addEventListener("click", ev => { if (ev.target.closest("[data-madopt]")) { const c = mvSet[mvI], k = MCOST[mTier(c)]; if (mOwn[c.id] || mBones < k) return; const ab = ev.target.closest("[data-madopt]"); if (ab.disabled) return; ab.disabled = true; IK.rpc("ik_adopt", { card: c.id }).then(r => { if (r.ok) { IK.apply(r.j); mvAdopted = true; } else mPop(`<h3>Couldn't adopt this card</h3><p>${esc(r.m)}</p>`, "Okay"); mvShow(); }); return; } const n = ev.target.closest("[data-mv]"); if (n) return mvGo(+n.dataset.mv); if (ev.target === v || ev.target.closest(".mvx")) mvClose(); });
     const tilt = v.querySelector(".mvtilt"); let drag = null;
     const set = (x, y) => { tilt.style.transform = `rotateX(${y}deg) rotateY(${x}deg)`; tilt.style.setProperty("--sx", 50 + x * 2.5 + "%"); tilt.style.setProperty("--sy", 50 - y * 2.5 + "%"); };
     tilt.addEventListener("pointerdown", ev => { drag = { x: ev.clientX, y: ev.clientY }; tilt.setPointerCapture(ev.pointerId); tilt.classList.add("on"); });
@@ -1873,7 +1880,7 @@ if (OWNER) { for (const u of ["images/ikeumeong-pack.webp?v=3", "images/ikeumeon
   if (e.target.closest("[data-mcol]")) { mColOpen(); return; }
   if (e.target.closest("[data-mhow]")) { mPop(`<div class="mhowp"><h3>How to play</h3><div class="mhw"><p><b>Packs</b>2 packs a day, 5 photocards each. Swipe across the top to open.</p><p><b>Bones</b>Doubles turn into bones. Use them to adopt a missing card.</p><p><b>Daily</b>Missions give bones. Open a pack 7 days in a row for a bonus pack.</p><p><b>Paw pick</b>Once a day, pick 1 card at random from someone's pack.</p><p><b>Dog packs</b>A very rare pack, every card is Gold or Prism.</p><p><b>Eras</b>Finish an album to unlock its special selfie.</p></div><div class="mrt">${MTL.slice(0, 5).map((n, i) => `<span><i class="mrti ${MTN[i]}"></i>${n}<b>${MRATE[i]}%</b></span>`).join("")}<span><i class="mrti leg live"></i>Live<b>Rare</b></span></div><p class="mrtn">Chance for each card in a pack</p></div>`, "Got it"); return; }
   const pw = e.target.closest("[data-mpaw]"); if (pw) { mPawOpen(+pw.dataset.mpaw); return; }
-  const mcl = e.target.closest("[data-mclaim]"); if (mcl) { const m = mMis(), x = MMIS.find(z => z.k === mcl.dataset.mclaim); if (x && m[x.k] >= x.g && !m.got.includes(x.k)) { m.got.push(x.k); mLS("ikeumeong-missions", m); mBones += x.r; mSaveB(); render(); } return; }
+  const mcl = e.target.closest("[data-mclaim]"); if (mcl) { const m = mMis(), x = MMIS.find(z => z.k === mcl.dataset.mclaim); if (x && m[x.k] >= x.g && !m.got.includes(x.k) && !mcl.disabled) { mcl.disabled = true; IK.rpc("ik_claim", { k: x.k }).then(r => { if (r.ok) IK.apply(r.j); const y = SC.scrollTop; render(); SC.scrollTop = y; }); } return; }
   const h = e.target.closest("[data-mset]"); if (h) { const id = h.dataset.mset, sec = h.closest(".mset"), op = !mOpen.has(id); op ? mOpen.add(id) : mOpen.delete(id); sec.classList.toggle("open", op); h.setAttribute("aria-expanded", op); sec.querySelector(".mgrid")?.remove(); if (op) { const x = mSets().find(z => z.e.id === id); sec.insertAdjacentHTML("beforeend", mGridH(x.e, x.cs, x.g)); requestAnimationFrame(mMini); } return; }
   const d = e.target.closest("[data-mdemo]"); if (!d) return;
   if (d.dataset.mdemo === "live") { mLiveNext = true; d.textContent = "Live card ready ✓"; return; }
@@ -2177,7 +2184,8 @@ async function auSubmit(f) {
 const CL = { un: null, load: false, t: 0, pics: false, srv: {}, people: false };
 window.unSrv = CL.srv;
 const clUid = () => AU.s && AU.s.user && AU.s.user.id;
-const clKey = k => /^(ikeu-profile-demo|ikeu-closed|ikeu-welcome|ikeu-showcase|ikeu-showcase-hide|ikeumeong-(?!reset).+)$/.test(k);
+const clKey = k => /^(ikeu-profile-demo|ikeu-closed|ikeu-welcome|ikeu-showcase|ikeu-showcase-hide|ikeumeong-(selfies|done))$/.test(k);
+const clIk = k => k.startsWith("ikeumeong-") && k !== "ikeumeong-reset-2";
 const clSide = k => k === "ikeu-profile-info" || k === "ikeu-profile-pics" || k === "ikeu-showcase";
 const SP = Storage.prototype, oSet = SP.setItem, oDel = SP.removeItem;
 const setRaw = (k, v) => { try { oSet.call(localStorage, k, v); } catch {} }, delRaw = k => { try { oDel.call(localStorage, k); } catch {} };
@@ -2194,7 +2202,7 @@ const clJ = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); }
 function clRow() {
   const ids = new Set(CARDS.map(c => c.id)), own = Object.keys(mOwn).filter(k => mOwn[k]), by = new Map(CARDS.map(c => [c.id, c])), tier = t => own.filter(id => by.has(id) && mTier(by.get(id)) === t).length;
   const pi = clJ("ikeu-profile-info") || {}, pd = clJ("ikeu-profile-demo") || pDemo;
-  return { bio: (pi.bio || "").slice(0, 150), x: (pi.x || "").slice(0, 30), ig: (pi.ig || "").slice(0, 30), hidden: !!pi.hid, showcase: localStorage.getItem("ikeu-showcase-hide") === "1" ? [] : clJ("ikeu-showcase") || [], cards: (pd.have || []).filter(id => ids.has(id)).length, ot: (pd.soon || []).filter(id => ids.has(id)).length, ik: own.length, pr: tier(4), gd: tier(3), lv: own.filter(id => MLIVE.some(c => c.id === id)).length };
+  return { bio: (pi.bio || "").slice(0, 150), x: (pi.x || "").slice(0, 30), ig: (pi.ig || "").slice(0, 30), hidden: !!pi.hid, showcase: localStorage.getItem("ikeu-showcase-hide") === "1" ? [] : clJ("ikeu-showcase") || [], cards: (pd.have || []).filter(id => ids.has(id)).length, ot: (pd.soon || []).filter(id => ids.has(id)).length };
 }
 async function clPic(k, row) {
   const pics = clJ("ikeu-profile-pics") || {}, v = pics[k] || "", col = k === "av" ? "avatar" : "cover";
@@ -2224,7 +2232,7 @@ async function clLoad() {
   CL.un = pr.username; CL.avatar = pr.avatar; CL.cover = pr.cover;
   const info = { un: pr.username, unAt: Date.parse(pr.username_at) > 0 ? Date.parse(pr.username_at) : 0, bio: pr.bio, x: pr.x, ig: pr.ig, hid: pr.hidden };
   const other = localStorage.getItem("ikeu-cloud"), foreign = !!other && other !== clUid();
-  if ((!row || !Object.keys(row.data || {}).length) && foreign) { CL.load = true; for (const k of Object.keys(localStorage)) if (clKey(k) || clSide(k) || k === "ikeu-friends") delRaw(k); setRaw("ikeu-profile-info", JSON.stringify(info)); setRaw("ikeu-cloud", clUid()); setRaw("ikeu-cloud-at", "0"); location.reload(); return true; }
+  if ((!row || !Object.keys(row.data || {}).length) && foreign) { CL.load = true; for (const k of Object.keys(localStorage)) if (clKey(k) || clSide(k) || clIk(k) || k === "ikeu-friends") delRaw(k); setRaw("ikeu-profile-info", JSON.stringify(info)); setRaw("ikeu-cloud", clUid()); setRaw("ikeu-cloud-at", "0"); location.reload(); return true; }
   if (!row || !Object.keys(row.data || {}).length) { setRaw("ikeu-cloud", clUid()); const pi = clJ("ikeu-profile-info") || {}; setRaw("ikeu-profile-info", JSON.stringify(Object.assign(pi, pi.un ? {} : { un: pr.username, unAt: info.unAt }))); pInfo = clJ("ikeu-profile-info"); CL.pics = true; await clPush(); auDraw(); if (view === "profile") render(); return; }
   if (mine && lat >= sat) { if (lat > sat) clPush(); return; }
   CL.load = true;
@@ -2235,7 +2243,7 @@ async function clLoad() {
   setRaw("ikeu-profile-pics", JSON.stringify(Object.assign(mine ? old : {}, { av: pr.avatar, cv: pr.cover })));
   setRaw("ikeu-cloud", clUid()); setRaw("ikeu-cloud-at", String(sat)); location.reload(); return true;
 }
-function clWipe(id) { if (CL.un === null && !(id && localStorage.getItem("ikeu-cloud") === id)) return; for (const k of Object.keys(localStorage)) if (clKey(k) || clSide(k) || k === "ikeu-friends" || k === "ikeu-cloud" || k === "ikeu-cloud-at") delRaw(k); }
+function clWipe(id) { if (CL.un === null && !(id && localStorage.getItem("ikeu-cloud") === id)) return; for (const k of Object.keys(localStorage)) if (clKey(k) || clSide(k) || clIk(k) || k === "ikeu-friends" || k === "ikeu-cloud" || k === "ikeu-cloud-at") delRaw(k); }
 async function clPeople() {
   const h = { apikey: SBK, "Content-Type": "application/json", ...(AU.s ? { Authorization: "Bearer " + AU.s.at } : {}) };
   try {
@@ -2252,6 +2260,16 @@ async function clPeople() {
   } catch {}
 }
 window.clPeople = clPeople;
+const ikRpc = async (n, a) => { const r = await clRest(`rest/v1/rpc/${n}`, { method: "POST", body: JSON.stringify(a || {}) }); return r && r.ok ? { ok: true, j: r.j } : { ok: false, m: (r && r.j && r.j.message) || "Something went wrong, try again" }; };
+function ikApply(st) { if (!st || !st.own) return; mOwn = st.own; mBones = st.bones || 0; mPkN = st.opened || 0; setRaw("ikeumeong-owned", JSON.stringify(mOwn)); setRaw("ikeumeong-bones", String(mBones)); setRaw("ikeumeong-opened", String(mPkN)); setRaw("ikeumeong-day", JSON.stringify({ d: st.day, n: st.used })); setRaw("ikeumeong-bonus", String(st.bonus || 0)); setRaw("ikeumeong-streak", JSON.stringify(st.streak && st.streak.d ? st.streak : {})); setRaw("ikeumeong-missions", JSON.stringify(st.mis || {})); setRaw("ikeumeong-paw", JSON.stringify(st.paw || {})); }
+async function ikLoad() {
+  if (!clUid()) return;
+  const a = await ikRpc("is_admin");
+  if (a.ok && a.j === true) { const M = new Map(); for (const { cs } of mSets()) for (const c of cs) M.set(c.id, mTier(c)); const L = [...M], txt = JSON.stringify(L); let h = 7; for (let i = 0; i < txt.length; i++) h = (h * 31 + txt.charCodeAt(i)) | 0; if (localStorage.getItem("ik-pool-h") !== String(h)) { const r = await ikRpc("ik_sync", { cards: L }); if (r.ok) setRaw("ik-pool-h", String(h)); } }
+  const r = await ikRpc("ik_me"); if (!r.ok) return; ikApply(r.j);
+  if (["packs", "profile", "leaderboard"].includes(view) && !document.querySelector("#mop:not([hidden]),#mpp:not([hidden]),#mview")) { const y = SC.scrollTop; render(); SC.scrollTop = y; }
+}
+window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad }; window.auAsk = auAsk;
 const clId = n => (window.mLBU || []).find(u => u.n === n);
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-lbf],[data-lbx]"); if (!b) return;
@@ -2278,7 +2296,7 @@ document.addEventListener("input", e => {
 });
 async function clUnOk(u) { try { const r = await fetch(`${SB}/rest/v1/rpc/username_check`, { method: "POST", headers: { apikey: SBK, "Content-Type": "application/json" }, body: JSON.stringify({ u }) }); if (!r.ok) return ""; return (await r.json()) || ""; } catch { return ""; } }
 async function auSync() {
-  if (!AU.s) return; await auFresh(); if (!AU.s) return;
+  if (!AU.s) return; await auFresh(); if (!AU.s) return; ikLoad();
   const h = { apikey: SBK, Authorization: "Bearer " + AU.s.at, "Content-Type": "application/json" };
   try {
     const a = await fetch(`${SB}/rest/v1/rpc/is_admin`, { method: "POST", headers: h, body: "{}" }); if (!a.ok || (await a.json()) !== true) return;

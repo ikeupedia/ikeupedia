@@ -161,6 +161,14 @@ function homeTop() {
   <div class="tiles">${tile("requests", "🙋", "Card requests", counts.req)}${tile("inbox", "💌", "Feedback", counts.msg)}${tile("scans", "🖼️", "Scans", counts.scan)}</div>
   <h2 class="sec">📊 Stats</h2>`;
 }
+let rpK = "";
+function rareBox(list) {
+  if (!Array.isArray(list)) return "";
+  const L = list.filter(x => !rpK || x.kind === rpK), f = (k, l) => `<button type="button" data-rp="${k}" aria-pressed="${rpK === k}">${l}</button>`;
+  const when = t => { const d = new Date(t), m = Math.round((Date.now() - d) / 6e4); return m < 60 ? `${Math.max(1, m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${d.getDate()} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]}`; };
+  const nm = id => /^live-/.test(id) ? `<b>Live card</b> ${esc(id.slice(5))}` : cardName(id);
+  return `<div id="rpb"><h2 class="sec">✨ Rare pulls</h2><div class="rng">${f("", "All")}${f("live", "Live cards")}${f("dog", "Dog packs")}</div><div class="box">${L.length ? `<div class="rows">${L.map(x => `<div class="row"><span><b>@${esc(x.n || "deleted")}</b> <span class="tag">${x.kind === "dog" ? "Dog pack" : "Live card"}</span><br><small style="color:var(--mut)">${when(x.at)} · ${x.kind === "dog" ? `${x.cards.length} cards` : x.cards.filter(c => /^live-/.test(c)).map(nm).join(", ")}</small></span></div>`).join("")}</div>` : `<p class="empty">No rare pulls yet.</p>`}</div></div>`;
+}
 function accBox(a, err) {
   if (err || !a) return `<h2 class="sec">👤 Accounts</h2><div class="box err">Couldn't load the accounts${err ? `: ${esc(err.message)}` : ""}</div>`;
   const k = (n, l) => `<div class="kpi"><b>${n}</b><span>${l}</span></div>`, days = a.days || [], mx = Math.max(1, ...days.map(d => d.n));
@@ -174,14 +182,15 @@ function accBox(a, err) {
 async function drawStats() {
   shell(homeTop() + `<p class="empty">Loading stats…</p>`);
   const since = range === 1 ? (d => (d.setHours(0, 0, 0, 0), d.toISOString()))(new Date()) : range ? new Date(Date.now() - range * 864e5).toISOString() : "2000-01-01T00:00:00Z";
-  const [{ data: s, error }, { data: ac, error: ae }] = await Promise.all([sb.rpc("ikeu_stats", { since }), sb.rpc("account_stats", { since })]);
+  const [{ data: s, error }, { data: ac, error: ae }, { data: rp }] = await Promise.all([sb.rpc("ikeu_stats", { since }), sb.rpc("account_stats", { since }), sb.rpc("ik_rare_pulls")]);
   if (error) return shell(homeTop() + `<div class="box err">Couldn't load the stats: ${esc(error.message)}</div>`);
   const r = (d, l) => `<button type="button" data-r="${d}" aria-pressed="${range === d}">${l}</button>`;
   const days = s.days || [], mx = Math.max(1, ...days.map(d => d.visits));
   shell(homeTop() + `<div class="rng">${r(1, "Today")}${r(7, "7 days")}${r(30, "30 days")}${r(0, "All time")}</div>
   <div class="kpis"><div class="kpi"><b>${s.visits}</b><span>Visits</span></div></div>
-  <div class="box"><h2>Visits per day</h2>${days.length ? `<div class="chart${days.length > 10 ? " many" : ""}">${days.map(d => `<div class="col" title="${esc(d.day)}: ${d.visits} visits"><b>${d.visits}</b><i style="height:${Math.max(2, Math.round(90 * d.visits / mx))}px"></i>${days.length <= 10 ? `<small>${esc(dlab(d.day))}</small>` : ""}</div>`).join("")}</div>${days.length > 10 ? `<div class="axis"><span>${esc(dlab(days[0].day))}</span><span>${esc(dlab(days[days.length - 1].day))}</span></div>` : ""}` : `<p class="empty">No visits yet.</p>`}</div>${accBox(ac, ae)}`);
+  <div class="box"><h2>Visits per day</h2>${days.length ? `<div class="chart${days.length > 10 ? " many" : ""}">${days.map(d => `<div class="col" title="${esc(d.day)}: ${d.visits} visits"><b>${d.visits}</b><i style="height:${Math.max(2, Math.round(90 * d.visits / mx))}px"></i>${days.length <= 10 ? `<small>${esc(dlab(d.day))}</small>` : ""}</div>`).join("")}</div>${days.length > 10 ? `<div class="axis"><span>${esc(dlab(days[0].day))}</span><span>${esc(dlab(days[days.length - 1].day))}</span></div>` : ""}` : `<p class="empty">No visits yet.</p>`}</div>${accBox(ac, ae)}${rareBox(rp)}`);
   app.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { range = +b.dataset.r; drawStats(); });
+  app.querySelectorAll("[data-rp]").forEach(b => b.onclick = () => { rpK = b.dataset.rp; const y = scrollY; const el = $("rpb"); el.outerHTML = rareBox(rp); app.querySelectorAll("[data-rp]").forEach(x => x.onclick = b.onclick); scrollTo(0, y); });
 }
 async function drawInbox() {
   shell(`<p class="empty">Loading…</p>`);
