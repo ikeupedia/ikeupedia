@@ -873,6 +873,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .pfqk{display:flex;justify-content:center;gap:10px;margin:0 0 16px}.pfqk .eback{margin:0;flex:1;max-width:200px;justify-content:center;text-align:center}
 
 .pfedb.pflb{top:48px}
+.lbme.lbin{width:100%;box-sizing:border-box;border:0;font:inherit;text-align:left;cursor:pointer}
 </style>
 <script>if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true))document.documentElement.classList.add("shell")</script><style>html:not(.shell),html:not(.shell) body{overscroll-behavior-y:none}html:not(.shell) .hdr::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--pan);pointer-events:none}.shell #sc{scroll-padding-top:150px}@media(max-width:600px){.shell #sc{scroll-padding-top:0}}html.shell,html.shell body{height:100%;overflow:hidden}html.shell body{height:100dvh;min-height:0!important;display:flex;flex-direction:column;padding-bottom:0!important}html.shell #sc{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch}html.shell .tabs{position:relative!important;flex:none;transform:none!important;will-change:auto!important}html.shell .tabs::after{display:none!important}html.shell .hdr{position:relative!important;top:0;flex:none}</style>
 <script>if(/Windows/.test(navigator.userAgent)){const r='src:url(fonts/flags.woff2) format("woff2");unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;font-display:swap';document.head.insertAdjacentHTML("beforeend",`<style>@font-face{font-family:Archivo;${r}}@font-face{font-family:"Fira Sans";${r}}@font-face{font-family:FlagsW;${r}}body,button,input,select{font-family:FlagsW,Archivo,system-ui,sans-serif}</style>`)}</script>
@@ -1156,7 +1157,7 @@ function vHelp() {
   return `<h2 class="ptl">Help</h2>
   ${q("Finding photocards", "Use the <b>Eras</b> tab to see every era, then tap one to see all of its photocards. The categories (Albums, Benefits, POB…), the search and the filter button help you find a specific card. The <b>Albums</b> tab shows each album's versions and their photocards, <b>Others</b> shows photocards from merch, tours, events, DVDs and more, and <b>Jakey</b> shows the Jakey collections.")}
   ${q("Photocard details", "Tap any photocard to see its era, release year, card type, region and scan. Use Previous and Next to go through the cards.")}
-  ${OWNER ? q("My collection and wishlist", "Open a photocard and tap <b>I own it</b> or <b>Add to wishlist</b>. Your cards then show up in <b>Collection</b> and <b>Wishlist</b> at the top.") + q("Moving your collection", "Your collection is saved on this device only, no account needed. In <b>Collection</b>, copy your collection code, then paste it on your other phone or computer and tap Restore.") : ""}
+  ${DEV ? q("My collection and wishlist", "Open a photocard and tap <b>I own it</b> or <b>Add to wishlist</b>. Your cards then show up in <b>Collection</b> and <b>Wishlist</b> at the top.") + q("Moving your collection", "Your collection is saved on this device only, no account needed. In <b>Collection</b>, copy your collection code, then paste it on your other phone or computer and tap Restore.") : ""}
   ${q("Scans", "Scans marked <b>IKEUpdate</b> are mine. Scans marked <b>Other</b> aren't mine yet. You can help by tapping <b>Submit a scan</b> on that photocard, unless it is already on the way to me.")}
   ${q("Still need help?", "My DMs are open! Feel free to message me with any question.")}`;
 }
@@ -1249,16 +1250,16 @@ document.addEventListener("submit", async ev => {
   try { await navigator.clipboard.writeText(t); } catch { $("rtext").select(); }
   $("rdone").scrollIntoView({ block: "nearest", behavior: "smooth" });
 });
-const OWNER = (() => { try { return localStorage.getItem("ikeu-owner") === "1"; } catch { return false; } })();
+const DEV = (() => { try { return localStorage.getItem("ikeu-owner") === "1"; } catch { return false; } })(), OWNER = true;
 const VIEWS = { eras: vEras, albums: vAlbums, others: vOthers, jakey: vJakey, about: vAbout, collection: () => (colView = "have", vCollection()), wishlist: () => (colView = "want", vCollection()), submit: vSubmit, feedback: vFeedback, update: vUpdate, help: vHelp, request: vRequest, templates: vTemplates };
-if (OWNER) VIEWS.lab = () => `<h2 class="ptl">Work in progress</h2><p class="pmut">Only you can see this page. Visitors can't open it.</p><div class="labl"><a href="#packs"><b>Daily packs</b><span>Sets to complete</span></a><a href="#profile"><b>Profile page</b><span>Where people land after logging in</span></a><a href="#leaderboard"><b>Leaderboard</b><span>Top collectors and their profiles</span></a></div>`;
+if (DEV) VIEWS.lab = () => `<h2 class="ptl">Work in progress</h2><p class="pmut">Only you can see this page. Visitors can't open it.</p><div class="labl"><a href="#packs"><b>Daily packs</b><span>Sets to complete</span></a><a href="#profile"><b>Profile page</b><span>Where people land after logging in</span></a><a href="#leaderboard"><b>Leaderboard</b><span>Top collectors and their profiles</span></a></div>`;
 let pTab = "eras", pEra = "", pY = 0, pDemo = { have: [], want: [], soon: [], top: [] }, pPic = {}, pShow = [null, null, null];
 try { pShow = Object.assign([null, null, null], JSON.parse(localStorage.getItem("ikeu-showcase") || "[]")).slice(0, 3); } catch {}
 let pRankFn = null, pInfo = {}, lbFr = {};
 try { pInfo = JSON.parse(localStorage.getItem("ikeu-profile-info") || "{}"); } catch {}
 const pHandle = v => String(v || "").trim().replace(/^https?:\/\/(www\.)?(x|twitter|instagram)\.com\//i, "").replace(/^@/, "").replace(/[/?#].*$/, "").replace(/[^A-Za-z0-9_.]/g, "").slice(0, 30);
 const pLinks = (bio, x, ig) => `${bio ? `<p class="pfbio">${esc(bio)}</p>` : ""}${x || ig ? `<span class="pfln">${x ? `<a href="https://x.com/${esc(x)}" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg>@${esc(x)}</a>` : ""}${ig ? `<a href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>@${esc(ig)}</a>` : ""}</span>` : ""}`;
- try { if (OWNER && !localStorage.getItem("ikeu-friends-reset-1")) { localStorage.removeItem("ikeu-friends"); localStorage.setItem("ikeu-friends-reset-1", "1"); } } catch {}
+ try { if (DEV && !localStorage.getItem("ikeu-friends-reset-1")) { localStorage.removeItem("ikeu-friends"); localStorage.setItem("ikeu-friends-reset-1", "1"); } } catch {}
 try { lbFr = JSON.parse(localStorage.getItem("ikeu-friends") || "{}"); } catch {}
 const PCAT_K = ["@have", "@soon", "@want"];
 const pCardById = id => id && id.startsWith("sel-") ? (e => e && MSELF[e.id] ? { id, sel: true, e, img: MSELF[e.id] } : null)(eraOf[id.slice(4)]) : id ? CARDS.find(c => c.id === id) || MLIVE.find(c => c.id === id) || null : null;
@@ -1286,7 +1287,7 @@ function vProfile() {
   return `<h2 class="ptl" style="margin-top:22px">My profile</h2><p class="pmut">If you don't want your profile to show up anywhere, turn it off in Edit profile.</p>
   <div class="pfqk"><a class="tg lnk eback" href="#leaderboard">← Leaderboard</a><a class="tg lnk eback" href="#packs">ikeumeong →</a></div>
   ${(() => { const S = [[mPkN > 0, "Open your first ikeumeong pack", "#packs"], [have.length > 0, "Mark the photocards you own", "#eras"], [!!(pPic.av || pPic.cv || pInfo.bio), "Customize your profile", ""]]; const wl = localStorage.getItem("ikeu-welcome"); if (S.every(x => x[0])) { if (wl === "box") { localStorage.setItem("ikeu-welcome", "done"); setTimeout(() => typeof mPop === "function" && mPop(`<div class="pfwd"><i></i></div><h3>You're all set!</h3><p>Your profile is ready.<br>Enjoy IKEUpedia!</p>`, "Thank you!"), 350); } return ""; } if (wl !== "box") localStorage.setItem("ikeu-welcome", "box"); return `<div class="pfwl"><b>Welcome to your profile!</b><span>3 steps to get started</span><ol>${S.map(([d, t, h]) => `<li class="${d ? "dn" : ""}">${h && !d ? `<a href="${h}">${t}</a>` : !h && !d ? `<button type="button" data-pinfo>${t}</button>` : t}</li>`).join("")}</ol></div>`; })()}
-  <div class="pfh"><div class="pfcv${pPic.cv ? "" : " pfcv0"}"${pPic.cv ? ` style="background-image:url('${pPic.cv}')"` : ""}><button type="button" class="pfedb" data-pinfo>Edit profile</button>${window.AU && AU.s ? `<button type="button" class="pfedb pflb" data-aulo>Log out</button>` : ""}</div><div class="pfu"><i class="pfa${pPic.av ? "" : " pfa0"}"${pPic.av ? ` style="background-image:url('${pPic.av}')"` : ""}>${pRankFn && have.length ? pRkB(pRankFn(have.length)) : ""}</i><div><b>@${esc(pInfo.un || "username")}<em class="pfadm">Admin</em></b>${pInfo.hid ? `<em class="pfhid">Hidden profile</em>` : ""}${pLinks(pInfo.bio, pInfo.x, pInfo.ig)}${pInfo.bio ? "" : `<p class="pfbio pfbio0">Add a bio in Edit profile</p>`}</div></div><input type="file" accept="image/*" id="ppf" hidden>
+  <div class="pfh"><div class="pfcv${pPic.cv ? "" : " pfcv0"}"${pPic.cv ? ` style="background-image:url('${pPic.cv}')"` : ""}><button type="button" class="pfedb" data-pinfo>Edit profile</button>${window.AU && AU.s ? `<button type="button" class="pfedb pflb" data-aulo>Log out</button>` : ""}</div><div class="pfu"><i class="pfa${pPic.av ? "" : " pfa0"}"${pPic.av ? ` style="background-image:url('${pPic.av}')"` : ""}>${pRankFn && have.length ? pRkB(pRankFn(have.length)) : ""}</i><div><b>@${esc(pInfo.un || "username")}${window.AU && AU.admin ? `<em class="pfadm">Admin</em>` : ""}</b>${pInfo.hid ? `<em class="pfhid">Hidden profile</em>` : ""}${pLinks(pInfo.bio, pInfo.x, pInfo.ig)}${pInfo.bio ? "" : `<p class="pfbio pfbio0">Add a bio in Edit profile</p>`}</div></div><input type="file" accept="image/*" id="ppf" hidden>
   <div class="pfpg"><div><b>Overall progress · ${pct}%</b><span><b>${have.length}</b> / ${CARDS.length}</span></div><i><s style="width:${(have.length / CARDS.length * 100).toFixed(1)}%"></s></i></div>
   <div class="pfst"><div class="pfsk" data-pall role="button" tabindex="0"><b>${have.length}</b><span>photocards</span></div><div class="pfsk" data-psoon role="button" tabindex="0"><b>${soon.length}</b><span>otw</span></div><a class="pfsk" href="#packs" data-pik><b>${Object.keys(mOwn).filter(k => mOwn[k]).length}</b><span>ikeumeong</span></a><a class="pfsk" href="#friends">${Object.values(lbFr).includes("r") ? `<em class="pnew">NEW</em>` : ""}<b>${Object.values(lbFr).filter(v => v === "f").length}</b><span>friends</span></a></div>
   <a class="pfik" href="#packs"><img src="images/ikeumeong-logo.webp?v=4" alt="ikeumeong"><span><b>Play ikeumeong</b>${left > 0 ? `${left} pack${left > 1 ? "s" : ""} ready today` : `Next packs in ${mWait()}`}</span><em>Open →</em></a>
@@ -1368,7 +1369,7 @@ if (OWNER) {
   const lbMe = () => { const by = new Map(CARDS.map(c => [c.id, c])), h = pDemo.have.filter(id => by.has(id)), ikn = Object.keys(mOwn).filter(k => mOwn[k]).length; return { n: pInfo.un || "username", me: 1, av: pPic.av || "", cv: pPic.cv || "", cards: h.length, ik: ikn, pr: 0, lv: 0, gd: 0, er: 0, stk: 0 }; };
   const lbAv = (u, c = "") => `<i class="lba${c}${u.av ? "" : " lba0"}" style="${u.av ? `background-image:url('${esc(u.av)}')` : ""}"></i>`;
   VIEWS.leaderboard = () => {
-    const [, f, fm] = LBT[lbTab], me = lbMe(), pool = (lbTab === "fr" ? LBU.filter(u => lbFr[u.n] === "f") : LBU).concat(me), all = [...pool].sort((a, b) => f(b) - f(a)), rk = all.indexOf(me) + 1, top = all.slice(0, 3), rest = all.slice(3, 12);
+    const [, f, fm] = LBT[lbTab], me = lbMe(), pool = (lbTab === "fr" ? LBU.filter(u => lbFr[u.n] === "f") : LBU).concat(window.AU && AU.s ? me : []), all = [...pool].sort((a, b) => f(b) - f(a)), rk = all.indexOf(me) + 1, top = all.slice(0, 3), rest = all.slice(3, 12);
     const tabs = Object.entries(LBT).map(([k, [t]]) => `<button type="button" class="pft${lbTab === k ? " on" : ""}" data-lbt="${k}">${t}</button>`).join("");
     const href = u => u.me ? "#profile" : `#u-${u.n}`;
     const pod = all.length < 2 ? "" : `<div class="lbpod">${[top[1], top[0], top[2]].map((u, i) => u ? `<a class="lbpl p${[2, 1, 3][i]}" href="${href(u)}">${lbAv(u, " pa")}<b>@${esc(u.n)}</b><span>${fm(f(u))}</span><em>${[2, 1, 3][i]}</em></a>` : `<span class="lbpl p${[2, 1, 3][i]} x"></span>`).join("")}</div>`;
@@ -1377,8 +1378,8 @@ if (OWNER) {
     const mx = Math.max(1, f(all[0]));
     return `<h2 class="ptl" style="margin-top:22px">Leaderboard</h2><p class="pmut">The biggest Jake collectors on IKEUpedia. Tap on a profile and add each other to become friends.</p><div class="pfqk"><a class="tg lnk eback" href="#profile">← My profile</a><a class="tg lnk eback" href="#packs">ikeumeong →</a></div>
     <div class="pftabs lbtabs">${tabs}</div>
-    ${lbTab === "fr" && pool.length < 2 ? `<p class="empty">Add people as friends from their profile to see them here.</p>` : `${pod}
-    <a class="lbme" href="#profile"><span class="r">#${rk}</span>${lbAv(me)}<span class="t">You · @${esc(pInfo.un || "username")}<small>${nxt ? `${gap} more to reach #${rk - 1}` : "You're number 1!"}</small></span><span class="v">${f(me)}</span></a>
+    ${!all.length ? `<p class="empty">No collectors yet. Be the first one!</p>` : ""}${lbTab === "fr" && pool.length < 2 ? `<p class="empty">Add people as friends from their profile to see them here.</p>` : `${pod}
+    ${rk ? `<a class="lbme" href="#profile"><span class="r">#${rk}</span>${lbAv(me)}<span class="t">You · @${esc(pInfo.un || "username")}<small>${nxt ? `${gap} more to reach #${rk - 1}` : "You're number 1!"}</small></span><span class="v">${f(me)}</span></a>` : `<button type="button" class="lbme lbin" data-au="up"><span class="t">Join the leaderboard<small>Create a free account to track your collection</small></span><span class="v">→</span></button>`}
     <div class="lbls">${rest.map(u => `<a class="lbr${u.me ? " me" : ""}" href="${href(u)}"><span class="r">${all.indexOf(u) + 1}</span>${lbAv(u)}<span class="t">@${esc(u.n)}${extra(u)}<i class="lbbar"><i style="width:${(f(u) / mx * 100).toFixed(1)}%"></i></i></span><span class="v">${fm(f(u))}</span></a>`).join("")}</div>`}
     <p class="lbft">People can hide their profile from the leaderboard in their settings.</p>`;
   };
@@ -1386,18 +1387,23 @@ if (OWNER) {
     const sc = u.sc.map((id, i) => { const c = pCardById(id); return `<span class="pfsl${i === 1 ? " pfmid" : ""}${c ? "" : " pfe"}">${c ? `<span class="pfsm">${c.live ? mCard(c).replace(/<i class="mimg"[^>]*><\/i>/, `<video class="mimg" src="${esc(c.live)}" poster="${esc(c.img)}" muted autoplay loop playsinline preload="metadata" disablepictureinpicture></video>`) : mCard(c)}</span>` : ""}</span>`; }).join("");
     const rank = [...LBU, lbMe()].sort((a, b) => b.cards - a.cards).indexOf(u) + 1;
     return `${uFrom === "friends" ? `<a class="tg lnk eback" href="#profile" data-ufr>← Profile</a>` : uFrom.startsWith("uf:") && uFrom !== "uf:" + u.n ? `<a class="tg lnk eback" href="#u-${esc(uFrom.slice(3))}" data-ufb="${esc(uFrom.slice(3))}">← @${esc(uFrom.slice(3))}'s friends</a>` : `<a class="tg lnk eback" href="#leaderboard">← Leaderboard</a>`}
-    <div class="pfh"><div class="pfcv" style="background-image:url('${esc(u.cv)}')"></div><div class="pfu"><i class="pfa" style="background-image:url('${esc(u.av)}')">${pRkB(rank)}</i><div><b>@${esc(u.n)}</b>${pLinks(u.bio, u.x, u.ig)}</div><div class="pfub">${fb}</div></div>
+    <div class="pfh"><div class="pfcv" style="background-image:url('${esc(u.cv)}')"></div><div class="pfu"><i class="pfa" style="background-image:url('${esc(u.av)}')">${pRkB(rank)}</i><div><b>@${esc(u.n)}${u.adm ? `<em class="pfadm">Admin</em>` : ""}</b>${pLinks(u.bio, u.x, u.ig)}</div><div class="pfub">${fb}</div></div>
     <div class="pfpg"><div><b>Overall progress · ${Math.round(u.cards / CARDS.length * 100)}%</b><span><b>${u.cards}</b> / ${CARDS.length}</span></div><i><s style="width:${(u.cards / CARDS.length * 100).toFixed(1)}%"></s></i></div>
-    <div class="pfst"><div><b>${u.cards}</b><span>photocards</span></div><div><b>${Math.round(u.cards / 25) + u.fr % 7}</b><span>otw</span></div><div><b>${u.ik}</b><span>ikeumeong</span></div><div class="pfsk" data-ufl="${esc(u.n)}" role="button" tabindex="0"><b>${uFr(u).length + (lbFr[u.n] === "f" ? 1 : 0)}</b><span>friends</span></div></div>
+    <div class="pfst"><div><b>${u.cards}</b><span>photocards</span></div><div><b>${u.ot || 0}</b><span>otw</span></div><div><b>${u.ik}</b><span>ikeumeong</span></div><div class="pfsk" data-ufl="${esc(u.n)}" role="button" tabindex="0"><b>${u.fr}</b><span>friends</span></div></div>
     ${u.sc.some(pCardById) ? `<div class="pfsw pfin">${sc}</div>` : ""}</div>${(setTimeout(() => pFit(document.querySelector(".pfsw"))), "")}`; };
 
 
   for (const u of LBU) VIEWS["u-" + u.n] = vUser(u);
-  function uFr(u) { const h = x => { let v = 7; for (const ch of x) v = (v * 31 + ch.charCodeAt(0)) % 9973; return v; }; return LBU.filter(o => o !== u).sort((a, b) => h(u.n + a.n) - h(u.n + b.n)).slice(0, Math.min(u.fr, 8)); }
+  window.lbSet = list => { for (const u of LBU) delete VIEWS["u-" + u.n]; LBU.length = 0; for (const u of list) { LBU.push(u); VIEWS["u-" + u.n] = vUser(u); } };
   const uBtn = n => { const st = lbFr[n]; return st === "r" ? `<button type="button" class="lbfb" data-lbf="${esc(n)}">Accept</button>` : st === "f" ? `<button type="button" class="lbfb on" data-lbf="${esc(n)}">✓ Friends</button>` : st === "s" ? `<button type="button" class="lbfb sent" data-lbf="${esc(n)}">Sent</button>` : `<button type="button" class="lbfb" data-lbf="${esc(n)}">+ Add</button>`; };
-  window.uOpenF = (n, keep) => { const u = LBU.find(x => x.n === n); if (!u) return; const me = lbFr[n] === "f" ? lbMe() : null, L = uFr(u), v = $("psh"), y = keep && v ? v.querySelector(".mcolb").scrollTop : 0;
-    pShK = "uf:" + n; pSheet(`@${esc(n)}'s friends`, `<div class="pshp"><p class="pmut">Tap a profile to see their collection, or add them as a friend.</p><div class="lbls">${me ? `<div class="lbr lbrq"><span class="lbrqa">${lbAv(me)}<span class="t">You · @${esc(me.n)}<small class="lbbio">Friends with @${esc(n)}</small></span></span></div>` : ""}${L.map(o => `<div class="lbr lbrq"><a href="#u-${esc(o.n)}">${lbAv(o)}<span class="t">@${esc(o.n)}<small class="lbbio">${o.bio ? esc(o.bio) : "No bio yet"}</small></span></a>${uBtn(o.n)}</div>`).join("")}</div></div>`);
-    if (keep) $("psh").querySelector(".mcolb").scrollTop = y; };
+  const uFL = {};
+  window.uOpenF = async (n, keep) => { const u = LBU.find(x => x.n === n); if (!u) return; const v0 = $("psh"), y = keep && v0 ? v0.querySelector(".mcolb").scrollTop : 0;
+    const draw = () => { const ids = uFL[n] || [], me = window.AU && AU.s && AU.s.user && ids.includes(AU.s.user.id) ? lbMe() : null, L = ids.map(id => LBU.find(o => o.id === id)).filter(Boolean);
+      pShK = "uf:" + n; pSheet(`@${esc(n)}'s friends`, `<div class="pshp">${uFL[n] ? `<p class="pmut">Tap a profile to see their collection, or add them as a friend.</p><div class="lbls">${me ? `<div class="lbr lbrq"><span class="lbrqa">${lbAv(me)}<span class="t">You · @${esc(me.n)}<small class="lbbio">Friends with @${esc(n)}</small></span></span></div>` : ""}${L.map(o => `<div class="lbr lbrq"><a href="#u-${esc(o.n)}">${lbAv(o)}<span class="t">@${esc(o.n)}<small class="lbbio">${o.bio ? esc(o.bio) : "No bio yet"}</small></span></a>${uBtn(o.n)}</div>`).join("")}</div>${!me && !L.length ? `<p class="empty frem">@${esc(n)} has no friends yet.</p>` : ""}` : `<p class="empty frem">Loading…</p>`}</div>`);
+      if (keep) $("psh").querySelector(".mcolb").scrollTop = y; };
+    draw(); if (keep && uFL[n]) return;
+    try { const r = await fetch(`${SB}/rest/v1/rpc/friends_of`, { method: "POST", headers: { apikey: SBK, "Content-Type": "application/json" }, body: JSON.stringify({ who: u.id }) }); if (r.ok) { uFL[n] = (await r.json()).map(x => x.id); if (pShK === "uf:" + n && !$("psh").hidden) draw(); } } catch {}
+  };
   document.addEventListener("click", e => {
     const f = e.target.closest("[data-ufl]"); if (f) { uOpenF(f.dataset.ufl); return; }
     const b = e.target.closest("[data-ufb]"); if (b) { e.preventDefault(); const n = b.dataset.ufb; window.addEventListener("hashchange", () => setTimeout(() => uOpenF(n), 0), { once: true }); location.hash = "u-" + n; return; }
@@ -1418,7 +1424,7 @@ if (OWNER) {
     const lx = e.target.closest("[data-lbx]"); if (lx) { delete lbFr[lx.dataset.lbx]; try { localStorage.setItem("ikeu-friends", JSON.stringify(lbFr)); } catch {} const y = SC.scrollTop; render(); SC.scrollTop = y; return; }
     const fb = e.target.closest("[data-lbf]"); if (!fb) return; const n = fb.dataset.lbf;
     if (lbFr[n] === "f" && !fb.dataset.ok) { const u = LBU.find(x => x.n === n); document.body.insertAdjacentHTML("beforeend", `<div class="mskp" role="dialog" aria-modal="true"><div class="mskc"><div class="ufav">${u ? lbAv(u) : ""}</div><h3>Unfriend @${esc(n)}?</h3><p>You won't be friends anymore. You can send a new request any time.</p><div class="ufb"><button type="button" class="mobtn ufy">Unfriend</button><button type="button" class="ufn">Cancel</button></div></div></div>`); const el = document.body.lastElementChild; el.onclick = ev => { if (ev.target.closest(".ufy")) { el.remove(); fb.dataset.ok = 1; fb.click(); return; } if (ev.target === el || ev.target.closest(".ufn")) el.remove(); }; return; }
-    if (lbFr[n] === "r") lbFr[n] = "f"; else if (lbFr[n]) delete lbFr[n]; else { lbFr[n] = "s"; setTimeout(() => { if (lbFr[n] === "s") { lbFr[n] = "f"; try { localStorage.setItem("ikeu-friends", JSON.stringify(lbFr)); } catch {} if (location.hash === "#u-" + n) { const y = SC.scrollTop; render(); SC.scrollTop = y; } } }, 2500); }
+    if (lbFr[n] === "r") lbFr[n] = "f"; else if (lbFr[n]) delete lbFr[n]; else lbFr[n] = "s";
     try { localStorage.setItem("ikeu-friends", JSON.stringify(lbFr)); } catch {} const y = SC.scrollTop; render(); SC.scrollTop = y;
   });
 }
@@ -1437,7 +1443,7 @@ if (OWNER) { $("dBody").addEventListener("click", e => {
   pDirty = true; const y = $("dlg").scrollTop; open(cur); $("dlg").scrollTop = y;
 }); $("dlg").addEventListener("close", () => { if (pDirty) { pDirty = false; if (view === "profile") { const y = SC.scrollTop; render(); SC.scrollTop = y; } } }); }
 const MLSP = '<i class="msp" style="left:4%;top:8%;animation-delay:0.00s;--s:1"></i><i class="msp" style="left:96%;top:14%;animation-delay:0.27s;--s:0.7"></i><i class="msp" style="left:3%;top:38%;animation-delay:0.54s;--s:1.2"></i><i class="msp" style="left:97%;top:46%;animation-delay:0.81s;--s:0.8"></i><i class="msp" style="left:5%;top:72%;animation-delay:1.08s;--s:1"></i><i class="msp" style="left:95%;top:80%;animation-delay:1.35s;--s:0.7"></i><i class="msp" style="left:30%;top:1.5%;animation-delay:1.62s;--s:1.2"></i><i class="msp" style="left:70%;top:2%;animation-delay:1.89s;--s:0.8"></i><i class="msp" style="left:50%;top:98.5%;animation-delay:2.16s;--s:1"></i><i class="msp" style="left:18%;top:99%;animation-delay:0.03s;--s:0.7"></i><i class="msp" style="left:84%;top:98%;animation-delay:0.30s;--s:1.2"></i><i class="msp" style="left:2%;top:92%;animation-delay:0.57s;--s:0.8"></i><i class="msp" style="left:98%;top:30%;animation-delay:0.84s;--s:1"></i><i class="msp" style="left:60%;top:1%;animation-delay:1.11s;--s:0.7"></i>';
-if (OWNER) VIEWS.live = () => {
+if (DEV) VIEWS.live = () => {
   const c = MLIVE[0], card = (u, vid) => { let h = mCard(c).replace('class="mf ', `style="--u:${u}px" class="mf `); if (vid) h = h.replace(/<i class="mimg"[^>]*><\/i>/, `<video class="mimg" src="${esc(c.live)}" poster="${esc(c.img)}" muted autoplay loop playsinline preload="auto"></video>`); return h; };
   setTimeout(() => document.querySelectorAll(".mlvw .mf, .mlvs .mf").forEach(f => f.querySelector(".pw") || mLayout(f)));
   return `<a class="tg lnk eback" href="#lab">← Go back</a><h2 class="ptl">🎬 Live card test</h2><p class="pmut">A bonus card for special days. It plays a 10 second clip when opened big and stays a still picture in small previews.</p>
@@ -1448,7 +1454,7 @@ if (OWNER) { VIEWS.profile = vProfile; $("list").addEventListener("click", e => 
   const pe = e.target.closest("[data-pe]"); if (pe) { if (pe.dataset.pe) return pOpen(pe.dataset.pe); pEra = ""; return render(); }
 }); }
 else { delete VIEWS.collection; delete VIEWS.wishlist; }
-try { if (OWNER && !localStorage.getItem("ikeumeong-reset-2")) { Object.keys(localStorage).filter(k => k.startsWith("ikeumeong-")).forEach(k => localStorage.removeItem(k)); localStorage.setItem("ikeumeong-reset-2", "1"); } } catch {}
+try { if (DEV && !localStorage.getItem("ikeumeong-reset-2")) { Object.keys(localStorage).filter(k => k.startsWith("ikeumeong-")).forEach(k => localStorage.removeItem(k)); localStorage.setItem("ikeumeong-reset-2", "1"); } } catch {}
 let mOwn = {}, mBones = 0, mPkN = 0; try { mOwn = JSON.parse(localStorage.getItem("ikeumeong-owned") || "{}"); mBones = +localStorage.getItem("ikeumeong-bones") || 0; mPkN = +localStorage.getItem("ikeumeong-opened") || 0; } catch {}
 const MBONE = [1, 2, 4, 8, 15, 20], MCOST = [10, 20, 40, 80, 150, 300], mSaveB = () => { try { localStorage.setItem("ikeumeong-bones", String(mBones)); localStorage.setItem("ikeumeong-owned", JSON.stringify(mOwn)); } catch {} };
 const mOpen = new Set();
@@ -1734,6 +1740,8 @@ function pUnS() { const ui = $("pfun"), o = $("pfus"); if (!ui || !o) return "";
   if (/^[._]|[._]$|[._]{2}/.test(v)) return set("no", "Can't start or end with . or _, or use them twice in a row");
   const b = v.replace(/[._0-9]/g, ""); if (PUN_R.some(r => b === r || (r.length > 4 && b.includes(r)))) return set("no", "This username isn't available");
   if ((window.mLBU || []).some(u => u.n.toLowerCase() === v)) return set("no", "Taken");
+  if (window.unSrv && window.unSrv[v]) return set("no", window.unSrv[v]);
+  if (window.AU && AU.s && !(window.unSrv && v in window.unSrv)) return set("", "Checking…");
   return set("ok", "Available · you can change it again in 30 days"); }
 const PCI = { "@have": '<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="m9 12 2.2 2.2L15.5 10"/>', "@soon": '<path d="M21 4 3 11l7 2.5L12.5 21 21 4Z"/><path d="m10 13.5 4.5-4.5"/>', "@want": '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z"/>' };
 const pCol = new Set((() => { try { return JSON.parse(localStorage.getItem("ikeu-closed") || "[]"); } catch { return []; } })());
@@ -2148,6 +2156,7 @@ async function auSubmit(f) {
     auKeep(j); auDone(); return;
   }
   if (m === "up") {
+    const ux = await clUnOk(un); if (ux) { btn.disabled = false; return auErr(ux); }
     const { ok, j } = await auReq(`signup?redirect_to=${encodeURIComponent(auBack)}`, { email: em, password: pw, data: { username: un } }); btn.disabled = false;
     if (!ok) return auErr(j.error_code === "signup_disabled" || /not allowed/i.test(j.msg || "") ? "Sign-ups aren't open yet" : j.error_code === "user_already_exists" ? "This email already has an account" : j.error_code === "weak_password" ? "Choose a stronger password" : "Something went wrong, try again");
     if (j.access_token) { auKeep(j); auDone(); return; }
@@ -2163,6 +2172,107 @@ async function auSubmit(f) {
     auMsg("Password changed", "You're logged in with your new password.");
   }
 }
+const CL = { un: null, load: false, t: 0, pics: false, srv: {}, people: false };
+window.unSrv = CL.srv;
+const clUid = () => AU.s && AU.s.user && AU.s.user.id;
+const clKey = k => /^(ikeu-profile-demo|ikeu-closed|ikeu-welcome|ikeumeong-(?!reset).+)$/.test(k);
+const clSide = k => k === "ikeu-profile-info" || k === "ikeu-profile-pics" || k === "ikeu-showcase";
+const SP = Storage.prototype, oSet = SP.setItem, oDel = SP.removeItem;
+const setRaw = (k, v) => { try { oSet.call(localStorage, k, v); } catch {} }, delRaw = k => { try { oDel.call(localStorage, k); } catch {} };
+SP.setItem = function (k, v) { oSet.call(this, k, v); if (this === localStorage) clTouch(k); };
+SP.removeItem = function (k) { oDel.call(this, k); if (this === localStorage) clTouch(k); };
+function clTouch(k) { if (!clUid() || CL.load || !(clKey(k) || clSide(k))) return; if (k === "ikeu-profile-pics") CL.pics = true; clearTimeout(CL.t); CL.t = setTimeout(clPush, 1500); }
+async function clRest(path, opt = {}) {
+  await auFresh(); if (!AU.s) return null;
+  try { const r = await fetch(`${SB}/${path}`, { ...opt, headers: { apikey: SBK, Authorization: "Bearer " + AU.s.at, "Content-Type": "application/json", ...(opt.headers || {}) } }); let j = null; try { j = await r.json(); } catch {} return { ok: r.ok, j }; }
+  catch { return null; }
+}
+const clSnap = () => { const d = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (clKey(k)) d[k] = localStorage.getItem(k); } return d; };
+const clJ = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } };
+function clRow() {
+  const ids = new Set(CARDS.map(c => c.id)), own = Object.keys(mOwn).filter(k => mOwn[k]), by = new Map(CARDS.map(c => [c.id, c])), tier = t => own.filter(id => by.has(id) && mTier(by.get(id)) === t).length;
+  const pi = clJ("ikeu-profile-info") || {}, pd = clJ("ikeu-profile-demo") || pDemo;
+  return { bio: (pi.bio || "").slice(0, 150), x: (pi.x || "").slice(0, 30), ig: (pi.ig || "").slice(0, 30), hidden: !!pi.hid, showcase: clJ("ikeu-showcase") || [], cards: (pd.have || []).filter(id => ids.has(id)).length, ot: (pd.soon || []).filter(id => ids.has(id)).length, ik: own.length, pr: tier(4), gd: tier(3), lv: own.filter(id => MLIVE.some(c => c.id === id)).length };
+}
+async function clPic(k, row) {
+  const pics = clJ("ikeu-profile-pics") || {}, v = pics[k] || "", col = k === "av" ? "avatar" : "cover";
+  if (!v.startsWith("data:")) { if (!v) row[col] = ""; return; }
+  const b = await (await fetch(v)).blob(), path = `${clUid()}/${k}-${Date.now()}.jpg`;
+  const r = await clRest(`storage/v1/object/avatars/${path}`, { method: "POST", headers: { "Content-Type": "image/jpeg" }, body: b }); if (!r || !r.ok) return;
+  const url = `${SB}/storage/v1/object/public/avatars/${path}`, old = CL[col]; row[col] = url;
+  const p2 = clJ("ikeu-profile-pics") || {}; if (p2[k] === v) { p2[k] = url; setRaw("ikeu-profile-pics", JSON.stringify(p2)); pPic[k] = url; }
+  if (old && old.includes(`/avatars/${clUid()}/`)) clRest(`storage/v1/object/avatars/${old.split("/avatars/")[1]}`, { method: "DELETE" });
+}
+async function clPush() {
+  if (!clUid() || CL.load || CL.un === null) return;
+  const at = Date.now(), row = clRow(), pi = clJ("ikeu-profile-info") || {};
+  if (CL.pics) { CL.pics = false; await clPic("av", row); await clPic("cv", row); }
+  if (pi.un && pi.un !== CL.un) row.username = pi.un;
+  const d = await clRest(`rest/v1/user_data?id=eq.${clUid()}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ data: clSnap(), updated_at: new Date(at).toISOString() }) });
+  if (d && d.ok) setRaw("ikeu-cloud-at", String(at));
+  const r = await clRest(`rest/v1/profiles?id=eq.${clUid()}`, { method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify(row) });
+  if (r && r.ok && r.j && r.j[0]) { CL.un = r.j[0].username; CL.avatar = r.j[0].avatar; CL.cover = r.j[0].cover; }
+  else if (r && row.username) { const m = (r.j && r.j.message) || "This username isn't available"; const p3 = clJ("ikeu-profile-info") || {}; p3.un = CL.un; setRaw("ikeu-profile-info", JSON.stringify(p3)); pInfo.un = CL.un; render(); mPop(`<h3>Username not saved</h3><p>${esc(m)}</p>`, "Okay"); delete row.username; clRest(`rest/v1/profiles?id=eq.${clUid()}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify(row) }); }
+}
+async function clLoad() {
+  if (!clUid()) return;
+  const [d, p] = await Promise.all([clRest(`rest/v1/user_data?id=eq.${clUid()}&select=data,updated_at`), clRest(`rest/v1/profiles?id=eq.${clUid()}&select=*`)]);
+  if (!d || !d.ok || !p || !p.ok || !p.j || !p.j[0]) return;
+  const row = d.j && d.j[0], pr = p.j[0], mine = localStorage.getItem("ikeu-cloud") === clUid(), lat = +localStorage.getItem("ikeu-cloud-at") || 0, sat = row ? Date.parse(row.updated_at) || 0 : 0;
+  CL.un = pr.username; CL.avatar = pr.avatar; CL.cover = pr.cover;
+  const info = { un: pr.username, unAt: Date.parse(pr.username_at) > 0 ? Date.parse(pr.username_at) : 0, bio: pr.bio, x: pr.x, ig: pr.ig, hid: pr.hidden };
+  if (!row || !Object.keys(row.data || {}).length) { setRaw("ikeu-cloud", clUid()); const pi = clJ("ikeu-profile-info") || {}; setRaw("ikeu-profile-info", JSON.stringify(Object.assign(pi, { un: pr.username, unAt: info.unAt }))); pInfo = clJ("ikeu-profile-info"); CL.pics = true; await clPush(); auDraw(); if (view === "profile") render(); return; }
+  if (mine && lat >= sat) { if (lat > sat) clPush(); return; }
+  CL.load = true;
+  for (const k of Object.keys(localStorage)) if (clKey(k)) delRaw(k);
+  for (const [k, v] of Object.entries(row.data)) if (clKey(k) && typeof v === "string") setRaw(k, v);
+  const old = clJ("ikeu-profile-pics") || {};
+  setRaw("ikeu-profile-info", JSON.stringify(info)); setRaw("ikeu-showcase", JSON.stringify(pr.showcase || []));
+  setRaw("ikeu-profile-pics", JSON.stringify(Object.assign(mine ? old : {}, { av: pr.avatar, cv: pr.cover })));
+  setRaw("ikeu-cloud", clUid()); setRaw("ikeu-cloud-at", String(sat)); location.reload();
+}
+function clWipe() { for (const k of Object.keys(localStorage)) if (clKey(k) || clSide(k) || k === "ikeu-friends" || k === "ikeu-cloud" || k === "ikeu-cloud-at") delRaw(k); }
+async function clPeople() {
+  const h = { apikey: SBK, "Content-Type": "application/json", ...(AU.s ? { Authorization: "Bearer " + AU.s.at } : {}) };
+  try {
+    const [a, b, c] = await Promise.all([fetch(`${SB}/rest/v1/profiles?select=id,username,avatar,cover,bio,x,ig,showcase,cards,ot,ik,pr,gd,lv&order=cards.desc&limit=500`, { headers: h }), fetch(`${SB}/rest/v1/rpc/friend_counts`, { method: "POST", headers: h, body: "{}" }), fetch(`${SB}/rest/v1/rpc/admin_ids`, { method: "POST", headers: h, body: "{}" })]);
+    if (!a.ok) return; const rows = await a.json(), cn = b.ok ? await b.json() : [], ad = new Set(c.ok ? await c.json() : []), fc = {}; for (const x of cn) fc[x.id] = +x.n;
+    const me = clUid(); AU.admin = !!me && ad.has(me);
+    const list = rows.filter(r => r.id !== me).map(r => ({ id: r.id, n: r.username, av: r.avatar, cv: r.cover, cards: r.cards, ot: r.ot, ik: r.ik, pr: r.pr, gd: r.gd, lv: r.lv, er: 0, stk: 0, sc: Array.isArray(r.showcase) ? r.showcase : [], bio: r.bio, x: r.x, ig: r.ig, fr: fc[r.id] || 0, adm: ad.has(r.id) }));
+    window.lbSet(list); CL.people = true;
+    for (const k of Object.keys(lbFr)) delete lbFr[k];
+    if (me) { const f = await clRest("rest/v1/friends?select=a,b,accepted"); const byId = new Map(list.map(u => [u.id, u.n])); if (f && f.ok) for (const x of f.j) { const o = x.a === me ? x.b : x.a, n = byId.get(o); if (n) lbFr[n] = x.accepted ? "f" : x.a === me ? "s" : "r"; } }
+    setRaw("ikeu-friends", JSON.stringify(lbFr));
+    if (/^#u-/.test(location.hash) && view !== location.hash.slice(1)) dispatchEvent(new HashChangeEvent("hashchange"));
+    else if (["leaderboard", "profile", "friends"].includes(view) || view.startsWith("u-")) { const y = SC.scrollTop; render(); SC.scrollTop = y; }
+  } catch {}
+}
+window.clPeople = clPeople;
+const clId = n => (window.mLBU || []).find(u => u.n === n);
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-lbf],[data-lbx]"); if (!b) return;
+  if (!AU.s) { e.stopImmediatePropagation(); e.preventDefault(); auForm("in"); return; }
+  const n = b.dataset.lbf || b.dataset.lbx, was = lbFr[n];
+  setTimeout(async () => {
+    const now = lbFr[n], u = clId(n), me = clUid(); if (now === was || !u || !me) return;
+    let r;
+    if (!was && now === "s") r = await clRest("rest/v1/friends", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ a: me, b: u.id }) });
+    else if (was === "r" && now === "f") r = await clRest(`rest/v1/friends?a=eq.${u.id}&b=eq.${me}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ accepted: true }) });
+    else if (!now) r = await clRest(`rest/v1/friends?or=(and(a.eq.${me},b.eq.${u.id}),and(a.eq.${u.id},b.eq.${me}))`, { method: "DELETE", headers: { Prefer: "return=minimal" } });
+    if (r && !r.ok) { mPop(`<h3>That didn't work</h3><p>Please try again in a moment.</p>`, "Okay"); }
+    clPeople();
+  }, 0);
+}, true);
+document.addEventListener("input", e => {
+  if (e.target.id !== "pfun" && e.target.id !== "auun") return; const v = e.target.value.toLowerCase();
+  clearTimeout(CL.ut); CL.ut = setTimeout(async () => {
+    try { const r = await fetch(`${SB}/rest/v1/rpc/username_check`, { method: "POST", headers: { apikey: SBK, "Content-Type": "application/json", ...(AU.s ? { Authorization: "Bearer " + AU.s.at } : {}) }, body: JSON.stringify({ u: v }) }); if (!r.ok) return; CL.srv[v] = (await r.json()) || ""; }
+    catch { return; }
+    if (e.target.id === "pfun" && $("pfun") && $("pfun").value.toLowerCase() === v) pUnS();
+    if (e.target.id === "auun" && $("auuh") && $("auun").value === v && CL.srv[v]) { $("auuh").textContent = CL.srv[v]; $("auuh").classList.add("no"); }
+  }, 350);
+});
+async function clUnOk(u) { try { const r = await fetch(`${SB}/rest/v1/rpc/username_check`, { method: "POST", headers: { apikey: SBK, "Content-Type": "application/json" }, body: JSON.stringify({ u }) }); if (!r.ok) return ""; return (await r.json()) || ""; } catch { return ""; } }
 async function auSync() {
   if (!AU.s) return; await auFresh(); if (!AU.s) return;
   const h = { apikey: SBK, Authorization: "Bearer " + AU.s.at, "Content-Type": "application/json" };
@@ -2181,9 +2291,9 @@ async function auSync() {
 }
 function auDone() {
   const un = auName(); if (un && !pInfo.un) { pInfo.un = un; try { localStorage.setItem("ikeu-profile-info", JSON.stringify(pInfo)); } catch {} }
-  auClose(); auDraw(); auSync();
+  auClose(); auDraw(); clLoad().then(() => { auSync(); clPeople(); });
 }
-async function auOut() { const t = AU.s && AU.s.at; auSave(null); if (t) auReq("logout", null, t); auDraw(); if (view === "profile") go("eras"); }
+async function auOut() { const t = AU.s && AU.s.at; auSave(null); clWipe(); if (t) await auReq("logout", null, t); location.replace(location.pathname + location.search); }
 window.auOut = auOut;
 document.addEventListener("click", e => {
   const t = e.target;
@@ -2209,7 +2319,7 @@ addEventListener("hashchange", () => setTimeout(auDraw));
       else if (ok && q.get("type") === "signup") auMsg("Your account is ready", "Welcome to IKEUpedia!");
     } else if (q.get("error")) auMsg("This link has expired", "Ask for a new one from the log in screen.");
   }
-  await auFresh(); auDraw(); auSync();
+  await auFresh(); auDraw(); clPeople(); if (AU.s) { await clLoad(); auSync(); }
 })();
 }
 }
