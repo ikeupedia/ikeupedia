@@ -2300,7 +2300,7 @@ function ntDraw() {
 }
 function ntOpen() {
   const L = ntList(), was = ntSeen();
-  auSheet(`<h3 class="aut3">Notifications</h3><p class="ntcap">New photocard drops, recently disclosed photocards, friend requests and your new ikeumeong packs ready to open will show up here.</p><div class="ntl">${L.length ? L.map(x => `<div class="ntw${x.un ? " un" : ""}">${x.h}</div>`).join("") : `<p class="ntno">Nothing new for now. Friend requests, new photocards and your daily packs will show up here.</p>`}</div>`);
+  auSheet(`<h3 class="aut3">Notifications</h3><p class="ntcap">New photocard drops, recently disclosed photocards, friend requests and more will show up here. You'll also see when your new ikeumeong packs are ready to open.</p><div class="ntl">${L.length ? L.map(x => `<div class="ntw${x.un ? " un" : ""}">${x.h}</div>`).join("") : `<p class="ntno">Nothing new for now. Friend requests, new photocards and your daily packs will show up here.</p>`}</div>`);
   document.querySelector(".aus").classList.add("ntsh");
   setRaw("ikeu-notif", JSON.stringify({ t: new Date().toISOString(), d: new Date().toISOString().slice(0, 10), pk: mCan() ? mDay() : was.pk || "", acc: (CL.fra || []).filter(x => x.mine && x.ok).map(x => x.n) })); clTouch("ikeu-notif"); ntDraw();
 }
