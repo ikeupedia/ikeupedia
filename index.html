@@ -1997,7 +1997,7 @@ function go(v) {
   if ((location.hash.slice(1) || "eras") !== h) location.hash = h; else { restoreNext = false; route(); }
 }
 let prevH = "", curH = "";
-function qkNav(cur) { const ikp = window.AU && AU.s && pInfo.un ? `#ik-${esc(pInfo.un)}` : "#profile", on = (window.ikpN || "") === (pInfo.un || "").toLowerCase(); return `<nav class="qkn">${[["pf", "#profile", "My profile"], ["lb", "#leaderboard", "Leaderboard"], ["ik", "#packs", "ikeumeong"], ["ikp", ikp, "ikeuprofile"]].map(([k, h, t]) => `<a href="${h}"${k === cur && (k !== "ikp" || on) ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`; }
+function qkNav(cur) { const ikp = window.AU && AU.s && pInfo.un ? `#ik-${esc(pInfo.un)}` : "#profile", on = (window.ikpN || "") === (pInfo.un || "").toLowerCase(); return `<nav class="qkn">${[["pf", "#profile", "My profile"], ["lb", "#leaderboard", "Leaderboard"], ["ik", "#packs", "IKEUmeong"], ["ikp", ikp, "IKEUprofile"]].map(([k, h, t]) => `<a href="${h}"${k === cur && (k !== "ikp" || on) ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`; }
 function route() {
   const h = location.hash.slice(1);
   if (h !== curH) { prevH = curH; curH = h; }
