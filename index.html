@@ -882,6 +882,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .ntc{width:34px;height:52px;flex:none;border-radius:5px;overflow:hidden;display:block}.ntc>*{width:100%!important;height:100%!important;margin:0!important}.ntc img{width:100%;height:100%;object-fit:cover}.nti{width:40px;height:40px;flex:none;border-radius:11px;background:linear-gradient(135deg,#eef2fb,#d9e2f6);display:grid;place-items:center}.nti img{width:30px}.ntno{color:var(--mut);font-size:14px;margin:18px 6px}
 .ntcap{margin:6px 8px 0;font-size:13px;line-height:1.4;color:var(--mut)}
 .ntr{height:78px;box-sizing:border-box;padding:0 12px}.ntr .lba,.nti{width:44px;height:44px}.ntc{width:44px;height:58px;border-radius:6px}.ntx{display:flex;flex-direction:column;justify-content:center;min-width:0}.ntx>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ntb{flex-direction:row;align-items:center;gap:6px}.ntb .lbfb{padding:7px 12px}.ntdx{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:var(--mut);background:var(--soft,#0000000d)}
+.lbsr{display:block;margin:4px 0 14px}.lbsr input{width:100%;box-sizing:border-box;font-size:16px}#lbres:empty{display:none}#lbres{margin-bottom:14px}.lbgo{font-size:12.5px!important;color:var(--mut)}
 </style>
 <script>if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true))document.documentElement.classList.add("shell")</script><style>html:not(.shell),html:not(.shell) body{overscroll-behavior-y:none}html:not(.shell) .hdr::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--pan);pointer-events:none}.shell #sc{scroll-padding-top:150px}@media(max-width:600px){.shell #sc{scroll-padding-top:0}}html.shell,html.shell body{height:100%;overflow:hidden}html.shell body{height:100dvh;min-height:0!important;display:flex;flex-direction:column;padding-bottom:0!important}html.shell #sc{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch}html.shell .tabs{position:relative!important;flex:none;transform:none!important;will-change:auto!important}html.shell .tabs::after{display:none!important}html.shell .hdr{position:relative!important;top:0;flex:none}</style>
 <script>if(/Windows/.test(navigator.userAgent)){const r='src:url(fonts/flags.woff2) format("woff2");unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;font-display:swap';document.head.insertAdjacentHTML("beforeend",`<style>@font-face{font-family:Archivo;${r}}@font-face{font-family:"Fira Sans";${r}}@font-face{font-family:FlagsW;${r}}body,button,input,select{font-family:FlagsW,Archivo,system-ui,sans-serif}</style>`)}</script>
@@ -1375,7 +1376,11 @@ if (OWNER) {
   });
   window.mLBU = LBU;
   const LBT = { cards: ["Most photocards", u => u.cards, v => `${v} cards`], ik: ["Most ikeumeong cards", u => u.ik, v => `${v} / 938`] };
-  let lbTab = "cards";
+  let lbTab = "cards", lbQ = "";
+  const lbSt = n => ({ f: "Friends", s: "Request sent", r: "Wants to be friends" })[lbFr[n]] || "";
+  const lbFind = q => { q = q.trim().replace(/^@/, "").toLowerCase(); if (!q) return ""; const me = (pInfo.un || "").toLowerCase(), hit = LBU.filter(u => u.n.toLowerCase() !== me && u.n.toLowerCase().includes(q)).sort((a, b) => (b.n.toLowerCase().startsWith(q) - a.n.toLowerCase().startsWith(q)) || a.n.localeCompare(b.n)).slice(0, 20);
+    return hit.length ? `<div class="lbls">${hit.map(u => `<a class="lbr" href="#u-${esc(u.n)}">${lbAv(u)}<span class="t">@${esc(u.n)}${lbSt(u.n) ? `<small>${lbSt(u.n)}</small>` : ""}</span><span class="v lbgo">${lbFr[u.n] ? "View" : "Add"} →</span></a>`).join("")}</div>` : `<p class="empty">No one found with that username.</p>`; };
+  window.lbSearch = v => { lbQ = v; const r = $("lbres"), m = $("lbmain"); if (!r || !m) return; r.innerHTML = lbFind(v); m.hidden = !!v.trim(); };
   const lbMe = () => { const by = new Map(CARDS.map(c => [c.id, c])), h = pDemo.have.filter(id => by.has(id)), ikn = Object.keys(mOwn).filter(k => mOwn[k]).length; return { n: pInfo.un || "username", me: 1, av: pPic.av || "", cv: pPic.cv || "", cards: h.length, ik: ikn, pr: 0, lv: 0, gd: 0, er: 0, stk: 0 }; };
   const lbAv = (u, c = "") => `<i class="lba${c}${u.av ? "" : " lba0"}" style="${u.av ? `background-image:url('${esc(u.av)}')` : ""}"></i>`;
   VIEWS.leaderboard = () => {
@@ -1387,11 +1392,13 @@ if (OWNER) {
     const extra = u => lbTab === "ik" ? `<small>🌈 ${u.pr} Prism${u.lv ? ` · ● ${u.lv} Live` : ""} · ✨ ${u.gd} Gold</small>` : u.me ? "" : lbFr[u.n] === "f" ? `<small>Friends</small>` : "";
     const mx = Math.max(1, f(all[0]));
     return `<h2 class="ptl" style="margin-top:22px">Leaderboard</h2><p class="pmut">The biggest Jake collectors on IKEUpedia. Tap on a profile and add each other to become friends.</p><div class="pfqk"><a class="tg lnk eback" href="#profile">← My profile</a><a class="tg lnk eback" href="#packs">ikeumeong →</a></div>
+    <label class="srch lbsr"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="lbq" type="search" placeholder="Search usernames" aria-label="Search usernames" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc(lbQ)}"></label>
+    <div id="lbres">${lbFind(lbQ)}</div><div id="lbmain"${lbQ.trim() ? " hidden" : ""}>
     <div class="pftabs lbtabs">${tabs}</div>
     ${!all.length ? `<p class="empty">No collectors yet. Be the first one!</p>` : ""}${lbTab === "fr" && pool.length < 2 ? `<p class="empty">Add people as friends from their profile to see them here.</p>` : `${pod}
     ${rk ? `<a class="lbme" href="#profile"><span class="r">#${rk}</span>${lbAv(me)}<span class="t">You · @${esc(pInfo.un || "username")}<small>${nxt ? `${gap} more to reach #${rk - 1}` : "You're number 1!"}</small></span><span class="v">${f(me)}</span></a>` : `<button type="button" class="lbme lbin" data-au="up"><span class="t">Join the leaderboard<small>Create a free account to track your collection</small></span><span class="v">→</span></button>`}
     <div class="lbls">${rest.map(u => `<a class="lbr${u.me ? " me" : ""}" href="${href(u)}"><span class="r">${all.indexOf(u) + 1}</span>${lbAv(u)}<span class="t">@${esc(u.n)}${extra(u)}<i class="lbbar"><i style="width:${(f(u) / mx * 100).toFixed(1)}%"></i></i></span><span class="v">${fm(f(u))}</span></a>`).join("")}</div>`}
-    <p class="lbft">People can hide their profile from the leaderboard in their settings.</p>`;
+    </div><p class="lbft">People can hide their profile from the leaderboard in their settings.</p>`;
   };
   const vUser = u => () => { const st = lbFr[u.n], fb = st === "r" ? `<button type="button" class="lbfb" data-lbf="${esc(u.n)}">Accept friend request</button>` : st === "f" ? `<button type="button" class="lbfb on" data-lbf="${esc(u.n)}">✓ Friends</button>` : st === "s" ? `<button type="button" class="lbfb sent" data-lbf="${esc(u.n)}">Request sent</button>` : `<button type="button" class="lbfb" data-lbf="${esc(u.n)}">+ Add friend</button>`;
     const sc = u.sc.map((id, i) => { const c = pCardById(id); return `<span class="pfsl${i === 1 ? " pfmid" : ""}${c ? "" : " pfe"}">${c ? `<span class="pfsm">${c.live ? mCard(c).replace(/<i class="mimg"[^>]*><\/i>/, `<video class="mimg" src="${esc(c.live)}" poster="${esc(c.img)}" muted autoplay loop playsinline preload="metadata" disablepictureinpicture></video>`) : mCard(c)}</span>` : ""}</span>`; }).join("");
@@ -2266,7 +2273,7 @@ async function clPeople() {
     if (me) { const f = await clRest("rest/v1/friends?select=a,b,accepted,created_at"); const byId = new Map(list.map(u => [u.id, u.n])); const fa = []; if (f && f.ok) { for (const x of f.j) { const o = x.a === me ? x.b : x.a, n = byId.get(o); if (n) { lbFr[n] = x.accepted ? "f" : x.a === me ? "s" : "r"; fa.push({ n, at: x.created_at, mine: x.a === me, ok: x.accepted }); } } CL.fra = fa; } }
     setRaw("ikeu-friends", JSON.stringify(lbFr)); ntDraw(); if (document.querySelector(".aus.ntsh")) ntOpen();
     if (/^#u-/.test(location.hash) && view !== location.hash.slice(1)) dispatchEvent(new HashChangeEvent("hashchange"));
-    else if (["leaderboard", "profile", "friends"].includes(view) || view.startsWith("u-")) { const y = SC.scrollTop; render(); SC.scrollTop = y; }
+    else if ((["leaderboard", "profile", "friends"].includes(view) || view.startsWith("u-")) && document.activeElement?.id !== "lbq") { const y = SC.scrollTop; render(); SC.scrollTop = y; }
   } catch {}
 }
 window.clPeople = clPeople;
@@ -2277,7 +2284,7 @@ async function ikLoad() {
   const a = await ikRpc("is_admin");
   if (a.ok && a.j === true) { const M = new Map(); for (const { cs } of mSets()) for (const c of cs) M.set(c.id, mTier(c)); const L = [...M], txt = JSON.stringify(L); let h = 7; for (let i = 0; i < txt.length; i++) h = (h * 31 + txt.charCodeAt(i)) | 0; if (localStorage.getItem("ik-pool-h") !== String(h)) { const r = await ikRpc("ik_sync", { cards: L }); if (r.ok) setRaw("ik-pool-h", String(h)); } }
   const r = await ikRpc("ik_me"); if (!r.ok) return; ikApply(r.j);
-  if (["packs", "profile", "leaderboard"].includes(view) && !document.querySelector("#mop:not([hidden]),#mpp:not([hidden]),#mview")) { const y = SC.scrollTop; render(); SC.scrollTop = y; }
+  if (["packs", "profile", "leaderboard"].includes(view) && document.activeElement?.id !== "lbq" && !document.querySelector("#mop:not([hidden]),#mpp:not([hidden]),#mview")) { const y = SC.scrollTop; render(); SC.scrollTop = y; }
 }
 const ntSeen = () => clJ("ikeu-notif") || {}, ntAv = u => `<i class="lba${u.av ? "" : " lba0"}" style="${u.av ? `background-image:url('${esc(u.av)}')` : ""}"></i>`;
 function ntList() {
@@ -2328,6 +2335,7 @@ document.addEventListener("click", e => {
     clPeople();
   }, 0);
 }, true);
+document.addEventListener("input", e => { if (e.target.id === "lbq") window.lbSearch(e.target.value); });
 document.addEventListener("input", e => {
   if (e.target.id !== "pfun" && e.target.id !== "auun") return; const v = e.target.value.toLowerCase();
   clearTimeout(CL.ut); CL.ut = setTimeout(async () => {
