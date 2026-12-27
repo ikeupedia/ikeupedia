@@ -638,7 +638,7 @@ drop trigger if exists check_profile on public.profiles;
 create trigger check_profile before insert or update on public.profiles for each row execute function public.check_profile();
 
 grant select on public.profiles to anon, authenticated;
-grant insert, update on public.profiles to authenticated;
+grant update (username, bio, x, ig, hidden, avatar, cover, showcase, cards, ot) on public.profiles to authenticated;
 drop policy if exists "see profiles" on public.profiles;
 drop policy if exists "own profile" on public.profiles;
 drop policy if exists "edit own profile" on public.profiles;
