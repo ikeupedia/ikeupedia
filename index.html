@@ -2161,7 +2161,7 @@ let sessionId = sessionStorage.getItem("ikeu-sid"), firstRef = "";
 if (!sessionId) { sessionId = rid(); try { sessionStorage.setItem("ikeu-sid", sessionId); } catch {} try { const r = document.referrer && new URL(document.referrer).hostname; if (r && r !== location.hostname) firstRef = r; } catch {} }
 const srcParam = ((p => p.get("ref") || p.get("utm_source") || "")(new URLSearchParams(location.search))).slice(0, 40).toLowerCase();
 const device = matchMedia("(pointer: coarse)").matches ? "mobile" : "desktop";
-function track(kind, extra) { if (noTrack) return; try { sbPost("events", { kind, session: sessionId, visitor: visitorId, device, ...extra }).catch(() => {}); } catch {} }
+function track(kind, extra) { if (noTrack) return; try { sbPost("events", { kind, session: sessionId, visitor: visitorId, device, tz: (() => { try { return (Intl.DateTimeFormat().resolvedOptions().timeZone || "").slice(0, 40) || null; } catch { return null; } })(), ...extra }).catch(() => {}); } catch {} }
 let firstView = true, lastPath = "";
 function trackView() { const p = (location.hash.slice(1) || view || "eras").slice(0, 120); if (p === lastPath) return; lastPath = p; track("view", { path: p, ...(firstView ? { ref: firstRef || null, src: srcParam || null } : {}) }); firstView = false; }
 trackView();
