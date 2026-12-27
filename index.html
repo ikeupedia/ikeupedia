@@ -1398,14 +1398,14 @@ if (OWNER) {
     B.sort((a, b) => b.f - a.f);
     if ((d.streak || 0) >= 7) B.unshift({ f: 2, img: "images/ikeumeong-face.png", l: `${d.streak}-day streak`, s: "In a row", k: "blue sk" });
     if (d.dog) B.push({ f: 0, img: "images/ikeumeong-pack.webp", l: d.dog > 1 ? `${d.dog} dog packs` : "Dog pack", s: "Lucky pull", k: "blue pk" });
-    const fav = (d.fav || []).filter(k => has.has(k)).map(k => P.get(k)), auto = !fav.length, F = (auto ? own.map(k => P.get(k)).sort((a, b) => mTier(b) - mTier(a)).slice(0, 3) : fav);
+    const fav = (d.fav || []).filter(k => has.has(k)).map(k => P.get(k)), auto = !fav.length, shw = (me ? (localStorage.getItem("ikeu-showcase-hide") === "1" ? [] : pShow) : (lu && lu.sc) || []).map(pCardById).filter(Boolean), F = auto ? (shw.length ? shw : own.map(k => P.get(k)).sort((a, b) => mTier(b) - mTier(a)).slice(0, 3)) : fav;
     const bd = b => `<div class="ikb"><div class="ikbi ${b.k}"><i style="${b.img ? `background-image:url('${esc(b.img)}')` : `background:${esc(b.col)}`}">${b.img ? "" : esc(b.ic)}</i></div><b>${esc(b.l)}</b><small>${esc(b.s)}</small></div>`;
     const seeU = me ? `<a class="ikbt2" href="#profile">My profile</a>` : VIEWS["u-" + n] ? `<a class="ikbt2" href="#u-${esc(n)}">See collection</a>` : "";
     return `${top}<div class="ikpf"><div class="iktop${cv ? " ikcv" : ""}"${cv ? ` style="background-image:url('${esc(cv)}')"` : ""}>${d.since ? `<div class="iksn">Collector since<b>${esc(ikMon(d.since))}</b></div>` : ""}</div>
     <div class="ikav" style="--p:${(pr * 100).toFixed(1)}%"><i class="${av ? "" : "ik0"}" style="${av ? `background-image:url('${esc(av)}')` : ""}"></i><span class="iklv">Lv. ${L.l}</span></div>
     <p class="ikxp">${L.xp - L.a} / ${L.b - L.a} XP to Lv. ${L.l + 1}</p><div class="ikun">@${esc(d.n)}</div>${d.bio ? `<div class="ikbio">${esc(d.bio)}</div>` : ""}
     <div class="ikst"><div><b>${own.length}</b><span>adopted</span></div><div><b>${opened}</b><span>${opened === 1 ? "pack" : "packs"}</span></div><div><b>${d.dog || 0}</b><span>${d.dog === 1 ? "dog pack" : "dog packs"}</span></div><div><b>${d.live || 0}</b><span>${d.live === 1 ? "live card" : "live cards"}</span></div></div>
-    <div class="ikh">Favourite pulls</div>${F.length ? `<div class="ikfs">${F.map(ikCardH).join("")}</div>` : `<p class="ikno">No ikeumeong cards yet.</p>`}${me ? `<p class="ikno ikfh">${auto ? "Showing the rarest cards. " : ""}<button type="button" class="ikfb" data-ikfav>Choose favourites</button></p>` : ""}
+    <div class="ikh">Favourite pulls</div>${F.length ? `<div class="ikfs">${F.map(ikCardH).join("")}</div>` : `<p class="ikno">No ikeumeong cards yet.</p>`}${me ? `<p class="ikno ikfh">${auto ? (shw.length ? "Showing your profile showcase. " : "Showing your rarest cards. ") : ""}<button type="button" class="ikfb" data-ikfav>Choose favourites</button></p>` : ""}
     <div class="ikh">Badges</div>${B.length ? `<div class="ikbs">${B.slice(0, 6).map(bd).join("")}</div>` : `<p class="ikno">No badges yet. Adopt half of an era to earn one.</p>`}
     ${me ? "" : `<div class="ikbt"><span class="ikfbw">${ikFb(n)}</span>${seeU}</div>`}</div>${me ? `<p class="ikdis">Anyone can see your ikeumeong profile. If you don't want it to show up, turn on "Hide my profile" in Edit profile.</p>` : ""}${(requestAnimationFrame(mMini), "")}`;
   };
