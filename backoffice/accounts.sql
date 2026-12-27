@@ -270,6 +270,7 @@ insert into public.blocked_words (word, kind) values
 ('ikeumeong','sub'),
 ('simjake','name'),
 ('jakesim','name'),
+('heejake','name'),
 ('incest','sub'),
 ('intercourse','sub'),
 ('jackoff','sub'),
