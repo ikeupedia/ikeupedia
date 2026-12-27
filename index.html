@@ -2131,7 +2131,7 @@ function auBox() {
   b.hidden = view !== "eras" || !!era; if (b.hidden) return;
   if (!AU.s) { b.innerHTML = `<div class="aub"><span class="aui"><img src="images/ikeumeong-face.png" alt=""></span><span class="aux"><b>Your profile</b><small>Track your Jake photocard<br>collection and more</small></span><button type="button" class="nsa" data-au="up">Sign up →</button></div>`; return; }
   const left = MDAY - mUsed(), av = pPic.av;
-  b.innerHTML = `<div class="aub"><span class="aui${av ? " auiv" : ""}"${av ? ` style="background-image:url('${av}')"` : ""}>${av ? "" : `<img src="images/ikeumeong-face.png" alt="">`}</span><span class="aux"><b>Hi @${esc(auName() || "you")}</b><small>${pDemo.have.length} / ${CARDS.length} collected</small><small>${left > 0 ? `${left} ikeumeong pack${left > 1 ? "s" : ""} ready` : `Next packs in ${mWait()}`}</small></span><a class="nsa" href="#profile">Profile →</a></div>${(() => { const n = window.ntDraw ? ntList().filter(x => x.un).length : 0; return n ? `<button type="button" class="ntbx" data-nt><span>🔔</span><b>${n} new notification${n > 1 ? "s" : ""}</b><em>See →</em></button>` : ""; })()}`;
+  b.innerHTML = `<div class="aub"><span class="aui${av ? " auiv" : ""}"${av ? ` style="background-image:url('${av}')"` : ""}>${av ? "" : `<img src="images/ikeumeong-face.png" alt="">`}</span><span class="aux"><b>Hi @${esc(auName() || "you")}</b><small>${pDemo.have.length} / ${CARDS.length} collected</small><small>${left > 0 ? `${left} ikeumeong pack${left > 1 ? "s" : ""} ready` : `Next packs in ${mWait()}`}</small></span><a class="nsa" href="#profile">Profile →</a></div>`;
 }
 window.auBox = auBox;
 function auClose() { document.querySelectorAll(".aubg,.aus").forEach(e => e.remove()); }
