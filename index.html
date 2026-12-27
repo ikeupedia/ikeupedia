@@ -871,7 +871,7 @@ body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom),12px))}
 .aufp{all:unset;cursor:pointer;display:block;margin:14px auto 0;font-size:13.5px;color:var(--mut);text-decoration:underline}
 .pflo{all:unset;cursor:pointer;display:block;margin:14px auto 0;font-size:14px;font-weight:600;color:#c0392b}
 .pfqk{display:flex;justify-content:center;gap:10px;margin:0 0 16px}.pfqk .eback{margin:0;flex:1;max-width:200px;justify-content:center;text-align:center}
-.pfbk{display:flex;justify-content:flex-end;margin:0 0 16px}.pfbk .eback{margin:0}.pfbk.pfbl{justify-content:flex-start}
+
 </style>
 <script>if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true))document.documentElement.classList.add("shell")</script><style>html:not(.shell),html:not(.shell) body{overscroll-behavior-y:none}html:not(.shell) .hdr::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--pan);pointer-events:none}.shell #sc{scroll-padding-top:150px}@media(max-width:600px){.shell #sc{scroll-padding-top:0}}html.shell,html.shell body{height:100%;overflow:hidden}html.shell body{height:100dvh;min-height:0!important;display:flex;flex-direction:column;padding-bottom:0!important}html.shell #sc{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch}html.shell .tabs{position:relative!important;flex:none;transform:none!important;will-change:auto!important}html.shell .tabs::after{display:none!important}html.shell .hdr{position:relative!important;top:0;flex:none}</style>
 <script>if(/Windows/.test(navigator.userAgent)){const r='src:url(fonts/flags.woff2) format("woff2");unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;font-display:swap';document.head.insertAdjacentHTML("beforeend",`<style>@font-face{font-family:Archivo;${r}}@font-face{font-family:"Fira Sans";${r}}@font-face{font-family:FlagsW;${r}}body,button,input,select{font-family:FlagsW,Archivo,system-ui,sans-serif}</style>`)}</script>
@@ -1382,7 +1382,7 @@ if (OWNER) {
     const nxt = rk > 1 ? all[rk - 2] : null, gap = nxt ? f(nxt) - f(me) + 1 : 0;
     const extra = u => lbTab === "ik" ? `<small>🌈 ${u.pr} Prism${u.lv ? ` · ● ${u.lv} Live` : ""} · ✨ ${u.gd} Gold</small>` : u.me ? "" : lbFr[u.n] === "f" ? `<small>Friends</small>` : "";
     const mx = Math.max(1, f(all[0]));
-    return `<h2 class="ptl" style="margin-top:22px">Leaderboard</h2><p class="pmut">The biggest Jake collectors on IKEUpedia. Tap on a profile and add each other to become friends.</p><div class="pfbk"><a class="tg lnk eback" href="#profile">Go back to my profile →</a></div>
+    return `<h2 class="ptl" style="margin-top:22px">Leaderboard</h2><p class="pmut">The biggest Jake collectors on IKEUpedia. Tap on a profile and add each other to become friends.</p><div class="pfqk"><a class="tg lnk eback" href="#profile">My profile →</a><a class="tg lnk eback" href="#packs">ikeumeong →</a></div>
     <div class="pftabs lbtabs">${tabs}</div>
     ${lbTab === "fr" && pool.length < 2 ? `<p class="empty">Add people as friends from their profile to see them here.</p>` : `${pod}
     <a class="lbme" href="#profile"><span class="r">#${rk}</span>${lbAv(me)}<span class="t">You · @${esc(pInfo.un || "username")}<small>${nxt ? `${gap} more to reach #${rk - 1}` : "You're number 1!"}</small></span><span class="v">${f(me)}</span></a>
@@ -1630,7 +1630,7 @@ function mPacks(sets) {
 function vPacks() {
   requestAnimationFrame(mMini);
   const sets = [...mSets()].sort((a, b) => (b.g === "Live") - (a.g === "Live")), all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
-  return `<h2 class="ptl" style="margin-top:22px">IKEUmeong</h2><p class="pmut">Open packs every day, adopt Jake photocards and complete every era.</p><div class="pfbk pfbl"><a class="tg lnk eback" href="#profile">← Go back to my profile</a></div>
+  return `<h2 class="ptl" style="margin-top:22px">IKEUmeong</h2><p class="pmut">Open packs every day, adopt Jake photocards and complete every era.</p><div class="pfqk"><a class="tg lnk eback" href="#leaderboard">← Leaderboard</a><a class="tg lnk eback" href="#profile">← My profile</a></div>
   ${mPacks(sets)}
   ${sets.map(({ e, cs, g, y }, k) => { const hd = (k === 0 || sets[k - 1].g !== g ? `<h3 class="mgh">${g}</h3>` : ""); const h = cs.filter(c => mOwn[c.id]).length, op = mOpen.has(e.id), sr = cs.filter(c => mOwn[c.id] && mTier(c) >= 2 && mTier(c) <= 3).length, lg = cs.filter(c => mOwn[c.id] && mTier(c) === 4).length;
     return `${hd}<section class="mset${op ? " open" : ""}${h === cs.length ? " mdone" : ""}"><button type="button" class="mhead" data-mset="${esc(e.id)}" aria-expanded="${op}">${e.cover ? `<img src="${esc(e.cover)}" alt="">` : `<i class="mico" style="background:${esc(e.color)}">${e.icon}</i>`}<span class="mname"><b>${esc(e.name)}</b><span class="mstats"><em>◆ ${h}/${cs.length}</em><em>★ ${sr}</em><em>✦ ${lg}</em>${h === cs.length ? `<em class="mdchip">Complete</em>` : ""}</span><i class="mbar"><s style="width:${(h / cs.length * 100).toFixed(1)}%"></s></i></span><span class="mchev" aria-hidden="true"></span></button>
