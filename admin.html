@@ -79,6 +79,7 @@ h2{font-size:15px;font-weight:800;margin:0 0 8px}
 #bnav i{position:absolute;top:2px;left:calc(50% + 6px);font-style:normal;font-size:10px;font-weight:800;background:var(--logo);color:#fff;border-radius:999px;padding:1px 5px;border:1.5px solid var(--pan)}
 .wrap{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .hello{margin:6px 2px 14px}.hello h1{font-size:24px;font-weight:800;margin:0;letter-spacing:-.3px}.hello p{margin:2px 0 0;color:var(--mut)}
+.kpis.k4{grid-template-columns:repeat(4,1fr)}.hlist{padding:4px 0}.hrow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-bottom:1px solid var(--line)}.hrow:last-child{border-bottom:0}.hic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:light-dark(#f1f3f7,#2a2c31);font-size:18px;flex:none}.htx{flex:1;min-width:0}.htx b{display:block;font-size:14.5px}.htx small{display:block;color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hrow em{font-style:normal;color:var(--mut);font-size:20px}.hbd{font-style:normal;background:#e0243b;color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:2px 7px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border-radius:16px;background:var(--pan);border:1px solid var(--line);text-align:left;box-shadow:0 1px 2px #0000000d}
 .tile .ic{font-size:22px;margin-bottom:4px}.tile b{font-size:13.5px;font-weight:800;line-height:1.2}.tile small{font-size:12px;color:var(--mut);font-weight:500}
@@ -149,7 +150,7 @@ function shell(body) {
   $("bnav").innerHTML = bt("home", "Home", sv('<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/>')) + bt("otw", "OTW", sv('<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>'), counts.otw) + bt("want", "Missing", sv('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>'), counts.want) + `<a href="https://www.notion.so/" target="_blank" rel="noopener">${sv('<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M9 16.5v-9l6 9v-9"/>')}<span>Notion</span></a>`;
   $("bnav").hidden = false;
   $("bnav").querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); scrollTo(0, 0); });
-  const names = { inbox: "💌 Feedback", requests: "🙋 Card requests", scans: "🖼️ Scans", users: "👤 Accounts" };
+  const names = { inbox: "💌 Feedback", requests: "🙋 Card requests", scans: "🖼️ Scans", users: "🛠️ Manage accounts", visits: "📊 Visits", accounts: "👤 Accounts", reminders: "📧 Confirmation reminders", rare: "✨ Rare pulls" };
   app.innerHTML = `${names[tab] ? `<div class="phd"><button type="button" data-tab="home">← Home</button><h1>${names[tab]}</h1></div>` : ""}${body}`;
   app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); });
 }
@@ -159,7 +160,7 @@ function homeTop() {
   const tile = (id, ic, l, n) => `<button type="button" class="tile${n ? " on" : ""}" data-tab="${id}"><span class="ic">${ic}</span><b>${l}</b><small>${n ? `${n} new` : "Nothing new"}</small></button>`;
   return `<div class="hello"><h1>${hi} Mae! 💙</h1><p>Here's what's happening on IKEUpedia.</p></div>
   <div class="tiles">${tile("requests", "🙋", "Card requests", counts.req)}${tile("inbox", "💌", "Feedback", counts.msg)}${tile("scans", "🖼️", "Scans", counts.scan)}</div>
-  <h2 class="sec">📊 Stats</h2>`;
+`;
 }
 let rpK = "";
 function rareBox(list) {
@@ -167,18 +168,19 @@ function rareBox(list) {
   const L = list.filter(x => !rpK || x.kind === rpK), f = (k, l) => `<button type="button" data-rp="${k}" aria-pressed="${rpK === k}">${l}</button>`;
   const when = t => { const d = new Date(t), m = Math.round((Date.now() - d) / 6e4); return m < 60 ? `${Math.max(1, m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${d.getDate()} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]}`; };
   const nm = id => /^live-/.test(id) ? `<b>Live card</b> ${esc(id.slice(5))}` : cardName(id);
-  return `<div id="rpb"><h2 class="sec">✨ Rare pulls</h2><div class="rng">${f("", "All")}${f("live", "Live cards")}${f("dog", "Dog packs")}</div><div class="box">${L.length ? `<div class="rows">${L.map(x => `<div class="row"><span><b>@${esc(x.n || "deleted")}</b> <span class="tag">${x.kind === "dog" ? "Dog pack" : "Live card"}</span><br><small style="color:var(--mut)">${when(x.at)} · ${x.kind === "dog" ? `${x.cards.length} cards` : x.cards.filter(c => /^live-/.test(c)).map(nm).join(", ")}</small></span></div>`).join("")}</div>` : `<p class="empty">No rare pulls yet.</p>`}</div></div>`;
+  return `<div id="rpb"><div class="rng">${f("", "All")}${f("live", "Live cards")}${f("dog", "Dog packs")}</div><div class="box">${L.length ? `<div class="rows">${L.map(x => `<div class="row"><span><b>@${esc(x.n || "deleted")}</b> <span class="tag">${x.kind === "dog" ? "Dog pack" : "Live card"}</span><br><small style="color:var(--mut)">${when(x.at)} · ${x.kind === "dog" ? `${x.cards.length} cards` : x.cards.filter(c => /^live-/.test(c)).map(nm).join(", ")}</small></span></div>`).join("")}</div>` : `<p class="empty">No rare pulls yet.</p>`}</div></div>`;
+}
+function remBox(a) {
+  return `<div class="box"><h2>Not confirmed yet</h2><p style="margin:0 0 10px;color:var(--mut)">${a.waiting ? `${a.waiting} ${a.waiting > 1 ? "people haven't" : "person hasn't"} confirmed their email. Send them a new confirmation email as a reminder.` : "Everyone has confirmed their email."}</p>${a.waiting ? `<div class="acts"><button type="button" data-remind>Send reminder</button></div>` : ""}<p id="rmst" style="margin:8px 0 0;color:var(--mut)"></p><div id="rmls"></div></div>`;
 }
 function accBox(a, err) {
-  if (err || !a) return `<h2 class="sec">👤 Accounts</h2><div class="box err">Couldn't load the accounts${err ? `: ${esc(err.message)}` : ""}</div>`;
+  if (err || !a) return `<div class="box err">Couldn't load the accounts${err ? `: ${esc(err.message)}` : ""}</div>`;
   const k = (n, l) => `<div class="kpi"><b>${n}</b><span>${l}</span></div>`, days = a.days || [], mx = Math.max(1, ...days.map(d => d.n));
   const when = t => { const d = new Date(t), m = Math.round((Date.now() - d) / 6e4); return m < 60 ? `${Math.max(1, m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${d.getDate()} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]}`; };
-  return `<h2 class="sec">👤 Accounts</h2>
-  <div class="kpis">${k(a.total, "Accounts")}${k(a.new, range === 0 ? "Joined" : "New")}${k(a.active, "Active")}${k(a.waiting, "Not confirmed")}</div>
-  <div class="box"><h2>Not confirmed yet</h2><p style="margin:0 0 10px;color:var(--mut)">${a.waiting ? `${a.waiting} ${a.waiting > 1 ? "people haven't" : "person hasn't"} confirmed their email. Send them a new confirmation email as a reminder.` : "Everyone has confirmed their email."}</p>${a.waiting ? `<div class="acts"><button type="button" data-remind>Send reminder</button></div>` : ""}<p id="rmst" style="margin:8px 0 0;color:var(--mut)"></p><div id="rmls"></div></div>
+  return `<div class="kpis">${k(a.total, "Accounts")}${k(a.new, range === 0 ? "Joined" : "New")}${k(a.active, "Active")}${k(a.waiting, "Not confirmed")}</div>
   <div class="kpis">${k(a.collectors, "Tracking cards")}${k(a.players, "Playing ikeumeong")}${k(a.friends, "Friendships")}${k(a.hidden, "Hidden profiles")}</div>
   <div class="box"><h2>New accounts per day</h2>${days.length ? `<div class="chart${days.length > 10 ? " many" : ""}">${days.map(d => `<div class="col" title="${esc(d.day)}: ${d.n} accounts"><b>${d.n}</b><i style="height:${Math.max(2, Math.round(90 * d.n / mx))}px"></i>${days.length <= 10 ? `<small>${esc(dlab(d.day))}</small>` : ""}</div>`).join("")}</div>${days.length > 10 ? `<div class="axis"><span>${esc(dlab(days[0].day))}</span><span>${esc(dlab(days[days.length - 1].day))}</span></div>` : ""}` : `<p class="empty">No new accounts in this period.</p>`}</div>
-  <div class="box"><h2>Newest accounts</h2>${(a.latest || []).length ? `<div class="rows">${a.latest.map(u => `<div class="row"><span><b>@${esc(u.username || "?")}</b>${u.ok ? "" : ` <span class="tag">Not confirmed</span>`}${u.hidden ? ` <span class="tag">Hidden</span>` : ""}<br><small style="color:var(--mut)">${when(u.created_at)} · ${u.cards} cards · ${u.ot} otw · ${u.ik} ikeumeong</small></span></div>`).join("")}</div>` : `<p class="empty">No accounts yet.</p>`}<div class="acts"><button type="button" data-tab="users">Manage accounts →</button></div></div>`;
+  <div class="box"><h2>Newest accounts</h2>${(a.latest || []).length ? `<div class="rows">${a.latest.map(u => `<div class="row"><span><b>@${esc(u.username || "?")}</b>${u.ok ? "" : ` <span class="tag">Not confirmed</span>`}${u.hidden ? ` <span class="tag">Hidden</span>` : ""}<br><small style="color:var(--mut)">${when(u.created_at)} · ${u.cards} cards · ${u.ot} otw · ${u.ik} ikeumeong</small></span></div>`).join("")}</div>` : `<p class="empty">No accounts yet.</p>`}</div>`;
 }
 let usQ = "", usF = "";
 async function drawUsers() {
@@ -201,17 +203,39 @@ async function drawUsers() {
   $("usq").oninput = e => { usQ = e.target.value; $("usl").innerHTML = list(); bind(); };
   app.querySelectorAll("[data-uf]").forEach(b => b.onclick = () => { usF = b.dataset.uf; drawUsers(); });
 }
+const since0 = rg => rg === 1 ? (d => (d.setHours(0, 0, 0, 0), d.toISOString()))(new Date()) : rg ? new Date(Date.now() - rg * 864e5).toISOString() : "2000-01-01T00:00:00Z";
+const rngH = () => { const r = (d, l) => `<button type="button" data-r="${d}" aria-pressed="${range === d}">${l}</button>`; return `<div class="rng">${r(1, "Today")}${r(7, "7 days")}${r(30, "30 days")}${r(0, "All time")}</div>`; };
+const agoT = t => { const d = new Date(t), m = Math.round((Date.now() - d) / 6e4); return m < 60 ? `${Math.max(1, m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${d.getDate()} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]}`; };
 async function drawStats() {
-  shell(homeTop() + `<p class="empty">Loading stats…</p>`);
-  const since = range === 1 ? (d => (d.setHours(0, 0, 0, 0), d.toISOString()))(new Date()) : range ? new Date(Date.now() - range * 864e5).toISOString() : "2000-01-01T00:00:00Z";
-  const [{ data: s, error }, { data: ac, error: ae }, { data: rp }] = await Promise.all([sb.rpc("ikeu_stats", { since }), sb.rpc("account_stats", { since }), sb.rpc("ik_rare_pulls")]);
-  if (error) return shell(homeTop() + `<div class="box err">Couldn't load the stats: ${esc(error.message)}</div>`);
-  const r = (d, l) => `<button type="button" data-r="${d}" aria-pressed="${range === d}">${l}</button>`;
+  shell(homeTop() + `<p class="empty">Loading…</p>`);
+  const since = since0(1);
+  const [{ data: s }, { data: ac }, { data: rp }, { data: rm }] = await Promise.all([sb.rpc("ikeu_stats", { since }), sb.rpc("account_stats", { since }), sb.rpc("ik_rare_pulls"), sb.rpc("admin_reminders")]);
+  if (tab !== "home") return;
+  const k = (n, l) => `<div class="kpi"><b>${n ?? "–"}</b><span>${l}</span></div>`, a = ac || {}, lp = Array.isArray(rp) && rp[0], rmOk = Array.isArray(rm) ? rm.filter(x => x.conf && x.conf > x.sent).length : 0;
+  const row = (id, ic, t, sub, n) => `<button type="button" class="hrow" data-tab="${id}"><span class="hic">${ic}</span><span class="htx"><b>${t}</b><small>${sub}</small></span>${n ? `<i class="hbd">${n}</i>` : ""}<em>›</em></button>`;
+  shell(homeTop() + `<h2 class="sec">Today</h2><div class="kpis k4">${k(s && s.visits, "Visits")}${k(a.new, "New accounts")}${k(a.active, "Active")}${k(a.waiting, "Not confirmed")}</div>
+  <h2 class="sec">Open</h2><div class="box hlist">${row("visits", "📊", "Visits", "Charts for today, 7 days, 30 days")}${row("accounts", "👤", "Accounts", `${a.total ?? "–"} accounts · new accounts per day`)}${row("reminders", "📧", "Confirmation reminders", `${a.waiting || 0} not confirmed${Array.isArray(rm) && rm.length ? ` · ${rmOk} confirmed after a reminder` : ""}`, a.waiting)}${row("rare", "✨", "Rare pulls", lp ? `Latest: @${esc(lp.n || "deleted")} · ${lp.kind === "dog" ? "Dog pack" : "Live card"} · ${agoT(lp.at)}` : "Live cards and dog packs")}${row("users", "🛠️", "Manage accounts", "Search, hide, remove bios and pictures")}</div>`);
+}
+async function drawVisits() {
+  shell(`<p class="empty">Loading…</p>`);
+  const { data: s, error } = await sb.rpc("ikeu_stats", { since: since0(range) });
+  if (error) return shell(`<div class="box err">Couldn't load the stats: ${esc(error.message)}</div>`);
   const days = s.days || [], mx = Math.max(1, ...days.map(d => d.visits));
-  shell(homeTop() + `<div class="rng">${r(1, "Today")}${r(7, "7 days")}${r(30, "30 days")}${r(0, "All time")}</div>
-  <div class="kpis"><div class="kpi"><b>${s.visits}</b><span>Visits</span></div></div>
-  <div class="box"><h2>Visits per day</h2>${days.length ? `<div class="chart${days.length > 10 ? " many" : ""}">${days.map(d => `<div class="col" title="${esc(d.day)}: ${d.visits} visits"><b>${d.visits}</b><i style="height:${Math.max(2, Math.round(90 * d.visits / mx))}px"></i>${days.length <= 10 ? `<small>${esc(dlab(d.day))}</small>` : ""}</div>`).join("")}</div>${days.length > 10 ? `<div class="axis"><span>${esc(dlab(days[0].day))}</span><span>${esc(dlab(days[days.length - 1].day))}</span></div>` : ""}` : `<p class="empty">No visits yet.</p>`}</div>${accBox(ac, ae)}${rareBox(rp)}`);
-  app.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { range = +b.dataset.r; drawStats(); });
+  shell(rngH() + `<div class="kpis"><div class="kpi"><b>${s.visits}</b><span>Visits</span></div></div>
+  <div class="box"><h2>Visits per day</h2>${days.length ? `<div class="chart${days.length > 10 ? " many" : ""}">${days.map(d => `<div class="col" title="${esc(d.day)}: ${d.visits} visits"><b>${d.visits}</b><i style="height:${Math.max(2, Math.round(90 * d.visits / mx))}px"></i>${days.length <= 10 ? `<small>${esc(dlab(d.day))}</small>` : ""}</div>`).join("")}</div>${days.length > 10 ? `<div class="axis"><span>${esc(dlab(days[0].day))}</span><span>${esc(dlab(days[days.length - 1].day))}</span></div>` : ""}` : `<p class="empty">No visits yet.</p>`}</div>`);
+  app.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { range = +b.dataset.r; drawVisits(); });
+}
+async function drawAccounts() {
+  shell(`<p class="empty">Loading…</p>`);
+  const { data: ac, error: ae } = await sb.rpc("account_stats", { since: since0(range) });
+  shell(rngH() + accBox(ac, ae) + `<div class="acts" style="margin-bottom:12px"><button type="button" data-tab="users">Manage accounts →</button></div>`);
+  app.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { range = +b.dataset.r; drawAccounts(); });
+}
+async function drawReminders() {
+  shell(`<p class="empty">Loading…</p>`);
+  const { data: ac, error: ae } = await sb.rpc("account_stats", { since: since0(0) });
+  if (ae || !ac) return shell(`<div class="box err">Couldn't load the accounts${ae ? `: ${esc(ae.message)}` : ""}</div>`);
+  shell(remBox(ac));
   const rml = $("rmls"); if (rml) sb.rpc("admin_reminders").then(({ data, error }) => {
     if (error || !data || !data.length) return;
     const w = t => { const d = new Date(t), m = Math.round((Date.now() - d) / 6e4); return m < 60 ? `${Math.max(1, m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${d.getDate()} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]}`; };
@@ -230,170 +254,16 @@ async function drawStats() {
       if (e) bad++; else ok++;
       await new Promise(r => setTimeout(r, 1500));
     }
-    st.textContent = `Sent ${ok} reminder${ok === 1 ? "" : "s"}.${bad ? ` ${bad} couldn't be sent, try again in an hour.` : ""}`; rmb.disabled = false; setTimeout(drawStats, 2500);
+    st.textContent = `Sent ${ok} reminder${ok === 1 ? "" : "s"}.${bad ? ` ${bad} couldn't be sent, try again in an hour.` : ""}`; rmb.disabled = false; setTimeout(drawReminders, 2500);
   };
+}
+async function drawRare() {
+  shell(`<p class="empty">Loading…</p>`);
+  const { data: rp } = await sb.rpc("ik_rare_pulls");
+  shell(rareBox(rp) || `<p class="empty">No rare pulls yet.</p>`);
   const rpb = $("rpb"); if (rpb) rpb.onclick = e => { const b = e.target.closest("[data-rp]"); if (!b || b.dataset.rp === rpK) return; rpK = b.dataset.rp; rpb.querySelectorAll("[data-rp]").forEach(x => x.setAttribute("aria-pressed", x === b)); const bx = rpb.querySelector(".box"), t = document.createElement("div"); t.innerHTML = rareBox(rp); bx.replaceWith(t.querySelector("#rpb .box")); };
 }
-async function drawInbox() {
-  shell(`<p class="empty">Loading…</p>`);
-  const fb = tab !== "requests";
-  if (fb && inboxShow === "done") inboxShow = "new";
-  if (!fb && (inboxShow === "message" || inboxShow === "idea")) inboxShow = "new";
-  let q = sb.from("messages").select("*").eq("kind", tab === "requests" ? "request" : "feedback").order("created_at", { ascending: false }).limit(200);
-  if (inboxShow !== "all") q = q.eq("status", inboxShow);
-  const { data, error } = await q;
-  if (error) return shell(`<div class="box err">Couldn't load the inbox: ${esc(error.message)}</div>`);
-  const urls = {}, files = data.filter(m => m.file).map(m => m.file);
-  if (files.length) { const { data: signed } = await sb.storage.from("scans").createSignedUrls(files, 3600); (signed || []).forEach((u, i) => { urls[files[i]] = u.signedUrl; }); }
-  const f = (v, l) => `<button type="button" data-f="${v}" aria-pressed="${inboxShow === v}">${l}</button>`;
-  shell(`<div class="rng">${f("new", "New")}${fb ? f("message", "💌 Messages") + f("idea", "💡 Ideas") : f("done", "Done")}${f("all", "All")}</div>${data.length ? data.map(m => `<div class="msg ${m.status === "new" ? "new" : ""}">
-    <div class="top"><span class="tag ${m.status === "new" ? "new" : ""}">${m.kind === "request" ? "Card request" : m.status === "idea" ? "Idea" : m.status === "message" ? "Message" : "Feedback"}</span><span>${when(m.created_at)}</span>${m.who ? `<span>from <b>${esc(m.who)}</b></span>` : ""}</div>
-    ${m.era ? `<p><b>Era:</b> ${esc(m.era)}</p>` : ""}${m.source ? `<p><b>From:</b> ${esc(m.source)}</p>` : ""}${m.link ? `<p><b>Picture:</b> <a href="${esc(m.link)}" target="_blank" rel="noopener noreferrer">${esc(m.link)}</a></p>` : ""}${m.body ? `<p>${esc(m.body)}</p>` : ""}${m.file ? `<a href="${esc(urls[m.file] || "#")}" target="_blank" rel="noopener"><img class="up" src="${esc(urls[m.file] || "")}" alt="Picture sent with the request" style="width:150px;margin-top:6px"></a>` : ""}
-    <div class="acts">${fb ? (m.status === "new" ? `<button type="button" data-msg="${m.id}">💌 Message</button><button type="button" data-idea="${m.id}">💡 Idea</button>` : `${m.status === "idea" ? `<button type="button" data-msg="${m.id}">Move to messages</button>` : `<button type="button" data-idea="${m.id}">Move to ideas</button>`}<button type="button" data-undo="${m.id}">Move back to new</button>`) : m.status === "new" ? `<button type="button" data-done="${m.id}">✓ Mark as done</button>` : `<button type="button" data-undo="${m.id}">Move back to new</button>`}${m.file ? `<a class="btn" href="${esc(urls[m.file] || "#")}" download target="_blank" rel="noopener">Download picture</a>` : ""}<button type="button" data-del="${m.id}" data-file="${esc(m.file || "")}">Delete</button></div></div>`).join("") : `<p class="empty">${inboxShow === "new" ? "No new messages." : "Nothing here."}</p>`}`);
-  app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { inboxShow = b.dataset.f; drawInbox(); });
-  const act = async (sel, fn) => app.querySelectorAll(sel).forEach(b => b.onclick = async () => { b.disabled = true; await fn(+Object.values(b.dataset)[0]); await refreshCounts(); drawInbox(); });
-  act("[data-done]", id => sb.from("messages").update({ status: "done" }).eq("id", id));
-  act("[data-msg]", id => sb.from("messages").update({ status: "message" }).eq("id", id));
-  act("[data-idea]", id => sb.from("messages").update({ status: "idea" }).eq("id", id));
-  act("[data-undo]", id => sb.from("messages").update({ status: "new" }).eq("id", id));
-  app.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => { if (!confirm("Delete this message?")) return; b.disabled = true; if (b.dataset.file) await sb.storage.from("scans").remove([b.dataset.file]); await sb.from("messages").delete().eq("id", +b.dataset.del); await refreshCounts(); drawInbox(); });
-}
-async function drawScans() {
-  shell(`<p class="empty">Loading…</p>`);
-  let q = sb.from("scans").select("*").order("created_at", { ascending: false }).limit(100);
-  if (scanShow !== "all") q = q.eq("status", scanShow);
-  const { data, error } = await q;
-  if (error) return shell(`<div class="box err">Couldn't load the scans: ${esc(error.message)}</div>`);
-  const urls = {};
-  if (data.length) { const { data: signed } = await sb.storage.from("scans").createSignedUrls(data.map(s => s.file), 3600); (signed || []).forEach((u, i) => { urls[data[i].file] = u.signedUrl; }); }
-  const f = (v, l) => `<button type="button" data-f="${v}" aria-pressed="${scanShow === v}">${l}</button>`;
-  shell(`<div class="rng">${f("new", "New")}${f("approved", "Approved")}${f("rejected", "Rejected")}${f("all", "All")}</div>${data.length ? data.map(s => `<div class="msg ${s.status === "new" ? "new" : ""}"><div class="scan">
-    <div><a href="${esc(urls[s.file] || "#")}" target="_blank" rel="noopener"><img class="up" src="${esc(urls[s.file] || "")}" alt="Uploaded scan"></a><span class="note">Their scan</span></div>
-    <div class="cur">${thumb(cardOf[s.card])}<span class="note">On the site now</span></div>
-    <div class="info"><div class="top"><span class="tag ${s.status === "new" ? "new" : ""}">${s.status === "new" ? "New" : s.status === "approved" ? "Approved" : "Rejected"}</span><span>${when(s.created_at)}</span></div>
-    <p>${cardName(s.card)}</p>${s.who ? `<p><b>Credit:</b> ${esc(s.who)}</p>` : `<p class="note">No @ given</p>`}${s.note ? `<p>${esc(s.note)}</p>` : ""}
-    <div class="acts">${s.status !== "approved" ? `<button type="button" data-ok="${s.id}">✓ Approve</button>` : ""}${s.status !== "rejected" ? `<button type="button" data-no="${s.id}">✕ Reject</button>` : ""}<a class="btn" href="${esc(urls[s.file] || "#")}" download target="_blank" rel="noopener">Download</a><button type="button" data-del="${s.id}" data-file="${esc(s.file)}">Delete</button></div>
-    <p class="note">To put an approved scan on the site, download it and add it to the site with the @ to credit.</p></div></div></div>`).join("") : `<p class="empty">${scanShow === "new" ? "No new scans." : "Nothing here."}</p>`}`);
-  app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { scanShow = b.dataset.f; drawScans(); });
-  const act = (sel, fn) => app.querySelectorAll(sel).forEach(b => b.onclick = async () => { b.disabled = true; await fn(b); await refreshCounts(); drawScans(); });
-  act("[data-ok]", b => sb.from("scans").update({ status: "approved" }).eq("id", +b.dataset.ok));
-  act("[data-no]", b => sb.from("scans").update({ status: "rejected" }).eq("id", +b.dataset.no));
-  act("[data-del]", async b => { if (!confirm("Delete this scan and its picture?")) return; await sb.storage.from("scans").remove([b.dataset.file]); await sb.from("scans").delete().eq("id", +b.dataset.del); });
-}
-const cardText = c => { const e = eraOf[c.era]; return [c.version, c.detail, c.type, c.region, e && e.name, c.id].join(" ").toLowerCase(); };
-function otwSearch(have, want) {
-  const q = otwQ.trim().toLowerCase(); if (q.length < 2) return `<p class="note">Type at least 2 letters, for example "yoi ums" or "sadame hmv".</p>`;
-  const words = q.split(/\s+/), found = CARDS.filter(c => words.every(w => cardText(c).includes(w))).slice(0, 25);
-  const free = `<div class="otw"><span class="thumb"></span><div class="tx"><p>Not on the site yet: <b>${esc(otwQ.trim())}</b></p></div><div class="acts"><button type="button" data-addfree="1">+ Add</button></div></div>`;
-  return (found.length ? found.map(c => `<div class="otw">${thumb(c)}<div class="tx"><p>${cardName(c.id)}</p></div><div class="acts">${have.has(c.id) ? `<span class="note">Already listed</span>` : `<button type="button" data-add="${esc(c.id)}">+ Add</button>`}</div></div>`).join("") : `<p class="empty">No card found.</p>`) + (want ? "" : free);
-}
-const cardLines = id => { const c = cardOf[id]; if (!c) return `<p><b>${esc(id)}</b></p>`; const e = eraOf[c.era]; return `<p><b>${esc(c.version)}</b></p>${c.detail ? `<p>${esc(c.detail)}</p>` : ""}<p class="note">${esc(e ? e.name : c.era)}</p>`; };
-const SOURCES = ["Kelsey", "Blanca", "Elena", "Xianyu", "Bunjang", "Mercari", "Weverse", "Other"];
-const parseNote = n => { n = n || ""; const i = n.indexOf("\n"), first = i < 0 ? n : n.slice(0, i); return SOURCES.includes(first) ? { src: first, txt: i < 0 ? "" : n.slice(i + 1) } : { src: "", txt: n }; };
-function otwSheet(r, save) {
-  const cur = parseNote(r.note); let src = cur.src;
-  const el = document.createElement("div"); el.className = "sheet";
-  el.innerHTML = `<div><div class="hd">${thumb(cardOf[r.card])}<div>${r.card ? cardName(r.card) : `<b>${esc(r.label)}</b>`}</div></div>
-  <div class="chips">${SOURCES.map(x => `<button type="button" data-s="${x}" aria-pressed="${src === x}">${x}</button>`).join("")}</div>
-  <textarea id="stx" placeholder="Write anything (price, tracking, date…)" maxlength="400">${esc(cur.txt)}</textarea>
-  <div class="row2"><button type="button" id="scl">Cancel</button><button type="button" class="pri" id="sok">Save</button></div></div>`;
-  document.body.appendChild(el);
-  el.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { src = src === b.dataset.s ? "" : b.dataset.s; el.querySelectorAll("[data-s]").forEach(x => x.setAttribute("aria-pressed", x.dataset.s === src)); });
-  el.onclick = e => { if (e.target === el) el.remove(); }; el.querySelector("#scl").onclick = () => el.remove();
-  el.querySelector("#sok").onclick = async e => { e.target.disabled = true; const txt = el.querySelector("#stx").value.trim(); const note = (src ? src + (txt ? "\n" + txt : "") : txt).slice(0, 500) || null; el.remove(); await save(note); };
-}
-const OTW_SEED = ["parallel-world-59", "parallel-world-58", "season-greeting-6", "season-greeting-7", "the-sin-bliss-20", "dicon-20", "dicon-21", "dicon-22", "parallel-world-1", "parallel-world-2", "parallel-world-3", "parallel-world-4", "parallel-world-7", "parallel-world-11", "parallel-world-12", "parallel-world-13", "parallel-world-14", "parallel-world-15", "parallel-world-16", "parallel-world-17", "parallel-world-18", "parallel-world-19", "parallel-world-20", "parallel-world-21", "parallel-world-22", "parallel-world-23", "parallel-world-25", "parallel-world-26", "parallel-world-27", "parallel-world-28", "parallel-world-29", "parallel-world-32", "parallel-world-33", "parallel-world-34", "parallel-world-35", "parallel-world-36", "parallel-world-37", "parallel-world-38", "parallel-world-39", "parallel-world-40", "parallel-world-41", "parallel-world-42", "parallel-world-43", "parallel-world-44", "parallel-world-45", "parallel-world-46", "parallel-world-47", "parallel-world-48", "parallel-world-49", "parallel-world-50", "parallel-world-51", "parallel-world-52", "parallel-world-53", "parallel-world-54", "parallel-world-55", "parallel-world-56", "romance-daydream-38", "romance-daydream-14", "desire-unleash-27", "desire-unleash-60", "orange-blood-38", "the-sin-bliss-17", "the-sin-bliss-26", "the-sin-bliss-28", "the-sin-bliss-35", "the-sin-bliss-51", "the-sin-bliss-53", "the-sin-bliss-61", "the-sin-bliss-64", "the-sin-bliss-66", "the-sin-bliss-67", "the-sin-bliss-68", "the-sin-bliss-69", "the-sin-bliss-70", "the-sin-bliss-72", "the-sin-bliss-74", "the-sin-bliss-75", "the-sin-bliss-77", "the-sin-bliss-78", "the-sin-bliss-79", "the-sin-bliss-80", "the-sin-bliss-81", "the-sin-bliss-82", "the-sin-bliss-84", "the-sin-bliss-85", "the-sin-bliss-87", "the-sin-bliss-88", "the-sin-bliss-89", "the-sin-bliss-90", "the-sin-bliss-91", "the-sin-bliss-92", "the-sin-bliss-95", "the-sin-bliss-97", "the-sin-bliss-98", "the-sin-bliss-101", "the-sin-bliss-102", "the-sin-bliss-103", "the-sin-bliss-104", "the-sin-bliss-105"];
-const WANT_SEED = [];
-const TO_OTW = ["parallel-world-1", "parallel-world-2", "parallel-world-3", "parallel-world-4", "parallel-world-7", "parallel-world-11", "parallel-world-12", "parallel-world-13", "orange-blood-38"];
-async function seedList(list, key, label, have) {
-  let done = []; try { done = JSON.parse(localStorage.getItem(key) || "[]"); } catch {}
-  const todo = list.filter(id => !done.includes(id) && cardOf[id]);
-  if (!todo.length) return false;
-  const add = todo.filter(id => !have.has(id));
-  if (add.length) { const { error } = await sb.from("otw").insert(add.map(card => (label ? { card, label } : { card }))); if (error) return false; }
-  try { localStorage.setItem(key, JSON.stringify(done.concat(todo))); } catch {}
-  return add.length > 0;
-}
-const ARRIVED = ["the-sin-bliss-86"];
-const DROP_WANT = ["manifesto-day-1-36", "memorabilia-17", "the-sin-bliss-25"];
-async function dropWant() {
-  let done = []; try { done = JSON.parse(localStorage.getItem("want-dropped") || "[]"); } catch {}
-  const todo = DROP_WANT.filter(id => !done.includes(id));
-  if (!todo.length) return false;
-  const { error } = await sb.from("otw").delete().eq("label", "want").in("card", todo);
-  if (error) return false;
-  try { localStorage.setItem("want-dropped", JSON.stringify(done.concat(todo))); } catch {}
-  return true;
-}
-async function clearArrived() {
-  let done = []; try { done = JSON.parse(localStorage.getItem("otw-arrived") || "[]"); } catch {}
-  const todo = ARRIVED.filter(id => !done.includes(id));
-  if (!todo.length) return false;
-  const { error } = await sb.from("otw").delete().is("label", null).in("card", todo);
-  if (error) return false;
-  try { localStorage.setItem("otw-arrived", JSON.stringify(done.concat(todo))); } catch {}
-  return true;
-}
-const TO_WANT = ["the-sin-bliss-106"];
-async function moveToWant() {
-  let done = []; try { done = JSON.parse(localStorage.getItem("want-moved") || "[]"); } catch {}
-  const todo = TO_WANT.filter(id => !done.includes(id));
-  if (!todo.length) return false;
-  const { data, error } = await sb.from("otw").update({ label: "want" }).is("label", null).in("card", todo).select("card");
-  if (error) return false;
-  const miss = todo.filter(id => !(data || []).some(r => r.card === id));
-  if (miss.length) { const { data: ex } = await sb.from("otw").select("card").in("card", miss); const got = new Set((ex || []).map(r => r.card)); miss.splice(0, miss.length, ...miss.filter(id => !got.has(id))); }
-  if (miss.length) { const { error: e2 } = await sb.from("otw").insert(miss.map(card => ({ card, label: "want" }))); if (e2) return false; }
-  try { localStorage.setItem("want-moved", JSON.stringify(done.concat(todo))); } catch {}
-  return true;
-}
-async function moveToOtw() {
-  let done = []; try { done = JSON.parse(localStorage.getItem("otw-moved") || "[]"); } catch {}
-  const todo = TO_OTW.filter(id => !done.includes(id));
-  if (!todo.length) return false;
-  const { error } = await sb.from("otw").update({ label: null }).eq("label", "want").in("card", todo);
-  if (error) return false;
-  try { localStorage.setItem("otw-moved", JSON.stringify(done.concat(todo))); } catch {}
-  return true;
-}
-const seedOtw = async have => (await seedList(OTW_SEED, "otw-seeded", null, have)) | (await seedList(WANT_SEED, "want-seeded", "want", have));
-async function drawOtw(keep) {
-  const y0 = keep ? scrollY : 0;
-  if (!keep) shell(`<p class="empty">Loading…</p>`);
-  const { data, error } = await sb.from("otw").select("*").order("created_at", { ascending: false });
-  if (error) return shell(`<div class="box err">Couldn't load OTW: ${esc(error.message)}${/otw/.test(error.message) ? "<br>The OTW table isn't set up yet: run the OTW part of backoffice/setup.sql in Supabase → SQL Editor." : ""}</div>`);
-  const seen = new Set(), dup = data.slice().sort((a, b) => a.id - b.id).filter(r => { if (!r.card) return false; const k = r.card + "|" + (r.label || ""); if (seen.has(k)) return true; seen.add(k); return false; }).map(r => r.id);
-  if (dup.length) { await sb.from("otw").delete().in("id", dup); await refreshCounts(); return drawOtw(keep); }
-  if (await dropWant()) { await refreshCounts(); return drawOtw(); }
-  if (await clearArrived()) { await refreshCounts(); return drawOtw(); }
-  if (await moveToOtw()) { await refreshCounts(); return drawOtw(); }
-  if (await moveToWant()) { await refreshCounts(); return drawOtw(); }
-  const have = new Set(data.map(r => r.card).filter(Boolean));
-  if (await seedOtw(have)) { await refreshCounts(); return drawOtw(); }
-  const want = tab === "want", eraIdx = Object.fromEntries(ERAS.map((e, i) => [e.id, i])), ek = r => cardOf[r.card]?.era || "-", pos = r => r.card ? (CARDS.indexOf(cardOf[r.card]) + 1) : 1e9;
-  const sk = r => { const e = eraOf[ek(r)]; return !e ? "3" : (e.kind === "Korean" || e.kind === "Japanese" ? "1" : "2") + e.date; };
-  const all = data.filter(r => (r.label === "want") === want).sort((a, b) => sk(a).localeCompare(sk(b)) || (eraIdx[ek(a)] ?? 1e6) - (eraIdx[ek(b)] ?? 1e6) || pos(a) - pos(b));
-  const sv = r => parseNote(r.note).src || "-", srcIdx = v => { const i = SOURCES.indexOf(v); return i < 0 ? (v === "-" ? 1e6 : 999) : i; };
-  const eras = [...new Set(all.map(sv))].sort((x, y) => srcIdx(x) - srcIdx(y) || x.localeCompare(y)); if (otwEra && !eras.includes(otwEra)) otwEra = "";
-  const rows = otwEra === "" ? all : all.filter(r => sv(r) === otwEra);
-  const bub = (v, l, n) => `<button type="button" data-era="${esc(v)}" aria-pressed="${otwEra === v}">${esc(l)} (${n})</button>`;
-  const bubbles = eras.length > 1 ? `<div class="rng ebub">${bub("", "All", all.length)}${eras.map(v => bub(v, v === "-" ? "Not set" : v, all.filter(r => sv(r) === v).length)).join("")}</div>` : "";
-  shell(`<div class="box"><h2>Add a photocard</h2><input class="srch" id="oq" type="search" placeholder="Search a card (era, store, version…)" value="${esc(otwQ)}" autocomplete="off"><div class="res" id="ores">${otwQ ? otwSearch(have, want) : ""}</div></div>
-  <div class="box"><h2>${want ? "Don't own yet" : "On the way"} (${all.length})</h2>${bubbles}${rows.length ? rows.map(r => `<div class="otw">${thumb(cardOf[r.card])}<div class="tx" data-edit="${r.id}">${r.card ? cardLines(r.card) : `<p><b>${esc(r.label)}</b></p>`}${parseNote(r.note).txt ? `<p class="note">${esc(parseNote(r.note).txt)}</p>` : ""}</div><div class="acts side">${want ? `<button type="button" class="pri" data-ord="${r.id}">📦 Ordered</button>` : ""}<button type="button"${want ? "" : ' class="pri"'} data-got="${r.id}">✓ In my binder</button>${parseNote(r.note).src ? `<span class="src">${esc(parseNote(r.note).src)}</span>` : ""}</div></div>`).join("") : `<p class="empty">${want ? "Nothing here." : "Nothing on the way."}</p>`}</div>`);
-  const box = $("oq"), res = $("ores");
-  const wire = () => {
-    res.querySelectorAll("[data-add]").forEach(b => b.onclick = () => otwSheet({ card: b.dataset.add }, async note => { const { error } = await sb.from("otw").insert(want ? { card: b.dataset.add, note, label: "want" } : { card: b.dataset.add, note }); if (error) return alert(error.message); otwQ = ""; await refreshCounts(); drawOtw(); }));
-    res.querySelectorAll("[data-addfree]").forEach(b => b.onclick = () => { const label = otwQ.trim().slice(0, 200); otwSheet({ label }, async note => { const { error } = await sb.from("otw").insert({ label, note }); if (error) return alert(error.message); otwQ = ""; await refreshCounts(); drawOtw(); }); });
-  };
-  box.oninput = () => { otwQ = box.value; res.innerHTML = otwQ ? otwSearch(have, want) : ""; wire(); };
-  wire();
-  app.querySelectorAll("[data-era]").forEach(b => b.onclick = () => { otwEra = b.dataset.era; drawOtw(true); });
-  app.querySelectorAll("[data-got]").forEach(b => b.onclick = async () => { if (!confirm(`It's in your binder? This removes it from ${want ? "this list" : "OTW"}.`)) return; b.disabled = true; await sb.from("otw").delete().eq("id", +b.dataset.got); await refreshCounts(); drawOtw(true); });
-  app.querySelectorAll("[data-ord]").forEach(b => b.onclick = async () => { b.disabled = true; await sb.from("otw").update({ label: null }).eq("id", +b.dataset.ord); await refreshCounts(); drawOtw(true); });
-  app.querySelectorAll("[data-edit]").forEach(t => t.onclick = () => { const r = data.find(x => x.id === +t.dataset.edit); otwSheet(r, async note => { await sb.from("otw").update({ note }).eq("id", r.id); drawOtw(true); }); });
-  if (keep) { scrollTo(0, y0); requestAnimationFrame(() => scrollTo(0, y0)); }
-}
-function draw() { if (tab === "users") return drawUsers(); if (tab === "otw" || tab === "want") drawOtw(); else if (tab === "inbox" || tab === "requests") drawInbox(); else if (tab === "scans") drawScans(); else drawStats(); }
+function draw() { if (tab === "users") return drawUsers(); if (tab === "visits") return drawVisits(); if (tab === "accounts") return drawAccounts(); if (tab === "reminders") return drawReminders(); if (tab === "rare") return drawRare(); if (tab === "otw" || tab === "want") drawOtw(); else if (tab === "inbox" || tab === "requests") drawInbox(); else if (tab === "scans") drawScans(); else drawStats(); }
 async function start() {
   const { data, error } = await sb.rpc("is_admin");
   if (!error && data !== true) { await sb.auth.signOut(); showLogin(); $("lerr").textContent = "This account can't open the back office."; $("lerr").hidden = false; return; }
