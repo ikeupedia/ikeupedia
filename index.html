@@ -1404,7 +1404,7 @@ if (OWNER) {
     return `${top}<div class="ikpf"><div class="iktop">${d.since ? `<div class="iksn">Collector since<b>${esc(ikMon(d.since))}</b></div>` : ""}</div>
     <div class="ikav" style="--p:${(pr * 100).toFixed(1)}%"><i class="${av ? "" : "ik0"}" style="${av ? `background-image:url('${esc(av)}')` : ""}"></i><span class="iklv">Lv. ${L.l}</span></div>
     <p class="ikxp">${L.xp - L.a} / ${L.b - L.a} XP to Lv. ${L.l + 1}</p><div class="ikun">@${esc(d.n)}</div>${d.bio ? `<div class="ikbio">${esc(d.bio)}</div>` : ""}
-    <div class="ikst"><div><b>${own.length}</b><span>adopted</span></div><div><b>${opened}</b><span>packs</span></div><div><b>${d.dog || 0}</b><span>dog packs</span></div><div><b>${d.live || 0}</b><span>live cards</span></div></div>
+    <div class="ikst"><div><b>${own.length}</b><span>adopted</span></div><div><b>${opened}</b><span>${opened === 1 ? "pack" : "packs"}</span></div><div><b>${d.dog || 0}</b><span>${d.dog === 1 ? "dog pack" : "dog packs"}</span></div><div><b>${d.live || 0}</b><span>${d.live === 1 ? "live card" : "live cards"}</span></div></div>
     <div class="ikh">Badges</div>${B.length ? `<div class="ikbs">${B.slice(0, 6).map(bd).join("")}</div>` : `<p class="ikno">No badges yet. Adopt half of an era to earn one.</p>`}
     <div class="ikh">Favourite pulls</div>${F.length ? `<div class="ikfs">${F.map(ikCardH).join("")}</div>` : `<p class="ikno">No ikeumeong cards yet.</p>`}${me ? `<p class="ikno ikfh">${auto ? "Showing the rarest cards. " : ""}<button type="button" class="ikfb" data-ikfav>Choose favourites</button></p>` : ""}
     <div class="ikbt">${me ? `<a class="ikbt1" href="#packs">Open packs</a>` : `<span class="ikfbw">${ikFb(n)}</span>`}${seeU}</div></div>${(requestAnimationFrame(mMini), "")}`;
