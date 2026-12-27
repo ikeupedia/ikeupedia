@@ -2171,9 +2171,25 @@ async function auSubmit(f) {
     auMsg("Password changed", "You're logged in with your new password.");
   }
 }
+async function auSync() {
+  if (!AU.s) return; await auFresh(); if (!AU.s) return;
+  const h = { apikey: SBK, Authorization: "Bearer " + AU.s.at, "Content-Type": "application/json" };
+  try {
+    const a = await fetch(`${SB}/rest/v1/rpc/is_admin`, { method: "POST", headers: h, body: "{}" }); if (!a.ok || (await a.json()) !== true) return;
+    const r = await fetch(`${SB}/rest/v1/otw?select=card,label`, { headers: h }); if (!r.ok) return; const rows = await r.json(); if (!Array.isArray(rows)) return;
+    const ids = new Set(CARDS.map(c => c.id)), want = [], soon = [];
+    for (const x of rows) if (x.card && ids.has(x.card)) (x.label === "want" ? want : soon).push(x.card);
+    for (const c of CARDS) if (c.otw && !soon.includes(c.id) && !want.includes(c.id)) soon.push(c.id);
+    const busy = new Set([...want, ...soon]), have = CARDS.filter(c => c.scan !== "other" && !busy.has(c.id)).map(c => c.id);
+    const nx = { have, want: [...new Set(want)], soon: [...new Set(soon)].filter(id => !want.includes(id)), top: pTop().filter(id => want.includes(id)) };
+    if (JSON.stringify(nx) === JSON.stringify({ have: pDemo.have, want: pDemo.want, soon: pDemo.soon, top: pDemo.top || [] })) return;
+    Object.assign(pDemo, nx); try { localStorage.setItem("ikeu-profile-demo", JSON.stringify(pDemo)); } catch {} pDirty = true;
+    if (view === "profile") render(); else auBox();
+  } catch {}
+}
 function auDone() {
   const un = auName(); if (un && !pInfo.un) { pInfo.un = un; try { localStorage.setItem("ikeu-profile-info", JSON.stringify(pInfo)); } catch {} }
-  auClose(); auDraw();
+  auClose(); auDraw(); auSync();
 }
 async function auOut() { const t = AU.s && AU.s.at; auSave(null); if (t) auReq("logout", null, t); auDraw(); if (view === "profile") go("eras"); }
 window.auOut = auOut;
@@ -2201,7 +2217,7 @@ addEventListener("hashchange", () => setTimeout(auDraw));
       else if (ok && q.get("type") === "signup") auMsg("Your account is ready", "Welcome to IKEUpedia!");
     } else if (q.get("error")) auMsg("This link has expired", "Ask for a new one from the log in screen.");
   }
-  await auFresh(); auDraw();
+  await auFresh(); auDraw(); auSync();
 })();
 }
 }
