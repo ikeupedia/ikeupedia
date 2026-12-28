@@ -1630,7 +1630,7 @@ async function mTear() {
   v.querySelector(".mofoot").innerHTML = `<p class="mohint">Opening…</p>`;
   const r = await IK.rpc("ik_open");
   if (!r.ok) { v.querySelector(".mofoot").innerHTML = `<p class="mohint">${esc(r.m)}</p><button type="button" class="mobtn">Close</button>`; v.querySelector(".mobtn").onclick = mClosePack; IK.load(); return; }
-  const by = mById(), cs = [], bn = []; r.j.cards.forEach((id, i) => { const c = by.get(id); if (c) { cs.push(c); bn.push(r.j.bn[i] || 0); } });
+  const by = mById(), cs = [], bn = []; r.j.cards.map((id, i) => ({ c: by.get(id), b: r.j.bn[i] || 0, i })).filter(x => x.c).sort((x, y) => mTier(x.c) - mTier(y.c) || x.i - y.i).forEach(x => { cs.push(x.c); bn.push(x.b); });
   mDraw.god = !!r.j.dog; IK.apply(r.j.state); const sk = r.j.sk || null;
   mo = { cs, was, i: 0, bn, sk, lv0: window.ikLvAt ? ikLvAt(was, mPkN - 1) : 0 };
   k.classList.add("torn"); v.querySelector(".mofoot").innerHTML = "";
