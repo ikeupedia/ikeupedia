@@ -2444,7 +2444,7 @@ async function ikLoad() {
   await evLoad();
   const a = await ikRpc("is_admin");
   if (a.ok && a.j === true) { const M = new Map(); for (const { cs } of mSets()) for (const c of cs) if (!c.xev) M.set(c.id, mTier(c)); const L = [...M], txt = JSON.stringify(L); let h = 7; for (let i = 0; i < txt.length; i++) h = (h * 31 + txt.charCodeAt(i)) | 0; if (localStorage.getItem("ik-pool-h") !== String(h)) { const r = await ikRpc("ik_sync", { cards: L }); if (r.ok) setRaw("ik-pool-h", String(h)); } }
-  const r = await ikRpc("ik_me"); if (!r.ok) return; ikApply(r.j); setTimeout(gfPop, 900);
+  const r = await ikRpc("ik_me"); if (!r.ok) return; ikApply(r.j); setTimeout(gfPop, 900); ikRpc("ik_gift_mine").then(g => { if (g.ok && Array.isArray(g.j) && g.j.length) { window.ugQ = g.j; setTimeout(ugPop, 1200); } });
   if (["packs", "profile", "leaderboard"].includes(view) && document.activeElement?.id !== "lbq" && !document.querySelector("#mop:not([hidden]),#mpp:not([hidden]),#mview")) { const y = SC.scrollTop; render(); SC.scrollTop = y; }
 }
 const NEWS = { id: "buy-pack-1", at: "2026-12-27T23:26:54Z", b: "New: buy an extra pack!", t: "Out of packs? You can now buy 1 more ikeumeong pack a day for 10 🦴", go: "#packs" };
@@ -2457,6 +2457,15 @@ function gfPop() {
   el.onclick = ev => { if (ev.target === el || ev.target.closest(".mobtn")) el.remove(); };
 }
 addEventListener("hashchange", () => setTimeout(gfPop, 600));
+function ugPop() {
+  const g = (window.ugQ || [])[0]; if (!g || !clUid()) return;
+  if (document.querySelector(".mskp,#mop:not([hidden])")) { setTimeout(ugPop, 1500); return; }
+  window.ugQ.shift(); ikRpc("ik_gift_seen", { k: g.id });
+  const pk = document.querySelector(".mpk .mpack"), p = pk ? `<span class="gfp">${mPackHTML()}</span>` : "", n = +g.n || 0;
+  document.body.insertAdjacentHTML("beforeend", `<div class="mskp" role="dialog" aria-modal="true"><div class="mskc gfc">${p && n > 1 ? `<div class="gfpk">${p}${p}</div>` : p ? `<div class="gfpk">${p}</div>` : `<div class="ufav"><span class="ausi"><img src="images/ikeumeong-face.png" alt=""></span></div>`}<h3>${n === 1 ? "A free pack for you!" : `${n} free packs for you!`}</h3><p>${esc(g.m || "A little gift from IKEUpedia, enjoy!")}</p><div class="ufb"><button type="button" class="mobtn">Open my packs</button></div></div></div>`);
+  const el = document.body.lastElementChild;
+  el.onclick = ev => { if (ev.target.closest(".mobtn")) { el.remove(); if (view !== "packs") location.hash = "packs"; setTimeout(ugPop, 900); } else if (ev.target === el) { el.remove(); setTimeout(ugPop, 900); } };
+}
 const ntSeen = () => clJ("ikeu-notif") || {}, ntAv = u => `<i class="lba${u.av ? "" : " lba0"}" style="${u.av ? `background-image:url('${esc(u.av)}')` : ""}"></i>`;
 function ntList() {
   if (!clUid()) return [];
