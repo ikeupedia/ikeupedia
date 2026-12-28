@@ -609,7 +609,7 @@ main.wrap{padding-top:12px;padding-bottom:22px}
 .vbody .vpcs .pc{flex:0 0 calc((100% - 15px) / 4)}
 .vbody .vpcs .cap{font-size:10.5px;padding-top:3px}
 @media(min-width:601px){.vbody{grid-template-columns:200px minmax(0,1fr)!important}.vbody .vpcs .pc{flex-basis:90px}}
-.rtop{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:4px 0 18px}
+.rtop{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:4px 0 18px}.rtop .rbtl{background:none;color:var(--ink,#2f3036);box-shadow:inset 0 0 0 1.5px currentColor}
 .rbtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 18px;border-radius:999px;background:var(--acc);color:light-dark(#fff,#111);font-size:13.5px;font-weight:600;text-decoration:none}
 .rbtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .eintro{margin:0 0 12px}.eintro h2{margin:0 0 4px;font-size:20px;font-weight:700;color:light-dark(#0b0d12,var(--ink))}.eintro p{margin:0;font-size:13.5px;color:var(--mut);line-height:1.45}
@@ -1004,7 +1004,7 @@ function vEras() {
     shown.length = 0;
     try { localStorage.setItem("jakepc-filters", JSON.stringify({ k, cat, rg: $("fReg").value, s: $("fSort").value })); } catch {}
     if (!rows.length) return `<p class="empty">No photocards match these filters.</p>`;
-    return `<div class="rtop"><a class="rbtn" href="#feedback">Send feedback</a><a class="rbtn" href="#request">Request a card</a></div><div class="eintro"><h2>Browse by era</h2><p>Every photocard of the era, focused on selfie photocards only.</p></div>` + ["Korean", "Japanese"].map(kd => {
+    return `<div class="rtop"><a class="rbtn" href="#feedback">Send feedback</a><a class="rbtn" href="#request">Request a card</a><a class="rbtn rbtl" href="#account">Account help</a></div><div class="eintro"><h2>Browse by era</h2><p>Every photocard of the era, focused on selfie photocards only.</p></div>` + ["Korean", "Japanese"].map(kd => {
       const rs = rows.filter(([e]) => e.kind === kd);
       return rs.length ? `<h3 class="sub asub"><span>${kd}</span></h3><div class="ecards">${rs.map(([e, cs]) =>
         `<a class="ecard" href="#${esc(e.id)}"><span class="eimg">${e.cover ? `<img src="${esc(e.cover)}" alt="" loading="lazy">` : `<i style="--c:${esc(e.color)}"></i>`}</span><span class="etx"><b>${twoLine(e.name)}</b><span>${e.tbd ? "Era unknown" : esc(e.date.slice(0, 4))}</span><span>${cs.length} photocard${cs.length === 1 ? "" : "s"}</span></span></a>`).join("")}</div>` : "";
@@ -1217,6 +1217,20 @@ function vFeedback() {
     <div class="rdone" id="ffail" hidden><b>It didn't send</b><span>Please try again later, or DM <a href="https://x.com/ikeupdate" target="_blank" rel="noopener">@IKEUpdate</a> on X.</span></div>
   </form>`;
 }
+function vAccount() {
+  return `<a class="tg lnk eback" id="sback" href="#eras">← Go back</a><h2 class="ptl">Account help</h2><p class="pmut">Not getting your confirmation email, or can't log in? Tell me your username and I'll look into it.</p>
+  <form class="rform" id="aform" novalidate>
+    <div class="rnote">Before you send this, check your <b>spam</b> and <b>promotions</b> folders.<br>You can also ask for a new link: tap <b>Log in</b>, enter your email and password, then tap <b>Send the link again</b>.</div>
+    <label><span>Your username <i>*</i></span><input name="un" placeholder="yourname" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+    <label><span>What's wrong? <i>*</i></span><select name="what" required><option value="">Choose…</option><option>I'm not getting the confirmation email</option><option>I can't log in</option><option>Something else</option></select></label>
+    <label><span>Anything else? <em class="pmut" style="font-style:normal;font-weight:400">(Optional)</em></span><textarea name="body" rows="3" placeholder="What happened…"></textarea></label>
+    <label><span>Your Twitter @ <em class="pmut" style="font-style:normal;font-weight:400">(Optional, to answer you)</em></span><input name="who" placeholder="@yourname" autocomplete="off"></label>
+    <span class="rerr" id="aerr" hidden>Please write your username and choose what's wrong.</span>
+    <button class="rbtn" type="submit">Send</button>
+    <div class="rdone" id="asent" hidden><b>Thank you!</b><span>I got your message and I'll check your account.</span></div>
+    <div class="rdone" id="afail" hidden><b>It didn't send</b><span>Please try again later, or DM <a href="https://x.com/ikeupdate" target="_blank" rel="noopener">@IKEUpdate</a> on X.</span></div>
+  </form>`;
+}
 function vRequest() {
   const eras = byDate(1).filter(e => !e.tbd).map(e => `<option value="${esc(e.name)}">${esc(e.name)} (${esc(e.date.slice(0, 4))})</option>`).join("");
   return `<a class="tg lnk eback" id="sback" href="#eras">← Go back</a><h2 class="ptl">Request a missing card</h2><p class="pmut">Found a selfie photocard of Jake that isn't here? Tell me and I'll add it. Only the era is required, anything else you know makes it easier to find.</p>
@@ -1264,7 +1278,7 @@ document.addEventListener("submit", async ev => {
   $("rdone").scrollIntoView({ block: "nearest", behavior: "smooth" });
 });
 const DEV = (() => { try { return localStorage.getItem("ikeu-owner") === "1"; } catch { return false; } })(), OWNER = true;
-const VIEWS = { eras: vEras, albums: vAlbums, others: vOthers, jakey: vJakey, about: vAbout, collection: () => (colView = "have", vCollection()), wishlist: () => (colView = "want", vCollection()), submit: vSubmit, feedback: vFeedback, update: vUpdate, help: vHelp, request: vRequest, templates: vTemplates };
+const VIEWS = { eras: vEras, albums: vAlbums, others: vOthers, jakey: vJakey, about: vAbout, collection: () => (colView = "have", vCollection()), wishlist: () => (colView = "want", vCollection()), submit: vSubmit, feedback: vFeedback, account: vAccount, update: vUpdate, help: vHelp, request: vRequest, templates: vTemplates };
 if (DEV) VIEWS.lab = () => `<h2 class="ptl">Work in progress</h2><p class="pmut">Only you can see this page. Visitors can't open it.</p><div class="labl"><a href="#packs"><b>Daily packs</b><span>Sets to complete</span></a><a href="#profile"><b>Profile page</b><span>Where people land after logging in</span></a><a href="#leaderboard"><b>Leaderboard</b><span>Top collectors and their profiles</span></a></div>`;
 let pTab = "eras", pEra = "", pY = 0, pDemo = { have: [], want: [], soon: [], top: [] }, pPic = {}, pShow = [null, null, null];
 try { pShow = Object.assign([null, null, null], JSON.parse(localStorage.getItem("ikeu-showcase") || "[]")).slice(0, 3); } catch {}
@@ -2170,6 +2184,14 @@ let firstView = true, lastPath = "";
 function trackView() { const p = (location.hash.slice(1) || view || "eras").slice(0, 120); if (p === lastPath) return; lastPath = p; track("view", { path: p, ...(firstView ? { ref: firstRef || null, src: srcParam || null } : {}) }); firstView = false; }
 trackView();
 document.addEventListener("submit", async ev => {
+  if (ev.target.id === "aform") {
+    ev.preventDefault();
+    const f = new FormData(ev.target), un = (f.get("un") || "").toString().trim().replace(/^@/, ""), what = (f.get("what") || "").toString(), body = (f.get("body") || "").toString().trim(), who = (f.get("who") || "").toString().trim();
+    $("aerr").hidden = !!(un && what); if (!un) return ev.target.un.focus(); if (!what) return ev.target.what.focus();
+    const btn = ev.target.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Sending…";
+    const ok = await sbPost("messages", { kind: "feedback", era: "Account issue", source: ("@" + un).slice(0, 300), body: (what + (body ? "\n" + body : "")).slice(0, 3000), who: who.slice(0, 80) || null }).then(r => r.ok, () => false);
+    btn.hidden = ok; btn.disabled = false; btn.textContent = "Send"; $(ok ? "asent" : "afail").hidden = false; $(ok ? "afail" : "asent").hidden = true;
+  }
   if (ev.target.id === "fform") {
     ev.preventDefault();
     const f = new FormData(ev.target), body = (f.get("body") || "").toString().trim(), who = (f.get("who") || "").toString().trim();
