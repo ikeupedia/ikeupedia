@@ -435,7 +435,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 @media(max-width:640px){.ahero{border-width:2px;border-radius:8px;padding:14px;gap:12px 14px}.ahero h2{font-size:22px}.ahero p{font-size:12.5px}}
 .ahero h2{font-size:clamp(22px,4vw,32px);line-height:1.05;margin:0 0 4px}.ahero p{margin:2px 0;color:var(--mut);font-size:14px}.aall{display:flex;justify-content:center;margin:22px 0 8px}.aall .lnk{font-size:14px}.ahero .cov{width:min(150px,24vw)}
 @media(max-width:640px){.ahero h2{font-size:clamp(18px,5.6vw,22px)}.ahero p{font-size:clamp(10px,3.15vw,12.5px);white-space:nowrap}}
-.eback{margin:0 0 16px}
+.eback{margin:0 0 16px}.lbbk{margin:14px 0 -8px}
 .lnk{background:var(--pan);display:inline-flex;align-items:center;text-decoration:none;color:inherit;margin-top:12px}
 @media(max-width:600px){.cov span{font-size:16px}.cov.lg span{font-size:28px}}
 .cov:has(img){padding:0}
@@ -2020,12 +2020,15 @@ function nstrip() {
   const u = UPDATES.undisclosed.length;
   $("nstrip").innerHTML = `<div class="nsv"><div class="nsr"><button class="nsc" type="button" data-ns="0" aria-label="${esc(c.version)} ${esc(c.type)}">${artS(c)}<em>NEW</em></button><div class="nsi"><div class="nsk">JUST ADDED · ${d.toUpperCase()}</div><b>${esc(c.version)}${c.detail ? " " + esc(c.detail) : ""}</b><div class="nsl">${esc(c.type)} · ${esc(eraOf[c.era].name)}${L.length > 1 ? ` · +${L.length - 1} more` : ""}</div>${u ? `<div class="nsu">Coming soon: <strong>${u} undisclosed</strong></div>` : ""}</div><a class="nsa" href="#update">See all →</a></div></div>`;
 }
+let rPrev = "", lbFromLb = false;
 function render() {
   shown = []; nsSaved = null;
   if (view === "eras" && !$("nstrip").innerHTML) nstrip(); $("nstrip").hidden = view !== "eras" || !nsL.length; if (window.auBox) auBox(); if (window.ntDraw) ntDraw();
   $("bar").hidden = view !== "eras";
   for (const t of document.querySelectorAll(".tab")) t.dataset.v === view ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current");
-  $("list").innerHTML = VIEWS[view]();
+  const lbSub = view === "ikp" || view.startsWith("u-");
+  if (view !== rPrev) { lbFromLb = lbSub && (rPrev === "leaderboard" || lbFromLb); rPrev = view; }
+  $("list").innerHTML = (lbSub && lbFromLb ? `<a class="tg lnk eback lbbk" href="#leaderboard">← Leaderboard</a>` : "") + VIEWS[view]();
   for (const a of document.querySelectorAll("[data-m]")) a.dataset.m === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   menu(false);
   curKey = pageKey();
