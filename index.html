@@ -1483,7 +1483,7 @@ if (OWNER) {
 
 
   for (const u of LBU) VIEWS["u-" + u.n] = vUser(u);
-  window.lbSet = list => { for (const u of LBU) delete VIEWS["u-" + u.n]; LBU.length = 0; for (const u of list) { LBU.push(u); VIEWS["u-" + u.n] = vUser(u); } };
+  window.lbSet = list => { LBU.ok = true; for (const u of LBU) delete VIEWS["u-" + u.n]; LBU.length = 0; for (const u of list) { LBU.push(u); VIEWS["u-" + u.n] = vUser(u); } };
   const uBtn = n => { const st = lbFr[n]; return st === "r" ? `<button type="button" class="lbfb" data-lbf="${esc(n)}">Accept</button>` : st === "f" ? `<button type="button" class="lbfb on" data-lbf="${esc(n)}">✓ Friends</button>` : st === "s" ? `<button type="button" class="lbfb sent" data-lbf="${esc(n)}">Sent</button>` : `<button type="button" class="lbfb" data-lbf="${esc(n)}">+ Add</button>`; };
   const uFL = {};
   window.uOpenF = async (n, keep) => { const u = LBU.find(x => x.n === n); if (!u) return; const v0 = $("psh"), y = keep && v0 ? v0.querySelector(".mcolb").scrollTop : 0;
@@ -1498,7 +1498,7 @@ if (OWNER) {
     const b = e.target.closest("[data-ufb]"); if (b) { e.preventDefault(); const n = b.dataset.ufb; window.addEventListener("hashchange", () => setTimeout(() => uOpenF(n), 0), { once: true }); location.hash = "u-" + n; return; }
     if (pShK.startsWith("uf:") && e.target.closest('#psh a[href^="#u-"]')) { $("psh").hidden = true; document.documentElement.classList.remove("mvopen"); }
   });
-  pRankFn = n => LBU.filter(u => u.cards + (u.ot || 0) > n).length + 1;
+  pRankFn = n => LBU.ok ? LBU.filter(u => u.cards + (u.ot || 0) > n).length + 1 : 0;
   VIEWS.friends = () => { const fr = LBU.filter(u => lbFr[u.n] === "f"), sent = LBU.filter(u => lbFr[u.n] === "s"), got = LBU.filter(u => lbFr[u.n] === "r"), row = (u, t) => `<a class="lbr" href="#u-${esc(u.n)}">${lbAv(u)}<span class="t">@${esc(u.n)}<small>${t}</small></span><span class="v">›</span></a>`;
     return `<a class="tg lnk eback" href="#profile">← Profile</a><h2 class="ptl">Friends</h2>
     ${got.length ? `<h3 class="pfhd">Friend requests <em class="pnew">NEW</em></h3><div class="lbls">${got.map(u => `<div class="lbr lbrq"><a href="#u-${esc(u.n)}">${lbAv(u)}<span class="t">@${esc(u.n)}<small class="lbbio">${u.bio ? esc(u.bio) : "No bio yet"}</small></span></a><button type="button" class="lbfb" data-lbf="${esc(u.n)}">Accept</button><button type="button" class="lbfb sent" data-lbx="${esc(u.n)}">Decline</button></div>`).join("")}</div>` : ""}
