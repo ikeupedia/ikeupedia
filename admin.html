@@ -160,7 +160,7 @@ function shell(body) {
   const roots = { home: "Inbox", otw: "My cards", want: "My cards", users: "People", stats: "Stats" }, back = { home: "Inbox", users: "People" };
   const names = { inbox: "💌 Feedback", requests: "🙋 Card requests", scans: "🖼️ Scans", acct: "🔑 Account issues", reminders: "📧 Confirmation reminders" };
   app.innerHTML = `${names[tab] ? `<div class="phd"><button type="button" data-tab="${sec}">← ${back[sec] || "Back"}</button><h1>${names[tab]}</h1></div>` : roots[tab] ? `<div class="hello"><h1>${roots[tab]}</h1></div>` : ""}${body}`;
-  app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { if (b.dataset.gof != null) { usF = b.dataset.gof; usQ = ""; } tab = b.dataset.tab; draw(); scrollTo(0, 0); });
+  app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { if (b.dataset.gof != null) { usF = b.dataset.gof; usQ = ""; usJump = true; } tab = b.dataset.tab; draw(); scrollTo(0, 0); });
 }
 const dlab = d => { const [y, m, dd] = d.split("-"); return `${+dd} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m - 1]}`; };
 let rpK = "";
@@ -183,10 +183,11 @@ function accBox(a, err) {
   <div class="box"><h2>New accounts per day</h2>${days.length ? `<div class="chart${days.length > 10 ? " many" : ""}">${days.map(d => `<div class="col" title="${esc(d.day)}: ${d.n} accounts"><b>${d.n}</b><i style="height:${Math.max(2, Math.round(90 * d.n / mx))}px"></i>${days.length <= 10 ? `<small>${esc(dlab(d.day))}</small>` : ""}</div>`).join("")}</div>${days.length > 10 ? `<div class="axis"><span>${esc(dlab(days[0].day))}</span><span>${esc(dlab(days[days.length - 1].day))}</span></div>` : ""}` : `<p class="empty">No new accounts in this period.</p>`}</div>
   <div class="box"><h2>Newest accounts</h2>${(a.latest || []).length ? `<div class="rows">${a.latest.map(u => `<div class="row"><span><b>@${esc(u.username || "?")}</b>${u.ok ? "" : ` <span class="tag">Not confirmed</span>`}${u.hidden ? ` <span class="tag">Hidden</span>` : ""}<br><small style="color:var(--mut)">${when(u.created_at)} · ${u.cards} cards · ${u.ot} otw · ${u.ik} ikeumeong</small></span></div>`).join("")}</div>` : `<p class="empty">No accounts yet.</p>`}</div>`;
 }
-let usQ = "", usF = "";
+let usQ = "", usF = "", usJump = false;
 async function drawUsers() {
   shell(`<p class="empty">Loading…</p>`);
-  const { data, error } = await sb.rpc("admin_users");
+  const [{ data, error }, { data: ac, error: ae }] = await Promise.all([sb.rpc("admin_users"), sb.rpc("account_stats", { since: since0(range) })]);
+  if (tab !== "users") return;
   if (error) return shell(`<div class="box err">Couldn't load the accounts: ${esc(error.message)}</div>`);
   const all = data || [], PF = { unc: u => !u.ok, full: u => u.av && u.cv && u.bio, icon: u => u.av && !u.cv && !u.bio, bio: u => u.bio && !u.av && !u.cv, empty: u => !u.av && !u.cv && !u.bio }, f = (k, l) => `<button type="button" data-uf="${k}" aria-pressed="${usF === k}">${l}${PF[k] ? ` ${all.filter(PF[k]).length}` : ""}</button>`;
   const ago = t => { const d = new Date(t), m = Math.round((Date.now() - d) / 6e4); return m < 60 ? `${Math.max(1, m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${d.getDate()} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]}`; };
@@ -196,14 +197,16 @@ async function drawUsers() {
     <div class="acts">${u.banned ? `<button type="button" data-uh="${u.id}" data-v="0">Unhide</button>` : `<button type="button" data-uh="${u.id}" data-v="1">Hide</button>`}${u.bio || u.av || u.cv ? `<button type="button" data-uw="${u.id}">Remove bio and pictures</button>` : ""}</div></div>`;
   const list = () => { const q = usQ.trim().toLowerCase(); const L = all.filter(u => (!q || u.n.includes(q) || (u.bio || "").toLowerCase().includes(q)) && (!usF || (usF === "hid" ? u.banned : PF[usF] ? PF[usF](u) : !u.banned))); return L.length ? L.map(card).join("") : `<p class="empty">No accounts found.</p>`; };
   const wt = all.filter(u => !u.ok).length;
-  shell(`<div class="box hlist" style="margin-bottom:12px"><button type="button" class="hrow" data-tab="reminders"><span class="hic">📧</span><span class="htx"><b>Confirmation reminders</b><small>${wt ? `${wt} not confirmed · send a reminder` : "Everyone has confirmed"}</small></span>${wt ? `<i class="hbd">${wt}</i>` : ""}<em>›</em></button></div><div class="rng">${f("", `All ${all.length}`)}${f("unc", "Not confirmed")}${f("hid", "Hidden by you")}${f("full", "Full profile")}${f("icon", "Only icon")}${f("bio", "Only bio")}${f("empty", "Empty")}</div><input class="srch" id="usq" type="search" placeholder="Search a username or bio" value="${esc(usQ)}" autocomplete="off" style="margin-bottom:10px"><div id="usl">${list()}</div>`);
+  shell(rngH() + `<h2 class="sec">Accounts</h2>` + accBox(ac, ae) + `<div class="box hlist" style="margin-bottom:12px"><button type="button" class="hrow" data-tab="reminders"><span class="hic">📧</span><span class="htx"><b>Confirmation reminders</b><small>${wt ? `${wt} not confirmed · send a reminder` : "Everyone has confirmed"}</small></span>${wt ? `<i class="hbd">${wt}</i>` : ""}<em>›</em></button></div><h2 class="sec" id="ush">Manage accounts</h2><div class="rng">${f("", `All ${all.length}`)}${f("unc", "Not confirmed")}${f("hid", "Hidden by you")}${f("full", "Full profile")}${f("icon", "Only icon")}${f("bio", "Only bio")}${f("empty", "Empty")}</div><input class="srch" id="usq" type="search" placeholder="Search a username or bio" value="${esc(usQ)}" autocomplete="off" style="margin-bottom:10px"><div id="usl">${list()}</div>`);
   const bind = () => {
     app.querySelectorAll("[data-uh]").forEach(b => b.onclick = async () => { const hide = b.dataset.v === "1", u = all.find(x => x.id === b.dataset.uh); if (hide && !confirm(`Hide @${u.n}? They'll disappear from the leaderboard, paw pick and their public profile, and they can't turn it back on.`)) return; b.disabled = true; const { error } = await sb.rpc("admin_hide", { who: u.id, hide, wipe: false }); if (error) { alert(error.message); b.disabled = false; return; } drawUsers(); });
     app.querySelectorAll("[data-uw]").forEach(b => b.onclick = async () => { const u = all.find(x => x.id === b.dataset.uw); if (!confirm(`Remove @${u.n}'s bio, profile picture, header and showcase?`)) return; b.disabled = true; const { error } = await sb.rpc("admin_hide", { who: u.id, hide: !!u.banned, wipe: true }); if (error) { alert(error.message); b.disabled = false; return; } drawUsers(); });
   };
   bind();
+  app.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { range = +b.dataset.r; drawUsers(); });
+  if (usJump) { usJump = false; $("ush").scrollIntoView(); }
   $("usq").oninput = e => { usQ = e.target.value; $("usl").innerHTML = list(); bind(); };
-  app.querySelectorAll("[data-uf]").forEach(b => b.onclick = () => { usF = b.dataset.uf; drawUsers(); });
+  app.querySelectorAll("[data-uf]").forEach(b => b.onclick = () => { usF = b.dataset.uf; usJump = true; drawUsers(); });
 }
 const since0 = rg => rg === 1 ? (d => (d.setHours(0, 0, 0, 0), d.toISOString()))(new Date()) : rg ? new Date(Date.now() - rg * 864e5).toISOString() : "2000-01-01T00:00:00Z";
 const rngH = () => { const r = (d, l) => `<button type="button" data-r="${d}" aria-pressed="${range === d}">${l}</button>`; return `<div class="rng">${r(1, "Today")}${r(7, "7 days")}${r(30, "30 days")}${r(0, "All time")}</div>`; };
@@ -222,11 +225,11 @@ async function drawHome() {
 }
 async function drawStats() {
   shell(`<p class="empty">Loading…</p>`);
-  const sn = since0(range), [{ data: s, error }, { data: ct, error: ce }, { data: ac, error: ae }, { data: rp }] = await Promise.all([sb.rpc("ikeu_stats", { since: sn }), sb.rpc("ikeu_countries", { since: sn }), sb.rpc("account_stats", { since: sn }), sb.rpc("ik_rare_pulls")]);
+  const sn = since0(range), [{ data: s, error }, { data: ct, error: ce }, { data: rp }] = await Promise.all([sb.rpc("ikeu_stats", { since: sn }), sb.rpc("ikeu_countries", { since: sn }), sb.rpc("ik_rare_pulls")]);
   if (tab !== "stats") return;
   const days = (s && s.days) || [], mx = Math.max(1, ...days.map(d => d.visits));
   shell(rngH() + (error ? `<div class="box err">Couldn't load the visits: ${esc(error.message)}</div>` : `<h2 class="sec">Visits</h2><div class="kpis"><div class="kpi"><b>${s.visits}</b><span>Visits</span></div></div>
-  <div class="box"><h2>Visits per day</h2>${days.length ? `<div class="chart${days.length > 10 ? " many" : ""}">${days.map(d => `<div class="col" title="${esc(d.day)}: ${d.visits} visits"><b>${d.visits}</b><i style="height:${Math.max(2, Math.round(90 * d.visits / mx))}px"></i>${days.length <= 10 ? `<small>${esc(dlab(d.day))}</small>` : ""}</div>`).join("")}</div>${days.length > 10 ? `<div class="axis"><span>${esc(dlab(days[0].day))}</span><span>${esc(dlab(days[days.length - 1].day))}</span></div>` : ""}` : `<p class="empty">No visits yet.</p>`}</div>` + ctryBox(ce ? null : ct)) + `<h2 class="sec">Accounts</h2>` + accBox(ac, ae) + `<h2 class="sec">✨ Rare pulls</h2>` + (rareBox(rp) || `<p class="empty">No rare pulls yet.</p>`));
+  <div class="box"><h2>Visits per day</h2>${days.length ? `<div class="chart${days.length > 10 ? " many" : ""}">${days.map(d => `<div class="col" title="${esc(d.day)}: ${d.visits} visits"><b>${d.visits}</b><i style="height:${Math.max(2, Math.round(90 * d.visits / mx))}px"></i>${days.length <= 10 ? `<small>${esc(dlab(d.day))}</small>` : ""}</div>`).join("")}</div>${days.length > 10 ? `<div class="axis"><span>${esc(dlab(days[0].day))}</span><span>${esc(dlab(days[days.length - 1].day))}</span></div>` : ""}` : `<p class="empty">No visits yet.</p>`}</div>` + ctryBox(ce ? null : ct)) + `<h2 class="sec">✨ Rare pulls</h2>` + (rareBox(rp) || `<p class="empty">No rare pulls yet.</p>`));
   app.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { range = +b.dataset.r; drawStats(); });
   const rpb = $("rpb"); if (rpb) rpb.onclick = e => { const b = e.target.closest("[data-rp]"); if (!b || b.dataset.rp === rpK) return; rpK = b.dataset.rp; rpb.querySelectorAll("[data-rp]").forEach(x => x.setAttribute("aria-pressed", x === b)); const bx = rpb.querySelector(".box"), t = document.createElement("div"); t.innerHTML = rareBox(rp); bx.replaceWith(t.querySelector("#rpb .box")); };
 }
