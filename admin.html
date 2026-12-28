@@ -89,6 +89,11 @@ h2{font-size:15px;font-weight:800;margin:0 0 8px}
 .sec{font-size:17px;margin:0 2px 10px}
 .phd{display:flex;align-items:center;gap:10px;margin:2px 0 12px}.phd h1{font-size:20px;font-weight:800;margin:0}.phd button{border-radius:999px}
 a{color:inherit}
+.gocd{display:block;width:100%;text-align:left;font:inherit;color:inherit;padding:12px 14px;cursor:pointer;border-radius:16px;background:var(--pan);border:1px solid var(--line);box-shadow:0 1px 2px #0000000d}.gocd>b{font-size:15px;display:block}.gchips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.gc{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--tint);color:var(--ink)}.gc small{font-weight:500;opacity:.65;font-size:inherit}.gc.g{background:light-dark(#dff3e4,#1f3a26);color:light-dark(#1d7a3a,#8fd8a4)}.gc.o{background:light-dark(#fdebd3,#3d2e17);color:light-dark(#9a5b00,#f0b86a)}
+.gbar{display:block;height:7px;border-radius:9px;background:var(--tint);margin-top:9px;overflow:hidden}.gbar i{display:block;height:100%;background:var(--logo);border-radius:9px}.gln{display:flex;justify-content:space-between;align-items:center;margin-top:7px;color:var(--mut);font-size:12.5px}.gln em{font-style:normal;font-size:18px}
+.gst{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center}.gst select{font:inherit;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:7px 8px;background:var(--tint);color:var(--ink);min-width:0}
+.grow{display:flex;align-items:center;gap:11px;padding:8px 0;border-bottom:1px solid var(--line)}.grow:last-child{border:0}.gpc{width:42px;height:63px;border-radius:6px;object-fit:cover;flex:none;box-shadow:0 1px 3px #0003}.gpc.ph{display:flex;align-items:center;justify-content:center;background:var(--tint);color:var(--mut);font-weight:800;font-size:17px;box-shadow:none}.gn{flex:1;min-width:0}.gn b{display:block;font-size:14.5px}.gn small{color:var(--mut)}
+.gpay{flex:none;font-weight:700}.gpay.y{background:#1d7a3a;color:#fff;border-color:#1d7a3a}.gpay.op{font-size:12.5px;padding:6px 10px;border-radius:10px;background:light-dark(#fdebd3,#3d2e17);color:light-dark(#9a5b00,#f0b86a)}
 .more{display:block;width:100%;margin:8px 0 4px;justify-content:center;font-weight:700}
 .hsub{margin:-8px 2px 14px;color:var(--mut)}
 .tdl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:18px}.todo{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;max-width:100%;display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:var(--pan);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px #0000000d}.todo.done{opacity:.55}.todo .htx{flex:1;min-width:0}.todo small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -132,7 +137,7 @@ const when = t => new Date(t).toLocaleString([], { day: "numeric", month: "short
 const rows = (arr, label, max) => arr.length ? `<div class="rows">${arr.map(x => `<div class="row"><span class="bar" style="width:${Math.round(100 * x.n / max)}%"></span>${label(x)}<span class="n">${x.n}</span></div>`).join("")}</div>` : `<p class="empty">Nothing yet.</p>`;
 
 let tab = "home", range = 7, inboxShow = "new", scanShow = "new", counts = { msg: 0, req: 0, scan: 0, acct: 0, otw: 0, want: 0 }, otwQ = "", otwEra = "";
-const SEC = { home: "home", requests: "home", inbox: "home", scans: "home", acct: "home", otw: "otw", want: "otw", users: "users", reminders: "users", stats: "stats", visits: "stats", accounts: "stats", rare: "stats" };
+const SEC = { gos: "gos", go: "gos", home: "home", requests: "home", inbox: "home", scans: "home", acct: "home", otw: "otw", want: "otw", users: "users", reminders: "users", stats: "stats", visits: "stats", accounts: "stats", rare: "stats" };
 
 async function login(ev) {
   ev.preventDefault();
@@ -152,13 +157,13 @@ async function refreshCounts() {
   counts = { msg: (a.count || 0) - (g.count || 0), acct: g.count || 0, req: e.count || 0, scan: b.count || 0, otw: (c.count || 0) - (d.count || 0), want: d.count || 0 };
 }
 function shell(body) {
-  $("hr").innerHTML = `<a class="btn hdb" href="https://www.notion.so/" target="_blank" rel="noopener">Notion</a><button id="out" type="button">Log out</button>`; $("out").onclick = async () => { await sb.auth.signOut(); showLogin(); };
+  $("hr").innerHTML = `<a class="btn hdb" href="https://www.notion.so/" target="_blank" rel="noopener">Notion</a><button id="out" type="button">Log out</button>`; $("out").onclick = async () => { ["ikgo", "ikgopc"].forEach(k => localStorage.removeItem(k)); GOD = null; PC = {}; await sb.auth.signOut(); showLogin(); };
   const sec = SEC[tab] || "home", bt = (id, l, ic, n) => `<button type="button" data-tab="${id}" aria-current="${sec === id}">${ic}<span>${l}</span>${n ? `<i>${n}</i>` : ""}</button>`;
   const sv = p => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-  $("bnav").innerHTML = bt("home", "Inbox", sv('<path d="M4 13.5 6.5 5h11l2.5 8.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 13.5h4.5l1.5 2.5h4l1.5-2.5H20"/>'), counts.req + counts.msg + counts.scan + counts.acct) + bt("otw", "My cards", sv('<rect x="5" y="3.5" width="11" height="15" rx="2"/><path d="M8.5 20.5H17a2 2 0 0 0 2-2V7"/>')) + bt("users", "People", sv('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>')) + bt("stats", "Stats", sv('<path d="M5 20V11M12 20V5M19 20v-6"/>'));
+  $("bnav").innerHTML = bt("home", "Inbox", sv('<path d="M4 13.5 6.5 5h11l2.5 8.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 13.5h4.5l1.5 2.5h4l1.5-2.5H20"/>'), counts.req + counts.msg + counts.scan + counts.acct) + bt("gos", "GOs", sv('<path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>')) + bt("otw", "My cards", sv('<rect x="5" y="3.5" width="11" height="15" rx="2"/><path d="M8.5 20.5H17a2 2 0 0 0 2-2V7"/>')) + bt("users", "People", sv('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>')) + bt("stats", "Stats", sv('<path d="M5 20V11M12 20V5M19 20v-6"/>'));
   $("bnav").hidden = false;
   $("bnav").querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; if (tab === "users") usF = ""; draw(); scrollTo(0, 0); });
-  const roots = { home: "Inbox", otw: "My cards", want: "My cards", users: "People", stats: "Stats" }, back = { home: "Inbox", users: "People" };
+  const roots = { gos: "Group orders", home: "Inbox", otw: "My cards", want: "My cards", users: "People", stats: "Stats" }, back = { home: "Inbox", users: "People" };
   const names = { inbox: "💌 Feedback", requests: "🙋 Card requests", scans: "🖼️ Scans", acct: "🔑 Account issues", reminders: "📧 Confirmation reminders" };
   app.innerHTML = `${names[tab] ? `<div class="phd"><button type="button" data-tab="${sec}">← ${back[sec] || "Back"}</button><h1>${names[tab]}</h1></div>` : roots[tab] ? `<div class="hello"><h1>${roots[tab]}</h1></div>` : ""}${body}`;
   app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { if (b.dataset.gof != null) { usF = b.dataset.gof; usQ = ""; usJump = true; } tab = b.dataset.tab; draw(); scrollTo(0, 0); });
@@ -428,7 +433,120 @@ async function drawOtw(keep) {
   app.querySelectorAll("[data-edit]").forEach(t => t.onclick = () => { const r = data.find(x => x.id === +t.dataset.edit); otwSheet(r, async note => { await sb.from("otw").update({ note }).eq("id", r.id); drawOtw(true); }); });
   if (keep) { scrollTo(0, y0); requestAnimationFrame(() => scrollTo(0, y0)); }
 }
-function draw() { if (tab === "users") return drawUsers(); if (tab === "reminders") return drawReminders(); if (tab === "stats" || tab === "visits" || tab === "accounts" || tab === "rare") { tab = "stats"; return drawStats(); } if (tab === "otw" || tab === "want") return drawOtw(); if (tab === "inbox" || tab === "requests" || tab === "acct") return drawInbox(); if (tab === "scans") return drawScans(); tab = "home"; drawHome(); }
+let GOD = (() => { try { return JSON.parse(localStorage.getItem("ikgo") || "null"); } catch { return null; } })(), goId = "", goF = "on", goErr = "", PC = (() => { try { return JSON.parse(localStorage.getItem("ikgopc") || "{}"); } catch { return {}; } })();
+const MEM = ["jungwon", "jay", "jake", "sunghoon", "sunoo", "ni-ki"], MNM = { jungwon: "Jungwon", jay: "Jay", jake: "Jake", sunghoon: "Sunghoon", sunoo: "Sunoo", "ni-ki": "Ni-ki" };
+const eur = x => (Math.round(x * 100) / 100).toString().replace(".", ",") + "€";
+async function goCall(body) {
+  const { data, error } = await sb.functions.invoke("notion-go", { body });
+  if (error) { let m = error.message; try { const j = await error.context.json(); if (j && (j.error || j.message)) m = j.error || j.message; } catch {} throw new Error(m); }
+  return data;
+}
+const goSave = () => { try { localStorage.setItem("ikgo", JSON.stringify(GOD)); localStorage.setItem("ikgopc", JSON.stringify(PC)); } catch {} };
+const goOpen = j => !j.name || j.name === ".";
+const goAmt = j => (j.initial || 0) + (j.ems || 0);
+const goSt = (g, k) => (g.status.find(s => s.info === k) || {}).value || "";
+const goReal = g => g.joiners.filter(j => !goOpen(j));
+const goDone = g => { const r = goReal(g); return r.length > 0 && r.every(j => j.shipping === "sent"); };
+const goSet = j => (j.name.match(/\(([A-Za-z])\)\s*$/) || [])[1]?.toUpperCase() || "";
+function goChip(l, v) { const c = /^(secured|arrived at proxy|payment collected|sent)$/.test(v) ? " g" : !v || v === "not started" ? "" : " o"; return `<span class="gc${c}"><small>${l}</small> ${esc(v || "–")}</span>`; }
+function goCard(g) {
+  const r = goReal(g), pd = r.filter(j => j.paid === "yes"), up = r.filter(j => j.paid !== "yes"), op = g.joiners.length - r.length;
+  const line = `${pd.length} of ${r.length} paid${up.length ? ` · ${up.length} owe ${eur(up.reduce((s, j) => s + goAmt(j), 0))}` : " ✓"}${op ? ` · ${op} open slot${op > 1 ? "s" : ""}` : ""}`;
+  return `<button type="button" class="box gocd" data-go="${esc(g.id)}"><b>${esc(g.title)}</b><span class="gchips">${goChip("Status", goSt(g, "status"))}${goChip("Payment", goSt(g, "payment"))}${goChip("Packing", goSt(g, "packing"))}${goChip("Shipping", goSt(g, "shipping"))}</span><span class="gbar"><i style="width:${Math.round(100 * pd.length / Math.max(1, r.length))}%"></i></span><span class="gln"><span>${line}</span><em>›</em></span></button>`;
+}
+function goSetup(err) {
+  const notYet = /NOTION_TOKEN|Failed to send|not found|404|FunctionsFetchError|FunctionsHttpError/i.test(err);
+  return notYet ? `<div class="box"><h2>Connect your Notion</h2><p style="margin:0;color:var(--mut)">Your GOs will show here once Notion is connected to the back office.</p></div>` : `<div class="box err">Couldn't load your GOs: ${esc(err)}</div>`;
+}
+async function drawGos(reload) {
+  const render = () => {
+    if (tab !== "gos") return;
+    if (!GOD) return shell(goErr ? goSetup(goErr) : `<p class="empty">Loading your GOs from Notion…</p>`);
+    const L = GOD.gos.slice().sort((a, b) => (b.edited || "").localeCompare(a.edited || "")), on = L.filter(g => !goDone(g)), dn = L.filter(goDone), S = goF === "done" ? dn : on;
+    const f = (k, l) => `<button type="button" data-gf="${k}" aria-pressed="${goF === k}">${l}</button>`;
+    shell(`<div class="rng">${f("on", `Ongoing ${on.length}`)}${f("done", `Done ${dn.length}`)}</div>${goErr ? `<p class="note">Couldn't refresh from Notion: ${esc(goErr)}</p>` : ""}${S.map(goCard).join("") || `<p class="empty">Nothing here.</p>`}<p class="note" style="text-align:center">From your Notion · <button type="button" data-gor>Refresh</button></p>`);
+    app.querySelectorAll("[data-gf]").forEach(b => b.onclick = () => { goF = b.dataset.gf; render(); });
+    app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { goId = b.dataset.go; tab = "go"; draw(); scrollTo(0, 0); });
+    const rb = app.querySelector("[data-gor]"); if (rb) rb.onclick = () => drawGos(true);
+  };
+  render();
+  if (GOD && !reload && Date.now() - (GOD.at || 0) < 6e4) return;
+  try { goErr = ""; const d = await goCall({ a: "list" }); GOD = { ...d, at: Date.now() }; goSave(); } catch (e) { goErr = e.message; }
+  render();
+}
+async function goCut(blob) {
+  const u = URL.createObjectURL(blob);
+  try {
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
+    const s = Math.min(1, 700 / Math.max(img.naturalWidth, img.naturalHeight)), W = Math.round(img.naturalWidth * s), H = Math.round(img.naturalHeight * s);
+    const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d"); x.drawImage(img, 0, 0, W, H);
+    const d = x.getImageData(0, 0, W, H).data, B = [[], [], []], px = (i, j) => (j * W + i) * 4;
+    for (let i = 0; i < W; i++) for (const j of [0, H - 1]) { const k = px(i, j); for (let n = 0; n < 3; n++) B[n].push(d[k + n]); }
+    for (let j = 0; j < H; j++) for (const i of [0, W - 1]) { const k = px(i, j); for (let n = 0; n < 3; n++) B[n].push(d[k + n]); }
+    const bg = B.map(a => a.sort((p, q) => p - q)[a.length >> 1]), col = new Float32Array(W), row = new Float32Array(H);
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const k = px(i, j); if (Math.abs(d[k] - bg[0]) + Math.abs(d[k + 1] - bg[1]) + Math.abs(d[k + 2] - bg[2]) > 45) { col[i]++; row[j]++; } }
+    const segs = (p, n, min) => { const o = []; let st = -1; for (let i = 0; i <= p.length; i++) { const on = i < p.length && p[i] / n > 0.35; if (on && st < 0) st = i; if (!on && st >= 0) { if (i - st >= min) o.push([st, i]); st = -1; } } return o; };
+    const cs = segs(col, H, W / 8); let rs = segs(row, W, H / 8);
+    if (cs.length === 3 && rs.length === 1 && rs[0][1] - rs[0][0] > 2.4 * (cs[0][1] - cs[0][0])) { const m = (rs[0][0] + rs[0][1]) >> 1; rs = [[rs[0][0], m - 4], [m + 4, rs[0][1]]]; }
+    if (cs.length !== 3 || rs.length !== 2) return false;
+    const out = [], t = document.createElement("canvas"); t.width = 90; t.height = 135; const tx = t.getContext("2d");
+    for (const r of rs) for (const q of cs) { tx.drawImage(c, q[0] + 3, r[0] + 3, q[1] - q[0] - 6, r[1] - r[0] - 6, 0, 0, 90, 135); out.push(t.toDataURL("image/jpeg", 0.8)); }
+    return out;
+  } catch { return false; } finally { URL.revokeObjectURL(u); }
+}
+async function goPics(g) {
+  let ch = false;
+  for (const im of g.images) {
+    if (PC[im.id] !== undefined) continue;
+    try { const b = await goCall({ a: "img", id: im.id }); PC[im.id] = b instanceof Blob ? await goCut(b) : false; } catch { PC[im.id] = false; }
+    ch = true;
+  }
+  if (ch) goSave();
+}
+function goImgFor(g, j) {
+  const sets = [...new Set(g.joiners.map(goSet).filter(Boolean))].sort();
+  let i = 0;
+  if (sets.length > 1 && g.images.length > 1) { i = sets.indexOf(goSet(j)); if (localStorage.getItem("ikgosw" + g.id)) i = sets.length - 1 - i; }
+  const im = g.images[Math.max(0, i)], k = MEM.indexOf(j.claims[0]);
+  return im && PC[im.id] && k >= 0 ? PC[im.id][k] : "";
+}
+function drawGo() {
+  const g = GOD && GOD.gos.find(x => x.id === goId);
+  if (!g) { tab = "gos"; return drawGos(); }
+  const r = goReal(g), pd = r.filter(j => j.paid === "yes"), up = r.filter(j => j.paid !== "yes");
+  const opts = s => [...new Set([...(GOD.statusOptions || []), s.value].filter(Boolean))];
+  const sel = (l, k) => { const s = g.status.find(x => x.info === k); return s ? `<span>${l}</span><select data-gs="${esc(s.id)}">${opts(s).map(o => `<option${o === s.value ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>` : ""; };
+  const sets = [...new Set(g.joiners.map(goSet).filter(Boolean))].sort();
+  const L = g.joiners.slice().sort((a, b) => (sets.indexOf(goSet(a)) - sets.indexOf(goSet(b))) || (MEM.indexOf(a.claims[0]) - MEM.indexOf(b.claims[0])));
+  const row = j => { const m = j.claims[0] || "", pic = goImgFor(g, j); return `<div class="grow">${pic ? `<img class="gpc" src="${pic}" alt="">` : `<span class="gpc ph">${esc((MNM[m] || "?")[0])}</span>`}<span class="gn"><b>${esc(MNM[m] || m || "?")}</b><small>${goOpen(j) ? "nobody yet" : "@" + esc(j.name)} · ${eur(goAmt(j))}${j.shipping ? ` · ${esc(j.shipping)}` : ""}</small></span>${goOpen(j) ? `<span class="gpay op">Open slot</span>` : `<button type="button" class="gpay${j.paid === "yes" ? " y" : ""}" data-gp="${esc(j.id)}">${j.paid === "yes" ? "✓ Paid" : "Mark paid"}</button>`}</div>`; };
+  shell(`<div class="phd"><button type="button" data-tab="gos">← Group orders</button><h1>${esc(g.title)}</h1></div>
+  <div class="kpis k3"><div class="kpi"><b>${pd.length}/${r.length}</b><span>Paid</span></div><div class="kpi"><b>${eur(pd.reduce((s, j) => s + goAmt(j), 0))}</b><span>Received</span></div><div class="kpi"><b>${eur(up.reduce((s, j) => s + goAmt(j), 0))}</b><span>Still owed</span></div></div>
+  ${g.status.length ? `<div class="box gst">${sel("Status", "status")}${sel("Payment", "payment")}${sel("Packing", "packing")}${sel("Shipping", "shipping")}</div>` : ""}
+  <div class="box">${L.map(row).join("") || `<p class="empty">No joiners yet.</p>`}</div>
+  ${up.length ? `<button type="button" class="more" data-grm>Copy a reminder for the ${up.length} unpaid</button>` : ""}${sets.length > 1 && g.images.length > 1 ? `<button type="button" class="more" data-gsw>Swap the set pictures</button>` : ""}
+  <p class="note" style="text-align:center">Changes here are saved in your Notion.</p>`);
+  const fail = e => alert(/permission|insufficient|restricted/i.test(e.message) ? "Notion only lets the back office read your GOs for now, so nothing was changed. Allow \"Update content\" for the integration in Notion to use this." : "Couldn't save in Notion: " + e.message);
+  app.querySelectorAll("[data-gs]").forEach(el => el.onchange = async () => {
+    const s = g.status.find(x => x.id === el.dataset.gs), v = el.value;
+    if (!confirm(`Change ${s.info} to "${v}" in Notion?`)) { el.value = s.value; return; }
+    el.disabled = true;
+    try { await goCall({ a: "set", page: s.id, prop: "Status", value: v }); s.value = v; goSave(); } catch (e) { el.value = s.value; fail(e); }
+    el.disabled = false;
+  });
+  app.querySelectorAll("[data-gp]").forEach(b => b.onclick = async () => {
+    const j = g.joiners.find(x => x.id === b.dataset.gp), v = j.paid === "yes" ? "no" : "yes";
+    if (!confirm(v === "yes" ? `Mark @${j.name} as paid in Notion?` : `Mark @${j.name} as not paid in Notion?`)) return;
+    b.disabled = true;
+    try { await goCall({ a: "set", page: j.id, prop: "Paid", value: v }); j.paid = v; goSave(); drawGo(); } catch (e) { b.disabled = false; fail(e); }
+  });
+  const rm = app.querySelector("[data-grm]"); if (rm) rm.onclick = async () => {
+    const t = up.map(j => `@${j.name}: hi! Just a reminder for the ENHYPEN ${g.title} GO 💙 Your payment of ${eur(goAmt(j))} for ${MNM[j.claims[0]] || "your claim"} is still pending. Could you send it when you can? Thank you!`).join("\n\n");
+    try { await navigator.clipboard.writeText(t); rm.textContent = "Copied ✓"; } catch { prompt("Copy this:", t); }
+  };
+  const sw = app.querySelector("[data-gsw]"); if (sw) sw.onclick = () => { const k = "ikgosw" + g.id; localStorage.getItem(k) ? localStorage.removeItem(k) : localStorage.setItem(k, "1"); drawGo(); };
+  if (g.images.some(im => PC[im.id] === undefined)) goPics(g).then(() => { if (tab === "go" && goId === g.id) { const y = scrollY; drawGo(); scrollTo(0, y); } });
+}
+function draw() { if (tab === "gos") return drawGos(); if (tab === "go") return drawGo(); if (tab === "users") return drawUsers(); if (tab === "reminders") return drawReminders(); if (tab === "stats" || tab === "visits" || tab === "accounts" || tab === "rare") { tab = "stats"; return drawStats(); } if (tab === "otw" || tab === "want") return drawOtw(); if (tab === "inbox" || tab === "requests" || tab === "acct") return drawInbox(); if (tab === "scans") return drawScans(); tab = "home"; drawHome(); }
 async function start() {
   const { data, error } = await sb.rpc("is_admin");
   if (!error && data !== true) { await sb.auth.signOut(); showLogin(); $("lerr").textContent = "This account can't open the back office."; $("lerr").hidden = false; return; }
