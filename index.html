@@ -77,6 +77,7 @@
 .mrx .ultra i{background:linear-gradient(135deg,#fff0a8,#d9a520 45%,#fff3b8 60%,#c48f14)}.mrx .ultra small{color:#c48f14}
 .mrx .live i{background:conic-gradient(from 200deg,#ff8fb1,#e0243b,#fff,#ff5a7a,#ffc2d4,#d91f36,#fff,#ff8fb1)}.mrx .live small{color:#e0243b}.mrx .leg i{background:conic-gradient(from 200deg,#ff6b8b,#ffb35c,#ffe45c,#6be07a,#5cc8ff,#7a6bff,#d66bff,#ff6b8b)}.mrx .leg small{background:linear-gradient(90deg,#ff5a7e,#ff9f3d,#f2c200,#3fcf5a,#2fb4ff,#6a5cff,#c24dff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .mpks{display:flex;justify-content:center;gap:10px}
+.mevi{margin:4px auto 0;max-width:330px;text-align:center;font-size:12.5px;line-height:1.45;color:var(--mut)}.mevi>b{display:block;width:max-content;margin:0 auto 4px;padding:2px 9px;border-radius:99px;background:#ffe1ee;color:#b0245a;font-size:11px}.mevi span b{color:var(--ink,#222)}
 .mpack{position:relative;flex:1;max-width:160px;aspect-ratio:100/180;background:#e4e7ec;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 180' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M0,0H100V13C97.6,18 95.5,26 95.5,44V142C95.5,156 97.6,164 100,169.2V180H0V169.2C2.4,164 4.5,156 4.5,142V44C4.5,26 2.4,18 0,13Z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 180' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M0,0H100V13C97.6,18 95.5,26 95.5,44V142C95.5,156 97.6,164 100,169.2V180H0V169.2C2.4,164 4.5,156 4.5,142V44C4.5,26 2.4,18 0,13Z'/%3E%3C/svg%3E") 0 0/100% 100%;display:flex;flex-direction:column}
 .mpack::before,.mpack::after{content:"";position:absolute;left:0;right:0;height:7.2%;background:linear-gradient(100deg,#0000 15%,#ffffff70 28%,#0000 40%,#0000 62%,#ffffff50 74%,#0000 86%);z-index:3;pointer-events:none}
 .mpack::before{top:0}.mpack::after{bottom:0;height:6%}
@@ -1397,7 +1398,7 @@ if (OWNER) {
   });
 
   const ikXp = (n, o) => 10 * n + 2 * o, ikLvOf = xp => { const d = Math.min(29, Math.floor((Math.sqrt(1600 + 40 * xp) - 40) / 20)); return { l: d + 1, a: 10 * d * d + 40 * d, b: 10 * (d + 1) * (d + 1) + 40 * (d + 1), xp, max: d >= 29 }; }, ikTitle = l => l >= 30 ? "ikeumeong master" : l >= 20 ? "Jake's best friend" : l >= 10 ? "Top dog" : l >= 5 ? "Good pup" : "New pup";
-  const ikPool = () => ikPool.m || (ikPool.m = new Map(mSets().flatMap(x => x.cs).map(c => [c.id, c])));
+  const ikPool = () => ikPool.m || (ikPool.m = new Map(mSets().flatMap(x => x.cs).map(c => [c.id, c]))); window.ikPoolReset = () => { ikPool.m = null; };
   const ikMyLv = () => ikLvOf(ikXp(Object.keys(mOwn).filter(k => mOwn[k] && ikPool().has(k)).length, mPkN));
   window.ikMyLv = ikMyLv; window.ikLvAt = (o, n) => ikLvOf(ikXp(Object.keys(o || {}).filter(k => o[k] && ikPool().has(k)).length, n)).l;
   const IKC = {}, ikMe = n => !!(window.AU && AU.s) && (pInfo.un || "").toLowerCase() === n;
@@ -1548,7 +1549,7 @@ const MBONE = [1, 2, 4, 8, 15, 20], MCOST = [10, 20, 40, 80, 150, 300], mSaveB =
 const mOpen = new Set();
 const MLEG = new Set(["border-hakanai-6", "dark-blood-8", "orange-blood-46", "romance-untold-48", "romance-daydream-35", "desire-unleash-70", "desire-unleash-81", "the-sin-bliss-2", "the-sin-bliss-62", "the-sin-bliss-83", "japanese-events-6", "japanese-events-8"]);
 const MLIVE = [{ id: "live-1", live: "images/live-1.mp4?v=3", img: "images/live-1.webp?v=3", era: "parallel-world", version: "TikTok", type: "Special", detail: "", region: "", credit: "TikTok", from: "TikTok" }, { id: "live-2", live: "images/live-2.mp4?v=3", img: "images/live-2.webp?v=3", era: "parallel-world", version: "TikTok", type: "Special", detail: "", region: "", credit: "TikTok", from: "TikTok" }, { id: "live-3", live: "images/live-3.mp4?v=3", img: "images/live-3.webp?v=3", era: "parallel-world", version: "TikTok", type: "Special", detail: "", region: "", credit: "TikTok", from: "TikTok" }, { id: "live-4", live: "images/live-4.mp4?v=1", img: "images/live-4.webp?v=1", era: "parallel-world", version: "TikTok", type: "Special", detail: "", region: "", credit: "TikTok", from: "TikTok" }, { id: "live-5", live: "images/live-5.mp4?v=1", img: "images/live-5.webp?v=1", era: "parallel-world", version: "TikTok", type: "Special", detail: "", region: "", credit: "TikTok", from: "TikTok" }, { id: "live-6", live: "images/live-6.mp4?v=1", img: "images/live-6.webp?v=1", era: "parallel-world", version: "TikTok", type: "Special", detail: "", region: "", credit: "TikTok", from: "TikTok" }, { id: "live-7", live: "images/live-7.mp4?v=1", img: "images/live-7.webp?v=1", era: "parallel-world", version: "TikTok", type: "Special", detail: "", region: "", credit: "TikTok", from: "TikTok" }, { id: "live-8", live: "images/live-8.mp4?v=1", img: "images/live-8.webp?v=1", era: "parallel-world", version: "TikTok", type: "Special", detail: "", region: "", credit: "TikTok", from: "TikTok" }, { id: "live-9", live: "images/live-9.mp4?v=1", img: "images/live-9.webp?v=1", era: "parallel-world", version: "TikTok", type: "Special", detail: "", region: "", credit: "TikTok", from: "TikTok" }, { id: "live-10", live: "images/live-10.mp4?v=1", img: "images/live-10.webp?v=1", era: "parallel-world", version: "TikTok", type: "Special", detail: "", region: "", credit: "TikTok", from: "TikTok" }];
-const mTier = c => c.live ? 5 : c.detail === "Engene Zone" || MLEG.has(c.id) ? 4 : c.type === "Album" ? 0 : c.type === "POB" || c.type === "VCE" ? 1 : c.type === "Lucky draw" ? 2 : c.type === "Broadcast" ? 4 : 3;
+const mTier = c => c.tier != null ? c.tier : c.live ? 5 : c.detail === "Engene Zone" || MLEG.has(c.id) ? 4 : c.type === "Album" ? 0 : c.type === "POB" || c.type === "VCE" ? 1 : c.type === "Lucky draw" ? 2 : c.type === "Broadcast" ? 4 : 3;
 const mNo = id => { if (!mNo.m) { mNo.m = {}; let n = 0; for (const { cs } of mSets()) for (const c of cs) mNo.m[c.id] = ++n; } return mNo.m[id]; };
 const MSKIP = new Set(["memorabilia-18", "memorabilia-19"]), MSKIPG = new Set(["o-enhypen-world", "o-jino"]);
 const mSets = () => mSets.v || (mSets.v = (() => {
@@ -1559,7 +1560,7 @@ const mSets = () => mSets.v || (mSets.v = (() => {
     if (!x) continue; const cs = rest.filter(c => key(c) === id);
     if (cs.length) out.push({ e: { id: "o-" + id.replace("/", "-"), name: x.name, icon: x.icon, color: x.color }, g: "Others", cs: x.order ? cs.sort((p, q) => x.order.indexOf(p.id) - x.order.indexOf(q.id)) : sortCards(cs) });
   }
-  const all = al.concat(out, [{ e: { id: "live", name: "Live", icon: "💿", color: "#ffc2d4" }, g: "Live", cs: MLIVE }]);
+  const all = al.concat(out, (window.IKEV && IKEV.sets || []).filter(x => x.cs && x.cs.length).map(x => ({ e: eraOf["ev-" + x.id], g: "Exclusive", cs: x.cs })), [{ e: { id: "live", name: "Live", icon: "💿", color: "#ffc2d4" }, g: "Live", cs: MLIVE }]);
   for (let k = all.length - 1; k >= 0; k--) { all[k].cs = all[k].cs.filter(c => !MSKIP.has(c.id)); if (MSKIPG.has(all[k].e.id) || !all[k].cs.length) all.splice(k, 1); }
   for (const x of all) x.cs = x.cs.map((c, i) => [c, i]).sort((p, q) => mTier(q[0]) - mTier(p[0]) || p[1] - q[1]).map(z => z[0]);
   return all;
@@ -1601,15 +1602,18 @@ function mDraw() {
   mLiveNext = false; return out;
 }
 let mo = null;
-function mPackHTML() { return document.querySelector(".mpk .mpack").outerHTML.replace(/ data-mpack role="button" tabindex="0" aria-label="Open the pack"/, ""); }
-function mOpenPack() {
+let mEv = false;
+function mPackHTML(ev) { return (document.querySelector(ev ? ".mpk [data-mevp]" : ".mpk [data-mpack]") || document.querySelector(".mpk .mpack")).outerHTML.replace(/ data-m(?:pack|evp) role="button" tabindex="0" aria-label="[^"]*"/, ""); }
+function mOpenPack(ev) {
   if (!(window.AU && AU.s)) { if (window.auAsk) auAsk(); return; }
+  const EV = ev && window.IKEV && IKEV.now; mEv = !!EV;
   let v = $("mop");
   if (!v) { document.body.insertAdjacentHTML("beforeend", `<div class="mop" id="mop" role="dialog" aria-modal="true" aria-label="Open a pack"><button type="button" class="mopx" aria-label="Close">✕</button><div class="mostage"></div><div class="mofoot"></div></div>`); v = $("mop"); v.querySelector(".mopx").onclick = mClosePack; }
-  const p = mPackHTML();
+  const p = mPackHTML(mEv);
   v.querySelector(".mostage").innerHTML = `<div class="mopk float"><div class="pghost">${p}</div><div class="pbody">${p}</div><div class="ptop">${p}</div><div class="mcut"><i></i></div></div>`;
-  const ok = mCan();
-  v.querySelector(".mofoot").innerHTML = ok ? `<p class="mohint">${MPACK} photocards inside</p><button type="button" class="mobtn">Open a pack</button>` : `<p class="mohint">You opened both of today's packs</p><button type="button" class="mobtn" disabled>Next packs in ${mWait()}</button>`;
+  const ok = mEv ? EV.used < EV.per : mCan();
+  if (mEv) v.querySelector(".mofoot").innerHTML = ok ? `<p class="mohint">${esc(EV.name)} · ${MPACK} photocards inside</p><button type="button" class="mobtn">Open the pack</button>` : `<p class="mohint">You opened today's ${esc(EV.name)} pack</p><button type="button" class="mobtn" disabled>Next one in ${mWait()}</button>`;
+  else v.querySelector(".mofoot").innerHTML = ok ? `<p class="mohint">${MPACK} photocards inside</p><button type="button" class="mobtn">Open a pack</button>` : `<p class="mohint">You opened both of today's packs</p><button type="button" class="mobtn" disabled>Next packs in ${mWait()}</button>`;
   if (ok) v.querySelector(".mobtn").onclick = mReady;
   v.hidden = false; document.documentElement.classList.add("mvopen");
 }
@@ -1627,7 +1631,8 @@ const mById = () => { const M = new Map(); for (const { cs } of mSets()) for (co
 async function mTear() {
   const v = $("mop"), k = v.querySelector(".mopk"), was = Object.assign({}, mOwn);
   v.querySelector(".mofoot").innerHTML = `<p class="mohint">Opening…</p>`;
-  const r = await IK.rpc("ik_open");
+  const r = await IK.rpc(mEv ? "ik_ev_open" : "ik_open");
+  if (r.ok && mEv && window.IKEV && IKEV.now) IKEV.now.used = r.j.used;
   if (!r.ok) { v.querySelector(".mofoot").innerHTML = `<p class="mohint">${esc(r.m)}</p><button type="button" class="mobtn">Close</button>`; v.querySelector(".mobtn").onclick = mClosePack; IK.load(); return; }
   const by = mById(), cs = [], bn = []; r.j.cards.map((id, i) => ({ c: by.get(id), b: r.j.bn[i] || 0, i })).filter(x => x.c).sort((x, y) => mTier(x.c) - mTier(y.c) || x.i - y.i).forEach(x => { cs.push(x.c); bn.push(x.b); });
   mDraw.god = !!r.j.dog; IK.apply(r.j.state); const sk = r.j.sk || null;
@@ -1728,10 +1733,13 @@ function mDaily() {
   return `<div class="mdly"><div class="mstk"><div class="mstt"><b>${n}-day streak</b><span>${td ? left ? `${left} more day${left === 1 ? "" : "s"} for a bonus pack` : "Bonus pack earned today" : "Open a pack today to keep it going"}</span></div><div class="mstd">${Array.from({ length: 7 }, (_, i) => `<i class="${i < fill ? "on" : ""}${i === 6 ? " gift" : ""}">${i === 6 ? "🎁" : i < fill ? "🐾" : ""}</i>`).join("")}</div></div>
   <div class="mmis"><b class="mmt">Daily missions</b>${MMIS.map(x => { const v = Math.min(m[x.k] || 0, x.g), dn = v >= x.g, got = m.got.includes(x.k); return `<div class="mmi${got ? " got" : ""}"><span><b>${x.t}</b><i><s style="width:${v / x.g * 100}%"></s></i></span>${got ? `<em>Done ✓</em>` : dn ? `<button type="button" class="mmc" data-mclaim="${x.k}">+${x.r} 🦴</button>` : `<em>${v}/${x.g} · +${x.r} 🦴</em>`}</div>`; }).join("")}</div>${mPawH()}</div>`;
 }
+const mEvNow = () => { const E = window.IKEV && IKEV.now; if (!E) return null; const x = (IKEV.sets || []).find(z => z.id === E.id); return x && x.cs && x.cs.length ? E : null; };
+const mEvPack = () => { const E = mEvNow(); if (!E) return ""; return `<div class="mpack mevp" data-mevp role="button" tabindex="0" aria-label="Open the ${esc(E.name)} pack"><div class="mpt"></div><div class="mph"><img class="mpj" src="${esc(E.pack || "images/ikeumeong-pack.webp?v=3")}" alt="" decoding="async"><img class="mpl" src="images/ikeumeong-logo.webp?v=4" alt="ikeumeong"><i class="mpw"></i><b class="mpn">${esc(E.name)}</b><b class="mpx">5<br>cards</b></div><div class="mpb"></div><i class="mps"></i></div>`; };
+const mEvInfo = () => { const E = mEvNow(); if (!E) return ""; const d = Math.max(0, Math.round((Date.parse(E.ends + "T00:00:00+09:00") + 864e5 - Date.now()) / 864e5)), left = Math.max(0, E.per - E.used); return `<p class="mevi">${E.live ? "" : `<b>Only admins can see this</b>`}<span><b>${esc(E.name)}</b> · exclusive pack · ${left ? `${left} to open today` : "opened today"} · ${d <= 1 ? "last day" : `${d} days left`}</span></p>`; };
 function mPacks(sets) {
   requestAnimationFrame(mTick);
   const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
-  return `<div class="mpk"><div class="mtop"><div class="mbtb" data-mcol role="button" tabindex="0"><b>${got}<small> / ${all}</small></b><span>collected</span></div><div class="mbtb" data-mbtip role="button" tabindex="0"><b>🦴 ${mBones}</b><span>bones</span></div><div><b>${mPkN}</b><span>packs opened</span></div></div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"></div><div class="mph"><img class="mpj" src="images/ikeumeong-pack.webp?v=3" alt="" fetchpriority="high" decoding="async"><img class="mpl" src="images/ikeumeong-logo.webp?v=4" alt="ikeumeong"><i class="mpw"></i><b class="mpn">Adopt them all</b><b class="mpx">5<br>cards</b></div><div class="mpb"></div><i class="mps"></i></div></div><p class="mpi">Two packs a day · Click to open</p><button type="button" class="mhow" data-mhow>How to play</button>${(() => { const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0); return ""; })()}<div class="mcd"><i class="mcb"><s></s></i><span></span></div>${mBuyH()}${mDaily()}<div class="mrx">${MTN.slice(0, 5).map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}<div class="live"><i></i><small>★★★★★★</small><b>Live</b></div></div></div>`;
+  return `<div class="mpk"><div class="mtop"><div class="mbtb" data-mcol role="button" tabindex="0"><b>${got}<small> / ${all}</small></b><span>collected</span></div><div class="mbtb" data-mbtip role="button" tabindex="0"><b>🦴 ${mBones}</b><span>bones</span></div><div><b>${mPkN}</b><span>packs opened</span></div></div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"></div><div class="mph"><img class="mpj" src="images/ikeumeong-pack.webp?v=3" alt="" fetchpriority="high" decoding="async"><img class="mpl" src="images/ikeumeong-logo.webp?v=4" alt="ikeumeong"><i class="mpw"></i><b class="mpn">Adopt them all</b><b class="mpx">5<br>cards</b></div><div class="mpb"></div><i class="mps"></i></div>${mEvPack()}</div><p class="mpi">Two packs a day · Click to open</p>${mEvInfo()}<button type="button" class="mhow" data-mhow>How to play</button>${(() => { const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0); return ""; })()}<div class="mcd"><i class="mcb"><s></s></i><span></span></div>${mBuyH()}${mDaily()}<div class="mrx">${MTN.slice(0, 5).map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}<div class="live"><i></i><small>★★★★★★</small><b>Live</b></div></div></div>`;
 }
 function vPacks() {
   requestAnimationFrame(mMini);
@@ -1980,6 +1988,7 @@ function mvShow() {
 }
 if (OWNER) { for (const u of ["images/ikeumeong-pack.webp?v=3", "images/ikeumeong-logo.webp?v=4"]) { const im = new Image(); im.src = u; }
   window.mWarm = () => { if (mWarm.d) return; mWarm.d = 1; const q = [...new Set([...Object.values(MSELF).map(mSm), ...CARDS.filter(c => c.sp || (c.img && !c.live)).map(c => mSm(c.sp ? c.sp[0] : c.img))])]; const next = () => { const u = q.shift(); if (!u) return; const im = new Image(); im.onload = im.onerror = () => setTimeout(next, 30); im.src = u; }; for (let k = 0; k < 3; k++) next(); }; VIEWS.packs = vPacks; $("list").addEventListener("click", e => {
+  if (e.target.closest("[data-mevp]")) return mOpenPack(1);
   if (e.target.closest("[data-mpack]")) return mOpenPack();
   const ms = e.target.closest("[data-msel]"); if (ms) { const id = ms.dataset.msel, x = mSets().find(z => z.e.id === id), pic = MSELF[id]; if (pic && x.cs.every(c => mOwn[c.id])) { const sn = mSeen(), first = !sn.includes(id); if (!first) { mView(id, 0); mvSet = [{ sel: true, e: x.e, img: pic, id: "sel-" + id }]; mvI = 0; mvShow(); return; } if (first) { sn.push(id); mLS("ikeumeong-selfies", sn); } mPop(`<div class="mskf${first ? " new" : ""}"><div class="mc own">${mSelCard(x.e, pic)}</div>${first ? `<i class="mskl"></i>` : ""}</div><h3>${first ? "New special card!" : esc(x.e.name)}</h3><p>${first ? `Selfie · ${esc(x.e.name)}` : "Special selfie · Complete reward"}</p>`); if (first) { const sec = ms.closest(".mset"); sec.querySelector(".mgrid").remove(); sec.insertAdjacentHTML("beforeend", mGridH(x.e, x.cs, x.g)); requestAnimationFrame(mMini); } } return; }
   const mc = e.target.closest(".mc[data-mi]"); if (mc) return mView(mc.closest("[data-mg]").dataset.mg, +mc.dataset.mi);
@@ -2419,10 +2428,17 @@ async function clPeople() {
 window.clPeople = clPeople;
 const ikRpc = async (n, a) => { const r = await clRest(`rest/v1/rpc/${n}`, { method: "POST", body: JSON.stringify(a || {}) }); return r && r.ok ? { ok: true, j: r.j } : { ok: false, m: (r && r.j && r.j.message) || "Something went wrong, try again" }; };
 function ikApply(st) { if (!st || !st.own) return; mOwn = st.own; mBones = st.bones || 0; mPkN = st.opened || 0; setRaw("ikeumeong-owned", JSON.stringify(mOwn)); setRaw("ikeumeong-bones", String(mBones)); setRaw("ikeumeong-opened", String(mPkN)); setRaw("ikeumeong-day", JSON.stringify({ d: st.day, n: st.used })); setRaw("ikeumeong-bonus", String(st.bonus || 0)); setRaw("ikeumeong-streak", JSON.stringify(st.streak && st.streak.d ? st.streak : {})); setRaw("ikeumeong-missions", JSON.stringify(st.mis || {})); setRaw("ikeumeong-paw", JSON.stringify(st.paw || {})); }
+async function evLoad() {
+  const r = await ikRpc("ik_ev"); if (!r.ok || !r.j) return;
+  window.IKEV = r.j;
+  for (const x of r.j.sets || []) { const eid = "ev-" + x.id; eraOf[eid] = { id: eid, name: x.name, cover: "", icon: "✨", color: "#ffe1ee" }; x.cs = (x.cards || []).map(k => ({ id: k.id, era: eid, xev: x.id, type: "Exclusive", version: k.n || "Exclusive", detail: "", img: k.img, tier: k.t, from: x.name })); }
+  mSets.v = null; mNo.m = null; if (window.ikPoolReset) ikPoolReset();
+}
 async function ikLoad() {
   if (!clUid()) return;
+  await evLoad();
   const a = await ikRpc("is_admin");
-  if (a.ok && a.j === true) { const M = new Map(); for (const { cs } of mSets()) for (const c of cs) M.set(c.id, mTier(c)); const L = [...M], txt = JSON.stringify(L); let h = 7; for (let i = 0; i < txt.length; i++) h = (h * 31 + txt.charCodeAt(i)) | 0; if (localStorage.getItem("ik-pool-h") !== String(h)) { const r = await ikRpc("ik_sync", { cards: L }); if (r.ok) setRaw("ik-pool-h", String(h)); } }
+  if (a.ok && a.j === true) { const M = new Map(); for (const { cs } of mSets()) for (const c of cs) if (!c.xev) M.set(c.id, mTier(c)); const L = [...M], txt = JSON.stringify(L); let h = 7; for (let i = 0; i < txt.length; i++) h = (h * 31 + txt.charCodeAt(i)) | 0; if (localStorage.getItem("ik-pool-h") !== String(h)) { const r = await ikRpc("ik_sync", { cards: L }); if (r.ok) setRaw("ik-pool-h", String(h)); } }
   const r = await ikRpc("ik_me"); if (!r.ok) return; ikApply(r.j); setTimeout(gfPop, 900);
   if (["packs", "profile", "leaderboard"].includes(view) && document.activeElement?.id !== "lbq" && !document.querySelector("#mop:not([hidden]),#mpp:not([hidden]),#mview")) { const y = SC.scrollTop; render(); SC.scrollTop = y; }
 }

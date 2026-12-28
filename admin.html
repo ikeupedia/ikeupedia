@@ -89,7 +89,15 @@ h2{font-size:15px;font-weight:800;margin:0 0 8px}
 .sec{font-size:17px;margin:0 2px 10px}
 .phd{display:flex;align-items:center;gap:10px;margin:2px 0 12px}.phd h1{font-size:20px;font-weight:800;margin:0}.phd button{border-radius:999px}
 a{color:inherit}
-.gocd{display:block;width:100%;text-align:left;font:inherit;color:inherit;padding:12px 14px;cursor:pointer;border-radius:16px;background:var(--pan);border:1px solid var(--line);box-shadow:0 1px 2px #0000000d}.gocd>b{font-size:15px;display:block}.gchips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.gc{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--tint);color:var(--ink)}.gc small{font-weight:500;opacity:.65;font-size:inherit}.gc.g{background:light-dark(#dff3e4,#1f3a26);color:light-dark(#1d7a3a,#8fd8a4)}.gc.o{background:light-dark(#fdebd3,#3d2e17);color:light-dark(#9a5b00,#f0b86a)}
+.gocd{display:block;width:100%;text-align:left;font:inherit;color:inherit;padding:12px 14px;cursor:pointer;border-radius:16px;background:var(--pan);border:1px solid var(--line);box-shadow:0 1px 2px #0000000d}.gocd>b{font-size:15px;display:block}.pkadd{width:100%;justify-content:center;padding:11px;margin-bottom:12px;font-size:14px}
+.pkrow{display:flex;gap:12px;align-items:center;text-align:left}.pkrow img,.pkph{width:44px;height:78px;object-fit:cover;border-radius:6px;flex:none;background:var(--tint);display:grid;place-items:center;font-style:normal}
+.pkhd{display:flex;gap:12px}.pkdz{width:92px;aspect-ratio:100/180;flex:none;border:1.5px dashed var(--line);border-radius:10px;display:grid;place-items:center;text-align:center;font-size:12px;color:var(--mut);cursor:pointer;overflow:hidden}.pkdz img{width:100%;height:100%;object-fit:cover}.pkdz.ld{opacity:.4}
+.pkf{display:flex;flex-direction:column;gap:9px;flex:1;min-width:0}.pkf label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut);font-weight:600}.pkdt{flex-direction:row;margin:10px 0 4px}.pkdt label{flex:1}
+.pked input,.pked select,.pkc input,.pkc select{font:inherit;font-size:16px;padding:8px 9px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0;width:100%;box-sizing:border-box}
+.pkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.pkc{position:relative;display:flex;flex-direction:column;gap:5px}.pkc img{width:100%;aspect-ratio:214/310;object-fit:cover;border-radius:10px;background:var(--tint)}.pkc input,.pkc select{font-size:14px;padding:6px 7px}
+.pkc [data-cd]{position:absolute;top:5px;right:5px;width:28px;height:28px;padding:0;justify-content:center;border-radius:50%;background:#000a;color:#fff;border:0}
+.pkadd2{aspect-ratio:214/310;border:1.5px dashed var(--line);border-radius:10px;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--mut);cursor:pointer;font-weight:600}
+.gchips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.gc{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--tint);color:var(--ink)}.gc small{font-weight:500;opacity:.65;font-size:inherit}.gc.g{background:light-dark(#dff3e4,#1f3a26);color:light-dark(#1d7a3a,#8fd8a4)}.gc.o{background:light-dark(#fdebd3,#3d2e17);color:light-dark(#9a5b00,#f0b86a)}
 .gbar{display:block;height:7px;border-radius:9px;background:var(--tint);margin-top:9px;overflow:hidden}.gbar i{display:block;height:100%;background:var(--logo);border-radius:9px}.gln{display:flex;justify-content:space-between;align-items:center;margin-top:7px;color:var(--mut);font-size:12.5px}.gln em{font-style:normal;font-size:18px}
 .gst{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center}.gst select{font:inherit;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:7px 8px;background:var(--tint);color:var(--ink);min-width:0}
 .grow{display:flex;align-items:center;gap:11px;padding:8px 0;border-bottom:1px solid var(--line)}.grow:last-child{border:0}.gpc{width:42px;height:63px;border-radius:6px;object-fit:cover;flex:none;box-shadow:0 1px 3px #0003}.gpc.ph{display:flex;align-items:center;justify-content:center;background:var(--tint);color:var(--mut);font-weight:800;font-size:17px;box-shadow:none}.gn{flex:1;min-width:0}.gn b{display:block;font-size:14.5px}.gn small{color:var(--mut)}
@@ -137,7 +145,7 @@ const when = t => new Date(t).toLocaleString([], { day: "numeric", month: "short
 const rows = (arr, label, max) => arr.length ? `<div class="rows">${arr.map(x => `<div class="row"><span class="bar" style="width:${Math.round(100 * x.n / max)}%"></span>${label(x)}<span class="n">${x.n}</span></div>`).join("")}</div>` : `<p class="empty">Nothing yet.</p>`;
 
 let tab = "home", range = 7, inboxShow = "new", scanShow = "new", counts = { msg: 0, req: 0, scan: 0, acct: 0, otw: 0, want: 0 }, otwQ = "", otwEra = "";
-const SEC = { gos: "gos", go: "gos", home: "home", requests: "home", inbox: "home", scans: "home", acct: "home", otw: "otw", want: "otw", users: "users", reminders: "users", stats: "stats", visits: "stats", accounts: "stats", rare: "stats" };
+const SEC = { pk: "pk", pk1: "pk", gos: "gos", go: "gos", home: "home", requests: "home", inbox: "home", scans: "home", acct: "home", otw: "otw", want: "otw", users: "users", reminders: "users", stats: "stats", visits: "stats", accounts: "stats", rare: "stats" };
 
 async function login(ev) {
   ev.preventDefault();
@@ -160,11 +168,11 @@ function shell(body) {
   $("hr").innerHTML = `<a class="btn hdb" href="https://www.notion.so/" target="_blank" rel="noopener">Notion</a><button id="out" type="button">Log out</button>`; $("out").onclick = async () => { ["ikgo", "ikgopc"].forEach(k => localStorage.removeItem(k)); GOD = null; PC = {}; await sb.auth.signOut(); showLogin(); };
   const sec = SEC[tab] || "home", bt = (id, l, ic, n) => `<button type="button" data-tab="${id}" aria-current="${sec === id}">${ic}<span>${l}</span>${n ? `<i>${n}</i>` : ""}</button>`;
   const sv = p => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-  $("bnav").innerHTML = bt("home", "Inbox", sv('<path d="M4 13.5 6.5 5h11l2.5 8.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 13.5h4.5l1.5 2.5h4l1.5-2.5H20"/>'), counts.req + counts.msg + counts.scan + counts.acct) + bt("gos", "GOs", sv('<path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>')) + bt("otw", "My cards", sv('<rect x="5" y="3.5" width="11" height="15" rx="2"/><path d="M8.5 20.5H17a2 2 0 0 0 2-2V7"/>')) + bt("users", "People", sv('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>')) + bt("stats", "Stats", sv('<path d="M5 20V11M12 20V5M19 20v-6"/>'));
+  $("bnav").innerHTML = bt("home", "Inbox", sv('<path d="M4 13.5 6.5 5h11l2.5 8.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 13.5h4.5l1.5 2.5h4l1.5-2.5H20"/>'), counts.req + counts.msg + counts.scan + counts.acct) + bt("gos", "GOs", sv('<path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>')) + bt("otw", "My cards", sv('<rect x="5" y="3.5" width="11" height="15" rx="2"/><path d="M8.5 20.5H17a2 2 0 0 0 2-2V7"/>')) + bt("users", "People", sv('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>')) + bt("stats", "Stats", sv('<path d="M5 20V11M12 20V5M19 20v-6"/>')) + bt("pk", "Packs", sv('<path d="M6 3.5h12l-.8 2.2.8 2.3v11l.8 1.5H6l.8-1.5V8l-.8-2.3z"/><path d="M9.5 12.5l1.8 1.8 3.4-3.6"/>'));
   $("bnav").hidden = false;
   $("bnav").querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; if (tab === "users") usF = ""; draw(); scrollTo(0, 0); });
-  const roots = { gos: "Group orders", home: "Inbox", otw: "My cards", want: "My cards", users: "People", stats: "Stats" }, back = { home: "Inbox", users: "People" };
-  const names = { inbox: "💌 Feedback", requests: "🙋 Card requests", scans: "🖼️ Scans", acct: "🔑 Account issues", reminders: "📧 Confirmation reminders" };
+  const roots = { pk: "Exclusive packs", gos: "Group orders", home: "Inbox", otw: "My cards", want: "My cards", users: "People", stats: "Stats" }, back = { home: "Inbox", users: "People", pk: "Packs" };
+  const names = { pk1: "Edit pack", inbox: "💌 Feedback", requests: "🙋 Card requests", scans: "🖼️ Scans", acct: "🔑 Account issues", reminders: "📧 Confirmation reminders" };
   app.innerHTML = `${names[tab] ? `<div class="phd"><button type="button" data-tab="${sec}">← ${back[sec] || "Back"}</button><h1>${names[tab]}</h1></div>` : roots[tab] ? `<div class="hello"><h1>${roots[tab]}</h1></div>` : ""}${body}`;
   app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { if (b.dataset.gof != null) { usF = b.dataset.gof; usQ = ""; usJump = true; } tab = b.dataset.tab; draw(); scrollTo(0, 0); });
 }
@@ -546,7 +554,61 @@ function drawGo() {
   const sw = app.querySelector("[data-gsw]"); if (sw) sw.onclick = () => { const k = "ikgosw" + g.id; localStorage.getItem(k) ? localStorage.removeItem(k) : localStorage.setItem(k, "1"); drawGo(); };
   if (g.images.some(im => PC[im.id] === undefined)) goPics(g).then(() => { if (tab === "go" && goId === g.id) { const y = scrollY; drawGo(); scrollTo(0, y); } });
 }
-function draw() { if (tab === "gos") return drawGos(); if (tab === "go") return drawGo(); if (tab === "users") return drawUsers(); if (tab === "reminders") return drawReminders(); if (tab === "stats" || tab === "visits" || tab === "accounts" || tab === "rare") { tab = "stats"; return drawStats(); } if (tab === "otw" || tab === "want") return drawOtw(); if (tab === "inbox" || tab === "requests" || tab === "acct") return drawInbox(); if (tab === "scans") return drawScans(); tab = "home"; drawHome(); }
+let PKD = null, PKI = null, pkErr = "";
+const TIERS = ["Basic ★", "Silver ★★", "Sapphire ★★★", "Gold ★★★★", "Prism ★★★★★"];
+const pkSt = v => v.live ? (v.ends < v.today ? ["Ended", ""] : v.starts > v.today ? ["Live from " + pkD(v.starts), " o"] : ["Live now", " g"]) : ["Hidden · only you", " o"];
+const pkD = d => new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+async function pkLoad() { const { data, error } = await sb.rpc("ik_ev_list"); if (error) { pkErr = /ik_ev_list/.test(error.message) ? "setup" : error.message; PKD = PKD || []; } else { pkErr = ""; PKD = data || []; } }
+async function pkShrink(f, max) {
+  const im = await createImageBitmap(f), k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement("canvas");
+  c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+  return await new Promise(r => c.toBlob(r, "image/webp", .88));
+}
+async function pkUp(ev, f, max) {
+  const b = await pkShrink(f, max), path = `${ev}/${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}.webp`;
+  const { error } = await sb.storage.from("ikev").upload(path, b, { contentType: "image/webp", upsert: true }); if (error) throw error;
+  return sb.storage.from("ikev").getPublicUrl(path).data.publicUrl;
+}
+async function pkRpc(n, a) { const { data, error } = await sb.rpc(n, a); if (error) { alert(error.message); throw error; } return data; }
+async function drawPk() {
+  if (!PKD) { shell(`<p class="empty">Loading…</p>`); await pkLoad(); if (tab !== "pk" && tab !== "pk1") return; }
+  if (pkErr === "setup") return shell(`<div class="box"><h2>One step first</h2><p class="note">Run the exclusive pack SQL in Supabase, then reload this page.</p></div>`);
+  const v = tab === "pk1" && PKD.find(x => x.id === PKI);
+  if (!v) { tab = "pk";
+    shell(`${pkErr ? `<p class="note">${esc(pkErr)}</p>` : ""}<button type="button" class="pri pkadd" id="pkn">＋ New exclusive pack</button>
+    ${PKD.map(x => { const [t, c] = pkSt(x); return `<button type="button" class="box gocd" data-pk="${x.id}"><span class="pkrow">${x.pack ? `<img src="${esc(x.pack)}" alt="">` : `<i class="pkph">✨</i>`}<span><b>${esc(x.name)}</b><span class="gchips"><span class="gc${c}">${t}</span><span class="gc">${x.cards.length} cards</span><span class="gc">${pkD(x.starts)} – ${pkD(x.ends)}</span></span></span></span></button>`; }).join("") || `<p class="empty">No exclusive packs yet.</p>`}
+    <p class="note">A new pack stays hidden: only you can see and open it on the site, so you can test it. Turn it on when you're ready.</p>`);
+    $("pkn").onclick = async e => { e.target.disabled = true; const id = await pkRpc("ik_ev_save", { j: { name: "Exclusive pack" } }); await pkLoad(); PKI = id; tab = "pk1"; draw(); scrollTo(0, 0); };
+    app.querySelectorAll("[data-pk]").forEach(b => b.onclick = () => { PKI = +b.dataset.pk; tab = "pk1"; draw(); scrollTo(0, 0); });
+    return;
+  }
+  const [st, sc] = pkSt(v);
+  shell(`<div class="box pked"><div class="pkhd"><label class="pkdz">${v.pack ? `<img src="${esc(v.pack)}" alt="">` : `<span>＋<br>Pack design</span>`}<input type="file" accept="image/*" id="pkpf" hidden></label>
+    <div class="pkf"><label>Name<input id="pkname" value="${esc(v.name)}" maxlength="40"></label>
+    <label>Free packs a day<select id="pkper">${[1, 2, 3].map(n => `<option${v.per === n ? " selected" : ""}>${n}</option>`).join("")}</select></label></div></div>
+    <div class="pkf pkdt"><label>Starts<input type="date" id="pks" value="${v.starts}"></label><label>Ends<input type="date" id="pke" value="${v.ends}"></label></div>
+    <p class="note">Each pack has 3 exclusive cards and 2 normal cards. Ends at midnight Korea time.${v.pack ? "" : " Tap the pack to add its design."}</p>
+    <div class="row2"><button type="button" class="pri" id="pksv">Save</button></div></div>
+    <div class="box"><h2>Cards <span class="note">${v.cards.length}</span></h2>
+    <div class="pkg">${v.cards.map(c => `<div class="pkc" data-c="${esc(c.id)}"><img src="${esc(c.img)}" alt=""><input value="${esc(c.n)}" placeholder="Card name" maxlength="40" data-cn><select data-ct>${TIERS.map((t, i) => `<option value="${i}"${c.t === i ? " selected" : ""}>${t}</option>`).join("")}</select><button type="button" data-cd aria-label="Remove">✕</button></div>`).join("")}
+    <label class="pkc pkadd2"><span>＋<br>Add cards</span><input type="file" accept="image/*" multiple id="pkcf" hidden></label></div>
+    <p class="note">Pick a name and a rarity for each card. Rarer cards come out less often.</p></div>
+    <div class="box"><h2>On the site <span class="gc${sc}">${st}</span></h2>
+    <p class="note">${v.live ? `Everyone can see this pack between the start and end dates.${v.opened ? ` ${v.opened} people opened it.` : ""}` : "Only you can see this pack on IKEUmeong. Open it there to test it."}</p>
+    <div class="row2">${v.live ? "" : `<button type="button" id="pkdel">Delete</button>`}<button type="button" class="${v.live ? "" : "pri"}" id="pklive">${v.live ? "Hide it again" : "Launch for everyone"}</button></div></div>`);
+  const sv = async (x, msg) => { await pkRpc("ik_ev_save", { j: Object.assign({ id: v.id }, x) }); await pkLoad(); draw(); if (msg) alert(msg); };
+  $("pksv").onclick = async e => { e.target.disabled = true; const s0 = $("pks").value, e0 = $("pke").value; if (e0 < s0) { alert("The end date is before the start date"); e.target.disabled = false; return; } await sv({ name: $("pkname").value.trim(), per: +$("pkper").value, starts: s0, ends: e0 }, "Saved"); };
+  $("pkpf").onchange = async e => { const f = e.target.files[0]; if (!f) return; app.querySelector(".pkdz").classList.add("ld"); try { await sv({ pack: await pkUp(v.id, f, 900) }); } catch (er) { alert(er.message || er); draw(); } };
+  $("pkcf").onchange = async e => { const fs = [...e.target.files]; if (!fs.length) return; const l = app.querySelector(".pkadd2 span"); let n = 0;
+    for (const f of fs) { l.innerHTML = `Adding<br>${++n} / ${fs.length}`; try { const url = await pkUp(v.id, f, 1100); await pkRpc("ik_ev_card", { j: { ev: v.id, t: 0, img: url, n: "" } }); } catch (er) { alert(er.message || er); break; } }
+    await pkLoad(); draw(); };
+  app.querySelectorAll(".pkc[data-c]").forEach(el => { const id = el.dataset.c, up = () => pkRpc("ik_ev_card", { j: { id, ev: v.id, t: +el.querySelector("[data-ct]").value, n: el.querySelector("[data-cn]").value.trim() } }).then(pkLoad);
+    el.querySelector("[data-ct]").onchange = up; el.querySelector("[data-cn]").onchange = up;
+    el.querySelector("[data-cd]").onclick = async () => { if (!confirm("Remove this card from the pack?" + (v.live ? " People who have it will lose it." : ""))) return; await pkRpc("ik_ev_card_del", { k: id }); await pkLoad(); draw(); }; });
+  $("pklive").onclick = async () => { if (!v.live) { if (!v.cards.length) return alert("Add cards first"); if (!confirm(`Launch "${v.name}" for everyone? It will show on IKEUmeong from ${pkD(v.starts)} to ${pkD(v.ends)}.`)) return; } else if (!confirm("Hide this pack from everyone? People keep the cards they got.")) return; await sv({ live: !v.live }); };
+  const dl = $("pkdel"); if (dl) dl.onclick = async () => { if (!confirm(`Delete "${v.name}" and its cards?`)) return; await pkRpc("ik_ev_del", { k: v.id }); await pkLoad(); tab = "pk"; draw(); };
+}
+function draw() { if (tab === "pk" || tab === "pk1") return drawPk(); if (tab === "gos") return drawGos(); if (tab === "go") return drawGo(); if (tab === "users") return drawUsers(); if (tab === "reminders") return drawReminders(); if (tab === "stats" || tab === "visits" || tab === "accounts" || tab === "rare") { tab = "stats"; return drawStats(); } if (tab === "otw" || tab === "want") return drawOtw(); if (tab === "inbox" || tab === "requests" || tab === "acct") return drawInbox(); if (tab === "scans") return drawScans(); tab = "home"; drawHome(); }
 async function start() {
   const { data, error } = await sb.rpc("is_admin");
   if (!error && data !== true) { await sb.auth.signOut(); showLogin(); $("lerr").textContent = "This account can't open the back office."; $("lerr").hidden = false; return; }
