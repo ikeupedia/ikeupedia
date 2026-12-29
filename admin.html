@@ -151,7 +151,7 @@ const when = t => new Date(t).toLocaleString([], { day: "numeric", month: "short
 const rows = (arr, label, max) => arr.length ? `<div class="rows">${arr.map(x => `<div class="row"><span class="bar" style="width:${Math.round(100 * x.n / max)}%"></span>${label(x)}<span class="n">${x.n}</span></div>`).join("")}</div>` : `<p class="empty">Nothing yet.</p>`;
 
 let tab = "home", range = 0, inboxShow = "new", scanShow = "new", counts = { msg: 0, req: 0, scan: 0, acct: 0, otw: 0, want: 0 }, otwQ = "", otwEra = "";
-const SEC = { more: "more", pk: "more", pk1: "more", gos: "more", go: "more", home: "home", requests: "home", inbox: "home", scans: "home", acct: "home", otw: "otw", want: "otw", users: "users", reminders: "users", stats: "more", visits: "more", accounts: "more", rare: "more" };
+const SEC = { more: "home", pk: "home", pk1: "home", gos: "home", go: "home", home: "home", requests: "home", inbox: "home", scans: "home", acct: "home", otw: "otw", want: "otw", users: "users", reminders: "users", stats: "home", visits: "home", accounts: "home", rare: "home" };
 
 async function login(ev) {
   ev.preventDefault();
@@ -174,7 +174,7 @@ function shell(body) {
   $("hr").innerHTML = `<a class="btn hdb" href="https://www.notion.so/" target="_blank" rel="noopener">Notion</a><button id="out" type="button">Log out</button>`; $("out").onclick = async () => { ["ikgo", "ikgopc"].forEach(k => localStorage.removeItem(k)); GOD = null; PC = {}; await sb.auth.signOut(); showLogin(); };
   const sec = SEC[tab] || "home", bt = (id, l, ic, n) => `<button type="button" data-tab="${id}" aria-current="${sec === id}">${ic}<span>${l}</span>${n ? `<i>${n}</i>` : ""}</button>`;
   const sv = p => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-  $("bnav").innerHTML = bt("home", "Inbox", sv('<path d="M4 13.5 6.5 5h11l2.5 8.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 13.5h4.5l1.5 2.5h4l1.5-2.5H20"/>'), counts.req + counts.msg + counts.scan + counts.acct) + bt("otw", "My cards", sv('<rect x="5" y="3.5" width="11" height="15" rx="2"/><path d="M8.5 20.5H17a2 2 0 0 0 2-2V7"/>')) + bt("users", "People", sv('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>')) + bt("more", "More", sv('<circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/>'));
+  $("bnav").innerHTML = bt("home", "Inbox", sv('<path d="M4 13.5 6.5 5h11l2.5 8.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 13.5h4.5l1.5 2.5h4l1.5-2.5H20"/>'), counts.req + counts.msg + counts.scan + counts.acct) + bt("otw", "My cards", sv('<rect x="5" y="3.5" width="11" height="15" rx="2"/><path d="M8.5 20.5H17a2 2 0 0 0 2-2V7"/>')) + bt("users", "People", sv('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>'));
   $("bnav").hidden = false;
   $("bnav").querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; if (tab === "users") usF = ""; draw(); scrollTo(0, 0); });
   const roots = { more: "More", home: "Inbox", otw: "My cards", want: "My cards", users: "People" }, back = { home: "Inbox", users: "People", more: "More" };
@@ -258,7 +258,7 @@ async function drawHome() {
   shell(`<p class="hsub">${hi} Mae! 💙 ${counts.acct + counts.req + counts.msg + counts.scan ? "Here's what needs you." : "Nothing new, all done!"}</p>
   <div class="tdl">${todo("acct", "🔑", counts.acct, "account issue", "account issues", ai ? `@${esc((ai.source || "?").replace(/^@/, ""))} · ${cut(ai.body)}` : "")}${todo("requests", "🙋", counts.req, "card request", "card requests", rq ? cut(rq.era) : "")}${todo("inbox", "💌", counts.msg, "feedback", "feedback", fb ? `"${cut(fb.body)}"` : "")}${todo("scans", "🖼️", counts.scan, "scan to approve", "scans to approve", sc && sc[0] ? cut(cardName(sc[0].card).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()) : "")}</div>
   <h2 class="sec">Overview</h2><div class="kpis k3">${k(st && st.visits, "Visits all time", "stats")}${k(a.total, "Accounts", "users")}${k(counts.otw, "On the way", "otw")}</div>
-  <h2 class="sec">Shortcuts</h2><div class="box hlist">${[["gos", "🛍️", "Group orders", "Your GOs from Notion"], ["otw", "🗂️", "My cards", "Missing and on the way"], ["users", "👥", "People", "Accounts, gifts, reminders"], ["stats", "📊", "Stats", "Visits and countries"]].map(([id, ic, t, d]) => `<button type="button" class="hrow" data-tab="${id}"><span class="hic">${ic}</span><span class="htx"><b>${t}</b><small>${d}</small></span><em>›</em></button>`).join("")}</div>`);
+  <h2 class="sec">Shortcuts</h2><div class="box hlist">${[["gos", "🛍️", "Group orders", "Your GOs from Notion"], ["otw", "🗂️", "My cards", "Missing and on the way"], ["users", "👥", "People", "Accounts, gifts, reminders"], ["stats", "📊", "Stats", "Visits and countries"], ["pk", "✨", "Exclusive packs", "Create and launch ikeumeong packs"]].map(([id, ic, t, d]) => `<button type="button" class="hrow" data-tab="${id}"><span class="hic">${ic}</span><span class="htx"><b>${t}</b><small>${d}</small></span><em>›</em></button>`).join("")}</div>`);
 }
 async function drawStats() {
   shell(`<p class="empty">Loading…</p>`);
