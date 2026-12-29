@@ -2477,7 +2477,7 @@ async function ikLoad() {
   if (["packs", "profile", "leaderboard"].includes(view) && document.activeElement?.id !== "lbq" && !document.querySelector("#mop:not([hidden]),#mpp:not([hidden]),#mview")) { const y = SC.scrollTop; render(); SC.scrollTop = y; }
 }
 const NEWS = { id: "buy-pack-1", at: "2026-12-27T23:26:54Z", b: "New: buy an extra pack!", t: "Out of packs? You can now buy 1 more ikeumeong pack a day for 10 🦴", go: "#packs" };
-const GIFT = { id: "launch", end: "2026-12-29" }, gfSeen = () => localStorage.getItem("ikeu-gift") === GIFT.id, gfOn = () => !!clUid() && mDay() <= GIFT.end && (mBonus() > 0 || gfSeen());
+const GIFT = { id: "launch", end: "2026-12-28" }, gfSeen = () => localStorage.getItem("ikeu-gift") === GIFT.id, gfOn = () => !!clUid() && mDay() <= GIFT.end && (mBonus() > 0 || gfSeen());
 function gfPop() {
   if (!clUid() || view !== "packs" || mDay() > GIFT.end || mBonus() <= 0 || gfSeen() || document.querySelector(".mskp,#mop:not([hidden])")) return;
   const pk = document.querySelector(".mpk .mpack"), p = pk ? `<span class="gfp">${mPackHTML()}</span>` : "";
