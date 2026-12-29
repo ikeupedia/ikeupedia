@@ -201,7 +201,7 @@ function accBox(a, err, part, vis) {
 let usQ = "", usF = "", usJump = false;
 async function drawUsers() {
   shell(`<p class="empty">Loading…</p>`);
-  const { data, error } = await sb.rpc("admin_users");
+  const [{ data, error }, { data: ac }, { data: st }] = await Promise.all([sb.rpc("admin_users"), sb.rpc("account_stats", { since: since0(1) }), sb.rpc("ikeu_stats", { since: since0(1) })]);
   if (tab !== "users") return;
   if (error) return shell(`<div class="box err">Couldn't load the accounts: ${esc(error.message)}</div>`);
   const all = data || [], PF = { unc: u => !u.ok, full: u => u.av && u.cv && u.bio, icon: u => u.av && !u.cv && !u.bio, bio: u => u.bio && !u.av && !u.cv, empty: u => !u.av && !u.cv && !u.bio }, f = (k, l) => `<button type="button" data-uf="${k}" aria-pressed="${usF === k}">${l}${PF[k] ? ` ${all.filter(PF[k]).length}` : ""}</button>`;
@@ -212,7 +212,8 @@ async function drawUsers() {
     <div class="acts">${u.ok ? "" : `<button type="button" data-uc="${u.id}">Confirm email</button>`}<button type="button" data-ug="${u.id}">Gift packs</button>${u.banned ? `<button type="button" data-uh="${u.id}" data-v="0">Unhide</button>` : `<button type="button" data-uh="${u.id}" data-v="1">Hide</button>`}${u.bio || u.av || u.cv ? `<button type="button" data-uw="${u.id}">Remove bio and pictures</button>` : ""}</div></div>`;
   const list = () => { const q = usQ.trim().toLowerCase(); const L = all.filter(u => (!q || u.n.includes(q) || (u.bio || "").toLowerCase().includes(q)) && (!usF || (usF === "hid" ? u.banned : PF[usF] ? PF[usF](u) : !u.banned))); return L.length ? more(L.map(card)) : `<p class="empty">No accounts found.</p>`; };
   const wt = all.filter(u => !u.ok).length;
-  shell(`<input class="srch" id="usq" type="search" placeholder="Search a username" value="${esc(usQ)}" autocomplete="off" style="margin-bottom:10px"><div class="rng" id="ush">${f("", `All ${all.length}`)}${f("unc", "Not confirmed")}${f("hid", "Hidden")}</div>${wt ? `<button type="button" class="more" data-tab="reminders" style="margin:0 0 12px">📧 Send confirmation reminders (${wt})</button>` : ""}<div id="usl">${list()}</div>`);
+  const a = ac || {}, kb = (n, l, f) => f ? `<button type="button" class="kpi kpib" data-uf="${usF === f ? "" : f}"${usF === f ? ` style="background:var(--ink);color:#fff"` : ""}><b${usF === f ? ` style="color:#fff"` : ""}>${n ?? "–"}</b><span${usF === f ? ` style="color:#fff"` : ""}>${usF === f ? "Showing · tap to clear" : `${l} ›`}</span></button>` : `<div class="kpi"><b>${n ?? "–"}</b><span>${l}</span></div>`;
+  shell(`<div class="kpis">${kb(st && st.visits, "Visits today")}${kb(a.total, "Accounts")}</div><div class="kpis" style="margin-bottom:14px">${kb(a.waiting, "Not confirmed", "unc")}${kb(a.hidden, "Hidden profiles", "hid")}</div><input class="srch" id="usq" type="search" placeholder="Search a username" value="${esc(usQ)}" autocomplete="off" style="margin-bottom:10px"><div id="ush"></div>${wt ? `<button type="button" class="more" data-tab="reminders" style="margin:0 0 12px">📧 Send confirmation reminders (${wt})</button>` : ""}<div id="usl">${list()}</div>`);
   app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); scrollTo(0, 0); });
   const bind = () => {
     app.querySelectorAll("[data-uh]").forEach(b => b.onclick = async () => { const hide = b.dataset.v === "1", u = all.find(x => x.id === b.dataset.uh); if (hide && !confirm(`Hide @${u.n}? They'll disappear from the leaderboard, paw pick and their public profile, and they can't turn it back on.`)) return; b.disabled = true; const { error } = await sb.rpc("admin_hide", { who: u.id, hide, wipe: false }); if (error) { alert(error.message); b.disabled = false; return; } drawUsers(); });
@@ -262,11 +263,13 @@ async function drawReminders() {
   const { data: ac, error: ae } = await sb.rpc("account_stats", { since: since0(0) });
   if (ae || !ac) return shell(`<div class="box err">Couldn't load the accounts${ae ? `: ${esc(ae.message)}` : ""}</div>`);
   shell(remBox(ac));
-  const rml = $("rmls"); if (rml) sb.rpc("admin_reminders").then(({ data, error }) => {
-    if (error || !data || !data.length) return;
+  const rml = $("rmls"); if (rml) Promise.all([sb.rpc("admin_reminders"), sb.rpc("admin_users")]).then(([{ data: rd }, { data: us }]) => {
     const w = t => { const d = new Date(t), m = Math.round((Date.now() - d) / 6e4); return m < 60 ? `${Math.max(1, m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${d.getDate()} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]}`; };
-    const ok = data.filter(x => x.conf && x.conf > x.sent).length;
-    rml.innerHTML = `<h2 style="margin-top:16px">Reminders sent</h2><p style="margin:0 0 8px;color:var(--mut)"><b style="color:var(--ink)">${ok} of ${data.length}</b> confirmed after the reminder</p><div class="rows">${data.map(x => `<div class="row"><span><b>@${esc(x.username || "?")}</b> ${x.conf ? `<span class="tag" style="background:#dff3e4;color:#1d7a3a">Confirmed</span>` : `<span class="tag">Not confirmed</span>`}<br><small style="color:var(--mut)">Reminder ${w(x.sent)}${x.conf ? ` · confirmed ${w(x.conf)}` : (d => ` · deleted ${d > 1 ? `in ${d} days` : d === 1 ? "tomorrow" : "tonight"}`)(Math.max(0, Math.ceil((Date.parse(x.created_at) + 7 * 864e5 - Date.now()) / 864e5)))}</small></span></div>`).join("")}</div>`;
+    const R = rd || [], byN = new Map(R.map(x => [x.username, x]));
+    const L = [...(us || []).filter(u => !u.ok && !byN.has(u.n)).map(u => ({ username: u.n, created_at: u.at, sent: null, conf: null })), ...R].sort((a, b) => (!!a.conf - !!b.conf) || Date.parse(b.created_at) - Date.parse(a.created_at));
+    if (!L.length) return;
+    const ok = R.filter(x => x.conf && x.conf > x.sent).length, del = x => (d => `deleted ${d > 1 ? `in ${d} days` : d === 1 ? "tomorrow" : "tonight"}`)(Math.max(0, Math.ceil((Date.parse(x.created_at) + 7 * 864e5 - Date.now()) / 864e5)));
+    rml.innerHTML = `<h2 style="margin-top:16px">Everyone not confirmed</h2>${R.length ? `<p style="margin:0 0 8px;color:var(--mut)"><b style="color:var(--ink)">${ok} of ${R.length}</b> confirmed after a reminder</p>` : ""}<div class="rows">${L.map(x => `<div class="row"><span><b>@${esc(x.username || "?")}</b> ${x.conf ? `<span class="tag" style="background:#dff3e4;color:#1d7a3a">Confirmed</span>` : `<span class="tag">Not confirmed</span>`}<br><small style="color:var(--mut)">Signed up ${w(x.created_at)} · ${x.sent ? `reminder ${w(x.sent)}` : "no reminder yet"}${x.conf ? ` · confirmed ${w(x.conf)}` : ` · ${del(x)}`}</small></span></div>`).join("")}</div>`;
   });
   const rmb = app.querySelector("[data-remind]"); if (rmb) rmb.onclick = async () => {
     const st = $("rmst"), { data, error } = await sb.rpc("admin_unconfirmed");
