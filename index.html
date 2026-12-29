@@ -2302,7 +2302,7 @@ function auUn(v) {
 const auRl = j => !!j && (j.code === 429 || /rate_limit/.test(j.error_code || "") || /rate limit/i.test(j.msg || "")), AU_RL = "Lots of people are signing up right now, please try again in a few minutes";
 function auMsg(t, p) { auSheet(`${auIc}<h3>${t}</h3><p>${p}</p><button type="button" class="aubt" data-au="x">Okay</button>`); }
 const auSpam = '<p class="auspam">Can\'t find it? Please make sure to check your spam folder.</p>', auRsB = em => `<button type="button" class="aufp" data-aurs="${esc(em)}">Send the link again</button><p class="aurs" hidden></p>`;
-function auSent(em) { auSheet(`${auIc}<h3>Check your email</h3><p>We sent you a link to confirm your account. Open it on this phone to log in. If it isn't confirmed within 7 days, the account is deleted.</p>${auSpam}<button type="button" class="aubt" data-au="x">Okay</button>${auRsB(em)}`); }
+function auSent(em) { auSheet(`${auIc}<h3>Check your email</h3><p>We sent you a link to confirm your account. Open it on this phone to log in. If it isn't confirmed within 24 hours, the account is deleted.</p>${auSpam}<button type="button" class="aubt" data-au="x">Okay</button>${auRsB(em)}`); }
 async function auResend(b) {
   const em = b.dataset.aurs, o = b.parentElement.querySelector(".aurs"), say = t => { if (o) { o.textContent = t; o.hidden = !t; } };
   b.disabled = true; say("");
