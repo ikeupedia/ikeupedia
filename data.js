@@ -315,8 +315,8 @@ const JAKEY = {
 };
 
 const UPDATES = {
-  recent: [["2026-12-26", ["parallel-world-58"]], ["2026-12-24", ["parallel-world-57"]]],
-  undisclosed: ["parallel-world-59", "parallel-world-14", "parallel-world-45", "parallel-world-46", "parallel-world-49", "dicon-20", "dicon-21", "dicon-22"],
+  recent: [["2026-12-29", ["parallel-world-45"]], ["2026-12-26", ["parallel-world-58"]], ["2026-12-24", ["parallel-world-57"]]],
+  undisclosed: ["parallel-world-59", "parallel-world-14", "parallel-world-46", "parallel-world-49", "dicon-20", "dicon-21", "dicon-22"],
 };
 
 const OTHERS = [
@@ -430,5 +430,6 @@ for (const c of CARDS) if (c.type === "Album" && !c.region) c.region = "WW";
 for (const c of CARDS) if (!c.year && c.vrow && / · 20\d\d$/.test(c.vrow)) c.year = c.vrow.slice(-4);
 for (const [id, d] of [["walk-the-line-16", "Spending +7k¥"], ["walk-the-line-18", "Spending +70k₩"], ["house-of-vampire-1", "Spending +70k₩ / +7k¥"], ["house-of-vampire-2", "Spending +70k₩ / +7k¥"], ["desire-unleash-19", "Spending +400元"], ["the-sin-vanish-46", "Spending +400元"], ["season-greeting-7", "Spending +400元"]]) CARDS.find(c => c.id === id).detail = d;
 for (const c of CARDS) { const y = { "weverse-con": 2024, "artist-made": 2025, "beside-enhypen": 2024, "enhypen-world": 2026, "house-of-vampire": 2026 }[c.era] || ({ "japanese-events-5": 2022, "japanese-events-1": 2021, "media-13": 2021, "media-14": 2021 }[c.id] || 0) || (c.era === "dicon" ? { "D'festa": 2022, "Volume N°19": 2024, "Volume N°30": 2025, "D'festa The Origin": 2027 }[c.version] : 0) || (c.era === "cinema" ? (c.version === "Immersion VR" ? 2025 : 2026) : 0) || (c.era === "lightstick" ? { "Version 1": 2020, "Version 2": 2024, Renewal: 2026 }[c.version] : 0); if (y && !c.year) c.year = y; }
+{ const c = CARDS.find(c => c.id === "parallel-world-45"); delete c.sp; c.img = "images/parallel-world/45.webp?1"; }
 for (const c of CARDS) { if (c.sp && RENEW.has(c.sp[0].split("?")[0])) c.sp = [c.sp[0].split("?")[0] + "?r1", c.sp[1]]; if (c.img && RENEW.has(c.img.split("?")[0])) c.img = c.img.split("?")[0] + "?r1"; }
 for (const c of CARDS) { if (c.img) c.img += c.img.includes("?") ? "c1" : "?c1"; if (c.sp) c.sp = [c.sp[0] + (c.sp[0].includes("?") ? "c1" : "?c1"), c.sp[1]]; }
