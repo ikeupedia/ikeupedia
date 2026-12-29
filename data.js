@@ -315,7 +315,7 @@ const JAKEY = {
 };
 
 const UPDATES = {
-  recent: [["2026-12-29", ["parallel-world-45"]], ["2026-12-26", ["parallel-world-58"]], ["2026-12-24", ["parallel-world-57"]]],
+  recent: [["2026-12-29", ["parallel-world-45"], "preview"], ["2026-12-26", ["parallel-world-58"], "preview"], ["2026-12-24", ["parallel-world-57"]]],
   undisclosed: ["parallel-world-59", "parallel-world-14", "parallel-world-46", "parallel-world-49", "dicon-20", "dicon-21", "dicon-22"],
 };
 
