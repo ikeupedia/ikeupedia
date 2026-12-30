@@ -52,6 +52,7 @@ async function goOf(pg: any) {
 }
 
 let cache: { at: number; gos: any[] } | null = null;
+const pics = new Map<string, { url: string; buf: ArrayBuffer }>();
 async function listGos(fresh = false) {
   if (!fresh && cache && Date.now() - cache.at < 60000) return cache.gos;
   const pages = (await all("search", "POST", { filter: { property: "object", value: "page" } })).filter((p) => p.parent?.type !== "database_id" && !p.archived && !p.in_trash);
@@ -82,10 +83,17 @@ Deno.serve(async (req) => {
       if (!linkOk(b.k)) return json({ error: "This link doesn't work" }, 403);
       const gos = await listGos();
       if (b.a === "pub") return json({ gos: gos.map(pubGo) });
-      if (!gos.some((g: any) => g.images.some((i: any) => i.id === b.id))) return json({ error: "Not found" }, 404);
-      const blk = await notion("blocks/" + b.id);
-      const r = await fetch(blk.image.type === "file" ? blk.image.file.url : blk.image.external.url);
-      return new Response(await r.arrayBuffer(), { headers: { ...CORS, "Content-Type": "application/octet-stream", "Cache-Control": "public, max-age=3000" } });
+      const im = gos.flatMap((g: any) => g.images).find((i: any) => i.id === b.id);
+      if (!im) return json({ error: "Not found" }, 404);
+      let hit = pics.get(im.id);
+      const base = im.url.split("?")[0];
+      if (!hit || hit.url !== base) {
+        const r = await fetch(im.url);
+        if (!r.ok) return json({ error: "Picture not available" }, 502);
+        hit = { url: base, buf: await r.arrayBuffer() };
+        pics.set(im.id, hit);
+      }
+      return new Response(hit.buf.slice(0), { headers: { ...CORS, "Content-Type": "application/octet-stream", "Cache-Control": "public, max-age=3000" } });
     }
     if (!(await isAdmin(req))) return json({ error: "Only the owner can do this" }, 403);
     if (b.a === "list") {

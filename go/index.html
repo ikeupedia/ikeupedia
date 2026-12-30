@@ -185,12 +185,13 @@ async function cut(blob) {
   } catch { return null; } finally { URL.revokeObjectURL(u); }
 }
 function save() { try { localStorage.setItem("ikgop", JSON.stringify(D)); localStorage.setItem("ikgopc", JSON.stringify(PC)); } catch {} }
+const bad = new Set();
 async function pics() {
   const ids = [...new Set(D.gos.flatMap(g => g.images))];
   for (const k of Object.keys(PC)) if (!ids.includes(k.replace(/:f$/, ""))) delete PC[k];
   const todo = ids.filter(id => PC[id] === undefined && PC[id + ":f"] === undefined);
   let ch = false, t = 0;
-  const one = async id => { try { const r = await call({ a: "pimg", id }); if (!r.ok) return; const o = await cut(await r.blob()); if (!o) return; if (o.cards) PC[id] = o.cards; else PC[id + ":f"] = o.full; ch = true; clearTimeout(t); t = setTimeout(draw, 150); } catch {} };
+  const one = async id => { try { let o = null; for (let n = 0; n < 3 && !o; n++) { if (n) await new Promise(f => setTimeout(f, 1500 * n)); try { const r = await call({ a: "pimg", id }); if (r.ok) o = await cut(await r.blob()); } catch {} } if (!o) { bad.add(id); return; } if (o.cards) PC[id] = o.cards; else PC[id + ":f"] = o.full; ch = true; clearTimeout(t); t = setTimeout(draw, 150); } catch {} };
   const q2 = todo.slice();
   await Promise.all([0, 1, 2, 3].map(async () => { while (q2.length) await one(q2.shift()); }));
   if (ch) { draw(); save(); }
@@ -206,7 +207,8 @@ async function load() {
 }
 load();
 addEventListener("hashchange", () => location.reload());
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && D && Date.now() - (D.at || 0) > 120000) load(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible" || !D) return; if (Date.now() - (D.at || 0) > 120000) load(); else if (bad.size) { bad.clear(); pics(); } });
+addEventListener("online", () => { if (D) { bad.clear(); pics(); } });
 </script>
 </body>
 </html>
