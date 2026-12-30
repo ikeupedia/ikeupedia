@@ -72,7 +72,7 @@ h1{font-size:26px;margin:4px 0}
 <p class="sub">Where every group order is at right now. Updated automatically.</p>
 <div class="tabs" id="T"></div>
 <div id="L"><p class="msg">Loading…</p></div>
-<p class="foot">Questions? DM <a href="https://x.com/IKEUpdate">@IKEUpdate</a> on X</p>
+<p class="foot">Questions? DM <a href="https://www.instagram.com/ikeuprod/">@ikeuprod</a> on Instagram</p>
 </main>
 <script>
 const FN = "https://peesmzkbluaxcllwdxgs.supabase.co/functions/v1/notion-go", PK = "sb_publishable_YeY_cdg7PsbWJB5BQG-sdA_3W4VeoVB";
@@ -179,11 +179,11 @@ async function pics() {
   if (ch) { draw(); save(); }
 }
 async function load() {
-  if (KEY.length < 16) { $("L").innerHTML = `<p class="msg">This link isn't complete. Ask for the full link on X.</p>`; return; }
+  if (KEY.length < 16) { $("L").innerHTML = `<p class="msg">This link isn't complete. Ask for the full link on Instagram.</p>`; return; }
   draw();
   try {
     const r = await call({ a: "pub" }), j = await r.json().catch(() => ({}));
-    if (!r.ok) { if (r.status === 403) { D = null; save(); $("T").innerHTML = ""; $("L").innerHTML = `<p class="msg">This link doesn't work anymore. Ask for the new link on X.</p>`; } else if (!D) $("L").innerHTML = `<p class="msg">Couldn't load the group orders. Try again in a minute.</p>`; return; }
+    if (!r.ok) { if (r.status === 403) { D = null; save(); $("T").innerHTML = ""; $("L").innerHTML = `<p class="msg">This link doesn't work anymore. Ask for the new link on Instagram.</p>`; } else if (!D) $("L").innerHTML = `<p class="msg">Couldn't load the group orders. Try again in a minute.</p>`; return; }
     D = { gos: j.gos || [], at: Date.now() }; save(); draw(); pics();
   } catch { if (!D) $("L").innerHTML = `<p class="msg">Couldn't load the group orders. Check your connection and try again.</p>`; }
 }
