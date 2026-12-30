@@ -114,6 +114,9 @@ a{color:inherit}
 .urw{padding:6px 10px;border-top:1px solid var(--line)}.urw .msg{margin:0}.ucl{all:unset;cursor:pointer;font-size:13px;font-weight:700;color:var(--mut);padding:6px 4px}
 .ucn{font-style:normal;font-weight:800;color:var(--mut);margin-right:6px}.ufh{display:flex;align-items:center;gap:10px;margin:0 0 12px}.ufh b{font-size:15px}.ubk{padding:7px 12px;border-radius:99px;font-weight:700;font-size:13px}
 .unm{all:unset;cursor:pointer;color:var(--ink);font-size:14px;font-weight:800}.unm i{font-style:normal;color:var(--mut);font-size:11px;margin-left:2px}
+.golk{display:flex;align-items:center;gap:8px}
+.golk>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.golk span{font-size:12px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -498,10 +501,12 @@ async function drawGos(reload) {
     if (!GOD) return shell(goErr ? goSetup(goErr) : `<p class="empty">Loading your GOs from Notion…</p>`);
     const L = GOD.gos.slice().sort((a, b) => (b.edited || "").localeCompare(a.edited || "")), on = L.filter(g => !goDone(g)), dn = L.filter(goDone), S = goF === "done" ? dn : on;
     const f = (k, l) => `<button type="button" data-gf="${k}" aria-pressed="${goF === k}">${l}</button>`;
-    shell(`<div class="rng">${f("on", `Ongoing ${on.length}`)}${f("done", `Done ${dn.length}`)}</div>${goErr ? `<p class="note">Couldn't refresh from Notion: ${esc(goErr)}</p>` : ""}${S.map(goCard).join("") || `<p class="empty">Nothing here.</p>`}<p class="note" style="text-align:center">From your Notion · <button type="button" data-gor>Refresh</button></p>`);
+    const gl = GOD.link ? "https://ikeupedia.com/go/#" + GOD.link : "";
+    shell(`${gl ? `<div class="box golk"><div><b>Buyers page</b><span>Private link for your joiners</span></div><a class="btn" href="${esc(gl)}" target="_blank" rel="noopener">Open</a><button type="button" class="btn" data-gocp>Copy</button></div>` : ""}<div class="rng">${f("on", `Ongoing ${on.length}`)}${f("done", `Done ${dn.length}`)}</div>${goErr ? `<p class="note">Couldn't refresh from Notion: ${esc(goErr)}</p>` : ""}${S.map(goCard).join("") || `<p class="empty">Nothing here.</p>`}<p class="note" style="text-align:center">From your Notion · <button type="button" data-gor>Refresh</button></p>`);
     app.querySelectorAll("[data-gf]").forEach(b => b.onclick = () => { goF = b.dataset.gf; render(); });
     app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { goId = b.dataset.go; tab = "go"; draw(); scrollTo(0, 0); });
     const rb = app.querySelector("[data-gor]"); if (rb) rb.onclick = () => drawGos(true);
+    const cp = app.querySelector("[data-gocp]"); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(gl); cp.textContent = "Copied"; } catch { prompt("Copy the link", gl); } setTimeout(() => { cp.textContent = "Copy"; }, 1500); };
   };
   render();
   if (GOD && !reload && Date.now() - (GOD.at || 0) < 6e4) return;

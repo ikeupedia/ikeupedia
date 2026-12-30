@@ -101,7 +101,7 @@ Deno.serve(async (req) => {
       let opts: string[] = [];
       const sid = gos.find((g: any) => g.statusDb)?.statusDb;
       if (sid) { const d = await notion("databases/" + sid); opts = (d.properties?.Status?.select?.options || []).map((o: any) => o.name); }
-      return json({ gos, statusOptions: opts });
+      return json({ gos, statusOptions: opts, link: Deno.env.get("GO_LINK_KEY") || "" });
     }
     if (b.a === "img") {
       const blk = await notion("blocks/" + b.id);
