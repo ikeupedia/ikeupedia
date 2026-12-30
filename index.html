@@ -2531,6 +2531,23 @@ function ntOpen() {
   document.querySelector(".aus").classList.add("ntsh");
   setRaw("ikeu-notif", JSON.stringify({ x: (was.x || []).slice(-300), t: new Date().toISOString(), d: new Date().toISOString().slice(0, 10), rc: (UPDATES.recent || []).filter(([, ids]) => Array.isArray(ids)).map(([d, ids]) => d + ":" + ids.join()), pk: mCan() ? mDay() : was.pk || "", acc: (CL.fra || []).filter(x => x.mine && x.ok).map(x => x.n), g: gfOn() ? GIFT.id : was.g || "", nw: NEWS.id, pw: Object.fromEntries((CL.paw || []).map(x => [x.at, (was.pw && typeof was.pw === "object" && was.pw[x.at]) || new Date().toISOString()])) })); clTouch("ikeu-notif"); ntDraw();
 }
+const dSig = () => JSON.stringify([CARDS.map(c => c.id + (c.img || "") + (c.sp || "")), UPDATES.recent, UPDATES.undisclosed]);
+async function dCheck() {
+  if (document.visibilityState !== "visible" || dCheck.busy) return; dCheck.busy = 1;
+  try {
+    const r = await fetch("data.js?u=" + Date.now(), { cache: "no-store" }); if (!r.ok) return; const t = await r.text(); if (t === dCheck.t) return; dCheck.t = t;
+    const W = {}, N = new Function("window", "document", "localStorage", t + ";return { CARDS, UPDATES, OTHERS };")(W, {}, { getItem: () => null, setItem() {} });
+    if (!Array.isArray(N.CARDS) || !N.CARDS.length || !N.UPDATES) return;
+    const was = dSig(), by = new Map(CARDS.map(c => [c.id, c]));
+    for (const c of N.CARDS) { const o = by.get(c.id); if (!o) { CARDS.push(c); continue; } if (!c.sp) delete o.sp; Object.assign(o, c); }
+    UPDATES.recent = N.UPDATES.recent; UPDATES.undisclosed = N.UPDATES.undisclosed; if (Array.isArray(N.OTHERS)) OTHERS.splice(0, OTHERS.length, ...N.OTHERS);
+    if (dSig() === was) return;
+    if (typeof mSets === "function") mSets.v = null; if (typeof mNo === "function") mNo.m = null; if (window.ikPoolReset) ikPoolReset();
+    nsL = []; $("nstrip").innerHTML = ""; ntDraw();
+    if (!document.querySelector(".aus,.mskp,#mop:not([hidden]),#mpp:not([hidden]),#psh:not([hidden]),#mview:not([hidden])") && !["packs"].includes(view) && !(document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName))) { const y = SC.scrollTop; render(); SC.scrollTop = y; }
+  } catch {} finally { dCheck.busy = 0; }
+}
+setTimeout(dCheck, 8e3); setInterval(dCheck, 3e5); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") setTimeout(dCheck, 1500); });
 window.ntDraw = ntDraw; window.ntCount = () => ntList().filter(x => x.un).length;
 document.addEventListener("click", e => {
   if (e.target.closest("[data-nt]")) { e.preventDefault(); setTimeout(ntOpen); return; }
