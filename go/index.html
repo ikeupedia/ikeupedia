@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Group orders · IKEUpedia</title>
+<link rel="icon" href="../images/logo.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#121214);--pan:light-dark(#fff,#1b1b1f);--tint:light-dark(#eef0f3,#2a2c31);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#6b6b70,#a2a2a8);--line:light-dark(#e6e6e8,#2a2a2e);--acc:light-dark(#2e3138,#e4e6eb);--ok:light-dark(#3f6fd8,#7fa2ef)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,sans-serif;-webkit-font-smoothing:antialiased}
+header{display:flex;align-items:center;gap:10px;padding:14px 18px;padding-top:max(14px,env(safe-area-inset-top));background:var(--pan);border-bottom:1px solid var(--line);font-weight:800;font-size:19px}
+header img{width:34px;height:34px}
+main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:26px;margin:4px 0}
+.sub{color:var(--mut);margin:0 0 16px;line-height:1.4}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;padding:8px 14px;border-radius:99px;background:var(--pan);border:1px solid var(--line);font-size:14px;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--acc);color:var(--bg);border-color:transparent}
+.go{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.hd h2{font-size:18px;margin:0}
+.go>p{margin:0;color:var(--mut);font-size:14px}
+.now{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ok)}
+.nl{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--ink);text-decoration:none;padding:6px 11px;border-radius:99px;background:var(--tint);border:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);margin:14px 0 4px}
+.st{text-align:center;font-size:11px;color:var(--mut);position:relative}
+.st i{display:block;width:14px;height:14px;border-radius:50%;margin:0 auto 6px;background:var(--tint);border:2px solid var(--line);position:relative;z-index:1}
+.st:not(:first-child)::before{content:"";position:absolute;top:7px;right:50%;width:100%;height:2px;background:var(--line)}
+.st.d::before,.st.c::before{background:var(--ok)!important}
+.st.d i{background:var(--ok);border-color:var(--ok)}
+.st.c i{background:var(--pan);border:4px solid var(--ok)}
+.st.c{color:var(--ink);font-weight:700}
+.set{font-size:12px;font-weight:700;color:var(--mut);margin:12px 0 -6px}
+.mem{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:12px}
+.mem div,.jl div{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;background:var(--tint)}
+.mem div{font-size:11px;line-height:1.25;padding:3px 3px 5px;border-radius:8px}
+.mem img,.jl img,.ph{width:100%;aspect-ratio:308/466;object-fit:cover;border-radius:5px;margin-bottom:3px;display:block}
+.ph{background:var(--line)}
+.mem b,.jl b{font-size:11px}
+.mem span{max-width:100%;font-size:10px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mem div.o{background:none;outline:1px dashed var(--ok);outline-offset:-1px}
+.mem div.o img{opacity:.55}
+.mem div.o span{color:var(--ok);font-weight:700}
+.full{width:100%;max-height:280px;object-fit:contain;background:var(--tint);border-radius:10px;margin-top:12px;display:block}
+.pay{margin-top:12px;font-size:13px;color:var(--mut)}
+.bar{height:6px;border-radius:9px;background:var(--tint);margin-top:6px;overflow:hidden}
+.bar u{display:block;height:100%;background:var(--ok);border-radius:9px}
+.q{width:100%;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--pan);color:var(--ink);margin-bottom:12px}
+.jo{padding:12px}
+.jo h2{font-size:16px;margin:0;overflow-wrap:anywhere}
+.jo small{color:var(--mut);font-size:13px;flex:none}
+.jl{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:10px}
+.jl div{font-size:10px;line-height:1.2;border-radius:7px;padding:3px 3px 5px}
+.jl b{font-size:10px}
+.jl span{color:var(--mut);font-size:9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jl em{font-style:normal;font-size:9px;font-weight:700;color:var(--ok);margin-top:2px}
+.msg{text-align:center;color:var(--mut);padding:40px 10px;line-height:1.5}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:18px}
+.foot a{color:inherit}
+</style>
+</head>
+<body>
+<header><img src="../images/logo.svg?v=2" alt="">IKEUpedia</header>
+<main>
+<h1>Group orders</h1>
+<p class="sub">Where every group order is at right now. Updated automatically.</p>
+<div class="tabs" id="T"></div>
+<div id="L"><p class="msg">Loading…</p></div>
+<p class="foot">Questions? DM <a href="https://x.com/IKEUpdate">@IKEUpdate</a> on X</p>
+</main>
+<script>
+const FN = "https://peesmzkbluaxcllwdxgs.supabase.co/functions/v1/notion-go", PK = "sb_publishable_YeY_cdg7PsbWJB5BQG-sdA_3W4VeoVB";
+const KEY = decodeURIComponent(location.hash.slice(1));
+const M = ["jungwon", "jay", "jake", "sunghoon", "sunoo", "ni-ki"], NM = { jungwon: "Jungwon", jay: "Jay", jake: "Jake", sunghoon: "Sunghoon", sunoo: "Sunoo", "ni-ki": "Ni-ki" };
+const STEPS = ["Secured", "Payment", "On the way", "Arrived", "Packing", "Shipped"];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const $ = id => document.getElementById(id);
+let D = null, PC = {}, tab = "on", q = "";
+try { D = JSON.parse(localStorage.getItem("ikgop") || "null"); PC = JSON.parse(localStorage.getItem("ikgopc") || "{}"); } catch {}
+const call = body => fetch(FN, { method: "POST", headers: { apikey: PK, Authorization: "Bearer " + PK, "Content-Type": "application/json" }, body: JSON.stringify({ ...body, k: KEY }) });
+const real = g => g.joiners.filter(j => j.name);
+const done = g => g.count > 0 && g.shipped >= g.count;
+function step(g) {
+  const v = g.status.map(s => s.value), has = x => v.includes(x), st = k => (g.status.find(s => s.info === k) || {}).value || "";
+  if (done(g)) return 6;
+  let c = 0;
+  if (v.some(x => ["secured", "collecting payment", "payment collected", "on the way to proxy", "arrived at proxy"].includes(x))) c = 1;
+  if (has("payment collected") || has("on the way to proxy")) c = 2;
+  if (has("arrived at proxy")) c = 4;
+  const pk = st("packing"), sh = st("shipping");
+  if (pk && pk !== "not started") c = Math.max(c, 4);
+  if (g.shipped > 0 || (sh && sh !== "not started")) c = Math.max(c, 5);
+  return c;
+}
+function nowText(g, c) {
+  if (c === 6) return "All shipped";
+  if (c === 0) return "Securing";
+  if (c === 1) return "Collecting payments";
+  if (c === 2) return g.status.some(s => s.value === "on the way to proxy") ? "On the way to me" : "Payment collected";
+  if (c === 4) { const pk = (g.status.find(s => s.info === "packing") || {}).value || ""; return pk && pk !== "not started" ? "Packing" : "Arrived, getting ready to pack"; }
+  return "Shipping out";
+}
+const sets = g => { const s = [...new Set(g.joiners.map(j => j.set).filter(Boolean))].sort(); return s.length ? s : [""]; };
+function pic(g, set, m) {
+  const S = sets(g), i = g.images.length > 1 ? Math.max(0, S.indexOf(set)) : 0, id = g.images[Math.min(i, g.images.length - 1)], k = M.indexOf(m);
+  return id && PC[id] && k >= 0 ? PC[id][k] : "";
+}
+const img = src => src ? `<img src="${src}" alt="" loading="lazy">` : `<span class="ph"></span>`;
+const fmt = t => t ? new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "";
+function goCard(g) {
+  const c = step(g), S = sets(g), cut = g.images.some(id => PC[id]);
+  const rows = S.map(set => `${S.length > 1 ? `<p class="set">Set ${esc(set)}</p>` : ""}<div class="mem">${M.map(m => { const j = g.joiners.find(x => (x.set || "") === set && x.claims.includes(m)); const u = j && j.name; return `<div class="${u ? "" : "o"}">${img(pic(g, set, m))}<b>${NM[m]}</b><span>${u ? esc(u) : "Open"}</span></div>`; }).join("")}</div>`).join("");
+  const full = !cut && g.images[0] && PC[g.images[0] + ":f"] ? `<img class="full" src="${PC[g.images[0] + ":f"]}" alt="">` : "";
+  return `<div class="go"><div class="hd"><h2>${esc(g.title)}</h2>${g.url ? `<a class="nl" href="${esc(g.url)}" target="_blank" rel="noopener">Notion <svg viewBox="0 0 12 12" width="10" height="10"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>` : ""}</div>
+<p><span class="now">${nowText(g, c)}</span> · Updated ${fmt(g.edited)}</p>
+<div class="steps">${STEPS.map((s, i) => `<div class="st${i < c ? " d" : i === c ? " c" : ""}"><i></i>${s}</div>`).join("")}</div>
+${full}${rows}
+${g.count ? `<div class="pay">${g.paid} of ${g.count} payments received<div class="bar"><u style="width:${Math.round(g.paid / g.count * 100)}%"></u></div></div>` : ""}</div>`;
+}
+function joiners(L) {
+  const J = new Map();
+  for (const g of L) for (const j of real(g)) for (const m of j.claims) { if (!M.includes(m)) continue; const k = j.name.toLowerCase(); if (!J.has(k)) J.set(k, { u: j.name, it: [] }); J.get(k).it.push({ g, m, set: j.set || "" }); }
+  let A = [...J.values()].sort((a, b) => b.it.length - a.it.length || a.u.localeCompare(b.u));
+  const f = q.trim().toLowerCase().replace(/^@/, "");
+  if (f) A = A.filter(x => x.u.toLowerCase().includes(f));
+  return A.map(({ u, it }) => `<div class="go jo"><div class="hd"><h2>${esc(u)}</h2><small>${it.length} photocard${it.length > 1 ? "s" : ""}</small></div><div class="jl">${it.map(({ g, m, set }) => `<div>${img(pic(g, set, m))}<b>${NM[m]}</b><span>${esc(g.title.replace(/^Makestar /i, ""))}</span><em>${step(g) === 6 ? "Shipped" : STEPS[Math.min(step(g), 5)]}</em></div>`).join("")}</div></div>`).join("") || `<p class="msg">No one found with that username.</p>`;
+}
+function draw() {
+  if (!D) return;
+  const L = D.gos.slice().sort((a, b) => (b.edited || "").localeCompare(a.edited || "")), on = L.filter(g => !done(g)), dn = L.filter(done);
+  const n = new Set(L.flatMap(g => real(g).map(j => j.name.toLowerCase()))).size;
+  $("T").innerHTML = [["on", `Ongoing ${on.length}`], ["done", `Done ${dn.length}`], ["j", `Joiners ${n}`]].map(([k, l]) => `<button type="button" data-t="${k}" aria-pressed="${tab === k}">${l}</button>`).join("");
+  if (tab === "j") {
+    if (!$("Q")) { $("L").innerHTML = `<input class="q" id="Q" type="search" placeholder="Find your username" autocomplete="off" autocapitalize="off"><div id="JL"></div>`; $("Q").value = q; $("Q").oninput = e => { q = e.target.value; $("JL").innerHTML = joiners(L); }; }
+    $("JL").innerHTML = joiners(L);
+  } else {
+    const S = tab === "done" ? dn : on;
+    $("L").innerHTML = S.map(goCard).join("") || `<p class="msg">Nothing here right now.</p>`;
+  }
+}
+$("T").onclick = e => { const b = e.target.closest("[data-t]"); if (!b || b.dataset.t === tab) return; tab = b.dataset.t; $("L").innerHTML = ""; draw(); };
+async function cut(blob) {
+  const u = URL.createObjectURL(blob);
+  try {
+    const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
+    const s = Math.min(1, 700 / Math.max(im.naturalWidth, im.naturalHeight)), W = Math.round(im.naturalWidth * s), H = Math.round(im.naturalHeight * s);
+    const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d"); x.drawImage(im, 0, 0, W, H);
+    const d = x.getImageData(0, 0, W, H).data, B = [[], [], []], px = (i, j) => (j * W + i) * 4;
+    for (let i = 0; i < W; i++) for (const j of [0, H - 1]) { const k = px(i, j); for (let n = 0; n < 3; n++) B[n].push(d[k + n]); }
+    for (let j = 0; j < H; j++) for (const i of [0, W - 1]) { const k = px(i, j); for (let n = 0; n < 3; n++) B[n].push(d[k + n]); }
+    const bg = B.map(a => a.sort((p, q) => p - q)[a.length >> 1]), col = new Float32Array(W), row = new Float32Array(H);
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const k = px(i, j); if (Math.abs(d[k] - bg[0]) + Math.abs(d[k + 1] - bg[1]) + Math.abs(d[k + 2] - bg[2]) > 45) { col[i]++; row[j]++; } }
+    const segs = (p, n, min) => { const o = []; let st = -1; for (let i = 0; i <= p.length; i++) { const on = i < p.length && p[i] / n > 0.35; if (on && st < 0) st = i; if (!on && st >= 0) { if (i - st >= min) o.push([st, i]); st = -1; } } return o; };
+    const cs = segs(col, H, W / 8); let rs = segs(row, W, H / 8);
+    if (cs.length === 3 && rs.length === 1 && rs[0][1] - rs[0][0] > 2.4 * (cs[0][1] - cs[0][0])) { const m = (rs[0][0] + rs[0][1]) >> 1; rs = [[rs[0][0], m - 4], [m + 4, rs[0][1]]]; }
+    if (cs.length !== 3 || rs.length !== 2) { const f = document.createElement("canvas"), r = Math.min(1, 620 / W); f.width = Math.round(W * r); f.height = Math.round(H * r); f.getContext("2d").drawImage(c, 0, 0, f.width, f.height); return { full: f.toDataURL("image/jpeg", 0.8) }; }
+    const out = [], t = document.createElement("canvas"); t.width = 120; t.height = 182; const tx = t.getContext("2d");
+    for (const r of rs) for (const q of cs) { tx.drawImage(c, q[0] + 3, r[0] + 3, q[1] - q[0] - 6, r[1] - r[0] - 6, 0, 0, 120, 182); out.push(t.toDataURL("image/jpeg", 0.8)); }
+    return { cards: out };
+  } catch { return null; } finally { URL.revokeObjectURL(u); }
+}
+function save() { try { localStorage.setItem("ikgop", JSON.stringify(D)); localStorage.setItem("ikgopc", JSON.stringify(PC)); } catch {} }
+async function pics() {
+  const ids = [...new Set(D.gos.flatMap(g => g.images))];
+  for (const k of Object.keys(PC)) if (!ids.includes(k.replace(/:f$/, ""))) delete PC[k];
+  let ch = false;
+  for (const id of ids) {
+    if (PC[id] !== undefined || PC[id + ":f"] !== undefined) continue;
+    try { const r = await call({ a: "pimg", id }); if (!r.ok) continue; const o = await cut(await r.blob()); if (!o) continue; if (o.cards) PC[id] = o.cards; else PC[id + ":f"] = o.full; ch = true; draw(); } catch {}
+  }
+  if (ch) save();
+}
+async function load() {
+  if (KEY.length < 16) { $("L").innerHTML = `<p class="msg">This link isn't complete. Ask for the full link on X.</p>`; return; }
+  draw();
+  try {
+    const r = await call({ a: "pub" }), j = await r.json().catch(() => ({}));
+    if (!r.ok) { if (r.status === 403) { D = null; save(); $("T").innerHTML = ""; $("L").innerHTML = `<p class="msg">This link doesn't work anymore. Ask for the new link on X.</p>`; } else if (!D) $("L").innerHTML = `<p class="msg">Couldn't load the group orders. Try again in a minute.</p>`; return; }
+    D = { gos: j.gos || [], at: Date.now() }; save(); draw(); pics();
+  } catch { if (!D) $("L").innerHTML = `<p class="msg">Couldn't load the group orders. Check your connection and try again.</p>`; }
+}
+load();
+addEventListener("hashchange", () => location.reload());
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && D && Date.now() - (D.at || 0) > 120000) load(); });
+</script>
+</body>
+</html>

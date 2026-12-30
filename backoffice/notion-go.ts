@@ -44,17 +44,48 @@ async function goOf(pg: any) {
   const [jr, sr] = await Promise.all([all("databases/" + jdb.id + "/query", "POST"), sdb ? all("databases/" + sdb.id + "/query", "POST") : Promise.resolve([])]);
   const joiners = jr.map((r) => { const p = r.properties; return { id: r.id, name: title(r).trim(), claims: (p.Claims?.multi_select || []).map((x: any) => x.name), initial: p.Initial?.number || 0, ems: p["EMS/CUSTOMS"]?.number || 0, paid: p.Paid?.select?.name || "", shipping: p.Shipping?.select?.name || "" }; });
   const status = sr.map((r) => ({ id: r.id, info: title(r).trim().toLowerCase(), value: r.properties.Status?.select?.name || "" }));
-  return { id: pg.id, title: title(pg).replace(/^[‘'"]?ENHYPEN[’'"]?\s*/i, "").trim() || title(pg), edited: pg.last_edited_time, images: imgs, status, statusDb: sdb?.id || null, joiners };
+  return { id: pg.id, title: title(pg).replace(/^[‘'"]?ENHYPEN[’'"]?\s*/i, "").trim() || title(pg), edited: pg.last_edited_time, url: pg.public_url || "", images: imgs, status, statusDb: sdb?.id || null, joiners };
 }
+
+let cache: { at: number; gos: any[] } | null = null;
+async function listGos(fresh = false) {
+  if (!fresh && cache && Date.now() - cache.at < 60000) return cache.gos;
+  const pages = (await all("search", "POST", { filter: { property: "object", value: "page" } })).filter((p) => p.parent?.type !== "database_id" && !p.archived && !p.in_trash);
+  const gos = (await pool(pages, 3, goOf)).filter(Boolean);
+  cache = { at: Date.now(), gos };
+  return gos;
+}
+function linkOk(k: unknown) {
+  const key = Deno.env.get("GO_LINK_KEY") || "";
+  return key.length >= 16 && typeof k === "string" && k === key;
+}
+const pubGo = (g: any) => {
+  const real = g.joiners.filter((j: any) => j.name && j.name !== ".");
+  return {
+    id: g.id, title: g.title, edited: g.edited, url: g.url, images: g.images.map((i: any) => i.id),
+    status: g.status.map((s: any) => ({ info: s.info, value: s.value })),
+    joiners: g.joiners.map((j: any) => { const open = !j.name || j.name === "."; const m = open ? null : j.name.match(/\(([A-Za-z])\)\s*$/); return { name: open ? "" : j.name.replace(/\s*\([A-Za-z]\)\s*$/, "").trim(), set: (m?.[1] || "").toUpperCase(), claims: j.claims }; }),
+    paid: real.filter((j: any) => j.paid === "yes").length, count: real.length,
+    shipped: real.filter((j: any) => j.shipping === "sent").length,
+  };
+};
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   try {
-    if (!(await isAdmin(req))) return json({ error: "Only the owner can do this" }, 403);
     const b = await req.json().catch(() => ({}));
+    if (b.a === "pub" || b.a === "pimg") {
+      if (!linkOk(b.k)) return json({ error: "This link doesn't work" }, 403);
+      const gos = await listGos();
+      if (b.a === "pub") return json({ gos: gos.map(pubGo) });
+      if (!gos.some((g: any) => g.images.some((i: any) => i.id === b.id))) return json({ error: "Not found" }, 404);
+      const blk = await notion("blocks/" + b.id);
+      const r = await fetch(blk.image.type === "file" ? blk.image.file.url : blk.image.external.url);
+      return new Response(await r.arrayBuffer(), { headers: { ...CORS, "Content-Type": "application/octet-stream", "Cache-Control": "public, max-age=3000" } });
+    }
+    if (!(await isAdmin(req))) return json({ error: "Only the owner can do this" }, 403);
     if (b.a === "list") {
-      const pages = (await all("search", "POST", { filter: { property: "object", value: "page" } })).filter((p) => p.parent?.type !== "database_id" && !p.archived && !p.in_trash);
-      const gos = (await pool(pages, 3, goOf)).filter(Boolean);
+      const gos = await listGos(true);
       let opts: string[] = [];
       const sid = gos.find((g: any) => g.statusDb)?.statusDb;
       if (sid) { const d = await notion("databases/" + sid); opts = (d.properties?.Status?.select?.options || []).map((o: any) => o.name); }
@@ -70,6 +101,7 @@ Deno.serve(async (req) => {
     if (b.a === "set") {
       if (!["Paid", "Status", "Shipping"].includes(b.prop) || typeof b.value !== "string" || !b.page) return json({ error: "Bad request" }, 400);
       await notion("pages/" + b.page, "PATCH", { properties: { [b.prop]: { select: b.value ? { name: b.value } : null } } });
+      cache = null;
       return json({ ok: true });
     }
     return json({ error: "Unknown action" }, 400);
