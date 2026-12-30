@@ -22,4 +22,4 @@ jobs:
         run: |
           mkdir -p supabase/functions/notion-go
           cp backoffice/notion-go.ts supabase/functions/notion-go/index.ts
-          supabase functions deploy notion-go --project-ref peesmzkbluaxcllwdxgs --no-verify-jwt --use-api
+          supabase functions deploy notion-go --project-ref peesmzkbluaxcllwdxgs --no-verify-jwt --use-api --yes
