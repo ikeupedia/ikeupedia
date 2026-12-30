@@ -37,7 +37,11 @@ async function isAdmin(req: Request) {
 }
 
 async function goOf(pg: any) {
-  const kids = await all("blocks/" + pg.id + "/children");
+  let kids = await all("blocks/" + pg.id + "/children");
+  for (const cl of kids.filter((b) => b.type === "column_list")) {
+    const cols = await all("blocks/" + cl.id + "/children");
+    for (const c of cols) kids = kids.concat(await all("blocks/" + c.id + "/children"));
+  }
   const dbs = kids.filter((b) => b.type === "child_database"), imgs = kids.filter((b) => b.type === "image").map((b) => ({ id: b.id, url: b.image.type === "file" ? b.image.file.url : b.image.external.url }));
   const jdb = dbs.find((b) => /joiner/i.test(b.child_database.title)), sdb = dbs.find((b) => /status/i.test(b.child_database.title));
   if (!jdb) return null;
