@@ -48,7 +48,7 @@ async function goOf(pg: any) {
   const [jr, sr] = await Promise.all([all("databases/" + jdb.id + "/query", "POST"), sdb ? all("databases/" + sdb.id + "/query", "POST") : Promise.resolve([])]);
   const joiners = jr.map((r) => { const p = r.properties; return { id: r.id, name: title(r).trim(), claims: (p.Claims?.multi_select || []).map((x: any) => x.name), initial: p.Initial?.number || 0, ems: p["EMS/CUSTOMS"]?.number || 0, paid: p.Paid?.select?.name || "", shipping: p.Shipping?.select?.name || "" }; });
   const status = sr.map((r) => ({ id: r.id, info: title(r).trim().toLowerCase(), value: r.properties.Status?.select?.name || "" }));
-  return { id: pg.id, title: title(pg).replace(/^[‘'"]?ENHYPEN[’'"]?\s*/i, "").trim() || title(pg), edited: pg.last_edited_time, url: pg.public_url || "", images: imgs, status, statusDb: sdb?.id || null, joiners };
+  return { id: pg.id, title: title(pg).replace(/^[‘'"]?ENHYPEN[’'"]?\s*/i, "").trim() || title(pg), edited: pg.last_edited_time, created: pg.created_time, url: pg.public_url || "", images: imgs, status, statusDb: sdb?.id || null, joiners };
 }
 
 let cache: { at: number; gos: any[] } | null = null;
@@ -66,7 +66,7 @@ function linkOk(k: unknown) {
 const pubGo = (g: any) => {
   const real = g.joiners.filter((j: any) => j.name && j.name !== ".");
   return {
-    id: g.id, title: g.title, edited: g.edited, url: g.url, images: g.images.map((i: any) => i.id),
+    id: g.id, title: g.title, edited: g.edited, created: g.created, url: g.url, images: g.images.map((i: any) => i.id),
     status: g.status.map((s: any) => ({ info: s.info, value: s.value })),
     joiners: g.joiners.map((j: any) => { const open = !j.name || j.name === "."; const m = open ? null : j.name.match(/\(([A-Za-z])\)\s*$/); return { name: open ? "" : j.name.replace(/\s*\([A-Za-z]\)\s*$/, "").trim(), set: (m?.[1] || "").toUpperCase(), claims: j.claims, ...(open ? {} : { paid: j.paid === "yes", sent: j.shipping === "sent" }) }; }),
     paid: real.filter((j: any) => j.paid === "yes").length, count: real.length,

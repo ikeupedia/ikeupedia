@@ -149,7 +149,7 @@ function joiners(L) {
 }
 function draw() {
   if (!D) return;
-  const L = D.gos.slice().sort((a, b) => (b.edited || "").localeCompare(a.edited || "")), on = L.filter(g => !done(g)), dn = L.filter(done);
+  const L = D.gos.slice().sort((a, b) => (b.created || "").localeCompare(a.created || "")), on = L.filter(g => !done(g)), dn = L.filter(done);
   const n = new Set(L.flatMap(g => real(g).map(j => j.name.toLowerCase()))).size;
   $("T").innerHTML = [["on", `Ongoing ${on.length}`], ["done", `Done ${dn.length}`], ["j", `Joiners ${n}`]].map(([k, l]) => `<button type="button" data-t="${k}" aria-pressed="${tab === k}">${l}</button>`).join("");
   if (tab === "j") {
