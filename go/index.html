@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#121214);--pan:light-dark(#fff,#1b1b1f);--tint:light-dark(#eef0f3,#2a2c31);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#6b6b70,#a2a2a8);--line:light-dark(#e6e6e8,#2a2a2e);--acc:light-dark(#2e3138,#e4e6eb);--ok:light-dark(#3f6fd8,#7fa2ef)}
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#121214);--pan:light-dark(#fff,#1b1b1f);--tint:light-dark(#eef0f3,#2a2c31);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#6b6b70,#a2a2a8);--line:light-dark(#e6e6e8,#2a2a2e);--acc:light-dark(#2e3138,#e4e6eb);--ok:light-dark(#3f6fd8,#7fa2ef);--bad:light-dark(#d93a3a,#f27a7a)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,sans-serif;-webkit-font-smoothing:antialiased}
 header{display:flex;align-items:center;gap:10px;padding:14px 18px;padding-top:max(14px,env(safe-area-inset-top));background:var(--pan);border-bottom:1px solid var(--line);font-weight:800;font-size:19px}
@@ -47,7 +47,8 @@ h1{font-size:26px;margin:4px 0}
 .mem span{max-width:100%;font-size:10px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mem div.o{background:none;outline:1px dashed var(--ok);outline-offset:-1px}
 .mem div.o img{opacity:.55}
-.mem div.o span{color:var(--ok);font-weight:700}
+.mem div.o{outline-color:var(--bad)}
+.mem div.o span,.mem span.np,.jl em.np{color:var(--bad);font-weight:700}
 .full{width:100%;max-height:280px;object-fit:contain;background:var(--tint);border-radius:10px;margin-top:12px;display:block}
 .pay{margin-top:12px;font-size:13px;color:var(--mut)}
 .bar{height:6px;border-radius:9px;background:var(--tint);margin-top:6px;overflow:hidden}
@@ -128,7 +129,7 @@ const img = src => src ? `<img src="${src}" alt="" loading="lazy">` : `<span cla
 const fmt = t => t ? new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "";
 function goCard(g) {
   const c = step(g), S = sets(g), cut = g.images.some(id => PC[id]);
-  const rows = S.map(set => `${S.length > 1 ? `<p class="set">Set ${esc(set)}</p>` : ""}<div class="mem">${M.map(m => { const js = real(g).filter(x => (x.set || "") === set && x.claims.includes(m)); const t = js.length > 1 ? `${js.length} people` : js.length ? esc(js[0].name) : ""; return `<div class="${t ? "" : "o"}">${img(pic(g, set, m))}<b>${NM[m]}</b><span>${t || "Open"}</span></div>`; }).join("")}</div>`).join("");
+  const rows = S.map(set => `${S.length > 1 ? `<p class="set">Set ${esc(set)}</p>` : ""}<div class="mem">${M.map(m => { const js = real(g).filter(x => (x.set || "") === set && x.claims.includes(m)); const t = js.length > 1 ? `${js.length} people` : js.length ? esc(js[0].name) : "", np = js.some(x => x.paid === false); return `<div class="${t ? "" : "o"}">${img(pic(g, set, m))}<b>${NM[m]}</b><span${np ? ` class="np"` : ""}>${t || "Open"}</span></div>`; }).join("")}</div>`).join("");
   const full = !cut && g.images[0] && PC[g.images[0] + ":f"] ? `<img class="full" src="${PC[g.images[0] + ":f"]}" alt="">` : "";
   return `<div class="go"><div class="hd"><h2>${esc(g.title)}</h2>${g.url ? `<a class="nl" href="${esc(g.url)}" target="_blank" rel="noopener">Notion <svg viewBox="0 0 12 12" width="10" height="10"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>` : ""}</div>
 <p><span class="now">${nowText(g, c)}</span> · Updated ${fmt(g.edited)}</p>
@@ -138,11 +139,11 @@ ${cnt(g) ? `<div class="pay">${Math.min(g.paid, cnt(g))} of ${cnt(g)} payments r
 }
 function joiners(L) {
   const J = new Map();
-  for (const g of L) for (const j of real(g)) for (const m of j.claims) { if (!M.includes(m)) continue; const k = j.name.toLowerCase(); if (!J.has(k)) J.set(k, { u: j.name, it: [] }); J.get(k).it.push({ g, m, set: j.set || "" }); }
+  for (const g of L) for (const j of real(g)) for (const m of j.claims) { if (!M.includes(m)) continue; const k = j.name.toLowerCase(); if (!J.has(k)) J.set(k, { u: j.name, it: [] }); J.get(k).it.push({ g, m, set: j.set || "", np: j.paid === false }); }
   let A = [...J.values()].sort((a, b) => b.it.length - a.it.length || a.u.localeCompare(b.u));
   const f = q.trim().toLowerCase().replace(/^@/, "");
   if (f) A = A.filter(x => x.u.toLowerCase().includes(f));
-  return A.map(({ u, it }) => `<div class="go jo"><div class="hd"><h2>${esc(u)}</h2><small>${it.length} photocard${it.length > 1 ? "s" : ""}</small></div><div class="jl">${it.map(({ g, m, set }) => `<div>${img(pic(g, set, m))}<b>${NM[m]}</b><span>${esc(g.title.replace(/^Makestar /i, ""))}</span><em>${step(g) === 7 ? "Sent" : STEPS[Math.min(step(g), 6)]}</em></div>`).join("")}</div></div>`).join("") || `<p class="msg">No one found with that username.</p>`;
+  return A.map(({ u, it }) => `<div class="go jo"><div class="hd"><h2>${esc(u)}</h2><small>${it.length} photocard${it.length > 1 ? "s" : ""}</small></div><div class="jl">${it.map(({ g, m, set, np }) => `<div>${img(pic(g, set, m))}<b>${NM[m]}</b><span>${esc(g.title.replace(/^Makestar /i, ""))}</span>${np ? `<em class="np">Not paid</em>` : `<em>${step(g) === 7 ? "Sent" : STEPS[Math.min(step(g), 6)]}</em>`}</div>`).join("")}</div></div>`).join("") || `<p class="msg">No one found with that username.</p>`;
 }
 function draw() {
   if (!D) return;
