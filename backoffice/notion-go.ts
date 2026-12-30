@@ -68,7 +68,7 @@ const pubGo = (g: any) => {
   return {
     id: g.id, title: g.title, edited: g.edited, url: g.url, images: g.images.map((i: any) => i.id),
     status: g.status.map((s: any) => ({ info: s.info, value: s.value })),
-    joiners: g.joiners.map((j: any) => { const open = !j.name || j.name === "."; const m = open ? null : j.name.match(/\(([A-Za-z])\)\s*$/); return { name: open ? "" : j.name.replace(/\s*\([A-Za-z]\)\s*$/, "").trim(), set: (m?.[1] || "").toUpperCase(), claims: j.claims, ...(open ? {} : { paid: j.paid === "yes" }) }; }),
+    joiners: g.joiners.map((j: any) => { const open = !j.name || j.name === "."; const m = open ? null : j.name.match(/\(([A-Za-z])\)\s*$/); return { name: open ? "" : j.name.replace(/\s*\([A-Za-z]\)\s*$/, "").trim(), set: (m?.[1] || "").toUpperCase(), claims: j.claims, ...(open ? {} : { paid: j.paid === "yes", sent: j.shipping === "sent" }) }; }),
     paid: real.filter((j: any) => j.paid === "yes").length, count: real.length,
     shipped: real.filter((j: any) => j.shipping === "sent").length,
   };
