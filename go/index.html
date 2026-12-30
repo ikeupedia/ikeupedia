@@ -29,7 +29,7 @@ h1{font-size:26px;margin:4px 0}
 .now{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ok)}
 .nl{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--ink);text-decoration:none;padding:6px 11px;border-radius:99px;background:var(--tint);border:1px solid var(--line)}
 .steps{display:grid;grid-template-columns:repeat(6,1fr);margin:14px 0 4px}
-.st{text-align:center;font-size:11px;color:var(--mut);position:relative}
+.st{text-align:center;font-size:10.5px;white-space:nowrap;letter-spacing:-.01em;color:var(--mut);position:relative}
 .st i{display:block;width:14px;height:14px;border-radius:50%;margin:0 auto 6px;background:var(--tint);border:2px solid var(--line);position:relative;z-index:1}
 .st:not(:first-child)::before{content:"";position:absolute;top:7px;right:50%;width:100%;height:2px;background:var(--line)}
 .st.d::before,.st.c::before{background:var(--ok)!important}
@@ -84,8 +84,10 @@ const $ = id => document.getElementById(id);
 let D = null, PC = {}, tab = "on", q = "";
 try { D = JSON.parse(localStorage.getItem("ikgop") || "null"); PC = JSON.parse(localStorage.getItem("ikgopc") || "{}"); } catch {}
 const call = body => fetch(FN, { method: "POST", headers: { apikey: PK, Authorization: "Bearer " + PK, "Content-Type": "application/json" }, body: JSON.stringify({ ...body, k: KEY }) });
-const real = g => g.joiners.filter(j => j.name);
-const done = g => g.count > 0 && g.shipped >= g.count;
+const taken = j => j.name && !/^(none|open|-+|\.+)$/i.test(j.name.trim());
+const real = g => g.joiners.filter(taken);
+const cnt = g => real(g).length;
+const done = g => cnt(g) > 0 && g.shipped >= cnt(g);
 function step(g) {
   const v = g.status.map(s => s.value), has = x => v.includes(x), st = k => (g.status.find(s => s.info === k) || {}).value || "";
   if (done(g)) return 6;
@@ -115,13 +117,13 @@ const img = src => src ? `<img src="${src}" alt="" loading="lazy">` : `<span cla
 const fmt = t => t ? new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "";
 function goCard(g) {
   const c = step(g), S = sets(g), cut = g.images.some(id => PC[id]);
-  const rows = S.map(set => `${S.length > 1 ? `<p class="set">Set ${esc(set)}</p>` : ""}<div class="mem">${M.map(m => { const j = g.joiners.find(x => (x.set || "") === set && x.claims.includes(m)); const u = j && j.name; return `<div class="${u ? "" : "o"}">${img(pic(g, set, m))}<b>${NM[m]}</b><span>${u ? esc(u) : "Open"}</span></div>`; }).join("")}</div>`).join("");
+  const rows = S.map(set => `${S.length > 1 ? `<p class="set">Set ${esc(set)}</p>` : ""}<div class="mem">${M.map(m => { const js = real(g).filter(x => (x.set || "") === set && x.claims.includes(m)); const t = js.length > 1 ? `${js.length} people` : js.length ? esc(js[0].name) : ""; return `<div class="${t ? "" : "o"}">${img(pic(g, set, m))}<b>${NM[m]}</b><span>${t || "Open"}</span></div>`; }).join("")}</div>`).join("");
   const full = !cut && g.images[0] && PC[g.images[0] + ":f"] ? `<img class="full" src="${PC[g.images[0] + ":f"]}" alt="">` : "";
   return `<div class="go"><div class="hd"><h2>${esc(g.title)}</h2>${g.url ? `<a class="nl" href="${esc(g.url)}" target="_blank" rel="noopener">Notion <svg viewBox="0 0 12 12" width="10" height="10"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>` : ""}</div>
 <p><span class="now">${nowText(g, c)}</span> · Updated ${fmt(g.edited)}</p>
 <div class="steps">${STEPS.map((s, i) => `<div class="st${i < c ? " d" : i === c ? " c" : ""}"><i></i>${s}</div>`).join("")}</div>
 ${full}${rows}
-${g.count ? `<div class="pay">${g.paid} of ${g.count} payments received<div class="bar"><u style="width:${Math.round(g.paid / g.count * 100)}%"></u></div></div>` : ""}</div>`;
+${cnt(g) ? `<div class="pay">${Math.min(g.paid, cnt(g))} of ${cnt(g)} payments received<div class="bar"><u style="width:${Math.round(Math.min(g.paid, cnt(g)) / cnt(g) * 100)}%"></u></div></div>` : ""}</div>`;
 }
 function joiners(L) {
   const J = new Map();
@@ -169,12 +171,12 @@ function save() { try { localStorage.setItem("ikgop", JSON.stringify(D)); localS
 async function pics() {
   const ids = [...new Set(D.gos.flatMap(g => g.images))];
   for (const k of Object.keys(PC)) if (!ids.includes(k.replace(/:f$/, ""))) delete PC[k];
-  let ch = false;
-  for (const id of ids) {
-    if (PC[id] !== undefined || PC[id + ":f"] !== undefined) continue;
-    try { const r = await call({ a: "pimg", id }); if (!r.ok) continue; const o = await cut(await r.blob()); if (!o) continue; if (o.cards) PC[id] = o.cards; else PC[id + ":f"] = o.full; ch = true; draw(); } catch {}
-  }
-  if (ch) save();
+  const todo = ids.filter(id => PC[id] === undefined && PC[id + ":f"] === undefined);
+  let ch = false, t = 0;
+  const one = async id => { try { const r = await call({ a: "pimg", id }); if (!r.ok) return; const o = await cut(await r.blob()); if (!o) return; if (o.cards) PC[id] = o.cards; else PC[id + ":f"] = o.full; ch = true; clearTimeout(t); t = setTimeout(draw, 150); } catch {} };
+  const q2 = todo.slice();
+  await Promise.all([0, 1, 2, 3].map(async () => { while (q2.length) await one(q2.shift()); }));
+  if (ch) { draw(); save(); }
 }
 async function load() {
   if (KEY.length < 16) { $("L").innerHTML = `<p class="msg">This link isn't complete. Ask for the full link on X.</p>`; return; }
