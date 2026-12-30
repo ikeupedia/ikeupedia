@@ -78,7 +78,7 @@ h1{font-size:26px;margin:4px 0}
 const FN = "https://peesmzkbluaxcllwdxgs.supabase.co/functions/v1/notion-go", PK = "sb_publishable_YeY_cdg7PsbWJB5BQG-sdA_3W4VeoVB";
 const KEY = decodeURIComponent(location.hash.slice(1));
 const M = ["jungwon", "jay", "jake", "sunghoon", "sunoo", "ni-ki"], NM = { jungwon: "Jungwon", jay: "Jay", jake: "Jake", sunghoon: "Sunghoon", sunoo: "Sunoo", "ni-ki": "Ni-ki" };
-const STEPS = ["Secured", "Payment", "On the way", "Arrived", "Packing", "Shipped"];
+const STEPS = ["Secured", "Payment", "At proxy", "On the way", "Arrived", "Sent"];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const $ = id => document.getElementById(id);
 let D = null, PC = {}, tab = "on", q = "";
@@ -87,26 +87,35 @@ const call = body => fetch(FN, { method: "POST", headers: { apikey: PK, Authoriz
 const taken = j => j.name && !/^(none|open|-+|\.+)$/i.test(j.name.trim());
 const real = g => g.joiners.filter(taken);
 const cnt = g => real(g).length;
-const done = g => cnt(g) > 0 && g.shipped >= cnt(g);
+const done = g => (cnt(g) > 0 && g.shipped >= cnt(g)) || g.status.some(s => s.info !== "status" && s.info !== "payment" && stage((s.value || "").trim().toLowerCase()) === 6);
+function stage(v) {
+  if (!v || v === "not started") return 0;
+  if (/sent|shipped|delivered|done|complete/.test(v)) return 6;
+  if (/start.*ship|shipping|packing|packed/.test(v)) return 5;
+  if (/arrived/.test(v) && !/proxy/.test(v)) return 5;
+  if (/on the way to me|otw to me|to me/.test(v)) return 3;
+  if (/arrived at proxy|at proxy|at the proxy/.test(v)) return 3;
+  if (/proxy/.test(v)) return 2;
+  return 0;
+}
 function step(g) {
-  const v = g.status.map(s => s.value), has = x => v.includes(x), st = k => (g.status.find(s => s.info === k) || {}).value || "";
   if (done(g)) return 6;
-  let c = 0;
-  if (v.some(x => ["secured", "collecting payment", "payment collected", "on the way to proxy", "arrived at proxy"].includes(x))) c = 1;
-  if (has("payment collected") || has("on the way to proxy")) c = 2;
-  if (has("arrived at proxy")) c = 4;
-  const pk = st("packing"), sh = st("shipping");
-  if (pk && pk !== "not started") c = Math.max(c, 4);
-  if (g.shipped > 0 || (sh && sh !== "not started")) c = Math.max(c, 5);
+  const all = g.status.map(s => (s.value || "").trim().toLowerCase()), sec = all.some(v => v === "secured" || stage(v) > 0) && !all.includes("not secured");
+  if (!sec) return 0;
+  const paid = all.includes("payment collected");
+  let c = Math.max(1, ...g.status.filter(s => s.info !== "status" && s.info !== "payment").map(s => stage((s.value || "").trim().toLowerCase())));
+  if (c === 1 && paid) c = 2;
+  if (!paid && c <= 2) c = 1;
+  if (g.shipped > 0) c = Math.max(c, 5);
   return c;
 }
 function nowText(g, c) {
-  if (c === 6) return "All shipped";
-  if (c === 0) return "Securing";
+  if (c === 6) return "All sent";
+  if (c === 0) return "Not secured yet";
   if (c === 1) return "Collecting payments";
-  if (c === 2) return g.status.some(s => s.value === "on the way to proxy") ? "On the way to me" : "Payment collected";
-  if (c === 4) { const pk = (g.status.find(s => s.info === "packing") || {}).value || ""; return pk && pk !== "not started" ? "Packing" : "Arrived, getting ready to pack"; }
-  return "Shipping out";
+  const v = g.status.filter(s => s.info !== "status" && s.info !== "payment").map(s => (s.value || "").trim()).filter(x => x && x.toLowerCase() !== "not started").sort((a, b) => stage(b.toLowerCase()) - stage(a.toLowerCase()))[0];
+  if (v && stage(v.toLowerCase()) === c) return v.charAt(0).toUpperCase() + v.slice(1);
+  return ["", "", "Waiting for proxy", "On the way to me", "Arrived", "Sending out"][c];
 }
 const sets = g => { const s = [...new Set(g.joiners.map(j => j.set).filter(Boolean))].sort(); return s.length ? s : [""]; };
 function pic(g, set, m) {
@@ -131,7 +140,7 @@ function joiners(L) {
   let A = [...J.values()].sort((a, b) => b.it.length - a.it.length || a.u.localeCompare(b.u));
   const f = q.trim().toLowerCase().replace(/^@/, "");
   if (f) A = A.filter(x => x.u.toLowerCase().includes(f));
-  return A.map(({ u, it }) => `<div class="go jo"><div class="hd"><h2>${esc(u)}</h2><small>${it.length} photocard${it.length > 1 ? "s" : ""}</small></div><div class="jl">${it.map(({ g, m, set }) => `<div>${img(pic(g, set, m))}<b>${NM[m]}</b><span>${esc(g.title.replace(/^Makestar /i, ""))}</span><em>${step(g) === 6 ? "Shipped" : STEPS[Math.min(step(g), 5)]}</em></div>`).join("")}</div></div>`).join("") || `<p class="msg">No one found with that username.</p>`;
+  return A.map(({ u, it }) => `<div class="go jo"><div class="hd"><h2>${esc(u)}</h2><small>${it.length} photocard${it.length > 1 ? "s" : ""}</small></div><div class="jl">${it.map(({ g, m, set }) => `<div>${img(pic(g, set, m))}<b>${NM[m]}</b><span>${esc(g.title.replace(/^Makestar /i, ""))}</span><em>${step(g) === 6 ? "Sent" : STEPS[Math.min(step(g), 5)]}</em></div>`).join("")}</div></div>`).join("") || `<p class="msg">No one found with that username.</p>`;
 }
 function draw() {
   if (!D) return;
@@ -159,7 +168,8 @@ async function cut(blob) {
     const bg = B.map(a => a.sort((p, q) => p - q)[a.length >> 1]), col = new Float32Array(W), row = new Float32Array(H);
     for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const k = px(i, j); if (Math.abs(d[k] - bg[0]) + Math.abs(d[k + 1] - bg[1]) + Math.abs(d[k + 2] - bg[2]) > 45) { col[i]++; row[j]++; } }
     const segs = (p, n, min) => { const o = []; let st = -1; for (let i = 0; i <= p.length; i++) { const on = i < p.length && p[i] / n > 0.35; if (on && st < 0) st = i; if (!on && st >= 0) { if (i - st >= min) o.push([st, i]); st = -1; } } return o; };
-    const cs = segs(col, H, W / 8); let rs = segs(row, W, H / 8);
+    let cs = segs(col, H, W / 8), rs = segs(row, W, H / 8);
+    if (cs.length === 1 && rs.length === 2) { const [a, b] = cs[0], w = (b - a) / 3, r = w / (rs[0][1] - rs[0][0]); if (r > 0.55 && r < 0.8) cs = [0, 1, 2].map(i => [Math.round(a + i * w) + 2, Math.round(a + (i + 1) * w) - 2]); }
     if (cs.length === 3 && rs.length === 1 && rs[0][1] - rs[0][0] > 2.4 * (cs[0][1] - cs[0][0])) { const m = (rs[0][0] + rs[0][1]) >> 1; rs = [[rs[0][0], m - 4], [m + 4, rs[0][1]]]; }
     if (cs.length !== 3 || rs.length !== 2) { const f = document.createElement("canvas"), r = Math.min(1, 620 / W); f.width = Math.round(W * r); f.height = Math.round(H * r); f.getContext("2d").drawImage(c, 0, 0, f.width, f.height); return { full: f.toDataURL("image/jpeg", 0.8) }; }
     const out = [], t = document.createElement("canvas"); t.width = 120; t.height = 182; const tx = t.getContext("2d");
