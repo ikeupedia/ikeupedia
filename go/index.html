@@ -94,6 +94,7 @@ const miss = j => /^(missing|no card|no pc|closed)$/i.test((j.name || "").trim()
 const taken = j => j.name && !miss(j) && !/^(none|open|-+|\.+)$/i.test(j.name.trim());
 const real = g => g.joiners.filter(taken);
 const cnt = g => real(g).length;
+const coll = g => g.status.some(s => s.info === "payment" && (s.value || "").trim().toLowerCase() === "payment collected");
 const done = g => (cnt(g) > 0 && g.shipped >= cnt(g)) || g.status.some(s => s.info !== "status" && s.info !== "payment" && stage((s.value || "").trim().toLowerCase()) === 7);
 function stage(v) {
   if (!v || v === "not started") return 0;
@@ -134,17 +135,17 @@ const img = src => src ? `<img src="${src}" alt="" loading="lazy">` : `<span cla
 const fmt = t => t ? new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "";
 function goCard(g) {
   const c = step(g), S = sets(g), cut = g.images.some(id => PC[id]);
-  const rows = S.map(set => `${S.length > 1 ? `<p class="set">Set ${esc(set)}</p>` : ""}<div class="mem">${M.map(m => { const js = real(g).filter(x => (x.set || "") === set && x.claims.includes(m)); const ms = !js.length && g.joiners.some(x => miss(x) && (x.set || "") === set && x.claims.includes(m)); const t = js.length > 1 ? `${js.length} people` : js.length ? esc(js[0].name) : "", np = js.some(x => x.paid === false), sn = js.length && js.every(x => x.sent); return ms ? `<div class="x">${img(pic(g, set, m))}<b>${NM[m]}</b><span>Missing</span></div>` : `<div class="${t ? "" : "o"}">${img(pic(g, set, m))}<b>${NM[m]}</b><span${np ? ` class="np"` : sn ? ` class="sn"` : ""}>${t || "Open"}</span></div>`; }).join("")}</div>`).join("");
+  const rows = S.map(set => `${S.length > 1 ? `<p class="set">Set ${esc(set)}</p>` : ""}<div class="mem">${M.map(m => { const js = real(g).filter(x => (x.set || "") === set && x.claims.includes(m)); const ms = !js.length && g.joiners.some(x => miss(x) && (x.set || "") === set && x.claims.includes(m)); const t = js.length > 1 ? `${js.length} people` : js.length ? esc(js[0].name) : "", np = js.some(x => x.paid === false && !coll(g)), sn = js.length && js.every(x => x.sent); return ms ? `<div class="x">${img(pic(g, set, m))}<b>${NM[m]}</b><span>Missing</span></div>` : `<div class="${t ? "" : "o"}">${img(pic(g, set, m))}<b>${NM[m]}</b><span${np ? ` class="np"` : sn ? ` class="sn"` : ""}>${t || "Open"}</span></div>`; }).join("")}</div>`).join("");
   const full = !cut && g.images[0] && PC[g.images[0] + ":f"] ? `<img class="full" src="${PC[g.images[0] + ":f"]}" alt="">` : "";
   return `<div class="go"><div class="hd"><h2>${esc(g.title)}</h2>${g.url ? `<a class="nl" href="${esc(g.url)}" target="_blank" rel="noopener">Notion <svg viewBox="0 0 12 12" width="10" height="10"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>` : ""}</div>
 <p><span class="now">${nowText(g, c)}</span> · Updated ${fmt(g.edited)}</p>
 <div class="steps">${STEPS.map((s, i) => `<div class="st${i < c ? " d" : i === c ? " c" : ""}"><i></i>${i === 6 && i === c ? `<span class="sg">Sending</span>` : s}</div>`).join("")}</div>
 ${full}${rows}
-${cnt(g) ? `<div class="pay">${Math.min(g.paid, cnt(g))} of ${cnt(g)} payments received<div class="bar"><u style="width:${Math.round(Math.min(g.paid, cnt(g)) / cnt(g) * 100)}%"></u></div></div>` : ""}</div>`;
+${cnt(g) ? `<div class="pay">${(coll(g) ? cnt(g) : Math.min(g.paid, cnt(g)))} of ${cnt(g)} payments received<div class="bar"><u style="width:${Math.round((coll(g) ? cnt(g) : Math.min(g.paid, cnt(g))) / cnt(g) * 100)}%"></u></div></div>` : ""}</div>`;
 }
 function joiners(L) {
   const J = new Map();
-  for (const g of L) for (const j of real(g)) for (const m of j.claims) { if (!M.includes(m)) continue; const k = j.name.toLowerCase(); if (!J.has(k)) J.set(k, { u: j.name, it: [] }); J.get(k).it.push({ g, m, set: j.set || "", np: j.paid === false, sn: !!j.sent }); }
+  for (const g of L) for (const j of real(g)) for (const m of j.claims) { if (!M.includes(m)) continue; const k = j.name.toLowerCase(); if (!J.has(k)) J.set(k, { u: j.name, it: [] }); J.get(k).it.push({ g, m, set: j.set || "", np: j.paid === false && !coll(g), sn: !!j.sent }); }
   let A = [...J.values()].sort((a, b) => b.it.length - a.it.length || a.u.localeCompare(b.u));
   const f = q.trim().toLowerCase().replace(/^@/, "");
   if (f) A = A.filter(x => x.u.toLowerCase().includes(f));
