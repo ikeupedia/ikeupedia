@@ -490,12 +490,12 @@ const goSave = () => { try { localStorage.setItem("ikgo", JSON.stringify(GOD)); 
 const goOpen = j => !j.name || j.name === ".";
 const goAmt = j => (j.initial || 0) + (j.ems || 0);
 const goSt = (g, k) => (g.status.find(s => s.info === k) || {}).value || "";
-const goReal = g => g.joiners.filter(j => !goOpen(j));
+const goReal = g => g.joiners.filter(j => !goOpen(j) && !/^(missing|no card|no pc|closed|none|open|-+|\.+)$/i.test(j.name.trim()));
 const goDone = g => { const r = goReal(g); return r.length > 0 && r.every(j => j.shipping === "sent"); };
 const goSet = j => (j.name.match(/\(([A-Za-z])\)\s*$/) || [])[1]?.toUpperCase() || "";
 function goChip(l, v) { const c = /^(secured|arrived at proxy|payment collected|sent)$/.test(v) ? " g" : !v || v === "not started" ? "" : " o"; return `<span class="gc${c}"><small>${l}</small> ${esc(v || "–")}</span>`; }
 function goCard(g) {
-  const r = goReal(g), pd = r.filter(j => j.paid === "yes"), up = r.filter(j => j.paid !== "yes"), op = g.joiners.length - r.length;
+  const r = goReal(g), pd = r.filter(j => j.paid === "yes"), up = r.filter(j => j.paid !== "yes"), op = g.joiners.filter(j => goOpen(j) || /^(none|open|-+|\.+)$/i.test(j.name.trim())).length;
   const line = `${pd.length} of ${r.length} paid${up.length ? ` · ${up.length} owe ${eur(up.reduce((s, j) => s + goAmt(j), 0))}` : " ✓"}${op ? ` · ${op} open slot${op > 1 ? "s" : ""}` : ""}`;
   return `<button type="button" class="box gocd" data-go="${esc(g.id)}"><b>${esc(g.title)}</b><span class="gchips">${goChip("Status", goSt(g, "status"))}${goChip("Payment", goSt(g, "payment"))}${goChip("Packing", goSt(g, "packing"))}${goChip("Shipping", goSt(g, "shipping"))}</span><span class="gbar"><i style="width:${Math.round(100 * pd.length / Math.max(1, r.length))}%"></i></span><span class="gln"><span>${line}</span><em>›</em></span></button>`;
 }
