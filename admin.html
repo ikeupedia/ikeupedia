@@ -507,7 +507,7 @@ async function drawGos(reload) {
   const render = () => {
     if (tab !== "gos") return;
     if (!GOD) return shell(goErr ? goSetup(goErr) : `<p class="empty">Loading your GOs from Notion…</p>`);
-    const L = GOD.gos.slice().sort((a, b) => (b.edited || "").localeCompare(a.edited || "")), on = L.filter(g => !goDone(g)), dn = L.filter(goDone), S = goF === "done" ? dn : on;
+    const L = GOD.gos.slice().sort((a, b) => (b.created || "").localeCompare(a.created || "")), on = L.filter(g => !goDone(g)), dn = L.filter(goDone), S = goF === "done" ? dn : on;
     const f = (k, l) => `<button type="button" data-gf="${k}" aria-pressed="${goF === k}">${l}</button>`;
     const gl = GOD.link ? "https://ikeupedia.com/go/#" + GOD.link : "";
     shell(`${gl ? `<div class="box golk"><div><b>Buyers page</b><span>Private link for your joiners</span></div><a class="btn" href="${esc(gl)}" target="_blank" rel="noopener">Open</a><button type="button" class="btn" data-gocp>Copy</button></div>` : ""}<div class="rng">${f("on", `Ongoing ${on.length}`)}${f("done", `Done ${dn.length}`)}</div>${goErr ? `<p class="note">Couldn't refresh from Notion: ${esc(goErr)}</p>` : ""}${S.map(goCard).join("") || `<p class="empty">Nothing here.</p>`}<p class="note" style="text-align:center">From your Notion · <button type="button" data-gor>Refresh</button></p>`);
