@@ -52,6 +52,7 @@ h1{font-size:26px;margin:4px 0}
 .mem div.o{outline-color:var(--bad)}
 .mem div.o span,.mem span.np,.jl em.np{color:var(--bad);font-weight:700}
 .mem span.sn,.jl em.sn{color:var(--good);font-weight:700}
+.sg{color:var(--bad)}
 .full{width:100%;max-height:280px;object-fit:contain;background:var(--tint);border-radius:10px;margin-top:12px;display:block}
 .pay{margin-top:12px;font-size:13px;color:var(--mut)}
 .bar{height:6px;border-radius:9px;background:var(--tint);margin-top:6px;overflow:hidden}
@@ -137,7 +138,7 @@ function goCard(g) {
   const full = !cut && g.images[0] && PC[g.images[0] + ":f"] ? `<img class="full" src="${PC[g.images[0] + ":f"]}" alt="">` : "";
   return `<div class="go"><div class="hd"><h2>${esc(g.title)}</h2>${g.url ? `<a class="nl" href="${esc(g.url)}" target="_blank" rel="noopener">Notion <svg viewBox="0 0 12 12" width="10" height="10"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>` : ""}</div>
 <p><span class="now">${nowText(g, c)}</span> · Updated ${fmt(g.edited)}</p>
-<div class="steps">${STEPS.map((s, i) => `<div class="st${i < c ? " d" : i === c ? " c" : ""}"><i></i>${i === 6 && i === c ? "Sending" : s}</div>`).join("")}</div>
+<div class="steps">${STEPS.map((s, i) => `<div class="st${i < c ? " d" : i === c ? " c" : ""}"><i></i>${i === 6 && i === c ? `<span class="sg">Sending</span>` : s}</div>`).join("")}</div>
 ${full}${rows}
 ${cnt(g) ? `<div class="pay">${Math.min(g.paid, cnt(g))} of ${cnt(g)} payments received<div class="bar"><u style="width:${Math.round(Math.min(g.paid, cnt(g)) / cnt(g) * 100)}%"></u></div></div>` : ""}</div>`;
 }
@@ -147,7 +148,7 @@ function joiners(L) {
   let A = [...J.values()].sort((a, b) => b.it.length - a.it.length || a.u.localeCompare(b.u));
   const f = q.trim().toLowerCase().replace(/^@/, "");
   if (f) A = A.filter(x => x.u.toLowerCase().includes(f));
-  return A.map(({ u, it }) => `<div class="go jo"><div class="hd"><h2>${esc(u)}</h2><small>${it.length} photocard${it.length > 1 ? "s" : ""}</small></div><div class="jl">${it.map(({ g, m, set, np, sn }) => `<div>${img(pic(g, set, m))}<b>${NM[m]}</b><span>${esc(g.title.replace(/^[‘'"][^’'"]*[’'"]\s*/, "").replace(/^Makestar /i, "") || g.title)}</span>${sn ? `<em class="sn">Sent</em>` : np ? `<em class="np">Not paid</em>` : `<em>${step(g) === 7 ? "Sent" : step(g) === 6 ? "Sending" : STEPS[step(g)]}</em>`}</div>`).join("")}</div></div>`).join("") || `<p class="msg">No one found with that username.</p>`;
+  return A.map(({ u, it }) => `<div class="go jo"><div class="hd"><h2>${esc(u)}</h2><small>${it.length} photocard${it.length > 1 ? "s" : ""}</small></div><div class="jl">${it.map(({ g, m, set, np, sn }) => `<div>${img(pic(g, set, m))}<b>${NM[m]}</b><span>${esc(g.title.replace(/^[‘'"][^’'"]*[’'"]\s*/, "").replace(/^Makestar /i, "") || g.title)}</span>${sn ? `<em class="sn">Sent</em>` : np ? `<em class="np">Not paid</em>` : `<em${step(g) === 6 ? ' class="np"' : ""}>${step(g) === 7 ? "Sent" : step(g) === 6 ? "Sending" : STEPS[step(g)]}</em>`}</div>`).join("")}</div></div>`).join("") || `<p class="msg">No one found with that username.</p>`;
 }
 function draw() {
   if (!D) return;
