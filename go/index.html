@@ -51,7 +51,7 @@ h1{font-size:26px;margin:4px 0}
 .mem div.x img{opacity:.3;filter:grayscale(1)}
 .mem div.o{outline-color:var(--bad)}
 .mem div.o span,.mem span.np,.jl em.np{color:var(--bad);font-weight:700}
-.mem span.sn,.jl em.sn{color:#e0479e;font-weight:700}
+.mem span.sn,.jl em.sn{color:var(--good);font-weight:700}
 .sg,.jl em.sg{color:#e8830c;font-weight:700}
 .full{width:100%;max-height:280px;object-fit:contain;background:var(--tint);border-radius:10px;margin-top:12px;display:block}
 .pay{margin-top:12px;font-size:13px;color:var(--mut)}
@@ -94,7 +94,7 @@ const miss = j => /^(missing|no card|no pc|closed)$/i.test((j.name || "").trim()
 const taken = j => j.name && !miss(j) && !/^(none|open|-+|\.+)$/i.test(j.name.trim());
 const real = g => g.joiners.filter(taken);
 const cnt = g => real(g).length;
-const LC = { Paid: "#1f9d55", Waiting: "#7a8294", "At proxy": "#3d6fe0", "On the way": "#0f9c9c", Arrived: "#6a4fe0", Packing: "#e8830c", Sent: "#e0479e" };
+const LC = { Paid: "var(--good)", Waiting: "var(--ok)", "At proxy": "var(--ok)", "On the way": "var(--ok)", Arrived: "#e8830c", Packing: "#e8830c", Sent: "var(--good)" };
 const lab = t => `<em style="color:${LC[t] || "inherit"};font-weight:700">${t}`;
 const coll = g => g.status.some(s => s.info === "payment" && (s.value || "").trim().toLowerCase() === "payment collected");
 const done = g => (cnt(g) > 0 && g.shipped >= cnt(g)) || g.status.some(s => s.info !== "status" && s.info !== "payment" && stage((s.value || "").trim().toLowerCase()) === 7);
