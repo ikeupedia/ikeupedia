@@ -149,7 +149,7 @@ function joiners(L) {
   let A = [...J.values()].sort((a, b) => b.it.length - a.it.length || a.u.localeCompare(b.u));
   const f = q.trim().toLowerCase().replace(/^@/, "");
   if (f) A = A.filter(x => x.u.toLowerCase().includes(f));
-  return A.map(({ u, it }) => `<div class="go jo"><div class="hd"><h2>${esc(u)}</h2><small>${it.length} photocard${it.length > 1 ? "s" : ""}</small></div><div class="jl">${it.map(({ g, m, set, np, sn, sp }) => `<div>${img(pic(g, set, m))}<b>${NM[m]}</b><span>${esc(g.title.replace(/^[‘'"][^’'"]*[’'"]\s*/, "").replace(/^Makestar /i, "") || g.title)}</span>${sn ? `<em class="sn">Sent</em>` : sp ? `<em class="np">Pay shipping</em>` : np ? `<em class="np">Not paid</em>` : `<em${step(g) === 6 ? ' class="sg"' : ""}>${step(g) === 7 ? "Sent" : step(g) === 6 ? "Packing" : STEPS[step(g)]}</em>`}</div>`).join("")}</div></div>`).join("") || `<p class="msg">No one found with that username.</p>`;
+  return A.map(({ u, it }) => `<div class="go jo"><div class="hd"><h2>${esc(u)}</h2><small>${it.length} photocard${it.length > 1 ? "s" : ""}</small></div><div class="jl">${it.map(({ g, m, set, np, sn, sp }) => `<div>${img(pic(g, set, m))}<b>${NM[m]}</b><span>${esc(g.title.replace(/^[‘'"][^’'"]*[’'"]\s*/, "").replace(/^Makestar /i, "") || g.title)}</span>${sn ? `<em class="sn">Sent</em>` : sp ? `<em class="np">Pay doms</em>` : np ? `<em class="np">Not paid</em>` : `<em${step(g) === 6 ? ' class="sg"' : ""}>${step(g) === 7 ? "Sent" : step(g) === 6 ? "Packing" : STEPS[step(g)]}</em>`}</div>`).join("")}</div></div>`).join("") || `<p class="msg">No one found with that username.</p>`;
 }
 function draw() {
   if (!D) return;
