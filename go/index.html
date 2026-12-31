@@ -51,7 +51,7 @@ h1{font-size:26px;margin:4px 0}
 .mem div.x img{opacity:.3;filter:grayscale(1)}
 .mem div.o{outline-color:var(--bad)}
 .mem div.o span,.mem span.np,.jl em.np{color:var(--bad);font-weight:700}
-.mem span.sn,.jl em.sn{color:var(--good);font-weight:700}
+.mem span.sn,.jl em.sn{color:#e0479e;font-weight:700}
 .sg,.jl em.sg{color:#e8830c;font-weight:700}
 .full{width:100%;max-height:280px;object-fit:contain;background:var(--tint);border-radius:10px;margin-top:12px;display:block}
 .pay{margin-top:12px;font-size:13px;color:var(--mut)}
@@ -94,6 +94,8 @@ const miss = j => /^(missing|no card|no pc|closed)$/i.test((j.name || "").trim()
 const taken = j => j.name && !miss(j) && !/^(none|open|-+|\.+)$/i.test(j.name.trim());
 const real = g => g.joiners.filter(taken);
 const cnt = g => real(g).length;
+const LC = { Paid: "#1f9d55", Waiting: "#7a8294", "At proxy": "#3d6fe0", "On the way": "#0f9c9c", Arrived: "#6a4fe0", Packing: "#e8830c", Sent: "#e0479e" };
+const lab = t => `<em style="color:${LC[t] || "inherit"};font-weight:700">${t}`;
 const coll = g => g.status.some(s => s.info === "payment" && (s.value || "").trim().toLowerCase() === "payment collected");
 const done = g => (cnt(g) > 0 && g.shipped >= cnt(g)) || g.status.some(s => s.info !== "status" && s.info !== "payment" && stage((s.value || "").trim().toLowerCase()) === 7);
 function stage(v) {
@@ -139,7 +141,7 @@ function goCard(g) {
   const full = !cut && g.images[0] && PC[g.images[0] + ":f"] ? `<img class="full" src="${PC[g.images[0] + ":f"]}" alt="">` : "";
   return `<div class="go"><div class="hd"><h2>${esc(g.title)}</h2>${g.url ? `<a class="nl" href="${esc(g.url)}" target="_blank" rel="noopener">Notion <svg viewBox="0 0 12 12" width="10" height="10"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>` : ""}</div>
 <p><span class="now">${nowText(g, c)}</span> · Updated ${fmt(g.edited)}</p>
-<div class="steps">${STEPS.map((s, i) => `<div class="st${i < c ? " d" : i === c ? " c" : ""}"><i></i>${i === 6 && i === c ? `<span class="sg">Packing</span>` : s}</div>`).join("")}</div>
+<div class="steps">${STEPS.map((s, i) => `<div class="st${i < c ? " d" : i === c ? " c" : ""}"><i></i>${i === 6 && i === c ? "Packing" : s}</div>`).join("")}</div>
 ${full}${rows}
 ${cnt(g) ? `<div class="pay">${(coll(g) ? cnt(g) : Math.min(g.paid, cnt(g)))} of ${cnt(g)} payments received<div class="bar"><u style="width:${Math.round((coll(g) ? cnt(g) : Math.min(g.paid, cnt(g))) / cnt(g) * 100)}%"></u></div></div>` : ""}</div>`;
 }
@@ -149,7 +151,7 @@ function joiners(L) {
   let A = [...J.values()].sort((a, b) => b.it.length - a.it.length || a.u.localeCompare(b.u));
   const f = q.trim().toLowerCase().replace(/^@/, "");
   if (f) A = A.filter(x => x.u.toLowerCase().includes(f));
-  return A.map(({ u, it }) => `<div class="go jo"><div class="hd"><h2>${esc(u)}</h2><small>${it.length} photocard${it.length > 1 ? "s" : ""}</small></div><div class="jl">${it.map(({ g, m, set, np, sn, sp }) => `<div>${img(pic(g, set, m))}<b>${NM[m]}</b><span>${esc(g.title.replace(/^[‘'"][^’'"]*[’'"]\s*/, "").replace(/^Makestar /i, "") || g.title)}</span>${sn ? `<em class="sn">Sent</em>` : sp ? `<em class="np">Pay doms</em>` : np ? `<em class="np">Not paid</em>` : `<em${step(g) === 6 ? ' class="sg"' : ""}>${step(g) === 7 ? "Sent" : step(g) === 6 ? "Packing" : STEPS[step(g)]}</em>`}</div>`).join("")}</div></div>`).join("") || `<p class="msg">No one found with that username.</p>`;
+  return A.map(({ u, it }) => `<div class="go jo"><div class="hd"><h2>${esc(u)}</h2><small>${it.length} photocard${it.length > 1 ? "s" : ""}</small></div><div class="jl">${it.map(({ g, m, set, np, sn, sp }) => `<div>${img(pic(g, set, m))}<b>${NM[m]}</b><span>${esc(g.title.replace(/^[‘'"][^’'"]*[’'"]\s*/, "").replace(/^Makestar /i, "") || g.title)}</span>${sn ? `<em class="sn">Sent</em>` : sp ? `<em class="np">Pay doms</em>` : np ? `<em class="np">Not paid</em>` : `${lab(step(g) === 7 ? "Sent" : step(g) === 6 ? "Packing" : step(g) <= 1 ? "Paid" : STEPS[step(g)])}</em>`}</div>`).join("")}</div></div>`).join("") || `<p class="msg">No one found with that username.</p>`;
 }
 function draw() {
   if (!D) return;
