@@ -124,7 +124,7 @@ function nowText(g, c) {
   if (c === 1) return "Collecting payments";
   const v = rest(g).map(s => (s.value || "").trim()).filter(x => x && x.toLowerCase() !== "not started").sort((a, b) => stage(b.toLowerCase()) - stage(a.toLowerCase()))[0];
   if (v && stage(v.toLowerCase()) === c) return v.charAt(0).toUpperCase() + v.slice(1);
-  return ["", "", "Waiting for proxy", "Arrived at proxy", "On the way to me", "Arrived", "Sending out"][c];
+  return ["", "", "Waiting for proxy", "Arrived at proxy", "On the way to me", "Arrived", "Packing"][c];
 }
 const sets = g => { const s = [...new Set(g.joiners.map(j => j.set).filter(Boolean))].sort(); return s.length ? s : [""]; };
 function pic(g, set, m) {
