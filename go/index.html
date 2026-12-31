@@ -148,6 +148,8 @@ ${cnt(g) ? `<div class="pay">${(coll(g) ? cnt(g) : Math.min(g.paid, cnt(g)))} of
 function joiners(L) {
   const J = new Map();
   for (const g of L) for (const j of real(g)) for (const m of j.claims) { if (!M.includes(m)) continue; const k = j.name.toLowerCase(); if (!J.has(k)) J.set(k, { u: j.name, it: [] }); J.get(k).it.push({ g, m, set: j.set || "", sp: j.paid === false && coll(g) && step(g) === 6 && !j.sent, np: j.paid === false && !coll(g), sn: !!j.sent }); }
+  const rk = x => x.np ? 0 : x.sn ? 9 : x.sp ? 7 : step(x.g) === 7 ? 9 : step(x.g) <= 1 ? 1 : step(x.g) + 0.5;
+  for (const v of J.values()) v.it.sort((a, b) => rk(a) - rk(b) || M.indexOf(a.m) - M.indexOf(b.m));
   let A = [...J.values()].sort((a, b) => b.it.length - a.it.length || a.u.localeCompare(b.u));
   const f = q.trim().toLowerCase().replace(/^@/, "");
   if (f) A = A.filter(x => x.u.toLowerCase().includes(f));
