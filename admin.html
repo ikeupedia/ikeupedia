@@ -154,7 +154,7 @@ const when = t => new Date(t).toLocaleString([], { day: "numeric", month: "short
 const rows = (arr, label, max) => arr.length ? `<div class="rows">${arr.map(x => `<div class="row"><span class="bar" style="width:${Math.round(100 * x.n / max)}%"></span>${label(x)}<span class="n">${x.n}</span></div>`).join("")}</div>` : `<p class="empty">Nothing yet.</p>`;
 
 let tab = "home", range = 0, inboxShow = "new", scanShow = "new", counts = { msg: 0, req: 0, scan: 0, acct: 0, otw: 0, want: 0 }, otwQ = "", otwEra = "";
-const SEC = { more: "home", pk: "home", pk1: "home", gos: "home", go: "home", home: "home", requests: "home", inbox: "home", scans: "home", acct: "home", otw: "otw", want: "otw", users: "users", reminders: "users", stats: "home", visits: "home", accounts: "home", rare: "home" };
+const SEC = { more: "home", pk: "home", pk1: "home", gos: "gos", go: "gos", home: "home", requests: "home", inbox: "home", scans: "home", acct: "home", otw: "otw", want: "otw", users: "users", reminders: "users", stats: "home", visits: "home", accounts: "home", rare: "home" };
 
 async function login(ev) {
   ev.preventDefault();
@@ -177,11 +177,11 @@ function shell(body) {
   $("hr").innerHTML = `<a class="btn hdb" href="https://www.notion.so/" target="_blank" rel="noopener">Notion</a><button id="out" type="button">Log out</button>`; $("out").onclick = async () => { ["ikgo", "ikgopc"].forEach(k => localStorage.removeItem(k)); GOD = null; PC = {}; await sb.auth.signOut(); showLogin(); };
   const sec = SEC[tab] || "home", bt = (id, l, ic, n) => `<button type="button" data-tab="${id}" aria-current="${sec === id}">${ic}<span>${l}</span>${n ? `<i>${n}</i>` : ""}</button>`;
   const sv = p => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-  $("bnav").innerHTML = bt("home", "Inbox", sv('<path d="M4 13.5 6.5 5h11l2.5 8.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 13.5h4.5l1.5 2.5h4l1.5-2.5H20"/>'), counts.req + counts.msg + counts.scan + counts.acct) + bt("otw", "My cards", sv('<rect x="5" y="3.5" width="11" height="15" rx="2"/><path d="M8.5 20.5H17a2 2 0 0 0 2-2V7"/>')) + bt("users", "People", sv('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>'));
+  $("bnav").innerHTML = bt("home", "Inbox", sv('<path d="M4 13.5 6.5 5h11l2.5 8.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 13.5h4.5l1.5 2.5h4l1.5-2.5H20"/>'), counts.req + counts.msg + counts.scan + counts.acct) + bt("gos", "GOs", sv('<path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>')) + bt("otw", "My cards", sv('<rect x="5" y="3.5" width="11" height="15" rx="2"/><path d="M8.5 20.5H17a2 2 0 0 0 2-2V7"/>')) + bt("users", "People", sv('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>'));
   $("bnav").hidden = false;
   $("bnav").querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; if (tab === "users") usF = ""; draw(); scrollTo(0, 0); });
-  const roots = { more: "More", home: "Inbox", otw: "My cards", want: "My cards", users: "People" }, back = { home: "Inbox", users: "People", more: "More" };
-  const names = { stats: "📊 Stats", gos: "🛍️ Group orders", pk: "✨ Exclusive packs", pk1: "Edit pack", inbox: "💌 Feedback", requests: "🙋 Card requests", scans: "🖼️ Scans", acct: "🔑 Account issues", reminders: "📧 Confirmation reminders" };
+  const roots = { more: "More", home: "Inbox", gos: "Group orders", otw: "My cards", want: "My cards", users: "People" }, back = { home: "Inbox", users: "People", more: "More" };
+  const names = { stats: "📊 Stats", pk: "✨ Exclusive packs", pk1: "Edit pack", inbox: "💌 Feedback", requests: "🙋 Card requests", scans: "🖼️ Scans", acct: "🔑 Account issues", reminders: "📧 Confirmation reminders" };
   app.innerHTML = `${names[tab] ? `<div class="phd"><button type="button" data-tab="${tab === "pk1" ? "pk" : sec}">← ${tab === "pk1" ? "Packs" : back[sec] || "Back"}</button><h1>${names[tab]}</h1></div>` : roots[tab] ? `<div class="hello"><h1>${roots[tab]}</h1></div>` : ""}${body}`;
   app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { if (b.dataset.gof != null) { usF = b.dataset.gof; usQ = ""; usJump = true; } tab = b.dataset.tab; draw(); scrollTo(0, 0); });
 }
