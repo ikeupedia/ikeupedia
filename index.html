@@ -982,6 +982,7 @@ $("fEra").innerHTML += ERAS.filter(e => e.kind === "Korean" || e.kind === "Japan
 $("fReg").innerHTML += Object.entries(REGIONS).map(([k, [f, n]]) => `<option value="${esc(k)}">${f} ${esc(n)}</option>`).join("");
 const tOrd = c => { const i = TYPES.indexOf(c.type); return i < 0 ? 99 : i; };
 const oOrd = c => c.group ?? 9999;
+const inEra = (c, id) => c.era === id || !!(c.also && c.also.includes(id));
 const sortCards = arr => arr.sort((a, b) => oOrd(a) - oOrd(b) || tOrd(a) - tOrd(b));
 const albSort = (e, arr) => { const vo = Object.keys(e.versions || {}), vi = c => { const i = vo.indexOf(c.version); return i < 0 ? 99 : i; };
   return arr.sort((a, b) => vi(a) - vi(b) || (vi(a) === 99 && a.version.localeCompare(b.version)) || (a.detail || "").localeCompare(b.detail || "")); };
@@ -1006,8 +1007,8 @@ const eraHead = (e, extra) => side(e) || e.tbd ? `<div class="sh shi"><span clas
 function filtered() {
   const q = $("q").value.trim().toLowerCase(), k = $("fKind").value, rg = $("fReg").value;
   return CARDS.filter(c => {
-    const e = eraOf[c.era], m = mine[c.id] || {};
-    if (!e || side(e) || (era && c.era !== era) || (k && e.kind !== k) || !inCat(c) || (rg && c.region !== rg)) return false;
+    const e0 = eraOf[c.era], m = mine[c.id] || {}, e = !e0 ? null : era ? (inEra(c, era) ? eraOf[era] : null) : !side(e0) ? e0 : c.also ? eraOf[c.also[0]] : null;
+    if (!e || side(e) || (k && e.kind !== k) || !inCat(c) || (rg && c.region !== rg)) return false;
     return !q || [e.name, c.who || "Jake", c.version, c.type, TNAME[c.type], c.detail, REGIONS[c.region]?.[1], e.kind].join(" ").toLowerCase().includes(q);
   });
 }
@@ -1033,7 +1034,7 @@ function vEras() {
   const nf = ["fKind", "fReg"].filter(id => $(id).value).length + ($("fSort").value !== "old");
   $("fcount").hidden = !nf; $("fcount").textContent = nf;
   if (!era && !cat && !$("q").value.trim()) {
-    const rows = eras.map(e => [e, list.filter(c => c.era === e.id)]).filter(([e, cs]) => cs.length || !CARDS.some(c => c.era === e.id));
+    const rows = eras.map(e => [e, list.filter(c => inEra(c, e.id))]).filter(([e, cs]) => cs.length || !CARDS.some(c => c.era === e.id));
     shown.length = 0;
     try { localStorage.setItem("jakepc-filters", JSON.stringify({ k, cat, rg: $("fReg").value, s: $("fSort").value })); } catch {}
     if (!rows.length) return `<p class="empty">No photocards match these filters.</p>`;
@@ -1044,9 +1045,9 @@ function vEras() {
     }).join("") + (n => n ? `<h3 class="sub asub"><span>Masterlist</span></h3><div class="ecards"><a class="ecard" href="#other-cards"><span class="eimg"><img src="images/others/masterlist.webp" alt="" loading="lazy" style="background:#fff;padding:12%;box-sizing:border-box;object-fit:contain"></span><span class="etx"><b>Masterlist</b><span>All years</span><span>${n} photocard${n === 1 ? "" : "s"}</span></span></a></div>` : "")(CARDS.filter(c => eraOf[c.era]).length);
   }
   const html = eras.map(e => {
-    const cs = sortCards(list.filter(c => c.era === e.id));
+    const cs = sortCards(list.filter(c => c.era === e.id)).concat(sortCards(list.filter(c => c.era !== e.id && inEra(c, e.id))));
     if (!cs.length) return "";
-    const n = CARDS.filter(c => c.era === e.id), h = n.filter(c => mine[c.id]?.have).length;
+    const n = CARDS.filter(c => inEra(c, e.id)), h = n.filter(c => mine[c.id]?.have).length;
     const grp = (title, arr) => arr.length ? `<h3 class="sub">${title} (${arr.length})</h3>${grid(arr)}` : "";
     return `<section>${eraHead(e, `${n.length} cards`)}${grp("Album photocards", albSort(e, cs.filter(c => c.type === "Album")))}${grp("Benefits", cs.filter(c => c.type !== "Album"))}</section>`;
   }).join("");
