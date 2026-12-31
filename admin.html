@@ -181,7 +181,7 @@ function shell(body) {
   $("bnav").hidden = false;
   $("bnav").querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; if (tab === "users") usF = ""; draw(); scrollTo(0, 0); });
   const roots = { more: "More", home: "Inbox", gos: "Group orders", otw: "My cards", want: "My cards", users: "People" }, back = { home: "Inbox", users: "People", more: "More" };
-  const names = { stats: "📊 Stats", pk: "✨ Exclusive packs", pk1: "Edit pack", inbox: "💌 Feedback", requests: "🙋 Card requests", scans: "🖼️ Scans", acct: "🔑 Account issues", reminders: "📧 Confirmation reminders" };
+  const names = { stats: "📊 Stats", rare: "🐶 Rare pulls", pk: "✨ Exclusive packs", pk1: "Edit pack", inbox: "💌 Feedback", requests: "🙋 Card requests", scans: "🖼️ Scans", acct: "🔑 Account issues", reminders: "📧 Confirmation reminders" };
   app.innerHTML = `${names[tab] ? `<div class="phd"><button type="button" data-tab="${tab === "pk1" ? "pk" : sec}">← ${tab === "pk1" ? "Packs" : back[sec] || "Back"}</button><h1>${names[tab]}</h1></div>` : roots[tab] ? `<div class="hello"><h1>${roots[tab]}</h1></div>` : ""}${body}`;
   app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { if (b.dataset.gof != null) { usF = b.dataset.gof; usQ = ""; usJump = true; } tab = b.dataset.tab; draw(); scrollTo(0, 0); });
 }
@@ -262,7 +262,15 @@ async function drawHome() {
   shell(`<p class="hsub">${hi} Mae! 💙 ${counts.acct + counts.req + counts.msg + counts.scan ? "Here's what needs you." : "Nothing new, all done!"}</p>
   <div class="tdl">${todo("acct", "🔑", counts.acct, "account issue", "account issues", ai ? `@${esc((ai.source || "?").replace(/^@/, ""))} · ${cut(ai.body)}` : "")}${todo("requests", "🙋", counts.req, "card request", "card requests", rq ? cut(rq.era) : "")}${todo("inbox", "💌", counts.msg, "feedback", "feedback", fb ? `"${cut(fb.body)}"` : "")}${todo("scans", "🖼️", counts.scan, "scan to approve", "scans to approve", sc && sc[0] ? cut(cardName(sc[0].card).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()) : "")}</div>
   <h2 class="sec">Overview</h2><div class="kpis k3">${k(st && st.visits, "Visits all time", "stats")}${k(a.total, "Accounts", "users")}${k(counts.otw, "On the way", "otw")}</div>
-  <h2 class="sec">Shortcuts</h2><div class="box hlist">${[["gos", "🛍️", "Group orders", "Your GOs from Notion"], ["otw", "🗂️", "My cards", "Missing and on the way"], ["users", "👥", "People", "Accounts, gifts, reminders"], ["stats", "📊", "Stats", "Visits and countries"], ["pk", "✨", "Exclusive packs", "Create and launch ikeumeong packs"]].map(([id, ic, t, d]) => `<button type="button" class="hrow" data-tab="${id}"><span class="hic">${ic}</span><span class="htx"><b>${t}</b><small>${d}</small></span><em>›</em></button>`).join("")}</div>`);
+  <h2 class="sec">Shortcuts</h2><div class="box hlist">${[["gos", "🛍️", "Group orders", "Your GOs from Notion"], ["otw", "🗂️", "My cards", "Missing and on the way"], ["users", "👥", "People", "Accounts, gifts, reminders"], ["stats", "📊", "Stats", "Visits and countries"], ["rare", "🐶", "Rare pulls", "Dog packs and live cards"], ["pk", "✨", "Exclusive packs", "Create and launch ikeumeong packs"]].map(([id, ic, t, d]) => `<button type="button" class="hrow" data-tab="${id}"><span class="hic">${ic}</span><span class="htx"><b>${t}</b><small>${d}</small></span><em>›</em></button>`).join("")}</div>`);
+}
+async function drawRare() {
+  shell(`<p class="empty">Loading…</p>`);
+  const { data: rp, error } = await sb.rpc("ik_rare_pulls");
+  if (tab !== "rare") return;
+  if (error) return shell(`<div class="box err">Couldn't load the rare pulls: ${esc(error.message)}</div>`);
+  shell(rareBox(rp || []));
+  const rpb = $("rpb"); if (rpb) rpb.onclick = e => { const b = e.target.closest("[data-rp]"); if (!b || b.dataset.rp === rpK) return; rpK = b.dataset.rp; rpb.querySelectorAll("[data-rp]").forEach(x => x.setAttribute("aria-pressed", x === b)); const bx = rpb.querySelector(".box"), t = document.createElement("div"); t.innerHTML = rareBox(rp || []); bx.replaceWith(t.querySelector("#rpb .box")); };
 }
 async function drawStats() {
   shell(`<p class="empty">Loading…</p>`);
@@ -641,9 +649,9 @@ async function drawPk() {
 }
 function drawMore() {
   const row = (id, ic, t, sub) => `<button type="button" class="hrow" data-tab="${id}"><span class="hic">${ic}</span><span class="htx"><b>${t}</b><small>${sub}</small></span><em>›</em></button>`;
-  shell(`<div class="box hlist">${row("stats", "📊", "Stats", "Visits, new accounts, countries")}${row("gos", "🛍️", "Group orders", "Your GOs from Notion")}${row("pk", "✨", "Exclusive packs", "Create and launch ikeumeong packs")}</div>`);
+  shell(`<div class="box hlist">${row("stats", "📊", "Stats", "Visits, new accounts, countries")}${row("rare", "🐶", "Rare pulls", "Dog packs and live cards")}${row("gos", "🛍️", "Group orders", "Your GOs from Notion")}${row("pk", "✨", "Exclusive packs", "Create and launch ikeumeong packs")}</div>`);
 }
-function draw() { if (tab === "more") return drawMore(); if (tab === "pk" || tab === "pk1") return drawPk(); if (tab === "gos") return drawGos(); if (tab === "go") return drawGo(); if (tab === "users") return drawUsers(); if (tab === "reminders") return drawReminders(); if (tab === "stats" || tab === "visits" || tab === "accounts" || tab === "rare") { tab = "stats"; return drawStats(); } if (tab === "otw" || tab === "want") return drawOtw(); if (tab === "inbox" || tab === "requests" || tab === "acct") return drawInbox(); if (tab === "scans") return drawScans(); tab = "home"; drawHome(); }
+function draw() { if (tab === "more") return drawMore(); if (tab === "pk" || tab === "pk1") return drawPk(); if (tab === "gos") return drawGos(); if (tab === "go") return drawGo(); if (tab === "users") return drawUsers(); if (tab === "reminders") return drawReminders(); if (tab === "stats" || tab === "visits" || tab === "accounts") { tab = "stats"; return drawStats(); } if (tab === "rare") return drawRare(); if (tab === "otw" || tab === "want") return drawOtw(); if (tab === "inbox" || tab === "requests" || tab === "acct") return drawInbox(); if (tab === "scans") return drawScans(); tab = "home"; drawHome(); }
 async function start() {
   const { data, error } = await sb.rpc("is_admin");
   if (!error && data !== true) { await sb.auth.signOut(); showLogin(); $("lerr").textContent = "This account can't open the back office."; $("lerr").hidden = false; return; }
