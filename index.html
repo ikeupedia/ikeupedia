@@ -2621,7 +2621,9 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
     el.onclick = ev => { if (ev.target === el || ev.target.closest(".tshx")) { el.remove(); return; } onClick(ev, el); mm(); };
     return el;
   }
-  const grid = (cs, attr) => cs.length ? `<div class="tgr">${cs.map(c => `<button type="button" class="tgi" ${attr}="${esc(c.id)}">${pic(c)}<span>${esc(nm(c))}</span></button>`).join("")}</div>` : `<p class="tmt">No cards here yet.</p>`;
+  const gi = (c, attr) => `<button type="button" class="tgi" ${attr}="${esc(c.id)}">${pic(c)}<span>${esc(nm(c))}</span></button>`;
+  const grid = (cs, attr) => { grid.l = { cs, attr, n: 24 }; return cs.length ? `<div class="tgr">${cs.slice(0, 24).map(c => gi(c, attr)).join("")}</div>${cs.length > 24 ? `<button type="button" class="trmo" data-tgmore>Show more (${cs.length - 24})</button>` : ""}` : `<p class="tmt">No cards here yet.</p>`; };
+  document.addEventListener("click", e => { const b = e.target.closest("[data-tgmore]"); if (!b || !grid.l) return; const L = grid.l, g = b.previousElementSibling, nx = L.cs.slice(L.n, L.n + 24); L.n += 24; g.insertAdjacentHTML("beforeend", nx.map(c => gi(c, L.attr)).join("")); const r = L.cs.length - L.n; if (r > 0) b.textContent = `Show more (${r})`; else b.remove(); mMini(); });
 
   function post(pre) {
     const PS = posted(), avail = t => myT(t).filter(c => !PS.has(c.id)), tiers = [0, 1, 2, 3, 4, 5].filter(t => avail(t).length);
