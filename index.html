@@ -2565,16 +2565,13 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
   let T = null, no = false, tab = "market", busy = false, rel = 0;
   const by = () => by.m || (by.m = mById());
   const cOf = id => by().get(id);
-  const pic = (c, cls) => {
-    if (!c) return `<i class="tpc ${cls || ""}" style="--t:#c9cdd6"></i>`;
-    const t = mTier(c), bg = c.sp ? `background-image:url('${esc(mSm(c.sp[0]))}');background-size:500% 200%;background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%` : `background-image:url('${esc(c.live ? c.img : mSm(c.img))}')`;
-    return `<i class="tpc ${cls || ""}" style="--t:${MTB[t]};${bg}"></i>`;
-  };
+  const pic = (c, cls) => c ? `<span class="mc own tpm ${cls || ""} t${mTier(c)}">${mCard(c, 1)}</span>` : `<i class="tpc ${cls || ""}" style="--t:#c9cdd6"></i>`;
+  const mm = () => requestAnimationFrame(() => requestAnimationFrame(mMini));
   const nm = c => !c ? "Card" : c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version;
   const sub = c => c ? esc(c.from || (eraOf[c.era] || {}).name || "") : "";
   const tl = t => `<span class="ttier" style="--g:${TG[t]}">${MTL[t]}</span>`;
   const mine = t => [...by().values()].filter(c => mOwn[c.id] && !c.xev && mTier(c) === t);
-  const redraw = () => { if (view === "trading") { const y = SC.scrollTop; render(); SC.scrollTop = y; } };
+  const redraw = () => { if (view === "trading") { const y = SC.scrollTop; render(); SC.scrollTop = y; mm(); } };
   const btnOn = () => !!T;
 
   async function load(force) {
@@ -2597,15 +2594,15 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
 
   function swap(a, b, title, done) {
     document.body.insertAdjacentHTML("beforeend", `<div class="mskp tsw" role="dialog" aria-modal="true"><div class="tswc"><div class="tswst"><div class="tswa">${pic(a)}</div><div class="tswb">${pic(b)}</div><i class="tsp s1">✦</i><i class="tsp s2">✦</i><i class="tsp s3">✦</i></div><h3>${title}</h3><p>You gave <b>${esc(nm(a))}</b> and got <b>${esc(nm(b))}</b>.</p><div class="ufb"><button type="button" class="mobtn">Yay!</button></div></div></div>`);
-    const el = document.body.lastElementChild;
+    const el = document.body.lastElementChild; mm();
     el.querySelector(".mobtn").onclick = () => { el.remove(); if (done) done(); };
   }
 
   function sheet(html, onClick) {
     document.querySelector(".tsh")?.remove();
     document.body.insertAdjacentHTML("beforeend", `<div class="mskp tsh" role="dialog" aria-modal="true"><div class="tshc"><button type="button" class="tshx" aria-label="Close">✕</button>${html}</div></div>`);
-    const el = document.body.lastElementChild;
-    el.onclick = ev => { if (ev.target === el || ev.target.closest(".tshx")) { el.remove(); return; } onClick(ev, el); };
+    const el = document.body.lastElementChild; mm();
+    el.onclick = ev => { if (ev.target === el || ev.target.closest(".tshx")) { el.remove(); return; } onClick(ev, el); mm(); };
     return el;
   }
   const grid = (cs, attr) => cs.length ? `<div class="tgr">${cs.map(c => `<button type="button" class="tgi" ${attr}="${esc(c.id)}">${pic(c)}<span>${esc(nm(c))}</span></button>`).join("")}</div>` : `<p class="tmt">No cards here yet.</p>`;
@@ -2683,7 +2680,7 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
     if (!clUid()) return `<h2 class="ptl" style="margin-top:22px">Trading</h2><p class="pmut">Log in to trade photocards.</p>`;
     if (!T && no) return `<h2 class="ptl" style="margin-top:22px">Trading</h2><p class="pmut">Trading is coming soon!</p><a class="tg lnk eback" href="#packs">← ikeumeong</a>`;
     if (!T) { load(true); return `<h2 class="ptl" style="margin-top:22px">Trading</h2><p class="pmut">Loading…</p>`; }
-    load();
+    load(); mm();
     const open = T.open || [], mk = open.filter(x => !x.mine), my = open.filter(x => x.mine), hi = T.hist || [];
     const list = tab === "market" ? (mk.length ? mk.map(row).join("") : `<p class="tmt">No trades posted yet. Be the first!</p>`)
       : tab === "mine" ? (my.length ? my.map(row).join("") : `<p class="tmt">You have no trades posted.</p>`)
@@ -2727,6 +2724,7 @@ ${tab !== "hist" ? `<button type="button" class="tpost" data-tpost>+ Post a trad
 .ttier{font-size:11px;font-weight:800;color:#fff;text-shadow:0 1px 2px #0006;background:var(--g);border-radius:99px;padding:3px 8px}
 .tlx{display:grid;grid-template-columns:1fr 30px 1fr;align-items:start;gap:4px;margin:10px 0}.tlx>div{text-align:center;min-width:0}.tlx small{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--mut);margin-bottom:5px}.tlx>div>span{display:block;font-size:12px;font-weight:600;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tar{align-self:center;text-align:center;color:var(--mut);font-size:20px}
+.tpm{display:block;width:min(96px,100%);margin:0 auto}.tpm.sm{width:40px;margin:0;flex:none}.tgi .tpm{width:100%}.tpk .tpm{width:44px;margin:0;flex:none}.tshc .tlx .tpm{width:110px}.tswa .tpm,.tswb .tpm{width:100px}
 .tpc{display:block;width:min(96px,100%);margin:0 auto;aspect-ratio:214/310;border-radius:7px;border:3px solid var(--t);background:#ddd center/cover;box-shadow:0 2px 6px #0002}.tpc.sm{width:40px;border-width:2px;border-radius:5px;margin:0}
 .tanyc{border-style:dashed;background:light-dark(#fafafa,#26272c);display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal}.tanyc b{font-size:18px}.tanyc span{font-size:12px;color:var(--mut)}
 .tb2{display:block;width:100%;font:inherit;font-weight:800;font-size:14px;color:light-dark(#fff,#111);background:light-dark(#2e3138,#e7e7ea);border:0;border-radius:99px;padding:10px;cursor:pointer}.tb2.g{background:light-dark(#eceef2,#2c2d33);color:var(--ink)}.tb2.off{background:light-dark(#eceef2,#2c2d33);color:var(--mut);cursor:default}
