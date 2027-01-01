@@ -1,8 +1,10 @@
 create table if not exists public.ik_balls (
   uid uuid primary key references auth.users (id) on delete cascade,
   balls int not null default 0,
-  won date
+  won date,
+  wn int not null default 0
 );
+alter table public.ik_balls add column if not exists wn int not null default 0;
 alter table public.ik_balls enable row level security;
 revoke all on public.ik_balls from anon, authenticated;
 
@@ -54,7 +56,8 @@ begin
   return jsonb_build_object(
     'ok', true,
     'balls', coalesce(b.balls, 0),
-    'won', coalesce(b.won = public.ik_today(), false),
+    'won', coalesce(b.won = public.ik_today() and b.wn >= 2, false),
+    'left', case when b.won = public.ik_today() then greatest(0, 2 - b.wn) else 2 end,
     'open', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'n', p.username, 'a', p.avatar, 'have', t.have, 'want', t.want, 'tier', t.tier, 'cost', t.cost, 'mine', t.uid = me, 'at', t.at) order by t.at desc)
       from (select * from public.ik_trades where status = 'open' order by at desc limit 300) t join public.profiles p on p.id = t.uid and (not p.hidden or p.id = me)), '[]'::jsonb),
     'hist', coalesce((select jsonb_agg(x.j order by x.d desc) from (
@@ -71,8 +74,8 @@ declare me uuid := auth.uid(); b public.ik_balls;
 begin
   if not public.ik_trade_ok() then raise exception 'Trading isn''t open yet'; end if;
   b := public.ik_ball_row(me);
-  if b.won = public.ik_today() then raise exception 'You already won today, come back tomorrow'; end if;
-  update public.ik_balls set balls = balls + 1, won = public.ik_today() where uid = me;
+  if b.won = public.ik_today() and b.wn >= 2 then raise exception 'You already won twice today, come back tomorrow'; end if;
+  update public.ik_balls set balls = balls + 1, wn = case when won = public.ik_today() then wn + 1 else 1 end, won = public.ik_today() where uid = me;
   return public.ik_market();
 end $$;
 

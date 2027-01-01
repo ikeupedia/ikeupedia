@@ -144,7 +144,7 @@ x=tx=(W()-JW)/2;j.style.transform=`translateX(${x}px)`;
 f.addEventListener("pointermove",e=>{const r=f.getBoundingClientRect();tx=e.clientX-r.left-JW/2});
 f.addEventListener("pointerdown",e=>{const r=f.getBoundingClientRect();tx=e.clientX-r.left-JW/2});
 $("x").onclick=()=>TO({close:1});
-if(DONE)$("sn").textContent="You already got today's tennis ball. You can still play for fun!";
+if(DONE)$("sn").textContent="You already got both of today's tennis balls. You can still play for fun!";
 $("go").onclick=()=>{$("st").remove();run=true;last=0;requestAnimationFrame(frame)};
 if(Q.get("go")==="1")$("go").onclick();
 addEventListener("message",e=>{if(e.origin===location.origin&&e.data&&e.data.ikc&&e.data.b!=null)$("tk").textContent=e.data.b});
@@ -166,7 +166,7 @@ function frame(ts){const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;if(!run)r
 function end(w){run=false;its.forEach(o=>o.e.remove());setPose(w?1:4);
  const ei=$("ei"),eh=$("eh"),ep=$("ep"),eb=$("eb");
  if(w&&!DONE){TO({win:1});eb.onclick=()=>TO({close:1,trade:1})}
- else if(w){eh.textContent="Nice catch!";ep.textContent="You already got today's tennis ball, come back tomorrow for another one.";eb.textContent="Close";eb.onclick=()=>TO({close:1})}
+ else if(w){eh.textContent="Nice catch!";ep.textContent="You already got both of today's tennis balls, come back tomorrow for more.";eb.textContent="Close";eb.onclick=()=>TO({close:1})}
  else{ei.src="../images/jakey-game/4.webp";ei.style.animation="none";eh.textContent="Oh no, time's up!";ep.textContent="Jakey caught "+sc+" of "+GOAL+". Try again?";eb.textContent="Play again";eb.onclick=()=>{const q=new URLSearchParams(location.search);q.set("go","1");q.delete("bg");location.search=q}}
  $("end").style.display="flex"}
 </script></body></html>
