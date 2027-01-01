@@ -2587,7 +2587,7 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
     redraw(); news();
   }
   window.trLoad = load;
-  window.trBtn = () => btnOn() ? `<a class="mtrb" href="#trading">${BALL(26)}<span><b>Trading</b><small>${T.balls} tennis ball${T.balls === 1 ? "" : "s"} · ${T.won ? "come back tomorrow for another" : "play Jakey's catch to win one"}</small></span><i>›</i></a>` : "";
+  window.trBtn = () => btnOn() ? `<a class="mtrb" href="#trading">${BALL(16)}<b>Trading</b><span>${T.balls}</span><i>›</i></a>` : "";
 
   function news() {
     if (!T || !T.news || !T.news.length || view !== "trading" && view !== "packs" || document.querySelector(".mskp,.tsw")) return;
@@ -2710,8 +2710,8 @@ ${tab !== "hist" ? `<button type="button" class="tpost" data-tpost>+ Post a trad
 
   document.head.insertAdjacentHTML("beforeend", `<style>
 .tball{flex:none;vertical-align:-2px}
-.mtrb{display:flex;align-items:center;gap:10px;max-width:300px;margin:-16px auto 22px;padding:9px 12px;background:var(--pan);border-radius:12px;box-shadow:0 1px 3px #0000001a;text-decoration:none;color:var(--ink)}
-.mtrb span{flex:1;display:flex;flex-direction:column;text-align:left}.mtrb b{font-size:14px;font-weight:800}.mtrb small{font-size:11px;color:var(--mut)}.mtrb i{font-style:normal;font-size:20px;color:var(--mut)}
+.mtrb{display:flex;align-items:center;gap:6px;width:max-content;margin:-16px auto 20px;padding:6px 12px 6px 9px;background:var(--pan);border-radius:99px;box-shadow:0 1px 3px #0000001a;text-decoration:none;color:var(--ink);font-size:13px}
+.mtrb b{font-weight:800}.mtrb span{font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}.mtrb i{font-style:normal;font-size:15px;line-height:1;color:var(--mut)}
 .trow{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;margin-top:16px}
 .tbox{background:var(--pan);border-radius:18px;padding:14px;box-shadow:0 1px 3px #0000000d}
 .tbal{display:flex;flex-direction:column;justify-content:center}.tbal b{font-size:30px;font-weight:800;line-height:1.1;margin-top:4px}.tbal span{font-size:13px;color:var(--mut)}
