@@ -2694,7 +2694,7 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
     let b, note = "";
     if (x.mine) { const hl = Math.max(1, Math.ceil((Date.parse(x.at) + 3 * 864e5 - Date.now()) / 36e5)); b = `<button type="button" class="trk g" data-tcx="${x.id}">Cancel</button>`; note = `<i class="trwait"></i>Waiting for someone to trade · ends in ${hl < 24 ? hl + " hr" : Math.ceil(hl / 24) + " d"}`; }
     else if (mOwn[x.have]) { b = `<button type="button" class="trk off" disabled>Owned</button>`; note = "You already have their card"; }
-    else if (w ? !mOwn[w.id] : !myT(x.tier).length) { b = `<button type="button" class="trk off" disabled>Trade<small>${BALL(11)} ${x.cost}</small></button>`; note = w ? "You don't have the card they want" : `You have no ${MTL[x.tier]} card`; }
+    else if (w ? !mOwn[w.id] : !myT(x.tier).length || x.can === false) { b = `<button type="button" class="trk off" disabled>Trade<small>${BALL(11)} ${x.cost}</small></button>`; note = w ? "You don't have the card they want" : myT(x.tier).length ? `They already have all your ${MTL[x.tier]} cards` : `You have no ${MTL[x.tier]} card`; }
     else if (T.balls < x.cost) { b = `<button type="button" class="trk off" disabled>Trade<small>${BALL(11)} ${x.cost}</small></button>`; note = `You need ${x.cost} tennis ball${x.cost === 1 ? "" : "s"}`; }
     else b = `<button type="button" class="trk" data-tk="${x.id}">Trade<small>${BALL(11)} ${x.cost}</small></button>`;
     const want = w ? pic(w) : `<i class="tpc tanyc" style="--t:${MTB[x.tier]}"><b>Any</b><span>${MTL[x.tier]}</span></i>`;
@@ -2702,7 +2702,7 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
   }
   let fCan = false, fTier = -1, fQ = "", fFocus = 0;
   const more = new Set();
-  const canDo = x => !x.mine && !mOwn[x.have] && (x.want ? !!mOwn[x.want] : myT(x.tier).length > 0) && T.balls >= x.cost;
+  const canDo = x => !x.mine && !mOwn[x.have] && (x.want ? !!mOwn[x.want] : myT(x.tier).length > 0 && x.can !== false) && T.balls >= x.cost;
   const txt = c => c ? `${nm(c)} ${c.type} ${c.version} ${c.detail || ""} ${(eraOf[c.era] || {}).name || ""}`.toLowerCase() : "";
   const groups = (xs, lim) => { const out = [5, 4, 3, 2, 1, 0].map(t => [t, xs.filter(x => x.tier === t).sort((a, b) => wish(b.have) - wish(a.have))]).filter(g => g[1].length); return out.map(([t, g]) => { const all = !lim || more.has(t) || g.length <= 5; return `<div class="trs"><h4 class="trh"><em style="--g:${TG[t]}"></em>${MTL[t]} trades<span>${BALL(12)} ${COST[t]} each</span></h4>${(all ? g : g.slice(0, 5)).map(row).join("")}${all ? "" : `<button type="button" class="trmo" data-tmore="${t}">See all ${g.length} ${MTL[t]} trades</button>`}</div>`; }).join(""); };
   function mlist() {

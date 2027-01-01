@@ -72,8 +72,9 @@ begin
     'sk', case when b.sd >= public.ik_today() - 1 then b.sn else 0 end,
     'skt', coalesce(b.sd = public.ik_today(), false),
     'left', case when b.won = public.ik_today() then greatest(0, 2 - b.wn) else 2 end,
-    'open', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'n', p.username, 'a', p.avatar, 'have', t.have, 'want', t.want, 'tier', t.tier, 'cost', t.cost, 'mine', t.uid = me, 'at', t.at) order by t.at desc)
-      from (select * from public.ik_trades where status = 'open' order by at desc limit 300) t join public.profiles p on p.id = t.uid and (not p.hidden or p.id = me)), '[]'::jsonb),
+    'open', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'n', p.username, 'a', p.avatar, 'have', t.have, 'want', t.want, 'tier', t.tier, 'cost', t.cost, 'mine', t.uid = me, 'at', t.at,
+        'can', t.want is null and t.uid <> me and exists (select 1 from jsonb_object_keys(coalesce(my.own, '{}'::jsonb)) k join public.ik_cards c on c.id = k where c.tier = t.tier and not coalesce(ps.own ? k, false))) order by t.at desc)
+      from (select * from public.ik_trades where status = 'open' order by at desc limit 300) t join public.profiles p on p.id = t.uid left join public.ik_state ps on ps.id = t.uid left join public.ik_state my on my.id = me), '[]'::jsonb),
     'hist', coalesce((select jsonb_agg(x.j order by x.d desc) from (
       select t.done_at as d, jsonb_build_object('id', t.id, 'n', case when t.uid = me then q.username else p.username end,
         'gave', case when t.uid = me then t.have else t.got end, 'got', case when t.uid = me then t.got else t.have end, 'at', t.done_at, 'mine', t.uid = me) as j
