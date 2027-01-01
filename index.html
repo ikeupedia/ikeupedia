@@ -2697,7 +2697,7 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
     const want = w ? pic(w) : `<i class="tpc tanyc" style="--t:${MTB[x.tier]}"><b>Any</b><span>${MTL[x.tier]}</span></i>`;
     return `<div class="trw"><div class="tru"><a href="#ik-${esc(x.n)}"><img src="${esc(x.a || "images/ikeumeong-face.png")}" alt="" loading="lazy"><b>${x.mine ? "You" : "@" + esc(x.n)}</b></a><small>${x.at ? ago(x.at) : ""}</small></div><div class="trb"><div class="trp">${pic(h)}<span class="tar">⇄</span>${want}</div><div class="trm">${!x.mine && wish(x.have) ? `<i class="trwl">♥ On your wishlist</i>` : ""}<b>${esc(nm(h))}</b><span>for ${w ? esc(nm(w)) : `any ${MTL[x.tier]} card`}</span>${note ? `<em>${note}</em>` : ""}</div>${b}</div></div>`;
   }
-  let fCan = true, fTier = -1, fQ = "", fFocus = 0;
+  let fCan = false, fTier = -1, fQ = "", fFocus = 0;
   const more = new Set();
   const canDo = x => !x.mine && !mOwn[x.have] && (x.want ? !!mOwn[x.want] : myT(x.tier).length > 0) && T.balls >= x.cost;
   const txt = c => c ? `${nm(c)} ${c.type} ${c.version} ${c.detail || ""} ${(eraOf[c.era] || {}).name || ""}`.toLowerCase() : "";
