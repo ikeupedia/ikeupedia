@@ -2602,7 +2602,8 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
     if (view === "trading") redraw(); else location.hash = "trading";
     if (fFocus) { let k = 0; const f = () => { const l = document.querySelector("#trl [data-tfx]"); if (l) { const h = l.closest(".trs"); SC.scrollTop += h.getBoundingClientRect().top - 120; } if (k++ < 8) setTimeout(f, 150); }; setTimeout(f, 200); }
   });
-  window.trBtn = () => btnOn() ? `<a class="mtrb" href="#trading">${BALL(18)}<b>Trading</b><span>${T.balls} tennis ball${T.balls === 1 ? "" : "s"} · ${T.won ? "come back tomorrow" : "play to win one"}</span><i>›</i></a>` : "";
+  window.trBtn = () => btnOn() ? `<a class="mtrb" href="#trading">${BALL(18)}<b>Trading</b><span>${(() => { const n = new Set((T.open || []).filter(x => !x.mine).map(x => x.anon || !x.n ? "#" + x.id : x.n)).size; return n ? `<em class="mtlv"></em>${n} ${n === 1 ? "person is" : "people are"} looking for a trade` : "Be the first to post a trade"; })()}</span><i>›</i></a>` : "";
+  setInterval(() => { if (view === "packs" && !document.hidden && T) load(true); }, 3e4);
 
   function news() {
     if (!T || !T.news || !T.news.length || view !== "trading" && view !== "packs" || document.querySelector(".mskp,.tsw")) return;
@@ -2766,7 +2767,7 @@ ${tab === "market" ? `<p class="trmine">All the trades people posted are here. C
   document.head.insertAdjacentHTML("beforeend", `<style>
 .tball{flex:none;vertical-align:-2px}
 .mtrb{display:flex;align-items:center;gap:7px;max-width:300px;margin:-20px auto 22px;padding:7px 10px;background:var(--pan);border-radius:10px;box-shadow:0 1px 3px #0000001a;text-decoration:none;color:var(--ink)}
-.mtrb b{font-size:13px;font-weight:800}.mtrb span{flex:1;min-width:0;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mtrb i{font-style:normal;font-size:16px;line-height:1;color:var(--mut)}
+.mtrb b{font-size:13px;font-weight:800}.mtlv{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3fb950;margin:0 6px 1px 0;vertical-align:middle;animation:mtlv 1.6s ease-in-out infinite}@keyframes mtlv{50%{opacity:.35}}.mtrb span{flex:1;min-width:0;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mtrb i{font-style:normal;font-size:16px;line-height:1;color:var(--mut)}
 .tph{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:20px;background:var(--pan);box-shadow:0 1px 3px #0000000d;color:var(--ink);text-decoration:none}.tph .tmea{width:52px;height:52px;border-radius:16px}.tphn{flex:1;min-width:0}.tphn b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tphn small{display:block;font-size:12px;color:var(--mut)}.tphn em{display:block;font-style:normal;font-size:12px;font-weight:700;color:light-dark(#3b5fa8,#8fb0ee);margin-top:2px}.tph .tmeb{padding:6px 12px 6px 8px}
 .thw{margin:10px auto 0}.thw+.ttabs{margin-top:10px}
 .trwl{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;color:#d2456a;background:light-dark(#fde9ef,#3a2229);border-radius:99px;padding:2px 7px;margin-bottom:3px}
