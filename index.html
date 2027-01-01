@@ -246,7 +246,7 @@
 .mpwh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .mpwh img{width:36px;height:36px;border-radius:10px;object-fit:cover;flex:none}
 .mpwn{flex:1;min-width:0;display:flex;flex-direction:column}.mpwn b{font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mpwn small{font-size:10px;color:var(--mut)}
-.mpwc{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.mpwc .mc{pointer-events:none}
+.mpwc{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.mpwc .mc{pointer-events:none}.mpwc .mc{position:relative}.mpwo{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:60;font-size:8px;font-weight:800;letter-spacing:.04em;color:#fff;background:#2e3138;border-radius:99px;padding:2px 6px;white-space:nowrap}
 .mpwg .mc{position:relative;perspective:900px;cursor:pointer}
 .mpf{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.3,1)}
 .mpf.flip{transform:rotateY(180deg)}
@@ -1714,7 +1714,7 @@ function mPawPacks() {
 const MTB = ["#55565c", "#a6a7ad", "#3b7fd9", "#d9a520", "#c24dff", "#e0243b"];
 function mPawH() {
   const st = mPawS();
-  return `<div class="mmis mpaw"><b class="mmt">Paw pick</b><small class="mpws">${st.used ? "You used today's paw pick. Come back tomorrow" : "Pick 1 card at random from someone's pack · 1 a day"}</small>${!(window.AU && AU.s) ? `<p class="mpwe">Log in to pick a card from someone's pack</p>` : st.used ? "" : window.IKP && window.IKP.d === mDay() && !window.IKP.v.length ? `<p class="mpwe">No packs to pick from yet. Packs other people open show up here</p>` : ""}${mPawPacks().map(x => `<button type="button" class="mpwr" data-mpaw="${x.k}"${st.used ? " disabled" : ""}><span class="mpwh"><img src="${esc(x.u.a)}" alt=""><span class="mpwn"><b data-ikgo="${esc(x.u.n)}" role="link">@${esc(x.u.n)}</b><small>${x.h} hr ago</small></span></span><span class="mpwc">${x.cs.map(c => `<span class="mc own t${mTier(c)}">${mCard(c, 1)}</span>`).join("")}</span></button>`).join("")}</div>`;
+  return `<div class="mmis mpaw"><b class="mmt">Paw pick</b><small class="mpws">${st.used ? "You used today's paw pick. Come back tomorrow" : "Pick 1 card at random from someone's pack · 1 a day"}</small>${!(window.AU && AU.s) ? `<p class="mpwe">Log in to pick a card from someone's pack</p>` : st.used ? "" : window.IKP && window.IKP.d === mDay() && !window.IKP.v.length ? `<p class="mpwe">No packs to pick from yet. Packs other people open show up here</p>` : ""}${mPawPacks().map(x => `<button type="button" class="mpwr" data-mpaw="${x.k}"${st.used ? " disabled" : ""}><span class="mpwh"><img src="${esc(x.u.a)}" alt=""><span class="mpwn"><b data-ikgo="${esc(x.u.n)}" role="link">@${esc(x.u.n)}</b><small>${x.h} hr ago</small></span></span><span class="mpwc">${x.cs.map(c => `<span class="mc own t${mTier(c)}">${mCard(c, 1)}${mOwn[c.id] ? `<span class="mpwo">OWNED</span>` : ""}</span>`).join("")}</span></button>`).join("")}</div>`;
 }
 let mpw = null;
 function mPawOpen(k) {
