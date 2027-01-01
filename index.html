@@ -2658,7 +2658,7 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
     const want = x.want ? cOf(x.want) : null, have = cOf(x.have);
     const confirm = give => {
       const g = cOf(give);
-      const el = sheet(`<h3>Trade with @${esc(x.n)}?</h3><div class="tlx"><div><small>YOU GIVE</small>${pic(g)}</div><div class="tar">⇄</div><div><small>YOU GET</small>${pic(have)}</div></div><p class="tshs">${esc(nm(g))} for ${esc(nm(have))} · costs ${BALL(14)} ${x.cost}</p><div class="ufb"><button type="button" class="mobtn" data-tok>Trade · ${BALL(14)} ${x.cost}</button></div>`, async (ev, el) => {
+      const el = sheet(`<h3>Trade with ${who(x)}?</h3><div class="tlx"><div><small>YOU GIVE</small>${pic(g)}</div><div class="tar">⇄</div><div><small>YOU GET</small>${pic(have)}</div></div><p class="tshs">${esc(nm(g))} for ${esc(nm(have))} · costs ${BALL(14)} ${x.cost}</p><div class="ufb"><button type="button" class="mobtn" data-tok>Trade · ${BALL(14)} ${x.cost}</button></div>`, async (ev, el) => {
         const b = ev.target.closest("[data-tok]"); if (!b || b.disabled) return;
         b.disabled = true; const r = await ikRpc("ik_trade_take", { id: x.id, give });
         if (!r.ok) { b.disabled = false; b.insertAdjacentHTML("beforebegin", `<p class="terr">${esc(r.m)}</p>`); return; }
@@ -2669,10 +2669,10 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
     };
     if (want) return confirm(want.id);
     let cs = myT(x.tier), gone = 0;
-    const pr = await ikRpc("ik_profile", { n: x.n }), po = pr.ok && pr.j && Array.isArray(pr.j.own) ? new Set(pr.j.own) : null;
+    const pr = x.anon ? { ok: false } : await ikRpc("ik_profile", { n: x.n }), po = pr.ok && pr.j && Array.isArray(pr.j.own) ? new Set(pr.j.own) : null;
     if (po) { const k = cs.length; cs = cs.filter(c => !po.has(c.id)); gone = k - cs.length; }
-    if (!cs.length) { mPop(`<h3>No card to give</h3><p>@${esc(x.n)} already has all your ${MTL[x.tier]} cards.</p>`, "Okay"); return; }
-    sheet(`<h3>Pick a card to give</h3><p class="tshs">@${esc(x.n)} takes any ${MTL[x.tier]} card they don't have.${gone ? ` ${gone} of your cards are hidden because they already have them.` : ""}</p>${grid(cs, "data-tg")}`, (ev, el) => { const g = ev.target.closest("[data-tg]"); if (g) { el.remove(); confirm(g.dataset.tg); } });
+    if (!cs.length) { mPop(`<h3>No card to give</h3><p>${who(x)} already has all your ${MTL[x.tier]} cards.</p>`, "Okay"); return; }
+    sheet(`<h3>Pick a card to give</h3><p class="tshs">${who(x)} takes any ${MTL[x.tier]} card they don't have.${gone ? ` ${gone} of your cards are hidden because they already have them.` : ""}</p>${grid(cs, "data-tg")}`, (ev, el) => { const g = ev.target.closest("[data-tg]"); if (g) { el.remove(); confirm(g.dataset.tg); } });
   }
 
   function game() {
@@ -2689,6 +2689,7 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
   }
 
   const ago = t => { const m = Math.max(1, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} hr ago` : `${Math.round(m / 1440)} d ago`; };
+  const who = x => x.anon ? "Anonymous" : "@" + esc(x.n || "someone");
   function row(x) {
     const h = cOf(x.have), w = x.want ? cOf(x.want) : null;
     let b, note = "";
@@ -2698,7 +2699,7 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
     else if (T.balls < x.cost) { b = `<button type="button" class="trk off" disabled>Trade<small>${BALL(11)} ${x.cost}</small></button>`; note = `You need ${x.cost} tennis ball${x.cost === 1 ? "" : "s"}`; }
     else b = `<button type="button" class="trk" data-tk="${x.id}">Trade<small>${BALL(11)} ${x.cost}</small></button>`;
     const want = w ? pic(w) : `<i class="tpc tanyc" style="--t:${MTB[x.tier]}"><b>Any</b><span>${MTL[x.tier]}</span></i>`;
-    return `<div class="trw"><div class="tru"><a href="#ik-${esc(x.n)}"><img src="${esc(x.a || "images/ikeumeong-face.png")}" alt="" loading="lazy"><b>${x.mine ? "You" : "@" + esc(x.n)}</b></a><small>${x.at ? ago(x.at) : ""}</small></div><div class="trb"><div class="trp">${pic(h)}<span class="tar">⇄</span>${want}</div><div class="trm">${!x.mine && wish(x.have) ? `<i class="trwl">♥ On your wishlist</i>` : ""}<b>${esc(nm(h))}</b><span>for ${w ? esc(nm(w)) : `any ${MTL[x.tier]} card`}</span>${note ? `<em>${note}</em>` : ""}</div>${b}</div></div>`;
+    return `<div class="trw"><div class="tru"><a${x.anon ? "" : ` href="#ik-${esc(x.n)}"`}><img src="${esc(x.a || "images/ikeumeong-face.png")}" alt="" loading="lazy"><b>${x.mine ? "You" : who(x)}</b></a><small>${x.at ? ago(x.at) : ""}</small></div><div class="trb"><div class="trp">${pic(h)}<span class="tar">⇄</span>${want}</div><div class="trm">${!x.mine && wish(x.have) ? `<i class="trwl">♥ On your wishlist</i>` : ""}<b>${esc(nm(h))}</b><span>for ${w ? esc(nm(w)) : `any ${MTL[x.tier]} card`}</span>${note ? `<em>${note}</em>` : ""}</div>${b}</div></div>`;
   }
   let fCan = false, fTier = -1, fQ = "", fFocus = 0;
   const more = new Set();
@@ -2707,7 +2708,7 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
   const groups = (xs, lim) => { const out = [5, 4, 3, 2, 1, 0].map(t => [t, xs.filter(x => x.tier === t).sort((a, b) => wish(b.have) - wish(a.have))]).filter(g => g[1].length); return out.map(([t, g]) => { const all = !lim || more.has(t) || g.length <= 5; return `<div class="trs"><h4 class="trh"><em style="--g:${TG[t]}"></em>${MTL[t]} trades<span>${BALL(12)} ${COST[t]} each</span></h4>${(all ? g : g.slice(0, 5)).map(row).join("")}${all ? "" : `<button type="button" class="trmo" data-tmore="${t}">See all ${g.length} ${MTL[t]} trades</button>`}</div>`; }).join(""); };
   function mlist() {
     const mk = (T.open || []).filter(x => !x.mine), q = fQ.trim().toLowerCase();
-    if (fFocus) { const f = mk.find(x => x.id === fFocus); if (f) return `<div class="trs"><h4 class="trh"><em style="--g:${TG[f.tier]}"></em>${esc("@" + f.n)}'s trade<span>${BALL(12)} ${COST[f.tier]}</span></h4>${row(f)}<button type="button" class="trmo" data-tfx>See all trades</button></div>`; fFocus = 0; }
+    if (fFocus) { const f = mk.find(x => x.id === fFocus); if (f) return `<div class="trs"><h4 class="trh"><em style="--g:${TG[f.tier]}"></em>${f.anon ? "Anonymous" : esc("@" + f.n) + "'s"} trade<span>${BALL(12)} ${COST[f.tier]}</span></h4>${row(f)}<button type="button" class="trmo" data-tfx>See all trades</button></div>`; fFocus = 0; }
     let xs = mk.filter(x => (!fCan || canDo(x)) && (fTier < 0 || x.tier === fTier));
     if (q) xs = xs.filter(x => (x.n || "").toLowerCase().includes(q.replace(/^@/, "")) || txt(cOf(x.have)).includes(q) || txt(cOf(x.want)).includes(q) || (!x.want && `any ${MTL[x.tier]}`.toLowerCase().includes(q)));
     if (xs.length) return groups(xs, true);
