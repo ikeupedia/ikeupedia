@@ -100,7 +100,6 @@ begin
   if t is null then raise exception 'This card can''t be traded'; end if;
   s := public.ik_row(me);
   if not s.own ? have then raise exception 'You don''t have this card'; end if;
-  if have = any(coalesce(s.fav, '{}')) then raise exception 'This card is one of your favourite pulls. Switch it out of your favourites first'; end if;
   if want is not null then
     select tier into wt from public.ik_cards where id = want;
     if wt is distinct from t then raise exception 'Both cards need the same rarity'; end if;
@@ -147,7 +146,6 @@ begin
   if r.id is null or r.status <> 'open' then raise exception 'Someone already took this trade'; end if;
   if r.uid = me then raise exception 'This is your own trade'; end if;
   give := coalesce(r.want, give);
-  if exists (select 1 from public.ik_state q where q.id = me and give = any(coalesce(q.fav, '{}'))) then raise exception 'This card is one of your favourite pulls. Switch it out of your favourites first'; end if;
   select tier into gt from public.ik_cards where ik_cards.id = give;
   if gt is distinct from r.tier then raise exception 'Both cards need the same rarity'; end if;
   if me < r.uid then s := public.ik_row(me); a := public.ik_row(r.uid); else a := public.ik_row(r.uid); s := public.ik_row(me); end if;
