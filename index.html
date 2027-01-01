@@ -2572,7 +2572,7 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
   const sub = c => c ? esc(c.from || (eraOf[c.era] || {}).name || "") : "";
   const tl = t => `<span class="ttier" style="--g:${TG[t]}">${MTL[t]}</span>`;
   const favs = () => new Set(), myT = t => { const F = favs(); return [...by().values()].filter(c => mOwn[c.id] && !c.xev && mTier(c) === t && !F.has(c.id)); }, posted = () => new Set(((T && T.open) || []).filter(x => x.mine).map(x => x.have)), wish = id => !!(typeof mine === "object" && mine[id] && mine[id].want);
-  const redraw = () => { if (view === "trading") { const y = SC.scrollTop; render(); mMini(); SC.scrollTop = y; mm(); } };
+  const redraw = () => { if (view === "trading") { const y = SC.scrollTop, keep = [".tph", ".tgmc"].map(q => document.querySelector("#list " + q)); render(); keep.forEach((o, i) => { const n = document.querySelector("#list " + [".tph", ".tgmc"][i]); if (o && n && o.outerHTML === n.outerHTML) n.replaceWith(o); }); mMini(); SC.scrollTop = y; mm(); } };
   const btnOn = () => !!T;
 
   async function load(force) {
