@@ -5,6 +5,8 @@ create table if not exists public.ik_balls (
   wn int not null default 0
 );
 alter table public.ik_balls add column if not exists wn int not null default 0;
+alter table public.ik_balls add column if not exists sd date;
+alter table public.ik_balls add column if not exists sn int not null default 0;
 alter table public.ik_balls enable row level security;
 revoke all on public.ik_balls from anon, authenticated;
 
@@ -67,6 +69,8 @@ begin
     'balls', coalesce(b.balls, 0),
     'won', coalesce(b.won = public.ik_today() and b.wn >= 2, false),
     'fav', coalesce((select to_jsonb(coalesce(q.fav, '{}'::text[])) from public.ik_state q where q.id = me), '[]'::jsonb),
+    'sk', case when b.sd >= public.ik_today() - 1 then b.sn else 0 end,
+    'skt', coalesce(b.sd = public.ik_today(), false),
     'left', case when b.won = public.ik_today() then greatest(0, 2 - b.wn) else 2 end,
     'open', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'n', p.username, 'a', p.avatar, 'have', t.have, 'want', t.want, 'tier', t.tier, 'cost', t.cost, 'mine', t.uid = me, 'at', t.at) order by t.at desc)
       from (select * from public.ik_trades where status = 'open' order by at desc limit 300) t join public.profiles p on p.id = t.uid and (not p.hidden or p.id = me)), '[]'::jsonb),
@@ -82,13 +86,15 @@ begin
 end $$;
 
 create or replace function public.ik_catch_win() returns jsonb language plpgsql security definer set search_path = public as $$
-declare me uuid := auth.uid(); b public.ik_balls;
+declare me uuid := auth.uid(); b public.ik_balls; d date := public.ik_today(); n int; x int := 0;
 begin
   if not public.ik_trade_ok() then raise exception 'Trading isn''t open yet'; end if;
   b := public.ik_ball_row(me);
-  if b.won = public.ik_today() and b.wn >= 2 then raise exception 'You already won twice today, come back tomorrow'; end if;
-  update public.ik_balls set balls = balls + 1, wn = case when won = public.ik_today() then wn + 1 else 1 end, won = public.ik_today() where uid = me;
-  return public.ik_market();
+  if b.won = d and b.wn >= 2 then raise exception 'You already won twice today, come back tomorrow'; end if;
+  n := case when b.sd = d then b.sn when b.sd = d - 1 then b.sn + 1 else 1 end;
+  if b.sd is distinct from d and n % 7 = 0 then x := 1; end if;
+  update public.ik_balls set balls = balls + 1 + x, wn = case when won = d then wn + 1 else 1 end, won = d, sd = d, sn = n where uid = me;
+  return public.ik_market() || jsonb_build_object('bonus', x = 1);
 end $$;
 
 create or replace function public.ik_trade_post(have text, want text) returns jsonb language plpgsql security definer set search_path = public as $$
