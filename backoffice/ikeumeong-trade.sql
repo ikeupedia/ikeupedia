@@ -107,7 +107,7 @@ begin
     if s.own ? want then raise exception 'You already have this card'; end if;
   end if;
   if exists (select 1 from public.ik_trades where uid = me and status = 'open' and ik_trades.have = ik_trade_post.have) then raise exception 'You already posted this card'; end if;
-  if (select count(*) from public.ik_trades where uid = me and status = 'open') >= 5 then raise exception 'You can have 5 trades posted at a time'; end if;
+  if (select count(*) from public.ik_trades where uid = me and status = 'open') >= 3 then raise exception 'You can have 3 trades posted at a time'; end if;
   c := public.ik_tcost(t);
   b := public.ik_ball_row(me);
   if b.balls < c then raise exception 'Not enough tennis balls'; end if;
