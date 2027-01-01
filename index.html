@@ -1462,7 +1462,7 @@ if (OWNER) {
     <div class="ikpg"><b>ikeumeong collection</b><span><b>${own.length}</b> / ${P.size}</span><div class="ikbar"><i style="width:${(own.length / Math.max(1, P.size) * 100).toFixed(1)}%"></i></div></div>
     <div class="ikrt">${["Basic", "Silver", "Sapphire", "Gold", "Prism", "Live"].map((t, i) => `<div><i class="mrti ${["common", "rare", "srare", "ultra", "leg", "leg live"][i]}"></i><b>${TC[i]}</b>${t}</div>`).join("")}</div>
     <div class="iksk"><div><b>${sk ? `${sk}-day streak` : "No streak yet"}</b><small>${sk ? "7 days in a row = 1 free pack" : me ? "Open a pack every day to start one" : "Not on a streak right now"}</small></div><div class="iksd">${[0, 1, 2, 3, 4, 5, 6].map(i => `<i${i < skd ? ' class="on"' : ""}></i>`).join("")}</div></div>
-    <div class="ikh">Favourite pulls</div>${F.length ? `<div class="ikfs">${F.map(ikCardH).join("")}</div>` : `<p class="ikno">No ikeumeong cards yet.</p>`}${me ? `<p class="ikno ikfh">${auto ? (shw.length ? "Showing your profile showcase. " : "Showing your rarest cards. ") : ""}<button type="button" class="ikfb" data-ikfav>Switch cards</button></p>` : ""}
+    ${window.trUp ? trUp(d.n) : ""}<div class="ikh">Favourite pulls</div>${F.length ? `<div class="ikfs">${F.map(ikCardH).join("")}</div>` : `<p class="ikno">No ikeumeong cards yet.</p>`}${me ? `<p class="ikno ikfh">${auto ? (shw.length ? "Showing your profile showcase. " : "Showing your rarest cards. ") : ""}<button type="button" class="ikfb" data-ikfav>Switch cards</button></p>` : ""}
     ${AT.length ? `<div class="ikh">Almost there</div><div class="ikat">${AT.map(o => `<div><i class="${o.x.e.cover ? "" : "ic"}" style="${o.x.e.cover ? `background-image:url('${esc(o.x.e.cover)}')` : `background:${esc(o.x.e.color || "#d6dde0")}`}">${o.x.e.cover ? "" : esc(o.x.e.icon || "")}</i><p>${esc(o.x.e.name)}<small>${o.x.cs.length - o.g} ${o.x.cs.length - o.g === 1 ? "card" : "cards"} left</small><span class="ikbar"><i style="width:${(o.g / o.x.cs.length * 100).toFixed(0)}%"></i></span></p><em>${o.g}/${o.x.cs.length}</em></div>`).join("")}</div>` : ""}
     <div class="ikh">Badges</div>${B.length ? `<div class="ikbs">${B.slice(0, 6).map(bd).join("")}</div>` : `<p class="ikno">No badges yet. Adopt half of an era to earn one.</p>`}</div>${me ? `<p class="ikdis">Anyone can see your ikeumeong profile. If you don't want it to show up, turn on "Hide my profile" in Edit profile.</p>` : ""}${(requestAnimationFrame(mMini), "")}`;
   };
@@ -2016,7 +2016,7 @@ function mvShow() {
   const k = Math.min((Math.min(290, innerWidth * .86) - 90) / 214, (innerHeight - 220) / 310.4, .9);
   sc.firstChild.style.setProperty("--u", k + "px");
   v.querySelector(".mvtilt").className = `mvtilt ${MTN[t]}`;
-  v.querySelector(".mvcap").innerHTML = `<h3>${esc(c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version)}</h3><small>No. ${String(mNo(c.id)).padStart(3, "0")} <span class="mvtot">/ ${mSets().reduce((n, x) => n + x.cs.length, 0)}</span> · ${MTL[t]}</small><span class="mvst ${mOwn[c.id] ? "yes" : "no"}">${mOwn[c.id] ? "Collected" : "Not collected yet"}</span>${mOwn[c.id] ? "" : `<button type="button" class="mvadb" data-madopt${mBones < MCOST[t] ? " disabled" : ""}>Adopt for ${MCOST[t]} 🦴</button><p class="mvad">${mBones < MCOST[t] ? `You have ${mBones} bones · ${MCOST[t] - mBones} more needed` : `You have ${mBones} bones`}</p>`}`;
+  v.querySelector(".mvcap").innerHTML = `<h3>${esc(c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version)}</h3><small>No. ${String(mNo(c.id)).padStart(3, "0")} <span class="mvtot">/ ${mSets().reduce((n, x) => n + x.cs.length, 0)}</span> · ${MTL[t]}</small><span class="mvst ${mOwn[c.id] ? "yes" : "no"}">${mOwn[c.id] ? "Collected" : "Not collected yet"}</span>${mOwn[c.id] ? "" : `<button type="button" class="mvadb" data-madopt${mBones < MCOST[t] ? " disabled" : ""}>Adopt for ${MCOST[t]} 🦴</button><p class="mvad">${mBones < MCOST[t] ? `You have ${mBones} bones · ${MCOST[t] - mBones} more needed` : `You have ${mBones} bones`}</p>`}${window.trMv ? trMv(c) : ""}`;
   if (mvSet.length > 1) v.querySelector(".mvcap").insertAdjacentHTML("beforeend", `<div class="mvpg"><button type="button" data-mv="-1" aria-label="Previous card">‹</button><span>${mvI + 1} / ${mvSet.length}</span><button type="button" data-mv="1" aria-label="Next card">›</button></div>`);
   requestAnimationFrame(() => mLayout(sc.querySelector(".mf")));
 }
@@ -2518,6 +2518,7 @@ function ntList() {
   for (const [k, g] of Object.entries(ugGet())) { if (g.sn && Date.now() - Date.parse(g.sn) > 864e5) continue; if (!g.n) { const [b, ...r] = String(g.m || "").split("\n"); out.push({ a: 1, k: "g:" + k, t: g.at, un: !g.sn, h: `<a class="ntr" href="#profile" data-ntgo><span class="nti"><img src="images/ikeumeong-face.png" alt=""></span><span class="ntx"><b>${esc(b)}</b> ${esc(r.join(" "))}<small>From IKEUpedia · ${ago(g.at)}</small></span><span class="v">›</span></a>` }); continue; } out.push({ a: 1, k: "g:" + k, t: g.at, un: !g.sn, h: `<a class="ntr" href="#packs" data-ntgo><span class="nti"><img src="images/ikeumeong-face.png" alt=""></span><span class="ntx"><b>${g.n === 1 ? "A free pack for you!" : `${g.n} free packs for you!`}</b> ${esc(g.m || "A little gift from IKEUpedia, enjoy!")}<small>From IKEUpedia · ${ago(g.at)}</small></span><span class="v">›</span></a>` }); }
   if (gfOn()) out.push({ a: 1, t: GIFT.end + "T00:00:00+09:00", un: S.g !== GIFT.id && !gfSeen(), h: `<a class="ntr" href="#packs" data-ntgo><span class="nti"><img src="images/ikeumeong-face.png" alt=""></span><span class="ntx"><b>2 free packs for launch day!</b> Thank you everyone for the amazing feedback, enjoy the free packs!<small>From IKEUpedia</small></span><span class="v">›</span></a>` });
   if (mCan()) { const n = Math.max(0, MDAY - mUsed()) + mBonus(); out.push({ k: "pk:" + mDay(), t: mDay() + "T00:00:00+09:00", un: S.pk !== mDay(), h: `<a class="ntr" href="#packs" data-ntgo><span class="nti"><img src="images/ikeumeong-face.png" alt=""></span><span class="ntx"><b>${n > 1 ? `${n} ikeumeong packs` : "1 ikeumeong pack"}</b> ready to open<small>New packs every day at midnight KST</small></span><span class="v">›</span></a>` }); }
+  if (window.trNt) out.push(...trNt(S));
   const X = new Set(S.x || []); return out.filter(o => !o.k || !X.has(o.k)).sort((a, b) => (b.a || 0) - (a.a || 0) || (b.t > a.t) - (b.t < a.t));
 }
 function ntDraw() {
@@ -2570,7 +2571,7 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
   const nm = c => !c ? "Card" : c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version;
   const sub = c => c ? esc(c.from || (eraOf[c.era] || {}).name || "") : "";
   const tl = t => `<span class="ttier" style="--g:${TG[t]}">${MTL[t]}</span>`;
-  const mine = t => [...by().values()].filter(c => mOwn[c.id] && !c.xev && mTier(c) === t);
+  const favs = () => new Set((T && T.fav) || []), myT = t => { const F = favs(); return [...by().values()].filter(c => mOwn[c.id] && !c.xev && mTier(c) === t && !F.has(c.id)); }, posted = () => new Set(((T && T.open) || []).filter(x => x.mine).map(x => x.have)), wish = id => !!(typeof mine === "object" && mine[id] && mine[id].want);
   const redraw = () => { if (view === "trading") { const y = SC.scrollTop; render(); mMini(); SC.scrollTop = y; mm(); } };
   const btnOn = () => !!T;
 
@@ -2580,10 +2581,25 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
     const r = await ikRpc("ik_market"); if (!r.ok) return; if (!r.j || !r.j.ok) { T = null; no = true; redraw(); return; }
     by.m = null;
     const first = !T; T = r.j;
+    if (window.ntDraw) ntDraw(); if (view === "ikp" && !document.querySelector(".aus,.mskp,#mview:not([hidden])")) { const y = SC.scrollTop; render(); SC.scrollTop = y; }
     const mt = view === "packs" && document.querySelector("#list .mtop"); if (mt) { document.querySelector("#list .mtrb")?.remove(); mt.insertAdjacentHTML("afterend", trBtn()); }
     redraw(); news();
   }
   window.trLoad = load;
+  window.trUp = n => { if (!T) return ""; const xs = (T.open || []).filter(x => (x.n || "").toLowerCase() === String(n).toLowerCase()); if (!xs.length) return ""; return `<div class="ikh">Up for trade</div><div class="trup">${xs.map(x => { const c = cOf(x.have); return c ? `<button type="button" class="trupi" data-trgo="${x.id}"${x.mine ? " data-trmine" : ""}>${pic(c)}<span>${x.want ? `for ${esc(nm(cOf(x.want)))}` : `for any ${MTL[x.tier]}`}</span></button>` : ""; }).join("")}</div>`; };
+  window.trMv = c => { if (!T || !mOwn[c.id] || c.xev) return ""; const x = (T.open || []).find(z => z.mine && z.have === c.id); if (x) return `<button type="button" class="mvtrb on" data-trgo="${x.id}" data-trmine>${BALL(15)} Up for trade · See it</button>`; if (favs().has(c.id)) return `<p class="mvad">Favourite pulls can't be traded</p>`; return `<button type="button" class="mvtrb" data-trmv="${esc(c.id)}">${BALL(15)} Trade this card</button>`; };
+  window.trNt = S => { if (!T) return []; const o = [], seen = S.t || "", ok = t => Date.now() - Date.parse(t) < 3 * 864e5;
+    for (const h of T.hist || []) if (h.mine && h.at && ok(h.at)) { const g = cOf(h.gave), r = cOf(h.got); if (!g || !r) continue; o.push({ k: "tr:" + h.id, t: h.at, un: !seen || h.at > seen, h: `<a class="ntr" href="#trading" data-ntgo><span class="ntc">${typeof artS === "function" ? artS(r) : ""}</span><span class="ntx"><b>@${esc(h.n || "someone")} took your trade</b> You got ${esc(nm(r))} for ${esc(nm(g))}<small>Trading</small></span><span class="v">›</span></a>` }); }
+    for (const x of T.expd || []) if (x.at && ok(x.at)) { const c = cOf(x.have); if (!c) continue; o.push({ k: "te:" + x.id, t: x.at, un: !seen || x.at > seen, h: `<a class="ntr" href="#trading" data-ntgo><span class="ntc">${typeof artS === "function" ? artS(c) : ""}</span><span class="ntx"><b>Your trade ended</b> Nobody took ${esc(nm(c))} in 3 days. Your ${x.cost} tennis ball${x.cost === 1 ? " is" : "s are"} back<small>Trading</small></span><span class="v">›</span></a>` }); }
+    return o; };
+  document.addEventListener("click", e => {
+    const g = e.target.closest("[data-trgo]"), m = e.target.closest("[data-trmv]"); if (!g && !m) return;
+    if ($("mview") && !$("mview").hidden) mvClose();
+    if (m) { post(m.dataset.trmv); return; }
+    if (g.hasAttribute("data-trmine")) { tab = "mine"; fFocus = 0; } else { tab = "market"; fFocus = +g.dataset.trgo; }
+    if (view === "trading") redraw(); else location.hash = "trading";
+    if (fFocus) { let k = 0; const f = () => { const l = document.querySelector("#trl [data-tfx]"); if (l) { const h = l.closest(".trs"); SC.scrollTop += h.getBoundingClientRect().top - 120; } if (k++ < 8) setTimeout(f, 150); }; setTimeout(f, 200); }
+  });
   window.trBtn = () => btnOn() ? `<a class="mtrb" href="#trading">${BALL(18)}<b>Trading</b><span>${T.balls} tennis ball${T.balls === 1 ? "" : "s"} · ${T.won ? "come back tomorrow" : "play to win one"}</span><i>›</i></a>` : "";
 
   function news() {
@@ -2607,13 +2623,14 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
   }
   const grid = (cs, attr) => cs.length ? `<div class="tgr">${cs.map(c => `<button type="button" class="tgi" ${attr}="${esc(c.id)}">${pic(c)}<span>${esc(nm(c))}</span></button>`).join("")}</div>` : `<p class="tmt">No cards here yet.</p>`;
 
-  function post() {
-    const tiers = [0, 1, 2, 3, 4, 5].filter(t => mine(t).length);
-    if (!tiers.length) { mPop(`<h3>No cards yet</h3><p>Open some packs first, then come back to trade.</p>`, "Okay"); return; }
+  function post(pre) {
+    const PS = posted(), avail = t => myT(t).filter(c => !PS.has(c.id)), tiers = [0, 1, 2, 3, 4, 5].filter(t => avail(t).length);
+    if (!tiers.length && !pre) { mPop(`<h3>No cards to trade</h3><p>Open some packs first, then come back to trade. Favourite pulls and cards you already posted can't be picked.</p>`, "Okay"); return; }
     let t = tiers.includes(3) ? 3 : tiers[tiers.length - 1], have = null;
-    const step1 = () => `<h3>What do you want to trade?</h3><p class="tshs">Pick one of your cards.</p><div class="tchips">${tiers.map(k => `<button type="button" class="tchip${k === t ? " on" : ""}" data-tt="${k}" style="--g:${TG[k]}"><em></em>${MTL[k]}</button>`).join("")}</div>${grid(mine(t), "data-th")}`;
+    if (pre) { const pc = cOf(pre); t = mTier(pc); have = pre; }
+    const step1 = () => `<h3>What do you want to trade?</h3><p class="tshs">Pick one of your cards.${favs().size ? " Favourite pulls can't be traded." : ""}</p><div class="tchips">${tiers.map(k => `<button type="button" class="tchip${k === t ? " on" : ""}" data-tt="${k}" style="--g:${TG[k]}"><em></em>${MTL[k]}</button>`).join("")}</div>${grid(avail(t), "data-th")}`;
     const step2 = () => { const c = cOf(have), ws = [...by().values()].filter(x => !mOwn[x.id] && !x.xev && mTier(x) === t); return `<button type="button" class="tbk" data-tb>← Back</button><h3>What do you want for it?</h3><p class="tshs">Same rarity only: ${MTL[t]}.</p><div class="tpk">${pic(c)}<span>${esc(nm(c))}<small>${sub(c)}</small></span></div><button type="button" class="tany" data-tw="" style="--t:${MTB[t]}"><b>Any ${MTL[t]} card</b><small>Anyone can trade you a ${MTL[t]} card you don't have</small></button>${grid(ws, "data-tw")}`; };
-    const el = sheet(step1(), async (ev, el) => {
+    const el = sheet(pre ? step2() : step1(), async (ev, el) => {
       const c = el.querySelector(".tshc"), tt = ev.target.closest("[data-tt]"), th = ev.target.closest("[data-th]"), tw = ev.target.closest("[data-tw]");
       if (tt) { t = +tt.dataset.tt; c.innerHTML = c.querySelector(".tshx").outerHTML + step1(); return; }
       if (th) { have = th.dataset.th; c.innerHTML = c.querySelector(".tshx").outerHTML + step2(); c.scrollTop = 0; return; }
@@ -2628,7 +2645,7 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
       if (go && !go.disabled) {
         go.disabled = true; const r = await ikRpc("ik_trade_post", { have, want: c.dataset.want || null });
         if (!r.ok) { go.disabled = false; go.insertAdjacentHTML("beforebegin", `<p class="terr">${esc(r.m)}</p>`); return; }
-        T = r.j; el.remove(); tab = "mine"; redraw();
+        T = r.j; el.remove(); tab = "mine"; fFocus = 0; if (view === "trading") redraw(); else location.hash = "trading";
       }
     });
     return el;
@@ -2648,7 +2665,7 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
       return el;
     };
     if (want) return confirm(want.id);
-    const cs = mine(x.tier);
+    const cs = myT(x.tier);
     sheet(`<h3>Pick a card to give</h3><p class="tshs">@${esc(x.n)} takes any ${MTL[x.tier]} card they don't have.</p>${grid(cs, "data-tg")}`, (ev, el) => { const g = ev.target.closest("[data-tg]"); if (g) { el.remove(); confirm(g.dataset.tg); } });
   }
 
@@ -2669,21 +2686,22 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
   function row(x) {
     const h = cOf(x.have), w = x.want ? cOf(x.want) : null;
     let b, note = "";
-    if (x.mine) { b = `<button type="button" class="trk g" data-tcx="${x.id}">Cancel</button>`; note = `<i class="trwait"></i>Waiting for someone to trade`; }
+    if (x.mine) { const hl = Math.max(1, Math.ceil((Date.parse(x.at) + 3 * 864e5 - Date.now()) / 36e5)); b = `<button type="button" class="trk g" data-tcx="${x.id}">Cancel</button>`; note = `<i class="trwait"></i>Waiting for someone to trade · ends in ${hl < 24 ? hl + " hr" : Math.ceil(hl / 24) + " d"}`; }
     else if (mOwn[x.have]) { b = `<button type="button" class="trk off" disabled>Owned</button>`; note = "You already have their card"; }
-    else if (w ? !mOwn[w.id] : !mine(x.tier).length) { b = `<button type="button" class="trk off" disabled>Trade<small>${BALL(11)} ${x.cost}</small></button>`; note = w ? "You don't have the card they want" : `You have no ${MTL[x.tier]} card`; }
+    else if (w ? !mOwn[w.id] : !myT(x.tier).length) { b = `<button type="button" class="trk off" disabled>Trade<small>${BALL(11)} ${x.cost}</small></button>`; note = w ? "You don't have the card they want" : `You have no ${MTL[x.tier]} card`; }
     else if (T.balls < x.cost) { b = `<button type="button" class="trk off" disabled>Trade<small>${BALL(11)} ${x.cost}</small></button>`; note = `You need ${x.cost} tennis ball${x.cost === 1 ? "" : "s"}`; }
     else b = `<button type="button" class="trk" data-tk="${x.id}">Trade<small>${BALL(11)} ${x.cost}</small></button>`;
     const want = w ? pic(w) : `<i class="tpc tanyc" style="--t:${MTB[x.tier]}"><b>Any</b><span>${MTL[x.tier]}</span></i>`;
-    return `<div class="trw"><div class="tru"><a href="#ik-${esc(x.n)}"><img src="${esc(x.a || "images/ikeumeong-face.png")}" alt="" loading="lazy"><b>${x.mine ? "You" : "@" + esc(x.n)}</b></a><small>${x.at ? ago(x.at) : ""}</small></div><div class="trb"><div class="trp">${pic(h)}<span class="tar">⇄</span>${want}</div><div class="trm"><b>${esc(nm(h))}</b><span>for ${w ? esc(nm(w)) : `any ${MTL[x.tier]} card`}</span>${note ? `<em>${note}</em>` : ""}</div>${b}</div></div>`;
+    return `<div class="trw"><div class="tru"><a href="#ik-${esc(x.n)}"><img src="${esc(x.a || "images/ikeumeong-face.png")}" alt="" loading="lazy"><b>${x.mine ? "You" : "@" + esc(x.n)}</b></a><small>${x.at ? ago(x.at) : ""}</small></div><div class="trb"><div class="trp">${pic(h)}<span class="tar">⇄</span>${want}</div><div class="trm">${!x.mine && wish(x.have) ? `<i class="trwl">♥ On your wishlist</i>` : ""}<b>${esc(nm(h))}</b><span>for ${w ? esc(nm(w)) : `any ${MTL[x.tier]} card`}</span>${note ? `<em>${note}</em>` : ""}</div>${b}</div></div>`;
   }
-  let fCan = true, fTier = -1, fQ = "";
+  let fCan = true, fTier = -1, fQ = "", fFocus = 0;
   const more = new Set();
-  const canDo = x => !x.mine && !mOwn[x.have] && (x.want ? !!mOwn[x.want] : mine(x.tier).length > 0) && T.balls >= x.cost;
+  const canDo = x => !x.mine && !mOwn[x.have] && (x.want ? !!mOwn[x.want] : myT(x.tier).length > 0) && T.balls >= x.cost;
   const txt = c => c ? `${nm(c)} ${c.type} ${c.version} ${c.detail || ""} ${(eraOf[c.era] || {}).name || ""}`.toLowerCase() : "";
-  const groups = (xs, lim) => { const out = [5, 4, 3, 2, 1, 0].map(t => [t, xs.filter(x => x.tier === t)]).filter(g => g[1].length); return out.map(([t, g]) => { const all = !lim || more.has(t) || g.length <= 5; return `<div class="trs"><h4 class="trh"><em style="--g:${TG[t]}"></em>${MTL[t]} trades<span>${BALL(12)} ${COST[t]} each</span></h4>${(all ? g : g.slice(0, 5)).map(row).join("")}${all ? "" : `<button type="button" class="trmo" data-tmore="${t}">See all ${g.length} ${MTL[t]} trades</button>`}</div>`; }).join(""); };
+  const groups = (xs, lim) => { const out = [5, 4, 3, 2, 1, 0].map(t => [t, xs.filter(x => x.tier === t).sort((a, b) => wish(b.have) - wish(a.have))]).filter(g => g[1].length); return out.map(([t, g]) => { const all = !lim || more.has(t) || g.length <= 5; return `<div class="trs"><h4 class="trh"><em style="--g:${TG[t]}"></em>${MTL[t]} trades<span>${BALL(12)} ${COST[t]} each</span></h4>${(all ? g : g.slice(0, 5)).map(row).join("")}${all ? "" : `<button type="button" class="trmo" data-tmore="${t}">See all ${g.length} ${MTL[t]} trades</button>`}</div>`; }).join(""); };
   function mlist() {
     const mk = (T.open || []).filter(x => !x.mine), q = fQ.trim().toLowerCase();
+    if (fFocus) { const f = mk.find(x => x.id === fFocus); if (f) return `<div class="trs"><h4 class="trh"><em style="--g:${TG[f.tier]}"></em>${esc("@" + f.n)}'s trade<span>${BALL(12)} ${COST[f.tier]}</span></h4>${row(f)}<button type="button" class="trmo" data-tfx>See all trades</button></div>`; fFocus = 0; }
     let xs = mk.filter(x => (!fCan || canDo(x)) && (fTier < 0 || x.tier === fTier));
     if (q) xs = xs.filter(x => (x.n || "").toLowerCase().includes(q.replace(/^@/, "")) || txt(cOf(x.have)).includes(q) || txt(cOf(x.want)).includes(q) || (!x.want && `any ${MTL[x.tier]}`.toLowerCase().includes(q)));
     if (xs.length) return groups(xs, true);
@@ -2718,7 +2736,7 @@ ${tab === "market" ? `<button type="button" class="tpost" data-tpost>+ Post a tr
 
   $("list").addEventListener("click", async e => {
     if (view !== "trading") return;
-    const tb = e.target.closest("[data-ttab]"); if (tb) { tab = tb.dataset.ttab; redraw(); return; }
+    const tb = e.target.closest("[data-ttab]"); if (tb) { tab = tb.dataset.ttab; fFocus = 0; redraw(); return; }
     if (e.target.closest("[data-tcan1]")) { fCan = true; fTier = -1; fQ = ""; redraw(); $("trl")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (e.target.closest("[data-tcan]")) { fCan = !fCan; redraw(); return; }
     const tf = e.target.closest("[data-tf]"); if (tf) { fTier = +tf.dataset.tf; redraw(); return; }
@@ -2739,6 +2757,9 @@ ${tab === "market" ? `<button type="button" class="tpost" data-tpost>+ Post a tr
 .mtrb b{font-size:13px;font-weight:800}.mtrb span{flex:1;min-width:0;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mtrb i{font-style:normal;font-size:16px;line-height:1;color:var(--mut)}
 .tph{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:20px;background:var(--pan);box-shadow:0 1px 3px #0000000d;color:var(--ink);text-decoration:none}.tph .tmea{width:52px;height:52px;border-radius:16px}.tphn{flex:1;min-width:0}.tphn b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tphn small{display:block;font-size:12px;color:var(--mut)}.tphn em{display:block;font-style:normal;font-size:12px;font-weight:700;color:light-dark(#3b5fa8,#8fb0ee);margin-top:2px}.tph .tmeb{padding:6px 12px 6px 8px}
 .thw{margin:10px auto 0}.thw+.ttabs{margin-top:10px}
+.trwl{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;color:#d2456a;background:light-dark(#fde9ef,#3a2229);border-radius:99px;padding:2px 7px;margin-bottom:3px}
+.trup{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}.trupi{font:inherit;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);min-width:0}.trupi .tpm{width:100%}.trupi span{display:block;font-size:10.5px;color:var(--mut);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mvtrb{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px auto 0;font:inherit;font-size:14px;font-weight:800;color:light-dark(#fff,#111);background:light-dark(#2e3138,#e7e7ea);border:0;border-radius:99px;padding:9px 18px;cursor:pointer}.mvtrb.on{background:light-dark(#f1f6df,#2a3120);color:var(--ink)}
 .trmine{font-size:13px;color:var(--mut);line-height:1.4;margin:0 0 4px}.trw .trm em:has(.trwait){color:#5b8a1e}.trwait{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8fb33a;margin-right:5px;vertical-align:1px;animation:trwp 1.6s ease-in-out infinite}@keyframes trwp{50%{opacity:.3}}
 .trnote{display:block;width:100%;text-align:left;font:inherit;border:0;cursor:pointer;margin:0 0 10px;padding:10px 12px;border-radius:14px;background:light-dark(#f1f6df,#2a3120);color:var(--ink)}.trnote b{font-size:14px}.trnote small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
 .trbar{position:static!important;margin:0 0 4px}
