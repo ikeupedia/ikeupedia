@@ -2731,7 +2731,7 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
 <a class="tph" href="#ik-${esc(un)}"><i class="tmea"${pPic.av ? ` style="background-image:url('${esc(pPic.av)}')"` : ""}></i><span class="tphn"><b>@${esc(un)}</b><small>${my.length} posted · ${hi.length} traded · ${Object.keys(mOwn).length} cards</small><em>See my IKEUprofile ›</em></span><span class="tmeb">${BALL(18)}<b>${T.balls}</b></span></a>
 <div class="tbox tgmc"><img src="images/jakey-game/5.webp" alt=""><div><b>Jakey's catch</b><small>${T.won ? "You won today's 2 balls! Come back tomorrow" : T.left === 1 ? "1 more tennis ball to win today" : "Win up to 2 tennis balls a day"}</small></div><button type="button" class="tpl" data-tgm>${T.won ? "Play for fun" : "Play"}</button></div><button type="button" class="mhow thw" data-thow>How to trade</button>
 <div class="ttabs">${[["market", "Market"], ["mine", `My trades${my.length ? ` (${my.length})` : ""}`], ["hist", "History"]].map(([k, l]) => `<button type="button" class="${tab === k ? "on" : ""}" data-ttab="${k}">${l}</button>`).join("")}</div>
-${tab === "market" ? `<button type="button" class="tpost" data-tpost>+ Post a trade</button>` : ""}${list}`;
+${tab === "market" ? `<p class="trmine">All the trades people posted are here. Careful: when you trade a card, you get the new one and the card you gave goes away from your collection.</p><div style="height:10px"></div><button type="button" class="tpost" data-tpost>+ Post a trade</button>` : ""}${list}`;
   }
   VIEWS.trading = vTrade;
   if (location.hash === "#trading") setTimeout(route, 0);
