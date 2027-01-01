@@ -2583,7 +2583,7 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
     const r = await ikRpc("ik_market"); if (!r.ok) return; if (!r.j || !r.j.ok) { T = null; no = true; redraw(); return; }
     by.m = null;
     const first = !T; T = r.j;
-    if (first && view === "packs" && !document.querySelector("#mop:not([hidden]),#mpp:not([hidden]),#mview,.mskp")) { const y = SC.scrollTop; render(); SC.scrollTop = y; }
+    const mt = view === "packs" && document.querySelector("#list .mtop"); if (mt) { document.querySelector("#list .mtrb")?.remove(); mt.insertAdjacentHTML("afterend", trBtn()); }
     redraw(); news();
   }
   window.trLoad = load;
