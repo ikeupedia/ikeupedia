@@ -35,7 +35,7 @@ create or replace function public.ik_trade_ok() returns boolean language sql sta
 $$;
 
 create or replace function public.ik_tcost(t int) returns int language sql immutable as $$
-  select (array[1, 1, 2, 3, 4, 5])[t + 1];
+  select (array[1, 2, 3, 4, 5, 10])[t + 1];
 $$;
 
 create or replace function public.ik_ball_row(me uuid) returns public.ik_balls language plpgsql security definer set search_path = public as $$

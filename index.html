@@ -2561,7 +2561,7 @@ setInterval(() => { if (clUid() && document.visibilityState === "visible") clPeo
 window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auAsk = auAsk;
 (() => {
   const BALL = s => `<svg class="tball" width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#afc65a" stroke="#2e3138" stroke-width="8"/><path d="M20 28 Q42 50 20 74 M80 28 Q58 50 80 74" fill="none" stroke="#fff" stroke-width="7"/></svg>`;
-  const COST = [1, 1, 2, 3, 4, 5];
+  const COST = [1, 2, 3, 4, 5, 10], TG = ["linear-gradient(135deg,#3d3e43,#222326 50%,#36373c)", "linear-gradient(135deg,#d0d1d5,#999aa1 50%,#c6c7cc)", "linear-gradient(135deg,#9fd0ff,#3b7fd9 50%,#8cc4ff)", "linear-gradient(135deg,#fff0a8,#d9a520 45%,#fff3b8 60%,#c48f14)", "conic-gradient(from 200deg,#ff6b8b,#ffb35c,#ffe45c,#6be07a,#5cc8ff,#7a6bff,#d66bff,#ff6b8b)", "conic-gradient(from 200deg,#ff8fb1,#e0243b,#fff,#ff5a7a,#ffc2d4,#d91f36,#fff,#ff8fb1)"];
   let T = null, no = false, tab = "market", busy = false, rel = 0;
   const by = () => by.m || (by.m = mById());
   const cOf = id => by().get(id);
@@ -2572,7 +2572,7 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
   };
   const nm = c => !c ? "Card" : c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version;
   const sub = c => c ? esc(c.from || (eraOf[c.era] || {}).name || "") : "";
-  const tl = t => `<span class="ttier" style="--t:${MTB[t]}">${MTL[t]}</span>`;
+  const tl = t => `<span class="ttier" style="--g:${TG[t]}">${MTL[t]}</span>`;
   const mine = t => [...by().values()].filter(c => mOwn[c.id] && !c.xev && mTier(c) === t);
   const redraw = () => { if (view === "trading") { const y = SC.scrollTop; render(); SC.scrollTop = y; } };
   const btnOn = () => !!T;
@@ -2614,7 +2614,7 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
     const tiers = [0, 1, 2, 3, 4, 5].filter(t => mine(t).length);
     if (!tiers.length) { mPop(`<h3>No cards yet</h3><p>Open some packs first, then come back to trade.</p>`, "Okay"); return; }
     let t = tiers.includes(3) ? 3 : tiers[tiers.length - 1], have = null;
-    const step1 = () => `<h3>What do you want to trade?</h3><p class="tshs">Pick one of your cards.</p><div class="tchips">${tiers.map(k => `<button type="button" class="tchip${k === t ? " on" : ""}" data-tt="${k}" style="--t:${MTB[k]}">${MTL[k]}</button>`).join("")}</div>${grid(mine(t), "data-th")}`;
+    const step1 = () => `<h3>What do you want to trade?</h3><p class="tshs">Pick one of your cards.</p><div class="tchips">${tiers.map(k => `<button type="button" class="tchip${k === t ? " on" : ""}" data-tt="${k}" style="--g:${TG[k]}"><em></em>${MTL[k]}</button>`).join("")}</div>${grid(mine(t), "data-th")}`;
     const step2 = () => { const c = cOf(have), ws = [...by().values()].filter(x => !mOwn[x.id] && !x.xev && mTier(x) === t); return `<button type="button" class="tbk" data-tb>← Back</button><h3>What do you want for it?</h3><p class="tshs">Same rarity only: ${MTL[t]}.</p><div class="tpk">${pic(c)}<span>${esc(nm(c))}<small>${sub(c)}</small></span></div><button type="button" class="tany" data-tw="" style="--t:${MTB[t]}"><b>Any ${MTL[t]} card</b><small>Anyone can trade you a ${MTL[t]} card you don't have</small></button>${grid(ws, "data-tw")}`; };
     const el = sheet(step1(), async (ev, el) => {
       const c = el.querySelector(".tshc"), tt = ev.target.closest("[data-tt]"), th = ev.target.closest("[data-th]"), tw = ev.target.closest("[data-tw]");
@@ -2689,8 +2689,9 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
       : tab === "mine" ? (my.length ? my.map(row).join("") : `<p class="tmt">You have no trades posted.</p>`)
       : (hi.length ? hi.map(h => { const g = cOf(h.gave), o = cOf(h.got); return `<div class="thi">${pic(g, "sm")}<span class="tar">→</span>${pic(o, "sm")}<div><b>With @${esc(h.n || "someone")}</b><small>You gave ${esc(nm(g))}, got ${esc(nm(o))}</small></div></div>`; }).join("") : `<p class="tmt">No trades yet.</p>`);
     return `<h2 class="ptl" style="margin-top:22px">Trading</h2><p class="pmut">Trade photocards with other ikeumeong players. Cards of the same rarity only.</p><a class="tg lnk eback" href="#packs">← ikeumeong</a>
-<div class="trow"><div class="tbox tbal">${BALL(30)}<b>${T.balls}</b><span>tennis ball${T.balls === 1 ? "" : "s"}</span></div><div class="tbox tgmc"><img src="images/jakey-game/5.webp" alt=""><div><b>Jakey's catch</b><small>${T.won ? "You won today's ball! Come back tomorrow" : "Win once a day for a tennis ball"}</small><button type="button" class="tpl" data-tgm>${T.won ? "Play for fun" : "Play"}</button></div></div></div>
-<div class="tbox tcost"><h4>Tennis balls per trade</h4><div class="tcg">${MTL.map((n, i) => `<span><em style="--t:${MTB[i]}"></em>${n}<b>${BALL(12)} ${COST[i]}</b></span>`).join("")}</div><p>Both players pay. When you post a trade, the balls are kept aside and come back if you cancel.</p></div>
+<div class="tbox tme"><a class="tmeu" href="#ik-${esc(pInfo.un || "")}"><i class="tmea"${pPic.av ? ` style="background-image:url('${esc(pPic.av)}')"` : ""}></i><span><b>@${esc(pInfo.un || auName())}</b><small>See your profile as others see it ›</small></span></a><span class="tmeb">${BALL(18)}<b>${T.balls}</b></span></div>
+<div class="tbox tgmc"><img src="images/jakey-game/5.webp" alt=""><div><b>Jakey's catch</b><small>${T.won ? "You won today's ball! Come back tomorrow" : "Win once a day for a tennis ball"}</small></div><button type="button" class="tpl" data-tgm>${T.won ? "Play for fun" : "Play"}</button></div>
+<div class="tbox tcost"><h4>Tennis balls per trade</h4><div class="tcg">${MTL.map((n, i) => `<span><em style="--g:${TG[i]}"></em>${n}<b>${BALL(12)} ${COST[i]}</b></span>`).join("")}</div><p>Both players pay. When you post a trade, the balls are kept aside and come back if you cancel.</p></div>
 <div class="ttabs">${[["market", "Market"], ["mine", `My trades${my.length ? ` (${my.length})` : ""}`], ["hist", "History"]].map(([k, l]) => `<button type="button" class="${tab === k ? "on" : ""}" data-ttab="${k}">${l}</button>`).join("")}</div>
 ${tab !== "hist" ? `<button type="button" class="tpost" data-tpost>+ Post a trade</button>` : ""}${list}`;
   }
@@ -2712,18 +2713,18 @@ ${tab !== "hist" ? `<button type="button" class="tpost" data-tpost>+ Post a trad
 .tball{flex:none;vertical-align:-2px}
 .mtrb{display:flex;align-items:center;gap:7px;max-width:300px;margin:-20px auto 22px;padding:7px 10px;background:var(--pan);border-radius:10px;box-shadow:0 1px 3px #0000001a;text-decoration:none;color:var(--ink)}
 .mtrb b{font-size:13px;font-weight:800}.mtrb span{flex:1;min-width:0;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mtrb i{font-style:normal;font-size:16px;line-height:1;color:var(--mut)}
-.trow{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;margin-top:16px}
+.tbox.tme{display:flex;align-items:center;gap:10px;margin-top:16px;padding:10px 12px}.tmeu{display:flex;align-items:center;gap:10px;flex:1;min-width:0;color:var(--ink);text-decoration:none}.tmea{flex:none;width:40px;height:40px;border-radius:12px;background:light-dark(#e7e9ef,#2c2d33) url(images/ikeumeong-face.png) center/cover}.tmeu span{min-width:0}.tmeu b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tmeu small{display:block;font-size:12px;color:var(--mut)}
+.tmeb{display:flex;align-items:center;gap:5px;flex:none;background:light-dark(#f1f6df,#2a3120);border-radius:99px;padding:5px 11px 5px 7px}.tmeb b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
 .tbox{background:var(--pan);border-radius:18px;padding:14px;box-shadow:0 1px 3px #0000000d}
-.tbal{display:flex;flex-direction:column;justify-content:center}.tbal b{font-size:30px;font-weight:800;line-height:1.1;margin-top:4px}.tbal span{font-size:13px;color:var(--mut)}
-.tgmc{display:flex;gap:10px;align-items:center;background:linear-gradient(180deg,light-dark(#cfe0ff,#24335e),light-dark(#e9f3e3,#1f2b24))}.tgmc img{width:64px;flex:none}.tgmc b{font-size:15px;font-weight:800;display:block}.tgmc small{display:block;font-size:12px;color:var(--mut);margin:2px 0 8px;line-height:1.3}
-.tpl{font:inherit;font-size:13px;font-weight:800;color:light-dark(#fff,#111);background:light-dark(#2e3138,#e7e7ea);border:0;border-radius:99px;padding:7px 16px;cursor:pointer}
+.tbox.tgmc{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px 12px;background:linear-gradient(180deg,light-dark(#cfe0ff,#24335e),light-dark(#e9f3e3,#1f2b24))}.tgmc img{width:50px;flex:none}.tgmc>div{flex:1;min-width:0}.tgmc b{font-size:15px;font-weight:800;display:block}.tgmc small{display:block;font-size:12px;color:var(--mut);margin-top:1px;line-height:1.3}
+.tpl{flex:none;font:inherit;font-size:13px;font-weight:800;color:light-dark(#fff,#111);background:light-dark(#2e3138,#e7e7ea);border:0;border-radius:99px;padding:8px 16px;cursor:pointer}
 .tcost{margin-top:10px}.tcost h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}.tcost p{font-size:12px;color:var(--mut);margin:8px 0 0;line-height:1.4}
-.tcg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tcg span{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px;font-weight:600;background:light-dark(#f4f5f8,#26272c);border-radius:10px;padding:6px 8px}.tcg em{width:9px;height:9px;border-radius:3px;background:var(--t)}.tcg b{margin-left:auto;display:flex;align-items:center;gap:3px}
+.tcg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tcg span{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px;font-weight:600;background:light-dark(#f4f5f8,#26272c);border-radius:10px;padding:6px 8px}.tcg em{flex:none;width:10px;height:10px;border-radius:3px;background:var(--g)}.tcg b{margin-left:auto;display:flex;align-items:center;gap:3px}
 .ttabs{display:flex;gap:8px;margin:16px 0 10px;overflow-x:auto}.ttabs button{font:inherit;font-size:14px;font-weight:600;white-space:nowrap;color:var(--ink);border:1px solid light-dark(#e3e5ea,#34353b);background:var(--pan);border-radius:99px;padding:8px 14px;cursor:pointer}.ttabs .on{background:light-dark(#2e3138,#e7e7ea);color:light-dark(#fff,#111);border-color:transparent}
 .tpost{display:block;width:100%;font:inherit;font-weight:800;font-size:15px;color:var(--ink);background:var(--pan);border:2px dashed light-dark(#c9cdd6,#44454c);border-radius:16px;padding:13px;margin-bottom:10px;cursor:pointer}
 .tls{background:var(--pan);border-radius:18px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px #0000000d}
 .tlh{display:flex;align-items:center;gap:8px}.tlh a{display:flex;align-items:center;gap:8px;flex:1;min-width:0;color:var(--ink);text-decoration:none}.tlh img{width:28px;height:28px;border-radius:9px;object-fit:cover}.tlh b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ttier{font-size:11px;font-weight:800;color:#fff;background:var(--t);border-radius:99px;padding:3px 8px}
+.ttier{font-size:11px;font-weight:800;color:#fff;text-shadow:0 1px 2px #0006;background:var(--g);border-radius:99px;padding:3px 8px}
 .tlx{display:grid;grid-template-columns:1fr 30px 1fr;align-items:start;gap:4px;margin:10px 0}.tlx>div{text-align:center;min-width:0}.tlx small{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--mut);margin-bottom:5px}.tlx>div>span{display:block;font-size:12px;font-weight:600;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tar{align-self:center;text-align:center;color:var(--mut);font-size:20px}
 .tpc{display:block;width:min(96px,100%);margin:0 auto;aspect-ratio:214/310;border-radius:7px;border:3px solid var(--t);background:#ddd center/cover;box-shadow:0 2px 6px #0002}.tpc.sm{width:40px;border-width:2px;border-radius:5px;margin:0}
@@ -2735,7 +2736,7 @@ ${tab !== "hist" ? `<button type="button" class="tpost" data-tpost>+ Post a trad
 .tsh{align-items:end}.tshc{position:relative;width:min(520px,100vw);max-height:88vh;overflow-y:auto;background:var(--pan,#fff);border-radius:22px 22px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));animation:tshu .3s ease-out}@keyframes tshu{from{transform:translateY(40px);opacity:0}}
 .tshc h3{font-size:19px;margin:0 30px 4px 0}.tshs{font-size:13px;color:var(--mut);margin:0 0 12px}.tshx{position:absolute;top:14px;right:14px;font:inherit;width:32px;height:32px;border-radius:50%;border:0;background:light-dark(#eceef2,#2c2d33);color:var(--ink);cursor:pointer}
 .tbk{font:inherit;font-size:13px;font-weight:600;background:none;border:0;color:var(--mut);padding:0;margin-bottom:8px;cursor:pointer}
-.tchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tchip{font:inherit;font-size:13px;font-weight:700;border:2px solid var(--t);color:var(--ink);background:none;border-radius:99px;padding:5px 11px;cursor:pointer}.tchip.on{background:var(--t);color:#fff}
+.tchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tchip{display:flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:700;border:1px solid light-dark(#e3e5ea,#34353b);color:var(--ink);background:var(--pan);border-radius:99px;padding:6px 12px;cursor:pointer}.tchip em{width:10px;height:10px;border-radius:3px;background:var(--g)}.tchip.on{background:light-dark(#2e3138,#e7e7ea);color:light-dark(#fff,#111);border-color:transparent}
 .tgr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tgi{font:inherit;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);min-width:0}.tgi span{display:block;font-size:10.5px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tpk{display:flex;align-items:center;gap:10px;background:light-dark(#f4f5f8,#26272c);border-radius:14px;padding:8px;margin-bottom:10px}.tpk .tpc{width:44px;margin:0}.tpk span{font-size:14px;font-weight:700}.tpk small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
 .tany{display:block;width:100%;text-align:left;font:inherit;background:none;border:2px dashed var(--t);border-radius:14px;padding:10px 12px;margin-bottom:12px;cursor:pointer;color:var(--ink)}.tany b{display:block;font-size:14px}.tany small{font-size:12px;color:var(--mut)}
