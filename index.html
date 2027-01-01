@@ -1440,7 +1440,7 @@ if (OWNER) {
   const ikFb = n => { const st = lbFr[n]; return st === "r" ? `<button type="button" class="lbfb" data-lbf="${esc(n)}">Accept friend request</button>` : st === "f" ? `<button type="button" class="lbfb on" data-lbf="${esc(n)}">✓ Friends</button>` : st === "s" ? `<button type="button" class="lbfb sent" data-lbf="${esc(n)}">Request sent</button>` : `<button type="button" class="lbfb" data-lbf="${esc(n)}">+ Add friend</button>`; };
   const ikCardH = c => `<span class="mc own ikfc t${mTier(c)}">${c.live ? mCard(c, 1).replace(/<i class="mimg"[^>]*><\/i>/, `<video class="mimg" src="${esc(c.live)}" poster="${esc(c.img)}" muted autoplay loop playsinline preload="metadata" disablepictureinpicture></video>`) : mCard(c, 1)}</span>`;
   VIEWS.ikp = () => {
-    const n = window.ikpN || "", me = ikMe(n), c = ikGet(n), d = c.d, top = `<h2 class="ptl" style="margin-top:22px">${me ? "My IKEUprofile" : `@${esc(n)}'s IKEUprofile`}</h2><p class="pmut">${me ? "Your ikeumeong level, badges and cards up for trade, all in one place." : "Their ikeumeong level, badges and cards up for trade, all in one place."}</p>${qkNav("ikp")}${window.lbBack ? `<a class="tg lnk eback lbbk" href="#leaderboard">← Leaderboard</a>` : ""}`;
+    const n = window.ikpN || "", me = ikMe(n), c = ikGet(n), d = c.d, top = `<h2 class="ptl" style="margin-top:22px">${me ? "My IKEUprofile" : `@${esc(n)}'s IKEUprofile`}</h2><p class="pmut">${me ? "Your ikeumeong level, badges and cards up for trade, all in one place." : "Their ikeumeong level, badges and cards up for trade, all in one place."}</p>${qkNav("ikp")}${window.lbBack ? `<a class="tg lnk eback lbbk" href="#leaderboard">← Leaderboard</a>` : window.trBack ? `<a class="tg lnk eback lbbk" href="#trading">← Back to market</a>` : ""}`;
     if (!d) return top + (c.ld ? `<p class="empty">Loading…</p>` : `<p class="empty">This profile isn't available.</p>`);
     const P = ikPool(), own = me ? Object.keys(mOwn).filter(k => mOwn[k] && P.has(k)) : (d.own || []).filter(k => P.has(k)), has = new Set(own), opened = me ? Math.max(mPkN, d.opened || 0) : d.opened || 0;
     const L = ikLvOf(ikXp(own.length, opened)), pr = L.max ? 1 : Math.min(1, (L.xp - L.a) / (L.b - L.a)), av = me ? pPic.av || d.a : d.a, lu = LBU.find(u => u.n.toLowerCase() === n), cv = me ? pPic.cv || "" : (lu && lu.cv) || "";
@@ -2054,15 +2054,15 @@ function nstrip() {
   const u = UPDATES.undisclosed.length;
   $("nstrip").innerHTML = `<div class="nsv"><div class="nsr"><button class="nsc" type="button" data-ns="0" aria-label="${esc(c.version)} ${esc(c.type)}">${artS(c)}<em>NEW</em></button><div class="nsi"><div class="nsk">${r[2] === "preview" ? "PREVIEW OUT" : "JUST ADDED"} · ${d.toUpperCase()}</div><b>${esc(c.version)}${c.detail ? " " + esc(c.detail) : ""}</b><div class="nsl">${esc(c.type)} · ${esc(eraOf[c.era].name)}${L.length > 1 ? ` · +${L.length - 1} more` : ""}</div>${u ? `<div class="nsu">Coming soon: <strong>${u} undisclosed</strong></div>` : ""}</div><a class="nsa" href="#update">See all →</a></div></div>`;
 }
-let rPrev = "", lbFromLb = false;
+let rPrev = "", lbFromLb = false, lbFromTr = false;
 function render() {
   shown = []; nsSaved = null;
   if (view === "eras" && !$("nstrip").innerHTML) nstrip(); $("nstrip").hidden = view !== "eras" || !nsL.length; if (window.auBox) auBox(); if (window.ntDraw) ntDraw();
   $("bar").hidden = view !== "eras";
   for (const t of document.querySelectorAll(".tab")) t.dataset.v === view ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current");
   const lbSub = view === "ikp" || view.startsWith("u-");
-  if (view !== rPrev) { lbFromLb = lbSub && (rPrev === "leaderboard" || lbFromLb); rPrev = view; }
-  window.lbBack = view === "ikp" && lbFromLb;
+  if (view !== rPrev) { lbFromLb = lbSub && (rPrev === "leaderboard" || lbFromLb); lbFromTr = lbSub && (rPrev === "trading" || lbFromTr); rPrev = view; }
+  window.lbBack = view === "ikp" && lbFromLb; window.trBack = view === "ikp" && lbFromTr;
   $("list").innerHTML = VIEWS[view]();
   for (const a of document.querySelectorAll("[data-m]")) a.dataset.m === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   menu(false);
