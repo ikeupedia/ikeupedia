@@ -2707,7 +2707,7 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
   const txt = c => c ? `${nm(c)} ${c.type} ${c.version} ${c.detail || ""} ${(eraOf[c.era] || {}).name || ""}`.toLowerCase() : "";
   const groups = (xs, lim) => { const out = [5, 4, 3, 2, 1, 0].map(t => [t, xs.filter(x => x.tier === t).sort((a, b) => wish(b.have) - wish(a.have))]).filter(g => g[1].length); return out.map(([t, g]) => { const all = !lim || more.has(t) || g.length <= 5; return `<div class="trs"><h4 class="trh"><em style="--g:${TG[t]}"></em>${MTL[t]} trades<span>${BALL(12)} ${COST[t]} each</span></h4>${(all ? g : g.slice(0, 5)).map(row).join("")}${all ? "" : `<button type="button" class="trmo" data-tmore="${t}">See all ${g.length} ${MTL[t]} trades</button>`}</div>`; }).join(""); };
   function mlist() {
-    const mk = (T.open || []).filter(x => !x.mine), q = fQ.trim().toLowerCase();
+    const mk = T.open || [], q = fQ.trim().toLowerCase();
     if (fFocus) { const f = mk.find(x => x.id === fFocus); if (f) return `<div class="trs"><h4 class="trh"><em style="--g:${TG[f.tier]}"></em>${f.anon ? "Anonymous" : esc("@" + f.n) + "'s"} trade<span>${BALL(12)} ${COST[f.tier]}</span></h4>${row(f)}<button type="button" class="trmo" data-tfx>See all trades</button></div>`; fFocus = 0; }
     let xs = mk.filter(x => (!fCan || canDo(x)) && (fTier < 0 || x.tier === fTier));
     if (q) xs = xs.filter(x => (x.n || "").toLowerCase().includes(q.replace(/^@/, "")) || txt(cOf(x.have)).includes(q) || txt(cOf(x.want)).includes(q) || (!x.want && `any ${MTL[x.tier]}`.toLowerCase().includes(q)));
@@ -2716,7 +2716,7 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
     return `<p class="tmt">${q ? "No trades match your search." : fCan ? "No trades you can do right now." : "No trades here yet."}${fCan ? `<br><button type="button" class="mhow" data-tcan>See all trades</button>` : ""}</p>`;
   }
   function mtop() {
-    const mk = (T.open || []).filter(x => !x.mine), n = mk.filter(canDo).length, ts = [5, 4, 3, 2, 1, 0].filter(t => mk.some(x => x.tier === t));
+    const mk = T.open || [], n = mk.filter(canDo).length, ts = [5, 4, 3, 2, 1, 0].filter(t => mk.some(x => x.tier === t));
     return `${n ? `<button type="button" class="trnote" data-tcan1>✨ <b>${n} trade${n === 1 ? "" : "s"} you can do right now</b><small>Someone has a card you're missing and wants one you have</small></button>` : ""}
 <div class="bar trbar"><div class="row"><label class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="trq" type="search" placeholder="Search a card, era or @user" value="${esc(fQ)}" autocomplete="off" aria-label="Search trades"></label></div><div class="cats"><button type="button" class="cat trsw${fCan ? " on" : ""}" aria-pressed="${fCan}" data-tcan><i></i>Trades I can do</button>${ts.length > 1 ? `<button type="button" class="cat" aria-pressed="${fTier < 0}" data-tf="-1">All</button>${ts.map(t => `<button type="button" class="cat trct" aria-pressed="${fTier === t}" data-tf="${t}"><em style="--g:${TG[t]}"></em>${MTL[t]}</button>`).join("")}` : ""}</div></div>`;
   }
