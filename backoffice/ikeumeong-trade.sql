@@ -184,3 +184,17 @@ revoke execute on function public.ik_trade_ok(), public.ik_ball_row(uuid), publi
 revoke execute on function public.ik_trade_expire() from public, anon, authenticated;
 revoke execute on function public.ik_ball_row(uuid), public.ik_trade_drop(uuid, text) from authenticated;
 grant execute on function public.ik_trade_ok(), public.ik_market(), public.ik_catch_win(), public.ik_trade_post(text, text), public.ik_trade_cancel(bigint), public.ik_trade_take(bigint, text), public.ik_trade_seen() to authenticated;
+create or replace function public.ik_trades_all() returns jsonb language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid();
+begin
+  if not public.ik_trade_ok() then return '[]'::jsonb; end if;
+  return coalesce((select jsonb_agg(x.j order by x.d desc) from (
+    select t.done_at as d, jsonb_build_object('id', t.id,
+      'a', case when p.hidden and t.uid <> me then null else p.username end,
+      'b', case when q.hidden and t.taker <> me then null else q.username end,
+      'ha', t.have, 'hb', t.got, 'at', t.done_at, 'mine', t.uid = me or t.taker = me) as j
+    from public.ik_trades t left join public.profiles p on p.id = t.uid left join public.profiles q on q.id = t.taker
+    where t.status = 'done' order by t.done_at desc limit 30) x), '[]'::jsonb);
+end $$;
+revoke all on function public.ik_trades_all() from public, anon;
+grant execute on function public.ik_trades_all() to authenticated;
