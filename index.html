@@ -2668,8 +2668,11 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
       return el;
     };
     if (want) return confirm(want.id);
-    const cs = myT(x.tier);
-    sheet(`<h3>Pick a card to give</h3><p class="tshs">@${esc(x.n)} takes any ${MTL[x.tier]} card they don't have.</p>${grid(cs, "data-tg")}`, (ev, el) => { const g = ev.target.closest("[data-tg]"); if (g) { el.remove(); confirm(g.dataset.tg); } });
+    let cs = myT(x.tier), gone = 0;
+    const pr = await ikRpc("ik_profile", { n: x.n }), po = pr.ok && pr.j && Array.isArray(pr.j.own) ? new Set(pr.j.own) : null;
+    if (po) { const k = cs.length; cs = cs.filter(c => !po.has(c.id)); gone = k - cs.length; }
+    if (!cs.length) { mPop(`<h3>No card to give</h3><p>@${esc(x.n)} already has all your ${MTL[x.tier]} cards.</p>`, "Okay"); return; }
+    sheet(`<h3>Pick a card to give</h3><p class="tshs">@${esc(x.n)} takes any ${MTL[x.tier]} card they don't have.${gone ? ` ${gone} of your cards are hidden because they already have them.` : ""}</p>${grid(cs, "data-tg")}`, (ev, el) => { const g = ev.target.closest("[data-tg]"); if (g) { el.remove(); confirm(g.dataset.tg); } });
   }
 
   function game() {
