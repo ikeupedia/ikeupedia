@@ -489,6 +489,8 @@ async function goCall(body) {
 const goSave = () => { try { localStorage.setItem("ikgo", JSON.stringify(GOD)); localStorage.setItem("ikgopc", JSON.stringify(PC)); } catch {} };
 const goOpen = j => !j.name || j.name === ".";
 const goAmt = j => (j.initial || 0) + (j.ems || 0);
+const goKeys = g => { const O = ["status", "payment", "info", "packing", "shipping"], ks = [...new Set(g.status.map(s => s.info).filter(Boolean))]; return [...O.filter(k => k !== "info" || ks.includes(k)), ...ks.filter(k => !O.includes(k))]; };
+const goLbl = k => k.charAt(0).toUpperCase() + k.slice(1);
 const goSt = (g, k) => (g.status.find(s => s.info === k) || {}).value || "";
 const goReal = g => g.joiners.filter(j => !goOpen(j) && !/^(missing|no card|no pc|closed|none|open|-+|\.+)$/i.test(j.name.trim()));
 const goDone = g => { const r = goReal(g); return r.length > 0 && r.every(j => j.shipping === "sent"); };
@@ -497,7 +499,7 @@ function goChip(l, v) { const c = /^(secured|arrived at proxy|payment collected|
 function goCard(g) {
   const r = goReal(g), pd = r.filter(j => j.paid === "yes"), up = r.filter(j => j.paid !== "yes"), op = g.joiners.filter(j => goOpen(j) || /^(none|open|-+|\.+)$/i.test(j.name.trim())).length;
   const line = `${pd.length} of ${r.length} paid${up.length ? ` · ${up.length} owe ${eur(up.reduce((s, j) => s + goAmt(j), 0))}` : " ✓"}${op ? ` · ${op} open slot${op > 1 ? "s" : ""}` : ""}`;
-  return `<button type="button" class="box gocd" data-go="${esc(g.id)}"><b>${esc(g.title)}</b><span class="gchips">${goChip("Status", goSt(g, "status"))}${goChip("Payment", goSt(g, "payment"))}${goChip("Packing", goSt(g, "packing"))}${goChip("Shipping", goSt(g, "shipping"))}</span><span class="gbar"><i style="width:${Math.round(100 * pd.length / Math.max(1, r.length))}%"></i></span><span class="gln"><span>${line}</span><em>›</em></span></button>`;
+  return `<button type="button" class="box gocd" data-go="${esc(g.id)}"><b>${esc(g.title)}</b><span class="gchips">${goKeys(g).map(k => goChip(goLbl(k), goSt(g, k))).join("")}</span><span class="gbar"><i style="width:${Math.round(100 * pd.length / Math.max(1, r.length))}%"></i></span><span class="gln"><span>${line}</span><em>›</em></span></button>`;
 }
 function goSetup(err) {
   const notYet = /NOTION_TOKEN|Failed to send|not found|404|FunctionsFetchError|FunctionsHttpError/i.test(err);
@@ -568,7 +570,7 @@ function drawGo() {
   const row = j => { const m = j.claims[0] || "", pic = goImgFor(g, j); return `<div class="grow">${pic ? `<img class="gpc" src="${pic}" alt="">` : `<span class="gpc ph">${esc((MNM[m] || "?")[0])}</span>`}<span class="gn"><b>${esc(MNM[m] || m || "?")}</b><small>${goOpen(j) ? "nobody yet" : "@" + esc(j.name)} · ${eur(goAmt(j))}${j.shipping ? ` · ${esc(j.shipping)}` : ""}</small></span>${goOpen(j) ? `<span class="gpay op">Open slot</span>` : `<button type="button" class="gpay${j.paid === "yes" ? " y" : ""}" data-gp="${esc(j.id)}">${j.paid === "yes" ? "✓ Paid" : "Mark paid"}</button>`}</div>`; };
   shell(`<div class="phd"><button type="button" data-tab="gos">← Group orders</button><h1>${esc(g.title)}</h1></div>
   <div class="kpis k3"><div class="kpi"><b>${pd.length}/${r.length}</b><span>Paid</span></div><div class="kpi"><b>${eur(pd.reduce((s, j) => s + goAmt(j), 0))}</b><span>Received</span></div><div class="kpi"><b>${eur(up.reduce((s, j) => s + goAmt(j), 0))}</b><span>Still owed</span></div></div>
-  ${g.status.length ? `<div class="box gst">${sel("Status", "status")}${sel("Payment", "payment")}${sel("Packing", "packing")}${sel("Shipping", "shipping")}</div>` : ""}
+  ${g.status.length ? `<div class="box gst">${goKeys(g).map(k => sel(goLbl(k), k)).join("")}</div>` : ""}
   <div class="box">${L.map(row).join("") || `<p class="empty">No joiners yet.</p>`}</div>
   ${up.length ? `<button type="button" class="more" data-grm>Copy a reminder for the ${up.length} unpaid</button>` : ""}${sets.length > 1 && g.images.length > 1 ? `<button type="button" class="more" data-gsw>Swap the set pictures</button>` : ""}
   <p class="note" style="text-align:center">Changes here are saved in your Notion.</p>`);
