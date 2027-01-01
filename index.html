@@ -2480,7 +2480,7 @@ async function ikLoad() {
   const r = await ikRpc("ik_me"); if (!r.ok) return; ikApply(r.j); if (window.trLoad) trLoad(true); setTimeout(gfPop, 900); (k => { if (localStorage.getItem(k) !== mDay()) ikRpc("ik_seen").then(r => { if (r.ok) setRaw(k, mDay()); }); })("ikeu-seen-" + clUid()); ikRpc("ik_gift_mine").then(g => { if (!g.ok || !Array.isArray(g.j) || !g.j.length) return; const G = ugGet(), now = new Date().toISOString(); for (const x of g.j) if (!G[x.id]) G[x.id] = { n: +x.n || 0, m: x.m || "", at: now, sn: "" }; setRaw("ikeu-gifts-" + clUid(), JSON.stringify(G)); ntDraw(); setTimeout(ugPop, 1200); });
   if (["packs", "profile", "leaderboard"].includes(view) && document.activeElement?.id !== "lbq" && !document.querySelector("#mop:not([hidden]),#mpp:not([hidden]),#mview")) { const y = SC.scrollTop; render(); SC.scrollTop = y; }
 }
-const NEWS = { id: "buy-pack-1", at: "2026-12-27T23:26:54Z", b: "New: buy an extra pack!", t: "Out of packs? You can now buy 1 more ikeumeong pack a day for 10 🦴", go: "#packs" };
+const NEWS = { id: "trading-1", at: "2027-01-01T15:19:08Z", b: "New: trading is here!", t: "Trade your ikeumeong photocards with other players, and win tennis balls in Jakey's catch to pay for them. It's brand new, so if something doesn't work, please tell me in Send feedback!", go: "#trading" };
 const GIFT = { id: "launch", end: "2026-12-28" }, gfSeen = () => localStorage.getItem("ikeu-gift") === GIFT.id, gfOn = () => !!clUid() && mDay() <= GIFT.end && (mBonus() > 0 || gfSeen());
 function gfPop() {
   if (!clUid() || view !== "packs" || mDay() > GIFT.end || mBonus() <= 0 || gfSeen() || document.querySelector(".mskp,#mop:not([hidden])")) return;
