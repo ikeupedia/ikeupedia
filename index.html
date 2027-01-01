@@ -1772,7 +1772,7 @@ const mEvInfo = () => { const E = mEvNow(); if (!E) return ""; const d = Math.ma
 function mPacks(sets) {
   requestAnimationFrame(mTick);
   const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0);
-  return `<div class="mpk"><div class="mtop"><div class="mbtb" data-mcol role="button" tabindex="0"><b>${got}<small> / ${all}</small></b><span>collected</span></div><div class="mbtb" data-mbtip role="button" tabindex="0"><b>🦴 ${mBones}</b><span>bones</span></div><div><b>${mPkN}</b><span>packs opened</span></div></div><div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"></div><div class="mph"><img class="mpj" src="images/ikeumeong-pack.webp?v=3" alt="" fetchpriority="high" decoding="async"><img class="mpl" src="images/ikeumeong-logo.webp?v=4" alt="ikeumeong"><i class="mpw"></i><b class="mpn">Adopt them all</b><b class="mpx">5<br>cards</b></div><div class="mpb"></div><i class="mps"></i></div>${mEvPack()}</div><p class="mpi">Two packs a day · Click to open</p>${mEvInfo()}<button type="button" class="mhow" data-mhow>How to play</button>${(() => { const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0); return ""; })()}<div class="mcd"><i class="mcb"><s></s></i><span></span></div>${mBuyH()}${mDaily()}<div class="mrx">${MTN.slice(0, 5).map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}<div class="live"><i></i><small>★★★★★★</small><b>Live</b></div></div></div>`;
+  return `<div class="mpk"><div class="mtop"><div class="mbtb" data-mcol role="button" tabindex="0"><b>${got}<small> / ${all}</small></b><span>collected</span></div><div class="mbtb" data-mbtip role="button" tabindex="0"><b>🦴 ${mBones}</b><span>bones</span></div><div><b>${mPkN}</b><span>packs opened</span></div></div>${window.trBtn ? trBtn() : ""}<div class="mpks"><div class="mpack" data-mpack role="button" tabindex="0" aria-label="Open the pack"><div class="mpt"></div><div class="mph"><img class="mpj" src="images/ikeumeong-pack.webp?v=3" alt="" fetchpriority="high" decoding="async"><img class="mpl" src="images/ikeumeong-logo.webp?v=4" alt="ikeumeong"><i class="mpw"></i><b class="mpn">Adopt them all</b><b class="mpx">5<br>cards</b></div><div class="mpb"></div><i class="mps"></i></div>${mEvPack()}</div><p class="mpi">Two packs a day · Click to open</p>${mEvInfo()}<button type="button" class="mhow" data-mhow>How to play</button>${(() => { const all = sets.reduce((n, x) => n + x.cs.length, 0), got = sets.reduce((n, x) => n + x.cs.filter(c => mOwn[c.id]).length, 0); return ""; })()}<div class="mcd"><i class="mcb"><s></s></i><span></span></div>${mBuyH()}${mDaily()}<div class="mrx">${MTN.slice(0, 5).map((t, i) => `<div class="${t}"><i></i><small>${"★".repeat(i + 1)}</small><b>${MTL[i]}</b></div>`).join("")}<div class="live"><i></i><small>★★★★★★</small><b>Live</b></div></div></div>`;
 }
 function vPacks() {
   requestAnimationFrame(mMini);
@@ -2477,7 +2477,7 @@ async function ikLoad() {
   await evLoad();
   const a = await ikRpc("is_admin");
   if (a.ok && a.j === true) { const M = new Map(); for (const { cs } of mSets()) for (const c of cs) if (!c.xev) M.set(c.id, mTier(c)); const L = [...M], txt = JSON.stringify(L); let h = 7; for (let i = 0; i < txt.length; i++) h = (h * 31 + txt.charCodeAt(i)) | 0; if (localStorage.getItem("ik-pool-h") !== String(h)) { const r = await ikRpc("ik_sync", { cards: L }); if (r.ok) setRaw("ik-pool-h", String(h)); } }
-  const r = await ikRpc("ik_me"); if (!r.ok) return; ikApply(r.j); setTimeout(gfPop, 900); (k => { if (localStorage.getItem(k) !== mDay()) ikRpc("ik_seen").then(r => { if (r.ok) setRaw(k, mDay()); }); })("ikeu-seen-" + clUid()); ikRpc("ik_gift_mine").then(g => { if (!g.ok || !Array.isArray(g.j) || !g.j.length) return; const G = ugGet(), now = new Date().toISOString(); for (const x of g.j) if (!G[x.id]) G[x.id] = { n: +x.n || 0, m: x.m || "", at: now, sn: "" }; setRaw("ikeu-gifts-" + clUid(), JSON.stringify(G)); ntDraw(); setTimeout(ugPop, 1200); });
+  const r = await ikRpc("ik_me"); if (!r.ok) return; ikApply(r.j); if (window.trLoad) trLoad(true); setTimeout(gfPop, 900); (k => { if (localStorage.getItem(k) !== mDay()) ikRpc("ik_seen").then(r => { if (r.ok) setRaw(k, mDay()); }); })("ikeu-seen-" + clUid()); ikRpc("ik_gift_mine").then(g => { if (!g.ok || !Array.isArray(g.j) || !g.j.length) return; const G = ugGet(), now = new Date().toISOString(); for (const x of g.j) if (!G[x.id]) G[x.id] = { n: +x.n || 0, m: x.m || "", at: now, sn: "" }; setRaw("ikeu-gifts-" + clUid(), JSON.stringify(G)); ntDraw(); setTimeout(ugPop, 1200); });
   if (["packs", "profile", "leaderboard"].includes(view) && document.activeElement?.id !== "lbq" && !document.querySelector("#mop:not([hidden]),#mpp:not([hidden]),#mview")) { const y = SC.scrollTop; render(); SC.scrollTop = y; }
 }
 const NEWS = { id: "buy-pack-1", at: "2026-12-27T23:26:54Z", b: "New: buy an extra pack!", t: "Out of packs? You can now buy 1 more ikeumeong pack a day for 10 🦴", go: "#packs" };
@@ -2559,6 +2559,198 @@ document.addEventListener("click", e => {
 });
 setInterval(() => { if (clUid() && document.visibilityState === "visible") clPeople(); }, 18e4);
 window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auAsk = auAsk;
+(() => {
+  const BALL = s => `<svg class="tball" width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#afc65a" stroke="#2e3138" stroke-width="8"/><path d="M20 28 Q42 50 20 74 M80 28 Q58 50 80 74" fill="none" stroke="#fff" stroke-width="7"/></svg>`;
+  const COST = [1, 1, 2, 3, 4, 5];
+  let T = null, no = false, tab = "market", busy = false, rel = 0;
+  const by = () => by.m || (by.m = mById());
+  const cOf = id => by().get(id);
+  const pic = (c, cls) => {
+    if (!c) return `<i class="tpc ${cls || ""}" style="--t:#c9cdd6"></i>`;
+    const t = mTier(c), bg = c.sp ? `background-image:url('${esc(mSm(c.sp[0]))}');background-size:500% 200%;background-position:${c.sp[1] % 5 * 25}% ${c.sp[1] > 4 ? 100 : 0}%` : `background-image:url('${esc(c.live ? c.img : mSm(c.img))}')`;
+    return `<i class="tpc ${cls || ""}" style="--t:${MTB[t]};${bg}"></i>`;
+  };
+  const nm = c => !c ? "Card" : c.type === "Album" ? `${c.version} ${c.detail}`.trim() : c.version === c.type && c.detail ? c.detail : c.version;
+  const sub = c => c ? esc(c.from || (eraOf[c.era] || {}).name || "") : "";
+  const tl = t => `<span class="ttier" style="--t:${MTB[t]}">${MTL[t]}</span>`;
+  const mine = t => [...by().values()].filter(c => mOwn[c.id] && !c.xev && mTier(c) === t);
+  const redraw = () => { if (view === "trading") { const y = SC.scrollTop; render(); SC.scrollTop = y; } };
+  const btnOn = () => !!T;
+
+  async function load(force) {
+    if (!clUid() || (!force && rel && Date.now() - rel < 2e4)) return;
+    rel = Date.now();
+    const r = await ikRpc("ik_market"); if (!r.ok) return; if (!r.j || !r.j.ok) { T = null; no = true; redraw(); return; }
+    by.m = null;
+    const first = !T; T = r.j;
+    if (first && view === "packs" && !document.querySelector("#mop:not([hidden]),#mpp:not([hidden]),#mview,.mskp")) { const y = SC.scrollTop; render(); SC.scrollTop = y; }
+    redraw(); news();
+  }
+  window.trLoad = load;
+  window.trBtn = () => btnOn() ? `<a class="mtrb" href="#trading">${BALL(26)}<span><b>Trading</b><small>${T.balls} tennis ball${T.balls === 1 ? "" : "s"} · ${T.won ? "come back tomorrow for another" : "play Jakey's catch to win one"}</small></span><i>›</i></a>` : "";
+
+  function news() {
+    if (!T || !T.news || !T.news.length || view !== "trading" && view !== "packs" || document.querySelector(".mskp,.tsw")) return;
+    const x = T.news[0];
+    swap(cOf(x.gave), cOf(x.got), `@${esc(x.n || "someone")} traded with you!`, () => { ikRpc("ik_trade_seen"); T.news = []; ikRpc("ik_me").then(r => { if (r.ok) IK.apply(r.j); redraw(); }); });
+  }
+
+  function swap(a, b, title, done) {
+    document.body.insertAdjacentHTML("beforeend", `<div class="mskp tsw" role="dialog" aria-modal="true"><div class="tswc"><div class="tswst"><div class="tswa">${pic(a)}</div><div class="tswb">${pic(b)}</div><i class="tsp s1">✦</i><i class="tsp s2">✦</i><i class="tsp s3">✦</i></div><h3>${title}</h3><p>You gave <b>${esc(nm(a))}</b> and got <b>${esc(nm(b))}</b>.</p><div class="ufb"><button type="button" class="mobtn">Yay!</button></div></div></div>`);
+    const el = document.body.lastElementChild;
+    el.querySelector(".mobtn").onclick = () => { el.remove(); if (done) done(); };
+  }
+
+  function sheet(html, onClick) {
+    document.querySelector(".tsh")?.remove();
+    document.body.insertAdjacentHTML("beforeend", `<div class="mskp tsh" role="dialog" aria-modal="true"><div class="tshc"><button type="button" class="tshx" aria-label="Close">✕</button>${html}</div></div>`);
+    const el = document.body.lastElementChild;
+    el.onclick = ev => { if (ev.target === el || ev.target.closest(".tshx")) { el.remove(); return; } onClick(ev, el); };
+    return el;
+  }
+  const grid = (cs, attr) => cs.length ? `<div class="tgr">${cs.map(c => `<button type="button" class="tgi" ${attr}="${esc(c.id)}">${pic(c)}<span>${esc(nm(c))}</span></button>`).join("")}</div>` : `<p class="tmt">No cards here yet.</p>`;
+
+  function post() {
+    const tiers = [0, 1, 2, 3, 4, 5].filter(t => mine(t).length);
+    if (!tiers.length) { mPop(`<h3>No cards yet</h3><p>Open some packs first, then come back to trade.</p>`, "Okay"); return; }
+    let t = tiers.includes(3) ? 3 : tiers[tiers.length - 1], have = null;
+    const step1 = () => `<h3>What do you want to trade?</h3><p class="tshs">Pick one of your cards.</p><div class="tchips">${tiers.map(k => `<button type="button" class="tchip${k === t ? " on" : ""}" data-tt="${k}" style="--t:${MTB[k]}">${MTL[k]}</button>`).join("")}</div>${grid(mine(t), "data-th")}`;
+    const step2 = () => { const c = cOf(have), ws = [...by().values()].filter(x => !mOwn[x.id] && !x.xev && mTier(x) === t); return `<button type="button" class="tbk" data-tb>← Back</button><h3>What do you want for it?</h3><p class="tshs">Same rarity only: ${MTL[t]}.</p><div class="tpk">${pic(c)}<span>${esc(nm(c))}<small>${sub(c)}</small></span></div><button type="button" class="tany" data-tw="" style="--t:${MTB[t]}"><b>Any ${MTL[t]} card</b><small>Anyone can trade you a ${MTL[t]} card you don't have</small></button>${grid(ws, "data-tw")}`; };
+    const el = sheet(step1(), async (ev, el) => {
+      const c = el.querySelector(".tshc"), tt = ev.target.closest("[data-tt]"), th = ev.target.closest("[data-th]"), tw = ev.target.closest("[data-tw]");
+      if (tt) { t = +tt.dataset.tt; c.innerHTML = c.querySelector(".tshx").outerHTML + step1(); return; }
+      if (th) { have = th.dataset.th; c.innerHTML = c.querySelector(".tshx").outerHTML + step2(); c.scrollTop = 0; return; }
+      if (ev.target.closest("[data-tb]")) { c.innerHTML = c.querySelector(".tshx").outerHTML + step1(); return; }
+      if (tw) {
+        const want = tw.dataset.tw || null, k = COST[t], w = cOf(want);
+        c.innerHTML = c.querySelector(".tshx").outerHTML + `<button type="button" class="tbk" data-tb2>← Back</button><h3>Post this trade?</h3><div class="tlx"><div><small>YOU GIVE</small>${pic(cOf(have))}</div><div class="tar">⇄</div><div><small>YOU WANT</small>${w ? pic(w) : `<i class="tpc tanyc" style="--t:${MTB[t]}"><b>Any</b><span>${MTL[t]}</span></i>`}</div></div><p class="tshs">Costs ${BALL(14)} ${k}. You get them back if you cancel.</p>${T.balls < k ? `<p class="terr">You need ${k} tennis ball${k === 1 ? "" : "s"}, you have ${T.balls}.</p>` : ""}<div class="ufb"><button type="button" class="mobtn" data-tgo ${T.balls < k ? "disabled" : ""}>Post trade · ${BALL(14)} ${k}</button></div>`;
+        c.dataset.want = want || ""; return;
+      }
+      if (ev.target.closest("[data-tb2]")) { c.innerHTML = c.querySelector(".tshx").outerHTML + step2(); return; }
+      const go = ev.target.closest("[data-tgo]");
+      if (go && !go.disabled) {
+        go.disabled = true; const r = await ikRpc("ik_trade_post", { have, want: c.dataset.want || null });
+        if (!r.ok) { go.disabled = false; go.insertAdjacentHTML("beforebegin", `<p class="terr">${esc(r.m)}</p>`); return; }
+        T = r.j; el.remove(); tab = "mine"; redraw();
+      }
+    });
+    return el;
+  }
+
+  async function take(x) {
+    const want = x.want ? cOf(x.want) : null, have = cOf(x.have);
+    const confirm = give => {
+      const g = cOf(give);
+      const el = sheet(`<h3>Trade with @${esc(x.n)}?</h3><div class="tlx"><div><small>YOU GIVE</small>${pic(g)}</div><div class="tar">⇄</div><div><small>YOU GET</small>${pic(have)}</div></div><p class="tshs">${esc(nm(g))} for ${esc(nm(have))} · costs ${BALL(14)} ${x.cost}</p><div class="ufb"><button type="button" class="mobtn" data-tok>Trade · ${BALL(14)} ${x.cost}</button></div>`, async (ev, el) => {
+        const b = ev.target.closest("[data-tok]"); if (!b || b.disabled) return;
+        b.disabled = true; const r = await ikRpc("ik_trade_take", { id: x.id, give });
+        if (!r.ok) { b.disabled = false; b.insertAdjacentHTML("beforebegin", `<p class="terr">${esc(r.m)}</p>`); return; }
+        el.remove(); IK.apply(r.j.me); T = r.j.market; by.m = null; redraw();
+        swap(g, have, "Traded!", null);
+      });
+      return el;
+    };
+    if (want) return confirm(want.id);
+    const cs = mine(x.tier);
+    sheet(`<h3>Pick a card to give</h3><p class="tshs">@${esc(x.n)} takes any ${MTL[x.tier]} card they don't have.</p>${grid(cs, "data-tg")}`, (ev, el) => { const g = ev.target.closest("[data-tg]"); if (g) { el.remove(); confirm(g.dataset.tg); } });
+  }
+
+  function game() {
+    if (!T) return;
+    document.body.insertAdjacentHTML("beforeend", `<div class="tgm"><iframe src="catch/?b=${T.balls}&done=${T.won ? 1 : 0}" title="Jakey's catch" allow="autoplay"></iframe></div>`);
+    const el = document.body.lastElementChild, fr = el.querySelector("iframe");
+    document.documentElement.classList.add("tgmo");
+    const on = async e => {
+      if (e.origin !== location.origin || !e.data || !e.data.ikc || e.source !== fr.contentWindow) return;
+      if (e.data.win) { const r = await ikRpc("ik_catch_win"); if (r.ok) { T = r.j; fr.contentWindow.postMessage({ ikc: 1, b: T.balls }, location.origin); } }
+      if (e.data.close) { removeEventListener("message", on); el.remove(); document.documentElement.classList.remove("tgmo"); if (e.data.trade) tab = "market"; if (view !== "trading") location.hash = "trading"; else redraw(); }
+    };
+    addEventListener("message", on);
+  }
+
+  function row(x) {
+    const h = cOf(x.have), w = x.want ? cOf(x.want) : null;
+    let b;
+    if (x.mine) b = `<button type="button" class="tb2 g" data-tcx="${x.id}">Cancel</button>`;
+    else if (mOwn[x.have]) b = `<button type="button" class="tb2 off" disabled>You already have it</button>`;
+    else if (w ? !mOwn[w.id] : !mine(x.tier).length) b = `<button type="button" class="tb2 off" disabled>${w ? "You don't have their card" : `You have no ${MTL[x.tier]} card`}</button>`;
+    else if (T.balls < x.cost) b = `<button type="button" class="tb2 off" disabled>Needs ${BALL(13)} ${x.cost}</button>`;
+    else b = `<button type="button" class="tb2" data-tk="${x.id}">Trade · ${BALL(13)} ${x.cost}</button>`;
+    return `<div class="tls"><div class="tlh"><a href="#ik-${esc(x.n)}"><img src="${esc(x.a || "images/ikeumeong-face.png")}" alt="" loading="lazy"><b>@${esc(x.n)}</b></a>${tl(x.tier)}</div><div class="tlx"><div><small>HAS</small>${pic(h)}<span>${esc(nm(h))}</span></div><div class="tar">⇄</div><div><small>WANTS</small>${w ? pic(w) : `<i class="tpc tanyc" style="--t:${MTB[x.tier]}"><b>Any</b><span>${MTL[x.tier]}</span></i>`}<span>${w ? esc(nm(w)) : `Any ${MTL[x.tier]} card`}</span></div></div>${b}</div>`;
+  }
+
+  function vTrade() {
+    if (!clUid()) return `<h2 class="ptl" style="margin-top:22px">Trading</h2><p class="pmut">Log in to trade photocards.</p>`;
+    if (!T && no) return `<h2 class="ptl" style="margin-top:22px">Trading</h2><p class="pmut">Trading is coming soon!</p><a class="tg lnk eback" href="#packs">← ikeumeong</a>`;
+    if (!T) { load(true); return `<h2 class="ptl" style="margin-top:22px">Trading</h2><p class="pmut">Loading…</p>`; }
+    load();
+    const open = T.open || [], mk = open.filter(x => !x.mine), my = open.filter(x => x.mine), hi = T.hist || [];
+    const list = tab === "market" ? (mk.length ? mk.map(row).join("") : `<p class="tmt">No trades posted yet. Be the first!</p>`)
+      : tab === "mine" ? (my.length ? my.map(row).join("") : `<p class="tmt">You have no trades posted.</p>`)
+      : (hi.length ? hi.map(h => { const g = cOf(h.gave), o = cOf(h.got); return `<div class="thi">${pic(g, "sm")}<span class="tar">→</span>${pic(o, "sm")}<div><b>With @${esc(h.n || "someone")}</b><small>You gave ${esc(nm(g))}, got ${esc(nm(o))}</small></div></div>`; }).join("") : `<p class="tmt">No trades yet.</p>`);
+    return `<h2 class="ptl" style="margin-top:22px">Trading</h2><p class="pmut">Trade photocards with other ikeumeong players. Cards of the same rarity only.</p><a class="tg lnk eback" href="#packs">← ikeumeong</a>
+<div class="trow"><div class="tbox tbal">${BALL(30)}<b>${T.balls}</b><span>tennis ball${T.balls === 1 ? "" : "s"}</span></div><div class="tbox tgmc"><img src="images/jakey-game/5.webp" alt=""><div><b>Jakey's catch</b><small>${T.won ? "You won today's ball! Come back tomorrow" : "Win once a day for a tennis ball"}</small><button type="button" class="tpl" data-tgm>${T.won ? "Play for fun" : "Play"}</button></div></div></div>
+<div class="tbox tcost"><h4>Tennis balls per trade</h4><div class="tcg">${MTL.map((n, i) => `<span><em style="--t:${MTB[i]}"></em>${n}<b>${BALL(12)} ${COST[i]}</b></span>`).join("")}</div><p>Both players pay. When you post a trade, the balls are kept aside and come back if you cancel.</p></div>
+<div class="ttabs">${[["market", "Market"], ["mine", `My trades${my.length ? ` (${my.length})` : ""}`], ["hist", "History"]].map(([k, l]) => `<button type="button" class="${tab === k ? "on" : ""}" data-ttab="${k}">${l}</button>`).join("")}</div>
+${tab !== "hist" ? `<button type="button" class="tpost" data-tpost>+ Post a trade</button>` : ""}${list}`;
+  }
+  VIEWS.trading = vTrade;
+  if (location.hash === "#trading") setTimeout(route, 0);
+
+  $("list").addEventListener("click", async e => {
+    if (view !== "trading") return;
+    const tb = e.target.closest("[data-ttab]"); if (tb) { tab = tb.dataset.ttab; redraw(); return; }
+    if (e.target.closest("[data-tpost]")) { post(); return; }
+    if (e.target.closest("[data-tgm]")) { game(); return; }
+    const k = e.target.closest("[data-tk]"); if (k) { const x = (T.open || []).find(z => z.id === +k.dataset.tk); if (x) take(x); return; }
+    const cx = e.target.closest("[data-tcx]");
+    if (cx && !busy) { busy = true; cx.disabled = true; const r = await ikRpc("ik_trade_cancel", { id: +cx.dataset.tcx }); busy = false; if (r.ok) { T = r.j; redraw(); } else { cx.disabled = false; mPop(`<h3>Couldn't cancel</h3><p>${esc(r.m)}</p>`, "Okay"); } }
+  });
+  addEventListener("hashchange", () => setTimeout(() => { if (view === "trading" || view === "packs") news(); }, 500));
+
+  document.head.insertAdjacentHTML("beforeend", `<style>
+.tball{flex:none;vertical-align:-2px}
+.mtrb{display:flex;align-items:center;gap:10px;max-width:300px;margin:-16px auto 22px;padding:9px 12px;background:var(--pan);border-radius:12px;box-shadow:0 1px 3px #0000001a;text-decoration:none;color:var(--ink)}
+.mtrb span{flex:1;display:flex;flex-direction:column;text-align:left}.mtrb b{font-size:14px;font-weight:800}.mtrb small{font-size:11px;color:var(--mut)}.mtrb i{font-style:normal;font-size:20px;color:var(--mut)}
+.trow{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;margin-top:16px}
+.tbox{background:var(--pan);border-radius:18px;padding:14px;box-shadow:0 1px 3px #0000000d}
+.tbal{display:flex;flex-direction:column;justify-content:center}.tbal b{font-size:30px;font-weight:800;line-height:1.1;margin-top:4px}.tbal span{font-size:13px;color:var(--mut)}
+.tgmc{display:flex;gap:10px;align-items:center;background:linear-gradient(180deg,light-dark(#cfe0ff,#24335e),light-dark(#e9f3e3,#1f2b24))}.tgmc img{width:64px;flex:none}.tgmc b{font-size:15px;font-weight:800;display:block}.tgmc small{display:block;font-size:12px;color:var(--mut);margin:2px 0 8px;line-height:1.3}
+.tpl{font:inherit;font-size:13px;font-weight:800;color:light-dark(#fff,#111);background:light-dark(#2e3138,#e7e7ea);border:0;border-radius:99px;padding:7px 16px;cursor:pointer}
+.tcost{margin-top:10px}.tcost h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}.tcost p{font-size:12px;color:var(--mut);margin:8px 0 0;line-height:1.4}
+.tcg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tcg span{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px;font-weight:600;background:light-dark(#f4f5f8,#26272c);border-radius:10px;padding:6px 8px}.tcg em{width:9px;height:9px;border-radius:3px;background:var(--t)}.tcg b{margin-left:auto;display:flex;align-items:center;gap:3px}
+.ttabs{display:flex;gap:8px;margin:16px 0 10px;overflow-x:auto}.ttabs button{font:inherit;font-size:14px;font-weight:600;white-space:nowrap;color:var(--ink);border:1px solid light-dark(#e3e5ea,#34353b);background:var(--pan);border-radius:99px;padding:8px 14px;cursor:pointer}.ttabs .on{background:light-dark(#2e3138,#e7e7ea);color:light-dark(#fff,#111);border-color:transparent}
+.tpost{display:block;width:100%;font:inherit;font-weight:800;font-size:15px;color:var(--ink);background:var(--pan);border:2px dashed light-dark(#c9cdd6,#44454c);border-radius:16px;padding:13px;margin-bottom:10px;cursor:pointer}
+.tls{background:var(--pan);border-radius:18px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px #0000000d}
+.tlh{display:flex;align-items:center;gap:8px}.tlh a{display:flex;align-items:center;gap:8px;flex:1;min-width:0;color:var(--ink);text-decoration:none}.tlh img{width:28px;height:28px;border-radius:9px;object-fit:cover}.tlh b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ttier{font-size:11px;font-weight:800;color:#fff;background:var(--t);border-radius:99px;padding:3px 8px}
+.tlx{display:grid;grid-template-columns:1fr 30px 1fr;align-items:start;gap:4px;margin:10px 0}.tlx>div{text-align:center;min-width:0}.tlx small{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--mut);margin-bottom:5px}.tlx>div>span{display:block;font-size:12px;font-weight:600;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tar{align-self:center;text-align:center;color:var(--mut);font-size:20px}
+.tpc{display:block;width:min(96px,100%);margin:0 auto;aspect-ratio:214/310;border-radius:7px;border:3px solid var(--t);background:#ddd center/cover;box-shadow:0 2px 6px #0002}.tpc.sm{width:40px;border-width:2px;border-radius:5px;margin:0}
+.tanyc{border-style:dashed;background:light-dark(#fafafa,#26272c);display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal}.tanyc b{font-size:18px}.tanyc span{font-size:12px;color:var(--mut)}
+.tb2{display:block;width:100%;font:inherit;font-weight:800;font-size:14px;color:light-dark(#fff,#111);background:light-dark(#2e3138,#e7e7ea);border:0;border-radius:99px;padding:10px;cursor:pointer}.tb2.g{background:light-dark(#eceef2,#2c2d33);color:var(--ink)}.tb2.off{background:light-dark(#eceef2,#2c2d33);color:var(--mut);cursor:default}
+.tb2 .tball,.mobtn .tball{vertical-align:-2px}
+.tmt{color:var(--mut);text-align:center;padding:20px 0;font-size:14px}
+.thi{display:flex;align-items:center;gap:8px;background:var(--pan);border-radius:14px;padding:10px;margin-bottom:8px}.thi div{min-width:0}.thi b{display:block;font-size:13px}.thi small{display:block;font-size:12px;color:var(--mut)}.thi .tar{font-size:16px}
+.tsh{align-items:end}.tshc{position:relative;width:min(520px,100vw);max-height:88vh;overflow-y:auto;background:var(--pan,#fff);border-radius:22px 22px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));animation:tshu .3s ease-out}@keyframes tshu{from{transform:translateY(40px);opacity:0}}
+.tshc h3{font-size:19px;margin:0 30px 4px 0}.tshs{font-size:13px;color:var(--mut);margin:0 0 12px}.tshx{position:absolute;top:14px;right:14px;font:inherit;width:32px;height:32px;border-radius:50%;border:0;background:light-dark(#eceef2,#2c2d33);color:var(--ink);cursor:pointer}
+.tbk{font:inherit;font-size:13px;font-weight:600;background:none;border:0;color:var(--mut);padding:0;margin-bottom:8px;cursor:pointer}
+.tchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tchip{font:inherit;font-size:13px;font-weight:700;border:2px solid var(--t);color:var(--ink);background:none;border-radius:99px;padding:5px 11px;cursor:pointer}.tchip.on{background:var(--t);color:#fff}
+.tgr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tgi{font:inherit;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);min-width:0}.tgi span{display:block;font-size:10.5px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tpk{display:flex;align-items:center;gap:10px;background:light-dark(#f4f5f8,#26272c);border-radius:14px;padding:8px;margin-bottom:10px}.tpk .tpc{width:44px;margin:0}.tpk span{font-size:14px;font-weight:700}.tpk small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+.tany{display:block;width:100%;text-align:left;font:inherit;background:none;border:2px dashed var(--t);border-radius:14px;padding:10px 12px;margin-bottom:12px;cursor:pointer;color:var(--ink)}.tany b{display:block;font-size:14px}.tany small{font-size:12px;color:var(--mut)}
+.terr{color:#d93a3a;font-size:13px;font-weight:600;text-align:center;margin:0 0 8px}
+.tshc .tlx .tpc{width:110px}
+.tgm{position:fixed;inset:0;z-index:400;background:#eef1fb}.tgm iframe{width:100%;height:100%;border:0;display:block}html.tgmo,html.tgmo body{overflow:hidden}
+.tswc{width:min(320px,88vw);background:var(--pan,#fff);border-radius:22px;padding:20px;text-align:center;box-shadow:0 12px 40px #0004}
+.tswc h3{font-size:20px;margin:8px 0 4px}.tswc p{font-size:13px;color:var(--mut);margin:0 0 14px}
+.tswst{position:relative;height:190px}.tswa,.tswb{position:absolute;top:20px;width:100px}.tswa{left:calc(50% - 110px);animation:tswa 1.4s cubic-bezier(.6,0,.3,1) .2s forwards}.tswb{right:calc(50% - 110px);animation:tswb 1.4s cubic-bezier(.6,0,.3,1) .2s forwards}
+.tswa .tpc,.tswb .tpc{width:100px}
+@keyframes tswa{0%{transform:none}45%{transform:translate(60px,-30px) rotate(-12deg) scale(1.08);z-index:2}100%{transform:translateX(120px) rotate(6deg)}}
+@keyframes tswb{0%{transform:none}45%{transform:translate(-60px,30px) rotate(12deg) scale(.95)}100%{transform:translateX(-120px) rotate(-6deg)}}
+.tsp{position:absolute;font-style:normal;color:#d9a520;font-size:18px;opacity:0;animation:tsp .9s ease-out 1.2s forwards}.tsp.s1{left:15%;top:10px}.tsp.s2{right:12%;top:40px;animation-delay:1.35s}.tsp.s3{left:48%;bottom:0;animation-delay:1.5s}@keyframes tsp{0%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.3)}100%{opacity:.8;transform:scale(1)}}
+</style>`);
+})();
 const clId = n => (window.mLBU || []).find(u => u.n === n);
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-lbf],[data-lbx]"); if (!b) return;
