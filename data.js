@@ -425,7 +425,7 @@ const RENEW = new Set(["images/border-carnival/s1.webp", "images/enhypen-world/s
 for (const c of CARDS) if (!c.region && c.type !== "Album") { if (["enhypen-world", "dicon", "media", "cinema", "season-greeting"].includes(c.era)) c.region = "WW"; else if (c.era === "house-of-vampire") c.region = "KRJP"; }
 for (const n of [1, 2, 3, 4, 5]) CARDS.find(c => c.id === "enniversary-" + n).region = "WW";
 CARDS.find(c => c.id === "walk-the-line-15").region = "KR";
-for (const [ids, e] of [[[1, 2, 10, 11, 12, 13, 14], "romance-daydream"], [[3, 4, 5, 6, 7, 8, 9, 15, 16, 17, 18, 19], "desire-unleash"]]) for (const n of ids) CARDS.find(c => c.id === "walk-the-line-" + n).also = [e];
+for (const [ids, e] of [[[1, 2, 10, 11, 12, 13, 14], "romance-daydream"], [[3, 4, 5, 6, 7, 8, 9, 15, 16, 17, 18, 19], "desire-unleash"]]) for (const n of ids) { const c = CARDS.find(c => c.id === "walk-the-line-" + n); Object.assign(c, { era: e, tour: "walk-the-line", group: 5000 + (c.group ?? n) }); }
 for (const c of CARDS) if (c.era === "beside-enhypen") c.region = "JP";
 for (const [n, r] of [[10, "KR"], [11, "KR"], [16, "JP"], [17, "JP"], [18, "KR"], [19, "KR"]]) CARDS.find(c => c.id === "walk-the-line-" + n).region = r;
 for (const c of CARDS) if (c.type === "Album" && !c.region) c.region = "WW";
