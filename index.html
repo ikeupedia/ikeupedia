@@ -2724,7 +2724,8 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
   }
   const relist = () => { const l = $("trl"); if (l) { l.innerHTML = mlist(); mMini(); mm(); } };
 
-  let hw = "all", TA = null, tal = 0;
+  let hw = "all", TA = null, tal = 0, hn = 5;
+  const hmore = n => n > hn ? `<button type="button" class="trmo" data-thmore>See more (${n - hn})</button>` : "";
   async function lta() { if (tal && Date.now() - tal < 2e4) return; tal = Date.now(); const r = await ikRpc("ik_trades_all"); TA = r.ok && Array.isArray(r.j) ? r.j : []; if (view === "trading" && tab === "hist") redraw(); }
   function vTrade() {
     if (!clUid()) return `<h2 class="ptl" style="margin-top:22px">Trading</h2><p class="pmut">Log in to trade photocards.</p>`;
@@ -2734,8 +2735,8 @@ window.IK = { rpc: ikRpc, apply: ikApply, load: ikLoad, uid: clUid }; window.auA
     const open = T.open || [], mk = open.filter(x => !x.mine), my = open.filter(x => x.mine), hi = T.hist || [];
     const list = tab === "market" ? `${mtop()}<div id="trl">${mlist()}</div>`
       : tab === "mine" ? `<p class="trmine">Your trades on the market, waiting for someone to trade. Cancel anytime and your tennis balls come back. You can post up to 3.</p>${my.length ? groups(my) : `<p class="tmt">You have no trades posted.</p>`}`
-      : `<div class="thsw">${[["all", "Everyone"], ["me", "Mine"]].map(([k, l]) => `<button type="button" class="${hw === k ? "on" : ""}" data-thw="${k}">${l}</button>`).join("")}</div>` + (hw === "all" ? (TA ? (TA.length ? TA.map(h => { const g = cOf(h.ha), o = cOf(h.hb); if (!g || !o) return ""; const u = n => n ? `<a href="#ik-${esc(n)}">@${esc(n)}</a>` : "Anonymous"; return `<div class="thi">${pic(g, "sm")}<span class="tar">⇄</span>${pic(o, "sm")}<div><b>${u(h.a)} <span>traded with</span> ${u(h.b)}</b><small>${esc(nm(g))} for ${esc(nm(o))} · ${ago(h.at)}</small></div></div>`; }).join("") : `<p class="tmt">No trades yet.</p>`) : (lta(), `<p class="tmt">Loading…</p>`))
-        : (hi.length ? hi.map(h => { const g = cOf(h.gave), o = cOf(h.got); return `<div class="thi">${pic(g, "sm")}<span class="tar">→</span>${pic(o, "sm")}<div><b>With @${esc(h.n || "someone")}</b><small>You gave ${esc(nm(g))}, got ${esc(nm(o))}</small></div></div>`; }).join("") : `<p class="tmt">No trades yet.</p>`));
+      : `<div class="thsw">${[["all", "Everyone"], ["me", "Mine"]].map(([k, l]) => `<button type="button" class="${hw === k ? "on" : ""}" data-thw="${k}">${l}</button>`).join("")}</div>` + (hw === "all" ? (TA ? (TA.length ? TA.slice(0, hn).map(h => { const g = cOf(h.ha), o = cOf(h.hb); if (!g || !o) return ""; const u = n => n ? `<a href="#ik-${esc(n)}">@${esc(n)}</a>` : "Anonymous"; return `<div class="thi">${pic(g, "sm")}<span class="tar">⇄</span>${pic(o, "sm")}<div><b>${u(h.a)} <span>traded with</span> ${u(h.b)}</b><small>${esc(nm(g))} for ${esc(nm(o))} · ${ago(h.at)}</small></div></div>`; }).join("") + hmore(TA.length) : `<p class="tmt">No trades yet.</p>`) : (lta(), `<p class="tmt">Loading…</p>`))
+        : (hi.length ? hi.slice(0, hn).map(h => { const g = cOf(h.gave), o = cOf(h.got); return `<div class="thi">${pic(g, "sm")}<span class="tar">→</span>${pic(o, "sm")}<div><b>With @${esc(h.n || "someone")}</b><small>You gave ${esc(nm(g))}, got ${esc(nm(o))}</small></div></div>`; }).join("") + hmore(hi.length) : `<p class="tmt">No trades yet.</p>`));
     const un = pInfo.un || auName();
     return `<h2 class="ptl" style="margin-top:22px">Trading</h2><p class="pmut">Trade photocards with other ikeumeong players. Cards of the same rarity only. If your profile is hidden, your trades show as Anonymous.</p><a class="tg lnk eback" href="#packs">← ikeumeong</a>
 <a class="tph" href="#ik-${esc(un)}"><i class="tmea"${pPic.av ? ` style="background-image:url('${esc(pPic.av)}')"` : ""}></i><span class="tphn"><b>@${esc(un)}</b><small>${my.length} posted · ${hi.length} traded · ${Object.keys(mOwn).length} cards</small><em>See my IKEUprofile ›</em></span><span class="tmeb">${BALL(18)}<b>${T.balls}</b></span></a>
@@ -2748,8 +2749,9 @@ ${tab === "market" ? `<p class="trmine">All the trades people posted are here. C
 
   $("list").addEventListener("click", async e => {
     if (view !== "trading") return;
-    const tb = e.target.closest("[data-ttab]"); if (tb) { tab = tb.dataset.ttab; fFocus = 0; if (tab === "hist") { tal = 0; TA = TA || null; lta(); } redraw(); return; }
-    const hb = e.target.closest("[data-thw]"); if (hb) { hw = hb.dataset.thw; redraw(); return; }
+    const tb = e.target.closest("[data-ttab]"); if (tb) { tab = tb.dataset.ttab; fFocus = 0; if (tab === "hist") { hn = 5; tal = 0; TA = TA || null; lta(); } redraw(); return; }
+    const hb = e.target.closest("[data-thw]"); if (hb) { hw = hb.dataset.thw; hn = 5; redraw(); return; }
+    if (e.target.closest("[data-thmore]")) { hn += 10; redraw(); return; }
     if (e.target.closest("[data-tcan1]")) { fCan = true; fTier = -1; fQ = ""; redraw(); $("trl")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (e.target.closest("[data-tcan]")) { fCan = !fCan; redraw(); return; }
     const tf = e.target.closest("[data-tf]"); if (tf) { fTier = +tf.dataset.tf; redraw(); return; }
