@@ -435,3 +435,4 @@ for (const c of CARDS) { const y = { "weverse-con": 2024, "artist-made": 2025, "
 { const c = CARDS.find(c => c.id === "parallel-world-45"); delete c.sp; c.img = "images/parallel-world/45.webp?1"; }
 for (const c of CARDS) { if (c.sp && RENEW.has(c.sp[0].split("?")[0])) c.sp = [c.sp[0].split("?")[0] + "?r1", c.sp[1]]; if (c.img && RENEW.has(c.img.split("?")[0])) c.img = c.img.split("?")[0] + "?r1"; }
 for (const c of CARDS) { if (c.img) c.img += c.img.includes("?") ? "c1" : "?c1"; if (c.sp) c.sp = [c.sp[0] + (c.sp[0].includes("?") ? "c1" : "?c1"), c.sp[1]]; }
+Object.assign(CARDS.find(c => c.id === "weverse-con-1"), { era: "romance-untold", group: 5000 });
